@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("黑無常", ({ "black hell agent", "black", "agent" }));
+    set_name("黑無常", ({ "black hell agent", "black", "agent", "hell agent" }));
     set("title", "勾魂使者");
     set_race("malik");
     set_class("taoist");

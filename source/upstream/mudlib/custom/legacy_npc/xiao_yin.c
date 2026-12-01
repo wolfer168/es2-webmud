@@ -11,7 +11,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("蕭尹", ({ "xiao yin", "xiao", "yin" }));
+    set_name("蕭尹", ({ "hsiao yin", "hsiao", "yin" }));
     set("title", "漕幫總舵主");
     set_race("human");
     set_class("fighter");

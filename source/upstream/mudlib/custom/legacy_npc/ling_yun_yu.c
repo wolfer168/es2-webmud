@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("淩筠語", ({ "ling yun-yu", "ling", "yun-yu" }));
+    set_name("淩筠語", ({ "ling yun-yu", "ling", "yun-yu", "yun", "yu" }));
     set_race("human");
     set_class("commoner");
     set_level(20);

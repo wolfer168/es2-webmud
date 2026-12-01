@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("謝青翔", ({ "xie qing-xiang", "xie", "qing-xiang" }));
+    set_name("謝青翔", ({ "hsieh qing-xiang", "hsieh", "qing-xiang" }));
     set("title", "虎刀門教席");
     set_race("yaksa");
     set_class("fighter");

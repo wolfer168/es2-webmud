@@ -6,7 +6,7 @@ inherit F_BLADE;
 
 void create()
 {
-    set_name("蝶舞", ({ "butterfly kris", "blade" }));
+    set_name("蝶舞", ({ "butterfly kris", "blade", "kris" }));
     set_weight(4000);
     init_damage(2, 13, 80, 0, "blade");
     init_damage(2, 13, 80, 0, "secondhand blade");

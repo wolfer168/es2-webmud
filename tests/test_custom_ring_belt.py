@@ -22,7 +22,7 @@ def test_rings_and_belts():
             assert f'set("apply_armor/{slot}", ([' in s, f.name
     for f in rings:
         s = read(f)
-        assert re.search(r'set_name\("[^"]*", \(\{ "[^"]+", "ring" \}\)\);', s), f.name
+        assert re.search(r'set_name\("[^"]*", \(\{ "[^"]+", "ring"(, "[^"]+")* \}\)\);', s), f.name
 
 
 def test_unique_items():

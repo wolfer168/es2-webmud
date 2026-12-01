@@ -14,7 +14,7 @@ void init()
 void create()
 {
     seteuid(getuid());
-    set_name("老闆娘", ({ "woman", "innkeeper", "landlady" }));
+    set_name("老闆娘", ({ "woman" }));
     set_race("human");
     set_class("commoner");
     set_level(5);

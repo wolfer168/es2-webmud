@@ -6,7 +6,7 @@ inherit F_FIGHTER;
 void create()
 {
     seteuid(getuid());
-    set_name("小頭目", ({ "bandit leader", "leader" }));
+    set_name("小頭目", ({ "bandit leader", "leader", "bandit" }));
     set_race("human");
     set_class("thief");
     set_level(15);

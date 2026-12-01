@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("李洪雲", ({ "lee hon_yun", "lee", "hon_yun" }));
+    set_name("李洪雲", ({ "lee hon-yun", "lee", "hon-yun", "yun", "hon" }));
     set("title", "黑風山總管");
     set_race("yaksa");
     set_class("fighter");

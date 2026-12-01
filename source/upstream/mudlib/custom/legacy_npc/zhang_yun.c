@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("張雲", ({ "zhang yun", "zhang", "yun" }));
+    set_name("張雲", ({ "chang yun", "chang", "yun" }));
     set("title", "虎刀門護衛");
     set_race("human");
     set_class("fighter");

@@ -6,7 +6,7 @@ inherit F_DAGGER;
 
 void create()
 {
-    set_name("赤龍牙骨", ({ "fire-dragon tooth", "dagger" }));
+    set_name("赤龍牙骨", ({ "fire-dragon tooth", "dagger", "tooth" }));
     set_weight(6300);
     init_damage(3, 12, 75, 7, "dagger");
     init_damage(3, 12, 75, 7, "secondhand dagger");

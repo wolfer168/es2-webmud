@@ -7,7 +7,7 @@ inherit F_BLUNT;
 
 void create()
 {
-    set_name("撼山鎚", ({ "quake hammer", "hammer", "blunt" }));
+    set_name("撼山鎚", ({ "quake hammer", "hammer" }));
     set_weight(3500);
     setup_blunt(3, 12, 100, 2);
 

@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("虎刀門教頭", ({ "tiger trainer", "tiger", "trainer" }));
+    set_name("虎刀門教頭", ({ "tiger trainer", "trainer" }));
     set_race("human");
     set_class("fighter");
     set_level(20);

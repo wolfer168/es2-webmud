@@ -17,7 +17,7 @@ inherit F_FIGHTER;
 void create()
 {
     seteuid(getuid());
-    set_name("張齡", ({ "zhang ling", "zhang", "ling" }));
+    set_name("張齡", ({ "chang ling", "chang", "ling" }));
     set_race("human");
     set_class("taoist");
     set_level(30);

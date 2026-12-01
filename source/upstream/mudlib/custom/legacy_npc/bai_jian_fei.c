@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("白劍飛", ({ "bai jian fei", "bai", "fei" }));
+    set_name("白劍飛", ({ "bai jian fei", "bai", "fei", "jian fei", "jian" }));
     set("title", "漕幫仁堂分舵主");
     set_race("yaksa");
     set_class("fighter");

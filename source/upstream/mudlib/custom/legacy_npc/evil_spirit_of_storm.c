@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("墮落的風神", ({ "evil spirit of storm", "evil", "storm" }));
+    set_name("墮落的風神", ({ "evil spirit of storm", "evil", "storm", "spirit" }));
     set_race("avatar");
     set_class("taoist");
     set_level(70);

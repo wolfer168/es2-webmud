@@ -19,7 +19,7 @@ void call_for_help(object me)
     int i;
 
     if( !objectp(me) || environment(me) != this_object() ) return;
-    if( !objectp(zhao = present("zhao hong chun", this_object())) || !living(zhao) ) return;
+    if( !objectp(zhao = present("chao hong chun", this_object())) || !living(zhao) ) return;
     if( query_temp("called_help") ) return;
     set_temp("called_help", 1);
     message_vision("$N大喊：「誰！來人啊～！」\n", zhao);

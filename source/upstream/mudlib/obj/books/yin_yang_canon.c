@@ -5,7 +5,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name(HIW "【陰陽經】" NOR, ({ "book of advanced mysticism", "advanced", "mysticism", "canon", "book", "【陰陽經】" }));
+    set_name(HIW "【陰陽經】" NOR, ({ "book of advanced mysticism", "advanced mysticism", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

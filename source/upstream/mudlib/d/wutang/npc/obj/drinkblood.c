@@ -8,7 +8,7 @@ inherit F_DAGGER;
 
 void create()
 {
-    set_name("飲血", ({ "drinkblood", "dagger" }));
+    set_name("飲血", ({ "drinkblood" }));
     set_weight(4000);
     init_damage(3, 8, 50, 5, "dagger");
     init_damage(3, 8, 50, 5, "secondhand dagger");

@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("鍾豪", ({ "zhong hao", "zhong", "hao" }));
+    set_name("鍾豪", ({ "chung hao", "chung", "hao" }));
     set_race("dingling");
     set_class("fighter");
     set_level(10);

@@ -7,7 +7,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【奇兵精意】", ({ "book of assault", "assault", "book", "【奇兵精意】" }));
+    set_name("【奇兵精意】", ({ "book of assault", "assault", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

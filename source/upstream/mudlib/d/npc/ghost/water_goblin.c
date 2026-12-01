@@ -3,7 +3,7 @@ inherit "/d/npc/ghost/std_ghost";
 
 void create()
 {
-    set_name("魍魎", ({ "water goblin", "goblin", "ghost" }));
+    set_name("魍魎", ({ "water goblin", "goblin" }));
     set("long",
         "一隻皮膚紅黑、耳朵很長的魍魎，喜歡在夜間模仿人類的聲音來嚇人，\n"
         "或是引誘人走進水裡溺死。\n");

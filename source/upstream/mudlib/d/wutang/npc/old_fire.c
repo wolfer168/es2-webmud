@@ -6,7 +6,7 @@ inherit F_VILLAGER;
 void create()
 {
     seteuid(getuid());
-    set_name("老火", ({ "old fire", "lao huo" }));
+    set_name("老火", ({ "old fire", "fire" }));
     set_race("human");
     set_class("commoner");
     set_level(1);

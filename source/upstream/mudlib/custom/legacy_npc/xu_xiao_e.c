@@ -12,7 +12,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("徐小惡", ({ "xu xiao e", "xu" }));
+    set_name("徐小惡", ({ "hsu xiao er", "hsu", "er" }));
     set("nickname", "太湖雙惡");
     set_race("human");
     set_class("thief");

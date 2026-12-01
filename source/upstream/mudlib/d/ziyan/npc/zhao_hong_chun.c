@@ -11,7 +11,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("趙弘春", ({ "zhao hong chun", "zhao", "chun" }));
+    set_name("趙弘春", ({ "chao hong chun", "chao", "chun" }));
     set("title", "縣令");
     set_race("human");
     set_class("commoner");

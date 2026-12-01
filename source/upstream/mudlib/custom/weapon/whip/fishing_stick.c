@@ -6,7 +6,7 @@ inherit F_WHIP;
 
 void create()
 {
-    set_name("生鐵釣竿", ({ "fishing stick", "whip" }));
+    set_name("生鐵釣竿", ({ "fishing stick", "whip", "stick" }));
     set_weight(6300);
     init_damage(3, 12, 100, 7, "whip");
 

@@ -7,7 +7,7 @@ inherit F_VENDOR;
 void create()
 {
     seteuid(getuid());
-    set_name("小桃", ({ "tao", "xiao tao" }));
+    set_name("小桃", ({ "tao" }));
     set_race("human");
     set_class("commoner");
     set_level(5);

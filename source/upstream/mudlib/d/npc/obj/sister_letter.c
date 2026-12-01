@@ -4,7 +4,7 @@ inherit ITEM;
 
 void create()
 {
-    set_name("姊姊的信", ({ "sister letter", "letter to wang", "letter_to_wang", "letter" }));
+    set_name("姊姊的信", ({ "sister letter", "letter" }));
     set_weight(1);
     if( !clonep() ) {
         set("unit", "封");

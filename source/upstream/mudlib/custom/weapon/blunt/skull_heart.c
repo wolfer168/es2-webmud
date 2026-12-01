@@ -6,7 +6,7 @@ inherit F_BLUNT;
 
 void create()
 {
-    set_name("\x1b[1;37m萬骨枯心\x1b[m", ({ "skull heart", "blunt" }));
+    set_name("\x1b[1;37m萬骨枯心\x1b[m", ({ "skull heart", "heart" }));
     set_weight(21800);
     init_damage(3, 28, 109, 0, "twohanded blunt");
 

@@ -5,7 +5,7 @@ inherit ITEM;
 
 void create()
 {
-    set_name("密函", ({ "secret letter", "secret" }));
+    set_name("密函", ({ "secret letter", "secret", "letter" }));
     set_weight(50);
     if( !clonep() ) {
         set("unit", "封");

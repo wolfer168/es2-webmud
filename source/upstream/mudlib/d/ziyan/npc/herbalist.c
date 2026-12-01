@@ -13,7 +13,7 @@ void init()
 void create()
 {
     seteuid(getuid());
-    set_name("藥鋪掌櫃", ({ "herbalist", "keeper" }));
+    set_name("藥鋪掌櫃", ({ "herbalist" }));
     set_race("human");
     set_class("commoner");
     set_level(5);

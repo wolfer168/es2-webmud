@@ -10,7 +10,7 @@ inherit F_FEET_EQ;
 
 void create()
 {
-    set_name("麻布鞋", ({ "hemp boots", "hemp shoes", "boots" }));
+    set_name("麻布鞋", ({ "hemp boots", "boots" }));
     set_weight(600);            // 皮短靴 1000，麻布材質較輕
     setup_feet_eq();
 

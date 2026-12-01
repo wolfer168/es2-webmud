@@ -22,7 +22,7 @@ private mixed *TASKS = ({
 void create()
 {
     seteuid(getuid());
-    set_name("樊鐵山", ({ "fan tieshan", "fan", "tieshan", "樊鐵山", "點兵官" }));
+    set_name("樊鐵山", ({ "fan tieshan", "fan", "tieshan" }));
     set("title", "點兵官");
     set_race("human");
     set_class("soldier");

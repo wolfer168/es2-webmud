@@ -7,7 +7,7 @@ void create()
 {
     object axe;
 
-    set_name("米沛", ({"mee-pei", "mee pei", "mee", "pei", "米沛"}));
+    set_name("米沛", ({ "mee-pei", "mee pei", "mee", "pei" }));
     set_race("human");
     set_class("soldier"); set_level(40);
     set("gender", "male");

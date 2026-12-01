@@ -6,7 +6,7 @@ inherit F_DAGGER;
 
 void create()
 {
-    set_name("椎心刺", ({ "dire spike", "dagger" }));
+    set_name("椎心刺", ({ "dire spike", "dagger", "spike" }));
     set_weight(7600);
     init_damage(3, 15, 80, 7, "dagger");
     init_damage(3, 15, 80, 7, "secondhand dagger");

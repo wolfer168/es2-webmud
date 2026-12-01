@@ -6,7 +6,7 @@ inherit F_AXE;
 
 void create()
 {
-    set_name("\x1b[1;37m地煞斧\x1b[m", ({ "hell twibil", "axe" }));
+    set_name("\x1b[1;37m地煞斧\x1b[m", ({ "hell twibil", "axe", "twibil" }));
     set_weight(20000);
     init_damage(4, 18, 120, 3, "twohanded axe");
 

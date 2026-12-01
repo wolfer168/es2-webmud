@@ -6,7 +6,7 @@ inherit F_BLADE;
 
 void create()
 {
-    set_name("黑風刀", ({ "black kris", "blade" }));
+    set_name("黑風刀", ({ "black kris", "blade", "kris" }));
     set_weight(8500);
     init_damage(2, 13, 80, 0, "blade");
     init_damage(2, 6, 80, 0, "secondhand blade");

@@ -7,7 +7,7 @@ inherit F_FIGHTER;
 void create()
 {
     seteuid(getuid());
-    set_name("雪吟莊刀客", ({ "apprentice", "blademan" }));
+    set_name("雪吟莊刀客", ({ "apprentice" }));
     set_race("human");
     set_class("fighter");
     set_level(25);

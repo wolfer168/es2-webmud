@@ -12,7 +12,7 @@ private string *taught_skills = ({ "pike", "twohanded pike" });
 void create()
 {
     seteuid(getuid());
-    set_name("呂招遠", ({ "lu zhaoyuan", "lu", "zhaoyuan", "呂招遠", "徵兵官" }));
+    set_name("呂招遠", ({ "lu zhaoyuan", "lu", "zhaoyuan" }));
     set("title", "徵兵官");
     set_race("human");
     set_class("soldier");

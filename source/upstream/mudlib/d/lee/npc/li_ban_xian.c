@@ -3,7 +3,7 @@ inherit F_VILLAGER;
 
 void create()
 {
-    set_name("李半仙", ({ "li ban xian", "ban xian", "storyteller", "li", "ban", "xian" }));
+    set_name("李半仙", ({ "lee teller", "lee", "teller" }));
     set_race("human");
     set_class("commoner");
     set_level(5);

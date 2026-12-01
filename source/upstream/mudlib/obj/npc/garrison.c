@@ -6,7 +6,7 @@ inherit F_SOLDIER;
 
 void create()
 {
-    set_name("官兵", "garrison", "guard");
+    set_name("官兵", ({ "garrison" }));
 
     set_attr("con", 22);
     set_attr("str", 24);

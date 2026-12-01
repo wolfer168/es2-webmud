@@ -50,7 +50,7 @@ void init()
 void create()
 {
     seteuid(getuid());
-    set_name("孫積穀", ({ "sun jigu", "sun", "jigu", "孫積穀", "軍需官" }));
+    set_name("孫積穀", ({ "sun jigu", "sun", "jigu" }));
     set("title", "軍需官");
     set_race("human");
     set_class("soldier");

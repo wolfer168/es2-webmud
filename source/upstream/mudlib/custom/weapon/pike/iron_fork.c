@@ -6,7 +6,7 @@ inherit F_PIKE;
 
 void create()
 {
-    set_name("鑌鐵叉", ({ "iron fork", "pike" }));
+    set_name("鑌鐵叉", ({ "iron fork", "pike", "fork" }));
     set_weight(4300);
     init_damage(2, 14, 70, 0, "pike");
 

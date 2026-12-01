@@ -7,7 +7,7 @@ inherit CONTAINER_ITEM;
 void create()
 {
     seteuid(getuid());
-    set_name("白干酒", ({ "white wine", "wine", "bottle" }));
+    set_name("白干酒", ({ "white wine", "wine" }));
     set_weight(400);
     set_max_encumbrance(BOTTLE_CAPACITY);
     set("liquid_container", 1);

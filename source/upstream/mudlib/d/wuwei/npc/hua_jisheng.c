@@ -11,7 +11,7 @@ inherit F_VILLAGER;
 void create()
 {
     seteuid(getuid());
-    set_name("華濟生", ({ "hua jisheng", "hua", "jisheng", "doctor", "華濟生", "軍醫" }));
+    set_name("華濟生", ({ "hua jisheng", "hua", "jisheng" }));
     set("title", "軍醫");
     set_race("human");
     set_class("commoner");

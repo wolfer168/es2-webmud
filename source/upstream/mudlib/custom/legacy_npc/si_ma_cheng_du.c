@@ -11,7 +11,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("司馬成都", ({ "si-ma cheng du", "si-ma", "du" }));
+    set_name("司馬成都", ({ "si-ma cheng du", "si-ma", "du", "cheng", "cheng du" }));
     set("title", "兵部尚書");
     set_race("human");
     set_class("soldier");

@@ -14,7 +14,7 @@ void init()
 void create()
 {
     seteuid(getuid());
-    set_name("無想禪師", ({ "abbot", "wu xiang" }));
+    set_name("無想禪師", ({ "wu xiang abbot", "abbot", "wu xiang" }));
     set("title", "寶蓮寺住持");
     set_race("human");
     set_class("monk");

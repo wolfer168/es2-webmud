@@ -5,7 +5,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【十三靈頌】", ({ "book of myth", "myth", "book", "【十三靈頌】" }));
+    set_name("【十三靈頌】", ({ "book of myth", "myth", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

@@ -11,7 +11,7 @@ void create()
     object pike;
 
     seteuid(getuid());
-    set_name("宗定遠", ({ "zong dingyuan", "zong", "dingyuan", "宗定遠", "主將" }));
+    set_name("宗定遠", ({ "tsung dingyuan", "tsung", "dingyuan" }));
     set("title", "武威軍大都護");
     set_race("human");
     set_class("soldier");

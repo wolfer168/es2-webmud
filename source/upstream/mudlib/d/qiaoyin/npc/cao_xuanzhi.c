@@ -6,7 +6,7 @@ inherit F_FIGHTER;
 void create()
 {
     seteuid(getuid());
-    set_name("曹玄志", ({ "cao xuanzhi", "cao", "xuanzhi" }));
+    set_name("曹玄志", ({ "tsao xuanzhi", "tsao", "xuanzhi" }));
     set("title", "喬陰縣府總捕頭");
     set_race("human");
     set_class("fighter");

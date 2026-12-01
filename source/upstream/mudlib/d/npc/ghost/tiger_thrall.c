@@ -3,7 +3,7 @@ inherit "/d/npc/ghost/std_ghost";
 
 void create()
 {
-    set_name("倀鬼", ({ "tiger thrall", "thrall", "ghost" }));
+    set_name("倀鬼", ({ "tiger thrall", "thrall" }));
     set("long",
         "一個被老虎咬死的人所化的倀鬼。死後靈魂無法投胎，反而成為老虎的奴隸，\n"
         "替老虎引路去吃更多的人。\n");

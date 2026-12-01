@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("景愈濤", ({ "jing yu tao", "jing", "tao" }));
+    set_name("景愈濤", ({ "jing yu tao", "jing", "tao", "yu", "yu tao" }));
     set("title", "古劍門掌門");
     set_race("yaksa");
     set_class("fighter");

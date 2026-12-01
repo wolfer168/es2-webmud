@@ -11,7 +11,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("李儒", ({ "li ru", "li", "ru" }));
+    set_name("李儒", ({ "lee ru", "lee", "ru" }));
     set_race("human");
     set_class("scholar");
     set_level(20);

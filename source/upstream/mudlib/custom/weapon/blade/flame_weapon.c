@@ -6,7 +6,7 @@ inherit F_BLADE;
 
 void create()
 {
-    set_name("妄焱兵絕", ({ "flame weapon", "blade" }));
+    set_name("妄焱兵絕", ({ "flame weapon", "blade", "weapon" }));
     set_weight(4000);
     init_damage(2, 13, 80, 0, "blade");
 

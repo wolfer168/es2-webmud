@@ -4,7 +4,7 @@ inherit ITEM;
 
 void create()
 {
-    set_name("血靈芝粉", ({ "ling tzi", "ling_tzi", "powder" }));
+    set_name("血靈芝粉", ({ "ling tzi", "ling_tzi", "tzi" }));
     set_weight(1);
     if( !clonep() ) {
         set("unit", "包");

@@ -7,7 +7,7 @@ inherit F_VENDOR;
 
 void create()
 {
-    set_name("冰糖葫蘆小販", ({ "seller", "hawthorn seller" }));
+    set_name("冰糖葫蘆小販", ({ "seller" }));
     set_race("human");
     set_class("commoner");
     set_level(5);

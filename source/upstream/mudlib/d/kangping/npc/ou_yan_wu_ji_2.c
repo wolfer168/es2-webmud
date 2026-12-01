@@ -14,7 +14,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("歐陽無極", ({ "ou-yan wu ji", "ou-yan", "ji" }));
+    set_name("歐陽無極", ({ "ou-yang wu ji", "ou-yang", "ji", "wu ji" }));
     set("title", "隱風觀觀主");
     set_race("human");
     set_class("taoist");

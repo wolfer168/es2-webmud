@@ -4,7 +4,7 @@ inherit ITEM;
 
 void create()
 {
-    set_name("小紅巾", ({ "red scarf", "scarf", "note" }));
+    set_name("小紅巾", ({ "red scarf", "scarf" }));
     set_weight(50);
     if( !clonep() ) {
         set("unit", "條");

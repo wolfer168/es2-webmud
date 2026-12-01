@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("秦朝天", ({ "chin chao tian", "chin", "tian" }));
+    set_name("秦朝天", ({ "chin chao tian", "chin", "tian", "chao" }));
     set_race("human");
     set_class("fighter");
     set_level(20);

@@ -11,7 +11,7 @@ inherit F_FIGHTER;
 void create()
 {
     seteuid(getuid());
-    set_name("葉翔", ({ "yaesae", "ye xiang", "ye" }));
+    set_name("葉翔", ({ "yaesae" }));
     set_race("human");
     set_class("thief");
     set_level(30);

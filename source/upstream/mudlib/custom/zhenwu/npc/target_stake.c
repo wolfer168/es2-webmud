@@ -3,7 +3,7 @@ inherit "/feature/npc/dummy";
 
 void create()
 {
-    set_name("假人", ({"target stake","stake","假人"}));
+    set_name("假人", ({ "target stake", "stake" }));
     set_race("human");
     set_class("commoner");
     set_level(20);

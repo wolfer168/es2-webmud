@@ -6,7 +6,7 @@ inherit F_BLUNT;
 
 void create()
 {
-    set_name("碎腦鎚", ({ "crasher maul", "blunt" }));
+    set_name("碎腦鎚", ({ "crasher maul", "maul" }));
     set_weight(22400);
     init_damage(6, 13, 160, 9, "twohanded blunt");
 

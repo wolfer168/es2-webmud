@@ -6,7 +6,7 @@ inherit ITEM;
 
 void create()
 {
-    set_name("天山野蔘鬚", ({ "senxu", "ginseng whisker", "whisker" }));
+    set_name("天山野蔘鬚", ({ "senxu" }));
     set_weight(10);
     if( !clonep() ) {
         set("unit", "束");

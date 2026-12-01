@@ -6,7 +6,7 @@ inherit F_STAFF;
 
 void create()
 {
-    set_name("符紙咒傘", ({ "incantation umbrella", "staff" }));
+    set_name("符紙咒傘", ({ "incantation umbrella", "umbrella" }));
     set_weight(12000);
     init_damage(3, 12, 135, 0, "twohanded staff");
 

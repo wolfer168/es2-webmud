@@ -6,7 +6,7 @@ inherit F_STAFF;
 
 void create()
 {
-    set_name("牧羊杖", ({ "cane", "staff" }));
+    set_name("牧羊杖", ({ "cane" }));
     set_weight(3000);
     init_damage(1, 15, 40, 1, "staff");
 

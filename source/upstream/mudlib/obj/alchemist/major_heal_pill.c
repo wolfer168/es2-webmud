@@ -6,7 +6,7 @@ inherit COMBINED_ITEM;
 
 void create()
 {
-	set_name("大還丹", ({"major heal pill", "major", "pill" }));
+	set_name("大還丹", ({ "major heal pill", "major", "pill", "heal pill" }));
 	if( !clonep() ) {
 		set("unit", "些");
 		set("long", 

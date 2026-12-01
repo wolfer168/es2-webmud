@@ -6,7 +6,7 @@ inherit F_ARMOR;
 
 void create()
 {
-    set_name("\x1b[1;37m銀霜鎧\x1b[m", ({ "silver platemail of frost", "platemail" }));
+    set_name("\x1b[1;37m銀霜鎧\x1b[m", ({ "silver platemail of frost", "platemail", "plate", "mail" }));
     set_weight(12000);
     setup_armor();
 

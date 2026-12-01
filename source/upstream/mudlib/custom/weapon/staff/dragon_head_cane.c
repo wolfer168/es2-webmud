@@ -6,7 +6,7 @@ inherit F_STAFF;
 
 void create()
 {
-    set_name("龍頭柺", ({ "dragon-head cane", "staff" }));
+    set_name("龍頭柺", ({ "dragon-head cane", "cane" }));
     set_weight(13200);
     init_damage(2, 16, 120, 10, "twohanded staff");
 

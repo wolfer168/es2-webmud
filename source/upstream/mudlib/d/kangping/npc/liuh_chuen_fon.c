@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("柳淳風", ({ "liuh chuen-fon", "liuh", "chuen-fon" }));
+    set_name("柳淳風", ({ "liuh chuen-fon", "liuh", "chuen-fon", "fon" }));
     set("nickname", "風雨雙俠");
     set_race("human");
     set_class("fighter");

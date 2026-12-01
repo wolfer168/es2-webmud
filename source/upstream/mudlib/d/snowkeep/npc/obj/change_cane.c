@@ -6,7 +6,7 @@ inherit F_STAFF;
 
 void create()
 {
-    set_name("移殤杖", ({ "change cane", "staff" }));
+    set_name("移殤杖", ({ "change cane", "staff", "cane" }));
     set_weight(14000);
     init_damage(3, 12, 120, 10, "twohanded staff");
 

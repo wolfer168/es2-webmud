@@ -11,7 +11,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("張俊仁", ({ "zhang jun ren", "zhang", "ren" }));
+    set_name("張俊仁", ({ "chang jun ren", "chang", "ren" }));
     set("title", "封山派弟子");
     set_race("human");
     set_class("fighter");

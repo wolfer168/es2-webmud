@@ -9,7 +9,7 @@ inherit F_VILLAGER;
 void create()
 {
     seteuid(getuid());
-    set_name("姜長纓", ({ "jiang changying", "jiang", "changying", "姜長纓", "教頭" }));
+    set_name("姜長纓", ({ "jiang changying", "jiang", "changying" }));
     set("title", "槍術教頭");
     set_race("human");
     set_class("soldier");

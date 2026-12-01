@@ -8,7 +8,7 @@ inherit ITEM;
 object resting_player;
 
 void create() {
-    set_name(HIW "床" NOR, ({ "bed", "床", "木床" }));
+    set_name(HIW "床" NOR, ({ "bed" }));
     set_weight(1000000);
     set("unit", "張");
     setup();

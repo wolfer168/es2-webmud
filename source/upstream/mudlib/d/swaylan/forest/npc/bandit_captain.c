@@ -14,7 +14,7 @@ inherit F_FIGHTER;
 void create()
 {
     seteuid(getuid());
-    set_name("大統領", ({ "bandit captain", "captain" }));
+    set_name("大統領", ({ "bandit captain", "captain", "bandit" }));
     set_race("headless");
     set_class("fighter");
     set_level(40);

@@ -6,7 +6,7 @@ inherit F_BLUNT;
 
 void create()
 {
-    set_name("\x1b[1;33m雷神之怒\x1b[m", ({ "thunder god's anger", "blunt" }));
+    set_name("\x1b[1;33m雷神之怒\x1b[m", ({ "thunder god's anger", "angry" }));
     set_weight(26700);
     init_damage(7, 14, 180, 10, "twohanded blunt");
 

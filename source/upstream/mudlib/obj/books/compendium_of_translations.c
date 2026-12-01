@@ -5,7 +5,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【百家譯典】", ({ "book of morality", "morality", "book", "【百家譯典】" }));
+    set_name("【百家譯典】", ({ "book of morality", "morality", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

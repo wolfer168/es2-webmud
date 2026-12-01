@@ -11,7 +11,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("任蕭蕭", ({ "ren xiao-xiao", "ren", "xiao-xiao" }));
+    set_name("任蕭蕭", ({ "jen xiao-xiao", "jen", "xiao-xiao", "xiao" }));
     set_race("human");
     set_class("commoner");
     set_level(10);

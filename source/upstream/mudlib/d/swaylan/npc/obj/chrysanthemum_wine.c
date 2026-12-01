@@ -5,7 +5,7 @@ inherit F_DRINK;
 
 void create()
 {
-    set_name("甜菊花釀", ({ "chrysanthemum wine", "liquor" }));
+    set_name("甜菊花釀", ({ "chrysanthemum wine", "wine" }));
     if( !clonep() ) {
         set("long", "用菊花與糯米釀成的甜酒，酒色清白，入口甘甜，後勁卻不小。\n");
         set("density", 1);
