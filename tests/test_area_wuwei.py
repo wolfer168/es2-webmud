@@ -343,3 +343,9 @@ def test_task_three_progress_survives_logout():
     for f in ('han_muzhi.c', 'spy.c'):
         assert 'set_temp(GS_' not in read(NPC / f)
     assert 'set_temp(GS_' not in read(W / 'granary.c') and 'set_temp(GS_' not in s
+
+
+def test_spy_hint_line():
+    h = read(NPC / 'han_muzhi.c')
+    assert '"say 一個個看仔細，留意他們腳上的靴子。"' in h
+    assert '留意他們腳上的靴子。");' in h   # 進度 4 再問一次時也提醒
