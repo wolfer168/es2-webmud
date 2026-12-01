@@ -6,7 +6,7 @@ inherit F_FIGHTER;
 void create()
 {
     seteuid(getuid());
-    set_name("杜言", ({ "doo yeng", "doo", "yeng" }));
+    set_name("杜言", ({ "tu yeng", "tu", "yeng" }));
     set_race("human");
     set_class("fighter");
     set_level(15);

@@ -11,7 +11,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("柳風", ({ "liu feng", "liu", "feng" }));
+    set_name("柳風", ({ "liuh feng", "liuh", "feng" }));
     set("title", "幻霧觀道士");
     set_race("malik");
     set_class("taoist");

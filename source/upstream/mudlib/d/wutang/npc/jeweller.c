@@ -117,7 +117,7 @@ void give_prize(object who, string file, int amount, int kind)
 void create()
 {
     seteuid(getuid());
-    set_name("珍寶商人", ({ "jeweller", "merchant" }));
+    set_name("珍寶商人", ({ "jeweller" }));
     set_race("human");
     set_class("commoner");
     set_level(10);

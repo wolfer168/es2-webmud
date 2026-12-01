@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("劉尚民", ({ "liu shang min", "liu", "min" }));
+    set_name("劉尚民", ({ "liu shang min", "liu", "min", "shang min", "shang" }));
     set_race("human");
     set_class("fighter");
     set_level(10);

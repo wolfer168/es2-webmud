@@ -5,7 +5,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("黃山對弈譜", ({ "Yellow Mountain Chess Manual", "yellow mountain chess manual", "yellow-mountain-chess-manual", "yellow", "mountain", "chess", "manual", "book", "黃山對弈譜" }));
+    set_name("黃山對弈譜", ({ "chessbook", "chess", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

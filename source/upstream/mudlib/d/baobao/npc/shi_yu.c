@@ -6,7 +6,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("施鈺", ({ "shi yu", "shi", "yu" }));
+    set_name("施鈺", ({ "shih yu", "shih", "yu" }));
     set("nickname", "鬼見愁");
     set_race("human");
     set_class("fighter");

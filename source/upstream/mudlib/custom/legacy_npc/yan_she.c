@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("言歙", ({ "yan she", "yan", "she" }));
+    set_name("言歙", ({ "yen she", "yen", "she" }));
     set("title", "御史大夫");
     set_race("yaksa");
     set_class("commoner");

@@ -7,7 +7,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【脈穴內經】", ({ "book of anatomy", "anatomy", "book", "【脈穴內經】" }));
+    set_name("【脈穴內經】", ({ "book of anatomy", "anatomy", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

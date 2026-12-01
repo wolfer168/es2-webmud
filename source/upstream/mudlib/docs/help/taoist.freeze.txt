@@ -15,6 +15,7 @@
 　 學習條件：拜師後即可習得
 　 任務起始：白齊
 　 特殊能力：
+　 　●冰咒的威力比同等的其他咒術高兩成。
 　 　●cast chill freeze：寒冰，消耗 sen 5 delay 1，傷害 50%。
 　 　●cast ominous freeze：兆冰，冰咒 25，消耗 sen 20 delay 2，
 　 　　　　　　　　　　　　 無視抗性，打對手的精與神，

@@ -59,7 +59,7 @@ int do_pick(string arg)
     melon->move(this_player());
     message_vision("$N彎下腰，從瓜田裡摘起一顆西瓜。\n", this_player());
     foreach(farmer in all_inventory(this_object())) {
-        if( farmer->id("lee farmer") ) {
+        if( base_name(farmer) == "/d/lee/npc/farmer" ) {
             tell_room(this_object(), farmer->name() + "怒道：誰准你亂摘田裡的西瓜！\n");
             farmer->kill_ob(this_player());
         }

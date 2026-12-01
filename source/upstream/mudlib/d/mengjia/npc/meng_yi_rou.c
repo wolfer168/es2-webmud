@@ -7,7 +7,7 @@ inherit F_VILLAGER;
 void create()
 {
     seteuid(getuid());
-    set_name("孟憶柔", ({ "meng yi-rou", "meng", "yi-rou" }));
+    set_name("孟憶柔", ({ "meng yi-rou", "meng", "yi-rou", "rou" }));
     set_race("human");
     set_class("alchemist");
     set_level(10);

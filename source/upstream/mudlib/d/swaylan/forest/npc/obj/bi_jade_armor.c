@@ -5,7 +5,7 @@ inherit F_ARMOR;
 
 void create()
 {
-    set_name("璧玉甲", ({ "bi-jade armor", "armor" }));
+    set_name("璧玉甲", ({ "jade armor", "armor" }));
     set_weight(5000);
     setup_armor();
 

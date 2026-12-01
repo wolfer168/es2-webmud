@@ -58,7 +58,7 @@ int spell_delay(string kind, int rank)
 {
     if( kind == "fire" ) return ({ 1, 1, 2, 3 })[rank-1];
     if( kind == "freeze" ) return ({ 1, 2, 2, 2 })[rank-1];
-    if( kind == "storm" ) return ({ 1, 1, 1, 3 })[rank-1];
+    if( kind == "storm" ) return ({ 1, 1, 2, 3 })[rank-1];
     return ({ 1, 1, 2, 2 })[rank-1];
 }
 
@@ -198,17 +198,28 @@ string miss_line(string kind)
 // 數值
 // ------------------------------------------------------------------
 
-/* 咒文強度 = (慧根^2 ÷ 10 + 神 ÷ 32 + random(慧根)) × 咒術倍數；
- * 咒術（基本等級）未滿 100 為 100%，100 級起為 (50 + 咒術)%。神為施咒當時的神。 */
+/* 咒文強度（基底）= 慧根^2 ÷ 10 + 神 ÷ 32。神為施咒當時的神。
+ * 使用者定案（2026-11-30）：不再有 random(慧根) 與咒術倍數；
+ * 各系再依自己的規則加成：火 100%（另有爆擊與灼燒）、冰 120%、
+ * 雷 (基底 + random(慧根)) × 130%～180%、風 100%（多重催咒每一重各打一次）。 */
 int spell_strength(object me, int sen)
 {
-    int wis, sp, base;
+    int wis;
 
     wis = me->query_attr("wis");
-    sp = me->query_skill("spells", 1);
-    base = wis * wis / 10 + sen / 32 + (wis > 0 ? random(wis) : 0);
-    if( sp >= 100 ) base = base * (50 + sp) / 100;
-    return base;
+    return wis * wis / 10 + sen / 32;
+}
+
+/* 爆擊機率（%）：以 enable 後的咒術（spells）有效等級計。
+ * 181～200 級 30%、161～180 級 20%、160 級以下 10%。火咒、鬼火、幽冥之火共用。 */
+int crit_chance(object me)
+{
+    int sk;
+
+    sk = me->query_skill("spells");
+    if( sk >= 181 ) return 30;
+    if( sk >= 161 ) return 20;
+    return 10;
 }
 
 /* 咒文技巧 = 咒術有效等級 + 咒文能力。 */
@@ -415,6 +426,82 @@ void pure_fire_burst(object me, object target, int damage)
 }
 
 // ------------------------------------------------------------------
+// 火咒的灼燒（使用者定案，2026-11-30）
+// 火咒每次命中有 15% 機率灼燒：持續 2 回合（每回合 2 秒），每回合傷害＝該次法術傷害
+// （含爆擊、扣抗性之前）的 50%，不吃抗性。新舊灼燒同時存在時取傷害高的，時間重新計 2 回合，
+// 不疊加、不延長。對手死亡後灼燒消失；施法者脫離戰鬥仍會把剩餘的灼燒走完。
+// ------------------------------------------------------------------
+
+#define BURN_CHANCE 15
+#define BURN_TICKS  2
+#define BURN_DELAY  2
+
+void say_burn(object target, string msg)
+{
+    message_vision(RED + msg + NOR "\n", target);
+}
+
+void burn_tick(object target)
+{
+    mapping b;
+    object by;
+
+    if( !objectp(target) ) return;
+    b = target->query_temp("taoism/burn");
+    if( !mapp(b) ) return;
+    if( !living(target) || !environment(target) ) {
+        target->delete_temp("taoism/burn");
+        return;
+    }
+
+    by = b["by"];
+    say_burn(target, is_dummy(target) ? "餘火仍在$N身上悶燒，燻出一片焦黑。"
+        : "餘火仍在$N身上燒灼，$N痛得直皺眉頭。");
+    target->receive_damage(b["dmg"], objectp(by) ? by : 0, objectp(by) ? by : 0);
+    if( !objectp(target) ) return;
+    if( objectp(environment(target)) && living(target) ) show_status(target);
+    if( !objectp(target) ) return;
+
+    b["ticks"] = b["ticks"] - 1;
+    if( b["ticks"] > 0 && living(target) ) {
+        target->set_temp("taoism/burn", b);
+        call_out("burn_tick", BURN_DELAY, target);
+        return;
+    }
+    target->delete_temp("taoism/burn");
+    if( living(target) )
+        message_vision(YEL "$N身上的餘火終於熄滅。" NOR "\n", target);
+}
+
+/* 點燃（或刷新）灼燒：tick 為每回合傷害。已在燒時取高的，並把時間重設為 2 回合。 */
+void apply_burn(object me, object target, int tick)
+{
+    mapping b;
+
+    if( tick < 1 || !objectp(target) || !living(target) ) return;
+    b = target->query_temp("taoism/burn");
+    if( mapp(b) && b["ticks"] > 0 ) {
+        if( tick > b["dmg"] ) {
+            b["dmg"] = tick;
+            b["by"] = me;
+        }
+        b["ticks"] = BURN_TICKS;
+        target->set_temp("taoism/burn", b);
+        return;
+    }
+    target->set_temp("taoism/burn", ([ "dmg": tick, "ticks": BURN_TICKS, "by": me ]));
+    say_burn(target, is_dummy(target) ? "一點餘火沾在$N身上，兀自悶燒不熄。"
+        : "一點餘火沾在$N身上，兀自燒灼不熄。");
+    call_out("burn_tick", BURN_DELAY, target);
+}
+
+/* 帶色彩的單行敘述（爆擊敘述等）。 */
+void say_color(object me, object target, string color, string msg)
+{
+    message_vision(color + msg + NOR "\n", me, target, 1);
+}
+
+// ------------------------------------------------------------------
 // 施咒
 // ------------------------------------------------------------------
 
@@ -467,6 +554,10 @@ varargs int cast_spell(object me, string spell, object target)
         if( !(kind == "thunder" && rank == 4) )
             me->delete_temp("taoism/overload");
     }
+    // 各系加成（使用者定案，2026-11-30）：冰 ×120%；雷 (基底 + random(慧根)) × 130%～180%。
+    if( kind == "freeze" ) D = D * 120 / 100;
+    else if( kind == "thunder" )
+        D = (D + (wis > 0 ? random(wis) : 0)) * (130 + random(51)) / 100;
     delay = spell_delay(kind, rank);
 
     // ---------------- 風符：多重催咒 ----------------
@@ -488,7 +579,9 @@ varargs int cast_spell(object me, string spell, object target)
             message_vision(CYN "$N催動法力，轉瞬間祭起第" + (i == 2 ? "二" : "三") + "重"
                 + spell_title(kind, rank) + "之術 ....\n" NOR, me, target, 1);
 
-        power = D * ({ 25, 33, 75, 125 })[rank-1] / 100;
+        // 風符各招威力：疾風 20%、暴風 33%、飛戮風 50%、轉輪大風 90%（使用者定案，2026-11-30）。
+        // 多重催咒的每一重，傷害都等於再放一次。
+        power = D * ({ 20, 33, 50, 90 })[rank-1] / 100;
         for( i = 1; i <= stages; i++ ) {
             if( !alive_here(me, target) ) break;
             blank(me);
@@ -572,9 +665,16 @@ varargs int cast_spell(object me, string spell, object target)
         if( kind == "fire" ) power = D * ({ 50, 33, 50, 120 })[rank-1] / 100;
         else if( kind == "freeze" ) power = D * ({ 50, 0, 0, 150 })[rank-1] / 100;
         else power = D * ({ 50, 25, 0, 175 })[rank-1] / 100;
-        // 大業火：加上施法者當前氣的 25%；爆雷：加上施法者當前神的 1/8。
-        if( kind == "fire" && rank == 3 ) power += me->query_stat("kee") / 4;
+        // 大業火：加上施法者當前氣的 10%；爆雷：加上施法者當前神的 1/8。
+        if( kind == "fire" && rank == 3 ) power += me->query_stat("kee") / 10;
         if( kind == "thunder" && rank == 2 ) power += sen / 8;
+
+        // 火咒爆擊：造成 150% 傷害，機率依咒術等級（見 crit_chance）；
+        // 爆擊敘述（亮白）在受傷敘述之前補一行。
+        if( kind == "fire" && random(100) < crit_chance(me) ) {
+            power = power * 3 / 2;
+            say_color(me, target, HIW, "火勢陡然暴漲，烈焰翻騰竄起數丈！");
+        }
 
         n = elemental_damage(me, target, kind, power, ignore);
         dealt = strike_kee(me, target, kind, rank, n);
@@ -604,6 +704,9 @@ varargs int cast_spell(object me, string spell, object target)
             if( got )
                 say_line(me, target, "玄冰寒氣順勢倒捲，將$n的精氣神吸入$N體內。");
         }
+        // 火咒每次命中有 15% 機率灼燒：每回合傷害＝該次法術傷害（含爆擊、扣抗性前）的 50%，不吃抗性。
+        if( kind == "fire" && alive_here(me, target) && random(100) < BURN_CHANCE )
+            apply_burn(me, target, (power + elemental_bonus(me, kind)) / 2);
     }
 
     // 雷法反噬：10% 多停頓 1 回合。

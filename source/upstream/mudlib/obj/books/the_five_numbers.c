@@ -5,7 +5,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【五數】", ({ "The Five Numbers", "the five numbers", "the-five-numbers", "five", "numbers", "book", "【五數】" }));
+    set_name("【五數】", ({ "The Five Numbers", "the five numbers", "five numbers", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

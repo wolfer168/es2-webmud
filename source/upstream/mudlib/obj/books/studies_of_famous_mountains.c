@@ -5,7 +5,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【名山文考】", ({ "Studies of Famous Mountains", "studies of famous mountains", "studies-of-famous-mountains", "studies", "famous", "mountains", "book", "【名山文考】" }));
+    set_name("【名山文考】", ({ "Studies of Famous Mountains", "studies of famous mountains", "studies", "famous mountains", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

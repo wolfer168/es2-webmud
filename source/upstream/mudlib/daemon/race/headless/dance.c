@@ -20,17 +20,29 @@ private string usage() {
     return "戰舞格式：dance for <glory|fury|sorrow|axe|rite>\n";
 }
 
+// 回報失敗訊息並回傳 1：刑天在房間裡打 dance 一律讀作戰舞，
+// 不讓失敗落到同名的跳舞表情（使用者定案，2026-12-01）。
+private int fail(string msg) {
+    write(msg);
+    return 1;
+}
+
 int main(object me, string arg) {
     string mode;
 
-    if (me->query_race() != "headless") return notify_fail("你不是刑天，無法使用戰舞。\n");
-    if (me->is_fighting()) return notify_fail("戰鬥中無法使用戰舞。\n");
-    if (me->is_busy()) return notify_fail("你正忙著。\n");
-    if (!arg) return notify_fail(usage());
-    if (!wielding_axe(me)) return notify_fail("你手中沒有斧頭，無法跳起戰舞。\n");
+    // 非刑天：不處理，回 0 且不設失敗訊息，讓系統接著試跳舞表情；
+    // 表情也不成立（對象不在房間等）就是一般的 what?（使用者定案，2026-12-01）。
+    // 頻道上的跳舞表情（chat* dance）直接走表情系統，不經過這裡。
+    if (me->query_race() != "headless") return 0;
+    if (!arg) return fail(usage());
+    if (me->is_fighting()) return fail("戰鬥中無法使用戰舞。\n");
+    if (me->is_busy()) return fail("你正忙著。\n");
 
     mode = arg;
     if (strlen(mode) > 4 && mode[0..3] == "for ") mode = mode[4..];
+    if (member_array(mode, ({ "glory", "fury", "axe", "sorrow", "rite" })) < 0)
+        return fail(usage());
+    if (!wielding_axe(me)) return fail("你手中沒有斧頭，無法跳起戰舞。\n");
 
     load_object("/custom/race/condition/" + DANCE_CONDITION);
     load_object("/custom/race/condition/" + RITUAL_CONDITION);
@@ -65,7 +77,7 @@ int main(object me, string arg) {
     case "sorrow":
     case "rite":
         if (me->query_condition(RITUAL_CONDITION))
-            return notify_fail("你正在跳舞中。\n");
+            return fail("你正在跳舞中。\n");
         // 次數 = 慧根/2；下指令時先作用一次，之後每 tick 再作用一次。
         me->set_condition(RITUAL_CONDITION, ([
             "mode":mode, "duration":ticks(me->query_attr("wis") / 2),
@@ -79,7 +91,7 @@ int main(object me, string arg) {
         ("/custom/race/condition/" + RITUAL_CONDITION)->ritual_effect(me, mode);
         return 1;
     default:
-        return notify_fail(usage());
+        return fail(usage());
     }
 
     me->start_busy(2);

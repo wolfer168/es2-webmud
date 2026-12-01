@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("孟驚鴻", ({ "meng jiang-hong", "meng", "jiang-hong" }));
+    set_name("孟驚鴻", ({ "meng jiang-hong", "meng", "jiang-hong", "hong" }));
     set("title", "出塵刀");
     set_race("human");
     set_class("fighter");

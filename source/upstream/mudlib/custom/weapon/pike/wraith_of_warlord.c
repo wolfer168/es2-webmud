@@ -9,7 +9,7 @@ inherit F_PIKE;
 
 void create()
 {
-    set_name("\x1b[1;31m憤怒明王槍\x1b[0m", ({ "wraith of warlord", "pike" }));
+    set_name("\x1b[1;31m憤怒明王槍\x1b[0m", ({ "wraith of warlord", "pike", "warlord" }));
     set_weight(9900);
     init_damage(5, 12, 100, 9, "pike");
     init_damage(5, 12, 100, 9, "secondhand pike");

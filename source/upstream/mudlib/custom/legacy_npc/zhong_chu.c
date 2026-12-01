@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("鍾貙", ({ "zhong chu", "zhong", "chu" }));
+    set_name("鍾貙", ({ "chung chu", "chung", "chu" }));
     set("title", "神武軍營提督");
     set("nickname", "活閻羅");
     set_race("blackteeth");

@@ -6,7 +6,7 @@ inherit F_PIKE;
 
 void create()
 {
-    set_name("金龍豹紋槍", ({ "golden beast lance", "pike" }));
+    set_name("金龍豹紋槍", ({ "golden beast lance", "pike", "lance" }));
     set_weight(23000);
     init_damage(4, 20, 150, 10, "twohanded pike");
 

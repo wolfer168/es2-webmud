@@ -5,7 +5,7 @@
 void create()
 {
     seteuid(getuid());
-    set_name("戰馬", ({ "war horse", "horse", "馬" }));
+    set_name("戰馬", ({ "war horse", "horse" }));
     set_race("beast");
     set_class("commoner");
     set_level(1);

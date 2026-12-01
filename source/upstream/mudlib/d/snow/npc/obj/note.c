@@ -6,7 +6,7 @@ inherit ITEM;
 
 void create()
 {
-	set_name("雪亭小鎮見聞", ({ "snow note","note","map"}));
+	set_name("雪亭小鎮見聞", ({ "snow note", "note" }));
 	set_weight(50);
 	if( !clonep() ) {
 		set("unit", "張");

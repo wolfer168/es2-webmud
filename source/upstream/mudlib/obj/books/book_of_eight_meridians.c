@@ -7,7 +7,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【八脈注】", ({ "book of eight meridians", "eight", "meridians", "book", "【八脈注】" }));
+    set_name("【八脈注】", ({ "book of eight meridians", "eight meridians", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

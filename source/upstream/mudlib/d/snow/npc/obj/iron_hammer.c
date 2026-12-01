@@ -7,7 +7,7 @@ inherit F_BLUNT;
 
 void create()
 {
-    set_name("鐵鎚", ({ "iron hammer", "hammer", "blunt" }));
+    set_name("鐵鎚", ({ "iron hammer", "hammer" }));
     set_weight(3500);
     setup_blunt(2, 8, 60, 0);
 

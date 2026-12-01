@@ -10,7 +10,7 @@ void create()
     object water;
 
     seteuid(getuid());   // 產生時要放清水，需要有效 UID 才能 new()
-    set_name("茶水桶", ({ "tea pot", "pot", "bucket" }));
+    set_name("茶水桶", ({ "tea pot", "pot" }));
     set_max_encumbrance(180000);
     set("long", "一只裝滿清水的大木桶，桶旁懸著一支竹勺，口渴的人可以舀水來喝 (drink)。\n");
     set("no_get", 1);

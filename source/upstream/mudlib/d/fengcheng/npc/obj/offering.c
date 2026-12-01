@@ -4,7 +4,7 @@ inherit ITEM;
 
 void create()
 {
-    set_name("供品", ({ "offering", "gong" }));
+    set_name("供品", ({ "gong" }));
     set_weight(300);
     if( !clonep() ) {
         set("unit", "份");

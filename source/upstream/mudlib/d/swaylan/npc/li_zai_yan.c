@@ -6,7 +6,7 @@ inherit F_SCHOLAR;
 void create()
 {
     seteuid(getuid());
-    set_name("李再延", ({ "li zai yan", "li", "zai yan" }));
+    set_name("李再延", ({ "lee zai yan", "lee", "zai yan" }));
     set_race("human");
     set_class("scholar");
     set_level(10);

@@ -12,7 +12,7 @@ private string *taught_skills = ({
 });
 
 void create(){
-    set_name("魯熙年", ({"lu xinien","lu","xinien","魯熙年"}));
+    set_name("魯熙年", ({ "lu xinien", "lu", "xinien" }));
     set_race("human");
     set_class("soldier"); set_level(50);
     set("gender","male");

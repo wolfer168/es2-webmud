@@ -29,7 +29,7 @@ string *PLAQUE_MSG = ({
 void create()
 {
     seteuid(getuid());
-    set_name("老人", ({ "oldman", "old man", "man" }));
+    set_name("老人", ({ "oldman", "man" }));
     set_race("human");
     set_class("commoner");
     set_level(1);

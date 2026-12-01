@@ -17,7 +17,7 @@ void reveal_spy(object who);
 void create()
 {
     seteuid(getuid());
-    set_name("韓慕之", ({ "han muzhi", "han", "muzhi", "韓慕之", "軍師" }));
+    set_name("韓慕之", ({ "han muzhi", "han", "muzhi" }));
     set("title", "軍師");
     set_race("human");
     set_class("scholar");

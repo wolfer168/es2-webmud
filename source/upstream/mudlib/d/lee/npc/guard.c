@@ -2,7 +2,7 @@
 inherit F_VILLAGER;
 void create()
 {
-    set_name("守衛", ({ "guard", "lee guard" }));
+    set_name("守衛", ({ "guard" }));
     set_race("human"); set_class("fighter"); set_level(15);
     set_skill("staff", 50);
     set_skill("parry", 20);

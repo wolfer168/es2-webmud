@@ -6,7 +6,7 @@ inherit F_ARMOR;
 
 void create()
 {
-    set_name("鎖子甲", ({ "ringmail" }));
+    set_name("鎖子甲", ({ "ringmail", "mail" }));
     set_weight(8000);
     setup_armor();
 

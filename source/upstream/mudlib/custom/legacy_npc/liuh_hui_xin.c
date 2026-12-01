@@ -11,7 +11,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("柳繪心", ({ "liuh hui xin", "liuh", "xin" }));
+    set_name("柳繪心", ({ "liuh hui xin", "liuh", "xin", "hui xin", "hui" }));
     set("title", "封山派弟子");
     set_race("human");
     set_class("fighter");

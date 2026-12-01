@@ -11,7 +11,7 @@ object home_owner;
 void set_home_owner(object ob) { home_owner = ob; }
 
 void create() {
-    set_name(HIY "私人儲物箱" NOR, ({ "home chest", "chest", "storage chest", "儲物箱", "箱子" }));
+    set_name(HIY "私人儲物箱" NOR, ({ "home chest", "chest", "storage chest" }));
     set("no_get", 1);
     set("unit", "個");
     setup();

@@ -7,7 +7,7 @@ inherit "/d/wutang/npc/ferryman";   // 羿水擺渡（使用者指示，2026-10-
 void create()
 {
     seteuid(getuid());
-    set_name("老駱", ({ "shipman", "ro", "ferryman ro" }));
+    set_name("老駱", ({ "ferryman ro", "ro", "ferryman" }));
     set_race("human");
     set_class("commoner");
     set_level(1);

@@ -70,27 +70,8 @@ int query_price(object who)
 }
 
 // ------------------------------------------------------------------
-// 廣播
+// 李家村範圍
 // ------------------------------------------------------------------
-
-private object *village_rooms()
-{
-    object ob, *list = ({});
-    string name;
-
-    foreach(name in VILLAGE_ROOMS) {
-        ob = find_object("/d/lee/" + name);
-        if( objectp(ob) ) list += ({ ob });
-    }
-    return list;
-}
-
-private void broadcast(string msg)
-{
-    object room;
-
-    foreach(room in village_rooms()) message("vision", msg, room);
-}
 
 // 這個房間（路徑）是不是入侵者能去的李家村房間。
 int in_village(mixed room)
@@ -263,6 +244,9 @@ void finish()
     cur_who = "";
     invaders = ({});
     remove_call_out("watch");
-    broadcast(HIY "\n山頭方向又砰地升起一枚煙火，在空中散成一團殘紅，隨風飄散。\n" NOR
-        "遠處傳來一陣雜亂的呼喝與腳步聲，野羊山的匪眾丟盔棄甲，一路往山裡奔逃而去。\n\n");
+    // 全頻廣播（沒有頻道標籤、玩家無法關掉），前後空一行。
+    message("system",
+        HIY "\n山頭方向又砰地升起一枚煙火，在空中散成一團殘紅，隨風飄散。\n" NOR
+        "遠處傳來一陣雜亂的呼喝與腳步聲，野羊山的匪眾丟盔棄甲，一路往山裡奔逃而去。\n\n",
+        users());
 }

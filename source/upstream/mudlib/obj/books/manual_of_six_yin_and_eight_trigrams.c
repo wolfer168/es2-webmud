@@ -5,7 +5,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【六陰八卦譜】", ({ "Manual of Six Yin and Eight Trigrams", "manual of six yin and eight trigrams", "manual-of-six-yin-and-eight-trigrams", "manual", "six", "yin", "eight", "trigrams", "book", "【六陰八卦譜】" }));
+    set_name("【六陰八卦譜】", ({ "Manual of Six Yin and Eight Trigrams", "manual of six yin and eight trigrams", "manual-of-six-yin-and-eight-trigrams", "manual", "six yin", "eight trigrams", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

@@ -6,7 +6,7 @@ inherit F_VILLAGER;
 
 void create()
 {
-    set_name("李勇", ({ "lee yong", "li yong", "lee", "li", "yong" }));
+    set_name("李勇", ({ "lee yong", "lee", "yong" }));
     set_race("human");
     set_class("fighter");
     set_level(15);

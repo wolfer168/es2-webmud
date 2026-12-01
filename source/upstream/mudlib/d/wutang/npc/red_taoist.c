@@ -6,7 +6,7 @@ inherit F_FIGHTER;
 void create()
 {
     seteuid(getuid());
-    set_name("紅衣道士", ({ "taoist", "red taoist" }));
+    set_name("紅衣道士", ({ "red taoist", "red", "taoist" }));
     set_race("human");
     set_class("taoist");
     set_level(15);

@@ -5,7 +5,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name(BLU "【水龍經】" NOR, ({ "Water Dragon Canon", "water dragon canon", "water-dragon-canon", "water", "dragon", "canon", "book", "【水龍經】" }));
+    set_name(BLU "【水龍經】" NOR, ({ "Water Dragon Canon", "water dragon canon", "water dragon", "canon", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

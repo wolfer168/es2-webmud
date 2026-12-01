@@ -147,6 +147,16 @@ int do_fire(object me, object target, string spell, int sen)
     else power += ((wis > 0 ? random(wis) : 0) + 1) * 2;
     if( power < 1 ) power = 1;
 
+    // 爆擊（使用者定案，2026-11-30）：機率同天師火咒（依咒術等級），造成 150% 傷害，
+    // 在受傷敘述之前補一行（亮青）；不會灼燒。
+    if( random(100) < SPELLS_D->crit_chance(me) ) {
+        power = power * 3 / 2;
+        if( spell == "ghost_fire" )
+            say_line(me, target, HIC "鬼火忽地轉青，幽光暴漲！" NOR);
+        else
+            say_line(me, target, HIC "冥火猛地翻湧，黑氣沖天而起！" NOR);
+    }
+
     dealt = target->receive_damage(power, me, me);
     // 練武假人是死物：只寫外觀留下的痕跡（使用者定案，2026-11-19，見 docs/NPC_DUMMY.md）。
     if( target->query("training_dummy") ) {

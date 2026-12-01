@@ -43,7 +43,7 @@ int do_knock(string arg)
 
 void create()
 {
-    set_name("饕餮法杖", ({ "celestial bull cane", "staff" }));
+    set_name("饕餮法杖", ({ "celestial bull cane", "cane" }));
     set_weight(17700);
     init_damage(3, 18, 150, 10, "twohanded staff");
 

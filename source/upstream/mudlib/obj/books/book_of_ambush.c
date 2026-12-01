@@ -7,7 +7,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【奇兵摘要】", ({ "book of ambush", "ambush", "book", "【奇兵摘要】" }));
+    set_name("【奇兵摘要】", ({ "book of ambush", "ambush", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

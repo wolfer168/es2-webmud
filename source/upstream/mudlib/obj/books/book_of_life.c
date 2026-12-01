@@ -7,7 +7,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【無量壽經】", ({ "book of life", "life", "book", "【無量壽經】" }));
+    set_name("【無量壽經】", ({ "book of life", "life", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

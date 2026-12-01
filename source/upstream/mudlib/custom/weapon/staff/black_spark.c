@@ -6,7 +6,7 @@ inherit F_STAFF;
 
 void create()
 {
-    set_name("離玄光熾", ({ "black spark", "staff" }));
+    set_name("離玄光熾", ({ "black spark", "spark" }));
     set_weight(21400);
     init_damage(3, 24, 225, 10, "twohanded staff");
 

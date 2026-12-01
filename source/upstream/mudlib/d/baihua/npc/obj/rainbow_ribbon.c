@@ -6,7 +6,7 @@ inherit F_WAIST_EQ;
 
 void create()
 {
-    set_name("虹緞帶", ({ "rainbow ribbon", "ribbon" }));
+    set_name("虹緞帶", ({ "rainbow belt", "belt" }));
     set_weight(50);
     setup_waist_eq();
 

@@ -6,7 +6,7 @@ inherit F_SOLDIER;
 void create()
 {
     seteuid(getuid());
-    set_name("趙欽差", ({ "royalist", "zhao" }));
+    set_name("趙欽差", ({ "royalist" }));
     set_race("human");
     set_class("soldier");
     set_level(1);

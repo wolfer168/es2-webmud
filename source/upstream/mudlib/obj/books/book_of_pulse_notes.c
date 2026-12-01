@@ -7,7 +7,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【脈經注】", ({ "book", "pulse", "notes", "【脈經注】" }));
+    set_name("【脈經注】", ({ "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

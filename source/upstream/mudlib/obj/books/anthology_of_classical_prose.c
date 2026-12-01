@@ -5,7 +5,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【古文觀止】", ({ "Anthology of Classical Prose", "anthology of classical prose", "anthology-of-classical-prose", "anthology", "classical", "prose", "book", "【古文觀止】" }));
+    set_name("【古文觀止】", ({ "Anthology of Classical Prose", "anthology of classical prose", "anthology-of-classical-prose", "anthology", "classical", "prose", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

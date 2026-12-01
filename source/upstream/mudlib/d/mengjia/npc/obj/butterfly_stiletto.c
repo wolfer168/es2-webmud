@@ -6,7 +6,7 @@ inherit F_DAGGER;
 
 void create()
 {
-    set_name("蝴蝶短刺", ({ "butterfly stiletto", "dagger" }));
+    set_name("蝴蝶短刺", ({ "butterfly stiletto", "stiletto" }));
     set_weight(4400);
     init_damage(3, 8, 50, 5, "dagger");
     init_damage(3, 8, 50, 5, "secondhand dagger");

@@ -13,7 +13,7 @@ void init()
 void create()
 {
     seteuid(getuid());
-    set_name("鐵匠", ({ "smith", "blacksmith" }));
+    set_name("鐵匠", ({ "smith" }));
     set_race("human");
     set_class("commoner");
     set_level(5);

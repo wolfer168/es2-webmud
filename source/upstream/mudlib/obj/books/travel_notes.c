@@ -5,7 +5,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【遊歷雜記】", ({ "Travel Notes", "travel notes", "travel-notes", "travel", "notes", "book", "【遊歷雜記】" }));
+    set_name("【遊歷雜記】", ({ "Travel Notes", "travel notes", "travel-notes", "travel", "notes", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

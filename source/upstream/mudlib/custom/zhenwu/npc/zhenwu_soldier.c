@@ -5,7 +5,7 @@
 inherit F_SOLDIER;
 void create()
 {
-    set_name("振武軍營士兵", ({"soldier", "振武軍營士兵"}));
+    set_name("振武軍營士兵", ({ "soldier" }));
     set_race("human");
     set_class("soldier");
     set_level(35);

@@ -6,7 +6,7 @@ inherit F_BLUNT;
 
 void create()
 {
-    set_name("\x1b[1;37m寒玉藥杵\x1b[0m", ({ "jade rod", "blunt" }));
+    set_name("\x1b[1;37m寒玉藥杵\x1b[0m", ({ "jade rod", "rod" }));
     set_weight(6600);
     init_damage(3, 15, 115, 0, "blunt");
 

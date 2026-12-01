@@ -5,7 +5,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【文心雕龍】", ({ "The Literary Mind and Carving of Dragons", "the literary mind and carving of dragons", "the-literary-mind-and-carving-of-dragons", "literary", "mind", "carving", "dragons", "book", "【文心雕龍】" }));
+    set_name("【文心雕龍】", ({ "The Literary Mind and Carving of Dragons", "the literary mind and carving of dragons", "literary", "mind", "carving", "dragons", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

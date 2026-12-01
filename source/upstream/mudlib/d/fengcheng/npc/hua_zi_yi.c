@@ -13,7 +13,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("華子儀", ({ "hua zi-yi", "hua", "zi-yi" }));
+    set_name("華子儀", ({ "hua zi-yi", "hua", "zi-yi", "yi" }));
     set("title", "青雲觀主");
     set_race("human");
     set_class("taoist");

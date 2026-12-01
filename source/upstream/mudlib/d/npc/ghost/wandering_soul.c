@@ -3,7 +3,7 @@ inherit "/d/npc/ghost/std_ghost";
 
 void create()
 {
-    set_name("遊魂", ({ "wandering soul", "soul", "ghost" }));
+    set_name("遊魂", ({ "wandering soul", "soul" }));
     set("long",
         "一縷不屬於任何家族牌位的遊魂，無人祭祀、無處可歸，只能等待陽間的\n"
         "慈善廟宇進行集體收容與超度。\n");

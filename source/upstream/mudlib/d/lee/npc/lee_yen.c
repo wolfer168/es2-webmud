@@ -4,7 +4,7 @@ inherit "/obj/alchemist/pill_vendor";   // 二階丹藥三倍價（使用者指�
 
 void create()
 {
-    set_name("李岩", ({ "lee yen", "li yan", "herbalist", "lee", "yen", "li", "yan" }));
+    set_name("李岩", ({ "lee yen", "lee", "yen" }));
     set_race("human");
     set_class("commoner");
     set_level(4);

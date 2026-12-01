@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("冷吟月", ({ "leng yin yue", "leng", "yue" }));
+    set_name("冷吟月", ({ "leng yin yue", "leng", "yue", "yin yue", "yin" }));
     set("title", "冷府千金");
     set_race("human");
     set_class("commoner");

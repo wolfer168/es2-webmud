@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("肖麗穎", ({ "xiao li ying", "xiao", "ying" }));
+    set_name("肖麗穎", ({ "hsiao li ying", "hsiao", "ying", "li", "li ying" }));
     set_race("human");
     set_class("alchemist");
     set_level(25);

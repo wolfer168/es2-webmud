@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("崇白虎", ({ "chong bai-hu", "chong", "bai-hu" }));
+    set_name("崇白虎", ({ "chung bai-hu", "chung", "bai-hu" }));
     set_race("yaksa");
     set_class("fighter");
     set_level(50);

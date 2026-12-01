@@ -7,7 +7,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【無字真經】", ({ "book of wordless sutra", "wordless", "sutra", "book", "【無字真經】" }));
+    set_name("【無字真經】", ({ "book of wordless sutra", "wordless sutra", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

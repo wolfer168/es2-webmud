@@ -20,7 +20,7 @@ void init()
 void create()
 {
     seteuid(getuid());
-    set_name("徐彪", ({ "xue biaw", "xue", "biaw" }));
+    set_name("徐彪", ({ "hsu biaw", "hsu", "biaw" }));
     set_race("yenhold");
     set_class("thief");
     set_level(20);

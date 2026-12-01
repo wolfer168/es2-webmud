@@ -6,7 +6,7 @@ inherit F_BLUNT;
 
 void create()
 {
-    set_name("狼牙棒", ({ "wolf hammer", "blunt" }));
+    set_name("狼牙棒", ({ "wolf hammer", "hammer" }));
     set_weight(26700);
     init_damage(4, 26, 127, 4, "twohanded blunt");
 

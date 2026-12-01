@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("李瘋塵", ({ "lee fong chen", "lee", "chen" }));
+    set_name("李瘋塵", ({ "lee fong chen", "lee", "chen", "fong chen", "fong" }));
     set("nickname", "蟬翼刀");
     set_race("ashura");
     set_class("fighter");

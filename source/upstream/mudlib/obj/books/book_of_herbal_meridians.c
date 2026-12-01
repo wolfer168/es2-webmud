@@ -7,7 +7,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【藥石脈錄】", ({ "book of herbal meridians", "herbal", "meridians", "book", "【藥石脈錄】" }));
+    set_name("【藥石脈錄】", ({ "book of herbal meridians", "herbal meridians", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

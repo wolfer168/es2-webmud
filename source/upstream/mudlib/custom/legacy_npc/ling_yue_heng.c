@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("凌月蘅", ({ "ling yue heng", "ling", "heng" }));
+    set_name("凌月蘅", ({ "ling yue heng", "ling", "heng", "yue", "yue heng" }));
     set("title", "武學才女");
     set_race("human");
     set_class("fighter");

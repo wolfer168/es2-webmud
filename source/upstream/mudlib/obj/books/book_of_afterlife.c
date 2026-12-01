@@ -7,7 +7,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【往生經】", ({ "book of afterlife", "afterlife", "book", "【往生經】" }));
+    set_name("【往生經】", ({ "book of afterlife", "afterlife", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 500);   // 五兩銀子（照寶蓮寺的售價，使用者指示，2026-10-30）

@@ -26,7 +26,7 @@ void check_partner()
 void create()
 {
     seteuid(getuid());
-    set_name("小黃", ({ "shipman", "huang" }));
+    set_name("小黃", ({ "ferryman huang", "huang", "ferryman" }));
     set_race("human");
     set_class("commoner");
     set_level(1);

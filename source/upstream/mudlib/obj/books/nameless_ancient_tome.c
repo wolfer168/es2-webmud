@@ -5,7 +5,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【無名古籍】", ({ "Nameless Ancient Tome", "nameless ancient tome", "nameless-ancient-tome", "nameless", "ancient", "tome", "book", "【無名古籍】" }));
+    set_name("【無名古籍】", ({ "Nameless Ancient Tome", "nameless ancient tome", "nameless", "ancient tome", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

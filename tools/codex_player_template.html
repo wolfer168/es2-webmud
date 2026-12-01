@@ -352,7 +352,7 @@ html.embed .tools { padding-top: 10px; }
     return `<div><h4 class="hint" style="margin:0 0 4px">法術</h4><div class="tbl-wrap"><table><thead><tr><th>法術</th><th>指令</th><th>學會</th><th>耗神</th>${dmg ? '<th>傷害</th>' : ''}<th>效果</th></tr></thead><tbody>` +
       s.spells.map(x => `<tr><td style="white-space:nowrap">${esc(x.name)}</td><td><code>${esc(x.cmd || '—')}</code></td><td style="white-space:nowrap">${x.lv === '0' ? '一學會' : esc(x.lv) + ' 級'}</td><td class="v">${esc(x.cost || '—')}</td>` +
         (dmg ? `<td style="white-space:nowrap">${esc(x.dmg || '—')}</td>` : '') + `<td>${esc(x.eff)}</td></tr>`).join('') +
-      `</tbody></table></div>${dmg ? '<p class="hint" style="margin:4px 0 0">傷害以咒文強度為準。咒文強度 = 慧根² ÷ 10 + 施咒當時的神 ÷ 32 + 0～慧根的隨機值；基本咒術練到 100 級起，再乘以（50 + 咒術等級）%。<br>命中率 = 50% + (咒文技巧 − 對方抗性) × 2%，最低 5%、最高 95%；咒文技巧 = 咒術有效等級 + 咒文能力。</p>' : ''}</div>`;
+      `</tbody></table></div>${dmg ? '<p class="hint" style="margin:4px 0 0">傷害以咒文強度為準。咒文強度 = 慧根² ÷ 10 + 施咒當時的神 ÷ 32；冰咒再乘 120%，雷法為（咒文強度 + 0～慧根的隨機值）× 130%～180%。<br>命中率 = 50% + (咒文技巧 − 對方抗性) × 2%，最低 5%、最高 95%；咒文技巧 = 咒術有效等級 + 咒文能力。</p>' : ''}</div>`;
   }
   // 武功的招式（幾級起可用）與絕招、運功方式
   function moveList(s) {

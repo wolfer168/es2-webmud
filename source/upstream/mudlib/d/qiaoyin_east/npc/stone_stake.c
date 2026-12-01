@@ -5,7 +5,7 @@ inherit "/feature/npc/dummy";
 
 void create()
 {
-    set_name("石假人", ({ "stone stake", "stake", "石假人", "假人" }));
+    set_name("石假人", ({ "stone stake", "stake" }));
     set_race("human");
     set_class("commoner");
     set_level(20);

@@ -10,7 +10,7 @@ object home_owner;
 void set_home_owner(object ob) { home_owner = ob; }
 
 void create() {
-    set_name(HIY "家園告示板" NOR, ({ "development board", "board", "告示板", "家園告示板" }));
+    set_name(HIY "家園告示板" NOR, ({ "development board", "board" }));
     set_weight(1000000);
     set("unit", "面");
     setup();

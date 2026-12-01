@@ -49,7 +49,7 @@ void relay_say(object who, string msg)
         }), "give_letter", who);
         break;
     case SQ_LETTER:
-        if( present("letter to wang", who) ) {
+        if( present("sister letter", who) ) {
             command("say 信不是已經交給你了嗎？快送去給我妹夫吧。");
             break;
         }

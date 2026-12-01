@@ -6,7 +6,7 @@ inherit F_PIKE;
 
 void create()
 {
-    set_name("\x1b[1;37m方天畫戟\x1b[m", ({ "huge halberd", "pike" }));
+    set_name("\x1b[1;37m方天畫戟\x1b[m", ({ "huge halberd", "pike", "halberd" }));
     set_weight(20000);
     init_damage(5, 13, 100, 10, "twohanded pike");
 

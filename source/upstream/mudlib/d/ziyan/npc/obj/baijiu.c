@@ -5,7 +5,7 @@ inherit F_DRINK;
 
 void create()
 {
-    set_name("白干", ({ "baijiu", "liquor" }));
+    set_name("白干", ({ "baijiu" }));
     if( !clonep() ) {
         set("long", "辛辣嗆鼻的高粱白干，一口下肚，從喉嚨一路燒到肚子裡。\n");
         set("density", 1);

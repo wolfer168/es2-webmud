@@ -5,6 +5,7 @@
 inherit F_VILLAGER;
 
 #define RAID_D "/daemon/misc/lee_raid_d"
+#define MIN_UNARMED 100               // 徒手搏鬥至少要幾級才能去接頭（遊戲裡不說數字）
 #define BUSY   "lee_raid/busy"       // 李嘯天暫存：正在跟誰談任務（那位玩家離開房間前不閒聊）
 #define ASKING "lee_raid/asking"     // 李嘯天暫存：正在等誰回答「幫不幫忙」
 
@@ -41,7 +42,7 @@ void ledger()
 
 void create()
 {
-    set_name("李嘯天", ({ "lee xiao tian", "li xiao tian", "manager lee", "lee", "li", "xiao", "tian" }));
+    set_name("李嘯天", ({ "lee xiao tian", "lee", "xiao", "tian" }));
     set_race("human");
     set_class("fighter");
     set_level(20);
@@ -125,6 +126,14 @@ void relay_say(object who, string arg)
     if( query_temp(ASKING) != who || !stringp(arg) || strsrch(arg, "幫") == -1 ) return;
     delete_temp(ASKING);
     remove_call_out("give_up");
+    // 手無縛雞之力的人去了也是送死：徒手搏鬥要練到 MIN_UNARMED 以上才讓人去接頭。
+    if( who->query_skill("unarmed", 1) < MIN_UNARMED ) {
+        talk(who, ({
+            "emote 上下打量了" + who->name() + "一番，目光在那兩條胳膊上停了停，嘴角忍不住抽動了一下。",
+            "say 這份心意我心領了，" + who->rank("respectful") + "。只是那幫人都是刀口舔血的角色，您這手無縛雞之力的模樣，去了怕是連雞都綁不住... 還是別蹚這渾水了",
+        }), 0);
+        return;
+    }
     who->set_temp("lee_raid/ok", 1);
     talk(who, ({
         "say 這... 就先謝過" + who->rank("respectful") + "，信裡要我到村子西邊與野羊山的好漢接頭",

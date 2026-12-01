@@ -5,7 +5,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【咬文嚼字】", ({ "book of words", "words", "book", "【咬文嚼字】" }));
+    set_name("【咬文嚼字】", ({ "book of words", "words", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

@@ -5,7 +5,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【天朝異事錄】", ({ "Strange Tales of the Celestial Court", "strange tales of the celestial court", "strange-tales-of-the-celestial-court", "strange", "tales", "celestial", "court", "book", "【天朝異事錄】" }));
+    set_name("【天朝異事錄】", ({ "Strange Tales of the Celestial Court", "strange tales of the celestial court", "strange-tales-of-the-celestial-court", "strange", "tales", "celestial", "court", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

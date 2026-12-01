@@ -2,7 +2,7 @@
 inherit F_SOLDIER;
 void create()
 {
-    set_name("小兵", ({"soldier","小兵"}));
+    set_name("小兵", ({ "soldier" }));
     set_race("human");
     set_class("soldier"); set_level(5);
     set_skill("twohanded pike", 20);

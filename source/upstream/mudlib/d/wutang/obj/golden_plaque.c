@@ -4,7 +4,7 @@ inherit ITEM;
 
 void create()
 {
-    set_name("金牌", ({ "golden plaque", "plaque", "plate" }));
+    set_name("金牌", ({ "golden plate", "plate" }));
     set_weight(500);
     if( !clonep() ) {
         set("unit", "片");

@@ -6,7 +6,7 @@ inherit F_STAFF;
 
 void create()
 {
-    set_name("\x1b[1;36m枯禪杖\x1b[m", ({ "wither zenstaff", "staff" }));
+    set_name("\x1b[1;36m枯禪杖\x1b[m", ({ "wither zenstaff", "staff", "zenstaff" }));
     set_weight(19000);
     init_damage(3, 20, 202, 10, "twohanded staff");
 

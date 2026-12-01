@@ -5,7 +5,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("孟昭展", ({ "meng zhao-zhan", "meng", "zhao-zhan" }));
+    set_name("孟昭展", ({ "meng zhao-zhan", "meng", "zhao-zhan", "zhan" }));
     set("title", "多情刀");
     set_race("human");
     set_class("fighter");

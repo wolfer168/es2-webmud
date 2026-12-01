@@ -6,7 +6,7 @@ inherit F_FINGER_EQ;
 
 void create()
 {
-    set_name("黃玉指環", ({ "topaz symbol", "ring" }));
+    set_name("黃玉指環", ({ "topaz symbol", "ring", "symbol" }));
     set_weight(100);
     setup_finger_eq();
 

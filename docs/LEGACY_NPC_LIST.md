@@ -3,6 +3,7 @@
 > 依使用者提供的「舊有 NPC 待製作清單」（2026-10-15）製作，共 127 位。其中 47 位已放進地圖，檔案搬到所在區域的 npc 資料夾（「檔案」欄是現在的位置，2026-11-23，見 `NPC_ITEM_PLACEMENT.md`）；
 > 其餘還沒放進地圖的留在 `custom/legacy_npc/`。
 > 名稱、英文 ID、敘述、年紀、性別、種族、裝備取自舊站畫面紀錄（`docs/LEGACY_ROOM_NPC_COMPENDIUM.md`，DOCUMENTED）；
+> 中文名稱與英文 ID 已依 Google 試算表 ES2-new「ID」分頁更新（2026-12-01）；舊站原始 ID 見 `docs/LEGACY_ROOM_NPC_COMPENDIUM.md`。
 > 職業、等級、強度、門派、行為由使用者決定。屬性與精氣神由 NPC 強度系統計算（`docs/CUSTOM_NPC_POWER.md`），
 > 技能由 NPC 自動技能系統依職業、等級、門派給（`docs/CUSTOM_NPC_SKILL.md`）。
 
@@ -29,7 +30,7 @@
 | 4 | 武官 | Lieutenant | `custom/legacy_npc/lieutenant.c` | 兆隱縣、青邪宮／老王燒烤、上山小路 | 人類 | 軍人 | 25 | B | — | — |
 | 5 | 公孫微 | Gong-sun wei | `d/baobao/npc/gong_sun_wei.c` | 八寶樓／鬼境 | 焦僥族 | 盜賊 | 45 | A | 瑯夷派（`thief.longye`） | — |
 | 6 | 司馬雷 | Si-ma lei | `d/baobao/npc/si_ma_lei.c` | 八寶樓／兵器庫 | 阿修羅族 | 軍人 | 60 | A | — | 主動攻擊 |
-| 7 | 崇白虎 | Chong bai-hu | `d/baobao/npc/chong_bai_hu.c` | 八寶樓／鑄刀房 | 夜叉族 | 武者 | 50 | A | 虎刀門（`fighter.tiger`） | 主動攻擊 |
+| 7 | 崇白虎 | Chung bai-hu | `d/baobao/npc/chong_bai_hu.c` | 八寶樓／鑄刀房 | 夜叉族 | 武者 | 50 | A | 虎刀門（`fighter.tiger`） | 主動攻擊 |
 | 8 | 白魚 | Bai yu | `d/baobao/npc/bai_yu.c` | 八寶樓／魔境 | 巫首族 | 道士 | 50 | A | 玄衣派（`taoist.storm`） | 主動攻擊 |
 | 9 | 軒轅劍月 | Xun-yuan jian yue | `d/baobao/npc/xun_yuan_jian_yue.c` | 八寶樓／頂樓 | 人類 | 武者 | 65 | S | 雪吟莊（`fighter.snow`） | — |
 | 10 | 馬鍾聖 | Ma zhong shen | `d/baobao/npc/ma_zhong_shen.c` | 八寶樓／拳屋 | 黑齒族 | 武者 | 30 | B | 風嘯拳法 200 | 主動攻擊 |
@@ -40,15 +41,15 @@
 | 15 | 夜羅剎 | Yaksa | `custom/legacy_npc/yaksa.c` | 古墓場／— | 夜叉族 | 武者 | 30 | B | — | 巡邏 |
 | 16 | 戰屍 | zombie warrior | `custom/legacy_npc/zombie_warrior.c` | 古墓場／— | 人類 | 軍人 | 30 | B | — | 主動攻擊、巡邏 |
 | 17 | 羅剎王 | Yaksa King | `custom/legacy_npc/yaksa_king.c` | 古墓場／— | 夜叉族 | 武者 | 35 | A | — | 主動攻擊、巡邏 |
-| 18 | 螟蛉子 | Ming ling zi | `custom/legacy_npc/ming_ling_zi.c` | 古墓場／內房 | 巫首族 | 道士 | 20 | A | — | — |
+| 18 | 冥靈子 | Ming ling zi | `custom/legacy_npc/ming_ling_zi.c` | 古墓場／內房 | 巫首族 | 道士 | 20 | A | — | — |
 | 19 | 鬼夜叉 | Ghost yaksa | `custom/legacy_npc/ghost_yaksa.c` | 古墓場／— | 夜叉族 | 武者 | 30 | B | — | 主動攻擊、巡邏 |
-| 20 | 歐陽芝 | O-yan zhi | `d/baobao/npc/o_yan_zhi.c` | 名山書肆、八寶樓／歐陽書屋 | 人類 | 書生 | 30 | B | 步玄派（`scholar.myst`） | — |
+| 20 | 歐陽芝 | Ou-yang zhi | `d/baobao/npc/o_yan_zhi.c` | 名山書肆、八寶樓／歐陽書屋 | 人類 | 書生 | 30 | B | 步玄派（`scholar.myst`） | — |
 | 21 | 劉乙忘玄 | Liuye the Master of Grimace | `d/graveyard/npc/liuye_the_master_of_grimace.c` | 哭笑門、青邪宮／青邪宮哭笑門鎮心 | 厭火族 | 武者 | 70 | S | 哭笑門（`fighter.huge`） | 巡邏 |
 | 22 | 劉可 | Liu ko | `custom/legacy_npc/liu_ko.c` | 哭笑門／— | 厭火族 | 平民 | 1 | C | — | — |
 | 23 | 無慾師太 | Wu-yu nun | `d/qiaoyin/npc/wu_yu_nun.c` | 哭笑門／— | 人類 | 和尚 | 30 | B | — | — |
 | 24 | 陰雨巖 | Yin euyen | `d/qiaoyin/npc/yin_euyen.c` | 喬陰縣／— | 人類 | 武者 | 20 | C | — | — |
 | 25 | 韓文緒 | Han wen-suei | `d/qiaoyin/npc/han_wen_suei.c` | 喬陰縣／— | 厭火族 | 軍人 | 30 | B | — | — |
-| 26 | 柳風 | Liu feng | `custom/legacy_npc/liu_feng.c` | 天寒村／『域水客棧』 | 巫首族 | 道士 | 20 | B | — | — |
+| 26 | 柳風 | Liuh feng | `custom/legacy_npc/liu_feng.c` | 天寒村／『域水客棧』 | 巫首族 | 道士 | 20 | B | — | — |
 | 27 | 桃仙 | Mountain god | `d/tianshan/npc/mountain_god.c` | 天山／桃花林、桃園 | 人類族 | 道士 | 30 | B | — | — |
 | 28 | 安懶道人 | Old taoist | `d/kangping/npc/old_taoist.c` | 天邪國／草廬 | 人類 | 道士 | 60 | A | 玄衣派（`taoist.storm`） | — |
 | 29 | 於蘭兼毅 | Yu lan jian yi | `d/snowkeep/npc/yu_lan_jian_yi.c` | 天邪國／— | 人類 | 武者 | 70 | S | 天邪派（未列入對照表） | — |
@@ -62,7 +63,7 @@
 | 37 | 柳淳風 | Liuh chuen-fon | `d/kangping/npc/liuh_chuen_fon.c` | 康平村／小客店 | 人類 | 武者 | 30 | A | 封山派（`fighter.fonxan`） | — |
 | 38 | 噬魂 | Ghost lord | `custom/legacy_npc/ghost_lord.c` | 文國縣／清水鄉 | 人類 | 軍人 | 35 | B | — | 主動攻擊 |
 | 39 | 雷同 | Lay ton | `d/qiaoyin_east/npc/lay_ton.c` | 斐縣／— | 人類 | 方士 | 20 | B | 武陀灸堂（未列入對照表） | 白雲觀經堂，在白雲觀內巡邏 |
-| 40 | 任蕭蕭 | Ren xiao-xiao | `custom/legacy_npc/ren_xiao_xiao.c` | 未能判定／廂房 | 人類 | 平民 | 10 | B | — | — |
+| 40 | 任蕭蕭 | Jen xiao-xiao | `custom/legacy_npc/ren_xiao_xiao.c` | 未能判定／廂房 | 人類 | 平民 | 10 | B | — | — |
 | 41 | 八臂石妖 | Stone ghost | `custom/legacy_npc/stone_ghost.c` | 未能判定／雷神宮殿 | 形天族 | 軍人 | 40 | A | — | 主動攻擊 |
 | 42 | 兵部軍官 | Soldier leader | `custom/legacy_npc/soldier_leader.c` | 未能判定／— | 形天族 | 軍人 | 20 | B | — | — |
 | 43 | 凌月蘅 | Ling yue heng | `custom/legacy_npc/ling_yue_heng.c` | 未能判定／花砌居 | 人類 | 武者 | 35 | A | 古劍派（`fighter.au-chan`） | — |
@@ -72,7 +73,7 @@
 | 47 | 地府鬼卒 | Hell soldier | `custom/legacy_npc/hell_soldier.c` | 未能判定／— | 人類 | 軍人 | 25 | B | — | — |
 | 48 | 宇文嵐胥 | Yu wen | `custom/legacy_npc/yu_wen.c` | 未能判定／畫室內堂 | 人類 | 書生 | 20 | B | — | — |
 | 49 | 左國益 | Zuo guo yi | `custom/legacy_npc/zuo_guo_yi.c` | 未能判定／— | 人類 | 軍人 | 30 | B | — | — |
-| 50 | 李洪雲 | Lee hon_yun | `custom/legacy_npc/lee_hon_yun.c` | 未能判定／— | 夜叉族 | 武者 | 30 | B | 封山派（`fighter.fonxan`） | 主動攻擊 |
+| 50 | 李洪雲 | Lee hon-yun | `custom/legacy_npc/lee_hon_yun.c` | 未能判定／— | 夜叉族 | 武者 | 30 | B | 封山派（`fighter.fonxan`） | 主動攻擊 |
 | 51 | 李瘋塵 | Lee fong chen | `custom/legacy_npc/lee_fong_chen.c` | 未能判定／— | 阿修羅族 | 武者 | 30 | B | — | 主動攻擊 |
 | 52 | 東方孤冥 | Dong-fang gu ming | `d/fengcheng/npc/dong_fang_gu_ming.c` | 未能判定／— | 人類 | 書生 | 65 | S | 玄天派（`scholar.sky`） | — |
 | 53 | 林育崙 | Lin yu lun | `d/ziyan/npc/lin_yu_lun.c` | 未能判定／— | 人類 | 軍人 | 30 | A | — | — |
@@ -88,50 +89,50 @@
 | 63 | 秦朝天 | Chin chao tian | `custom/legacy_npc/chin_chao_tian.c` | 未能判定／— | 人類 | 武者 | 20 | B | — | — |
 | 64 | 程槐 | Cheng huai | `d/ziyan/npc/cheng_huai.c` | 未能判定／— | 人類 | 武者 | 25 | B | — | — |
 | 65 | 紅衣女子 | Red lady | `custom/legacy_npc/red_lady.c` | 未能判定／— | 人類 | 武者 | 40 | A | — | — |
-| 66 | 肖麗穎 | Xiao li ying | `custom/legacy_npc/xiao_li_ying.c` | 未能判定／— | 人類 | 方士 | 25 | A | — | — |
+| 66 | 肖麗穎 | Hsiao li ying | `custom/legacy_npc/xiao_li_ying.c` | 未能判定／— | 人類 | 方士 | 25 | A | — | — |
 | 67 | 蘇瀟 | Su xiao | `custom/legacy_npc/su_xiao.c` | 未能判定／書房 | 人類 | 武者 | 15 | A | — | — |
 | 68 | 語小梅 | Yu shao me | `custom/legacy_npc/yu_shao_me.c` | 未能判定／— | 人類 | 盜賊 | 25 | B | — | — |
 | 69 | 賈秋雨 | Jia qiu yu | `custom/legacy_npc/jia_qiu_yu.c` | 未能判定／— | 人類 | 武者 | 10 | C | — | — |
 | 70 | 野人酋長 | Barbarian chief | `d/graveyard/npc/barbarian_chief.c` | 亂葬崗／密林 | 人類 | 武者 | 15 | A | — | 主動攻擊 |
-| 71 | 鍾貙 | Zhong chu | `custom/legacy_npc/zhong_chu.c` | 未能判定／— | 黑齒族 | 軍人 | 40 | A | — | — |
+| 71 | 鍾貙 | Chung chu | `custom/legacy_npc/zhong_chu.c` | 未能判定／— | 黑齒族 | 軍人 | 40 | A | — | — |
 | 72 | 青衣女郎 | Lady | `d/graveyard/npc/lady.c` | 亂葬崗／亂葬崗 | 人類 | 盜賊 | 5 | B | — | — |
 | 73 | 韓夫人 | Madam han | `custom/legacy_npc/madam_han.c` | 未能判定／— | 夜叉族 | 平民 | 1 | C | — | — |
 | 74 | 魯飛 | Lu fei | `custom/legacy_npc/lu_fei.c` | 未能判定／— | 厭火族 | 軍人 | 50 | A | — | — |
 | 75 | 黃靖國 | Captain Huang | `custom/legacy_npc/captain_huang.c` | 未能判定／— | 人類 | 軍人 | 30 | A | — | — |
 | 76 | 黑無常 | Black hell agent | `custom/legacy_npc/black_hell_agent.c` | 未能判定／— | 巫首族 | 道士 | 50 | A | 朱衣派（`taoist.fire`） | — |
-| 77 | 李儒 | Li ru | `d/fengcheng/npc/li_ru.c` | 柳家／民宅 | 人類 | 書生 | 20 | B | — | — |
+| 77 | 李儒 | Lee ru | `d/fengcheng/npc/li_ru.c` | 柳家／民宅 | 人類 | 書生 | 20 | B | — | — |
 | 78 | 劉開 | Liu kei | `custom/legacy_npc/liu_kei.c` | 檒城／街道 | 人類 | 軍人 | 30 | B | — | — |
 | 79 | 駱易 | Ro yi | `d/swaylan/buxuan/npc/ro_yi.c` | 步玄派／沐華居 | 人類 | 書生 | 65 | S | 步玄派（`scholar.myst`） | — |
 | 80 | 武道通 | Wu dauton | `d/qiaoyin_east/npc/wu_dauton.c` | 武陀灸堂／武陀灸堂 | 人類 | 方士 | 60 | S | 武陀灸堂（`alchemist.wu`） | 住在武陀灸堂（喬陰城外東側），不外出 |
-| 81 | 張小簽 | Zhang xiao qian | `custom/legacy_npc/zhang_xiao_qian.c` | 水嵐縣／街道 | 人類 | 平民 | 1 | C | — | — |
+| 81 | 張小簽 | Chang xiao qian | `custom/legacy_npc/zhang_xiao_qian.c` | 水嵐縣／街道 | 人類 | 平民 | 1 | C | — | — |
 | 82 | 白劍飛 | Bai jian fei | `custom/legacy_npc/bai_jian_fei.c` | 漕幫／小船 | 夜叉族 | 武者 | 25 | B | 封山派（`fighter.fonxan`） | — |
-| 83 | 蕭尹 | Xiao yin | `custom/legacy_npc/xiao_yin.c` | 漕幫／房間內 | 人類 | 武者 | 45 | A | — | — |
-| 84 | 言歙 | Yan she | `custom/legacy_npc/yan_she.c` | 漕幫／縣衙客房 | 夜叉族 | 平民 | 20 | B | — | — |
+| 83 | 蕭尹 | Hsiao yin | `custom/legacy_npc/xiao_yin.c` | 漕幫／房間內 | 人類 | 武者 | 45 | A | — | — |
+| 84 | 言歙 | Yen she | `custom/legacy_npc/yan_she.c` | 漕幫／縣衙客房 | 夜叉族 | 平民 | 20 | B | — | — |
 | 85 | 艾小虎 | Ai xiao-hu | `custom/legacy_npc/ai_xiao_hu.c` | 焱硝山／山腳下 | 黑齒族 | 武者 | 45 | A | 虎刀門（`fighter.tiger`） | — |
 | 86 | 衛兵 | Guard | `custom/legacy_npc/guard.c` | 白虎堂／白虎堂內院 | 夜叉族 | 軍人 | 20 | B | — | — |
 | 87 | 韓龍 | Han long | `custom/legacy_npc/han_long.c` | 白虎堂／— | 夜叉族 | 武者 | 30 | B | — | — |
 | 88 | 無念大師 | Abbot wu-nian | `custom/legacy_npc/abbot_wu_nian.c` | 白象寺／— | 人類 | 和尚 | 65 | A | 白象寺（未列入對照表） | — |
-| 89 | 鍾豪 | Zhong hao | `custom/legacy_npc/zhong_hao.c` | 碧幽部落／鍾豪房 | 釘靈族 | 武者 | 10 | B | — | — |
-| 90 | 趙弘春 | Zhao hong chun | `d/ziyan/npc/zhao_hong_chun.c` | 紫煙鎮／— | 人類 | 平民 | 5 | C | — | — |
+| 89 | 鍾豪 | Chung hao | `custom/legacy_npc/zhong_hao.c` | 碧幽部落／鍾豪房 | 釘靈族 | 武者 | 10 | B | — | — |
+| 90 | 趙弘春 | Chao hong chun | `d/ziyan/npc/zhao_hong_chun.c` | 紫煙鎮／— | 人類 | 平民 | 5 | C | — | — |
 | 91 | 上官小翠 | Senkun tez | `custom/legacy_npc/senkun_tez.c` | 老劍山／客房 | 人類 | 武者 | 10 | B | — | — |
 | 92 | 晏訌 | Yen hong | `custom/legacy_npc/yen_hong.c` | 老劍山／客房 | 人類 | 武者 | 20 | B | — | — |
 | 93 | 公孫志 | Gong-sun zhi | `d/baihua/npc/gong_sun_zhi.c` | 茅山、丱天樹／紅燈客棧 | 人類 | 道士 | 20 | B | — | — |
 | 94 | 土伯 | Guard of hell | `custom/legacy_npc/guard_of_hell.c` | 茅山／茅山石陣 | 形天族 | 武者 | 30 | B | — | — |
-| 95 | 杜風凌 | Du feng ling | `d/lee/npc/du_feng_ling.c` | 茅山、李家村／小旅店 | 巫首族 | 道士 | 40 | A | — | — |
+| 95 | 杜風凌 | Tu feng ling | `d/lee/npc/du_feng_ling.c` | 茅山、李家村／小旅店 | 巫首族 | 道士 | 40 | A | — | — |
 | 96 | 查思古禮 | Chaxigol | `d/qiaoyin/npc/chaxigol.c` | 茅山／大街 | 人類 | 武者 | 25 | B | — | — |
-| 97 | 歐陽無寂 | Ou-yan wu ji | `custom/legacy_npc/ou_yan_wu_ji.c` | 茅山／客房內 | 人類 | 道士 | 30 | B | — | — |
-| 98 | 歐陽無極 | Ou-yan wu ji | `d/kangping/npc/ou_yan_wu_ji_2.c` | 茅山、康平村／小客店 | 人類 | 道士 | 40 | A | — | — |
-| 99 | 趙曉九 | Zhao xiao jiu | `custom/legacy_npc/zhao_xiao_jiu.c` | 茅山、巫山／巫山客棧 | 人類 | 道士 | 20 | B | — | — |
+| 97 | 歐陽無寂 | Ou-yang wu ji | `custom/legacy_npc/ou_yan_wu_ji.c` | 茅山／客房內 | 人類 | 道士 | 30 | B | — | — |
+| 98 | 歐陽無極 | Ou-yang wu ji | `d/kangping/npc/ou_yan_wu_ji_2.c` | 茅山、康平村／小客店 | 人類 | 道士 | 40 | A | — | — |
+| 99 | 趙曉九 | Chao xiao jiu | `custom/legacy_npc/zhao_xiao_jiu.c` | 茅山、巫山／巫山客棧 | 人類 | 道士 | 20 | B | — | — |
 | 100 | 孫漪 | Sun yi | `custom/legacy_npc/sun_yi.c` | 虎刀門／比武場 | 阿修羅族 | 武者 | 40 | A | 虎刀門（`fighter.tiger`） | — |
-| 101 | 張雲 | Zhang yun | `custom/legacy_npc/zhang_yun.c` | 虎刀門／— | 人類 | 武者 | 35 | B | 虎刀門（`fighter.tiger`） | — |
+| 101 | 張雲 | Chang yun | `custom/legacy_npc/zhang_yun.c` | 虎刀門／— | 人類 | 武者 | 35 | B | 虎刀門（`fighter.tiger`） | — |
 | 102 | 田龍 | Tian long | `custom/legacy_npc/tian_long.c` | 虎刀門／客房 | 人類 | 武者 | 30 | B | 虎刀門（`fighter.tiger`） | — |
 | 103 | 虎刀門教頭 | Tiger trainer | `custom/legacy_npc/tiger_trainer.c` | 虎刀門／操練場 | 人類 | 武者 | 20 | B | 虎刀門（`fighter.tiger`） | — |
-| 104 | 謝青翔 | Xie qing-xiang | `custom/legacy_npc/xie_qing_xiang.c` | 虎刀門／客房內 | 夜叉族 | 武者 | 25 | B | 虎刀門（`fighter.tiger`） | — |
+| 104 | 謝青翔 | Hsieh qing-xiang | `custom/legacy_npc/xie_qing_xiang.c` | 虎刀門／客房內 | 夜叉族 | 武者 | 25 | B | 虎刀門（`fighter.tiger`） | — |
 | 105 | 韓笑 | Han xiao | `custom/legacy_npc/han_xiao.c` | 虎刀門／— | 人類 | 武者 | 60 | S | 虎刀門（`fighter.tiger`） | — |
 | 106 | 刑龍 | Xing long | `custom/legacy_npc/xing_long.c` | 銅佛寺／客房 | 形天族 | 武者 | 35 | A | 哭笑門（`fighter.huge`） | — |
 | 107 | 魯驚 | Lu jing | `custom/legacy_npc/lu_jing.c` | 銅佛寺／客房 | 人類 | 軍人 | 25 | B | — | — |
 | 108 | 邯逸山 | Island master | `custom/legacy_npc/island_master.c` | 陷空島／賓客室側房 | 人類 | 武者 | 40 | B | — | — |
-| 109 | 利丰華 | Lee fong-hwa | `custom/legacy_npc/lee_fong_hwa.c` | 隱教／練武場 | 阿修羅族 | 盜賊 | 50 | A | 隱教（`thief.yin`） | — |
+| 109 | 利丰華 | Li fong-hwa | `custom/legacy_npc/lee_fong_hwa.c` | 隱教／練武場 | 阿修羅族 | 盜賊 | 50 | A | 隱教（`thief.yin`） | — |
 | 110 | 黃十四娘 | Huang | `custom/legacy_npc/huang.c` | 隱教／山洞峭壁前 | 人類 | 盜賊 | 40 | B | 隱教（`thief.yin`） | — |
 | 111 | 佛心 | Phoxin | `d/snowkeep/npc/phoxin.c` | 雪吟莊／天井 | 人類 | 盜賊 | 50 | S | — | — |
 | 112 | 哭無望 | Ku wu wang | `d/snowkeep/npc/ku_wu_wang.c` | 雪吟莊／東廂房 | 厭火族 | 武者 | 40 | A | 哭笑門（`fighter.huge`） | — |
@@ -142,13 +143,13 @@
 | 117 | 任常恩 | Jen commando | `custom/legacy_npc/jen_commando.c` | 青邪宮／上山小路 | 人類 | 軍人 | 25 | B | — | — |
 | 118 | 葬心 | Blade man | `custom/legacy_npc/blade_man.c` | 青邪宮、漕幫／酒館二樓 | 厭火族 | 武者 | 30 | A | 哭笑門（`fighter.huge`） | — |
 | 119 | 司馬蔚 | Si-ma wei | `d/fengcheng/npc/si_ma_wei.c` | 風城／— | 人類 | 軍人 | 55 | A | — | — |
-| 120 | 張俊仁 | Zhang jun ren | `custom/legacy_npc/zhang_jun_ren.c` | 鬼洞／— | 人類 | 武者 | 40 | B | 封山派（`fighter.fonxan`） | — |
-| 121 | 徐小惡 | Xu xiao e | `custom/legacy_npc/xu_xiao_e.c` | 黃家鏢局／— | 人類 | 盜賊 | 25 | B | （門派以後再補） | — |
+| 120 | 張俊仁 | Chang jun ren | `custom/legacy_npc/zhang_jun_ren.c` | 鬼洞／— | 人類 | 武者 | 40 | B | 封山派（`fighter.fonxan`） | — |
+| 121 | 徐小惡 | Hsu xiao er | `custom/legacy_npc/xu_xiao_e.c` | 黃家鏢局／— | 人類 | 盜賊 | 25 | B | （門派以後再補） | — |
 | 122 | 高風 | Kao fon | `d/swaylan/npc/kao_fon.c` | 黃家鏢局／練功房 | 形天族 | 武者 | 20 | B | — | — |
 | 123 | 黃天霸 | Huang tien-ba | `d/swaylan/npc/huang_tien_ba.c` | 黃家鏢局、茅山、文國縣／外廳、山林、清水鄉 | 夜叉族 | 武者 | 30 | A | 虎刀門（`fighter.tiger`） | — |
 | 124 | 張霸 | Chang ba | `custom/legacy_npc/chang_ba.c` | 黑風寨／山谷中 | 人類 | 武者 | 50 | A | 虎刀門（`fighter.tiger`） | — |
-| 125 | 蕭秋山 | Shao chu-san | `custom/legacy_npc/shao_chu_san.c` | 黑風寨／武器室 | 夜叉族 | 武者 | 30 | B | — | 主動攻擊 |
-| 126 | 閰狂風 | Yan kuang phon | `custom/legacy_npc/yan_kuang_phon.c` | 黑風寨／黑風寨大廳 | 夜叉族 | 武者 | 40 | B | 封山派（`fighter.fonxan`） | 主動攻擊 |
+| 125 | 蕭秋山 | Hsiao chu-san | `custom/legacy_npc/shao_chu_san.c` | 黑風寨／武器室 | 夜叉族 | 武者 | 30 | B | — | 主動攻擊 |
+| 126 | 閻狂風 | Yen kuang phon | `custom/legacy_npc/yan_kuang_phon.c` | 黑風寨／黑風寨大廳 | 夜叉族 | 武者 | 40 | B | 封山派（`fighter.fonxan`） | 主動攻擊 |
 | 127 | 林正陽 | Lin zheng yang | `d/mengjia/npc/lin_zheng_yang.c` | 茅山、孟家莊／小客棧 | 人類 | 道士 | 40 | A | 靈雲觀（`mao-shan.cloud`） | — |
 
 ## 尚未製作的裝備（NPC 身上先空著）

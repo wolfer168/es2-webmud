@@ -3,7 +3,7 @@ inherit "/d/npc/ghost/std_ghost";
 
 void create()
 {
-    set_name("魑魅", ({ "mountain sprite", "sprite", "ghost" }));
+    set_name("魑魅", ({ "mountain sprite", "sprite" }));
     set("long",
         "一隻由深山老林中的瘴氣、木石等自然異氣化生而成的精怪，身形忽濃忽淡，\n"
         "隱約帶著一股潮濕腐朽的草木氣味。\n");

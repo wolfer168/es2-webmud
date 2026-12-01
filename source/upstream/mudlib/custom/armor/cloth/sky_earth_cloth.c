@@ -6,7 +6,7 @@ inherit F_CLOTH;
 
 void create()
 {
-    set_name("\x1b[1;37m天地雲衫\x1b[m", ({ "sky_earth cloth", "cloth" }));
+    set_name("\x1b[1;37m天地雲衫\x1b[m", ({ "sky earth cloth", "cloth" }));
     set_weight(2000);
     setup_cloth();
 

@@ -7,7 +7,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【般若波羅密多心經】", ({ "book of buddhology", "buddhology", "book", "【般若波羅密多心經】" }));
+    set_name("【般若波羅密多心經】", ({ "book of buddhology", "buddhology", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

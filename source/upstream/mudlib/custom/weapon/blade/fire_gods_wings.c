@@ -6,7 +6,7 @@ inherit F_BLADE;
 
 void create()
 {
-    set_name("\x1b[1;31m火神之翼\x1b[m", ({ "fire god's wings", "blade" }));
+    set_name("\x1b[1;31m火神之翼\x1b[m", ({ "fire god's wings", "blade", "wings" }));
     set_weight(21800);
     init_damage(4, 20, 195, 4, "twohanded blade");
 
