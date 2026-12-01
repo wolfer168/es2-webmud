@@ -78,9 +78,14 @@ int do_train(string arg)
     if( me->is_busy() ) return notify_fail("你正忙著其他事呢！\n");
     if( me->is_fighting() ) return notify_fail("你還是先應付眼前的敵人吧！\n");
     if( me->query("custom_faction") != "soldier.ber" )
-        return notify_fail("這是振武軍營的軍士練力用的大石，輪不到外人動手。\n");
-    if( me->query("soldier/from_fighter") || !me->query_learn("survival") )
-        return notify_fail("你不是從平民入伍的，這套野戰的本事你學不來。\n");
+        return notify_fail("你看不懂這塊大石有什麼門道。\n");
+    if( me->query("soldier/from_fighter") )
+        return notify_fail("你看不懂這塊大石有什麼門道。\n");
+    // 野戰技巧不由魯熙年給，第一次在大石上練習時才開始（使用者定案，2026-12-01）。
+    if( !me->query_learn("survival") ) {
+        me->set_skill("survival", 1);
+        me->set_learn("survival", 1);
+    }
     if( train_capped(me) ) {
         tell_object(me, "這塊大石你早已舉得得心應手，再練也沒有長進了。\n");
         return 1;
@@ -124,8 +129,6 @@ int do_enlist(string arg)
         me->set_learn("berserk", 1);
         me->set_skill("powerblow", 1);
         me->set_learn("powerblow", 1);
-        me->set_skill("survival", 1);       // 野戰技巧：入伍給 1 級，在這塊大石 train（使用者定案，2026-12-01）
-        me->set_learn("survival", 1);
         // 強力格擋改由米沛傳授（軍人、等級與戰場功勳達標時觸發劇情）。
     }
 

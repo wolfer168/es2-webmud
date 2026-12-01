@@ -84,6 +84,13 @@ void welcome_recruit_4(object who)
 {
     if( !still_here(who) ) return;
     command("say 兵刃方面的粗淺入門，隨時可以來找我。");
+    call_out("welcome_recruit_4b", 2, who);
+}
+
+void welcome_recruit_4b(object who)
+{
+    if( !still_here(who) ) return;
+    command("say 那塊大石可以拿來練習，野戰上的生存技巧在那裡就能練出來。");
     call_out("welcome_recruit_5", 2, who);
 }
 
