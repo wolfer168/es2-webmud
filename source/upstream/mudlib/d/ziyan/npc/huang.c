@@ -14,7 +14,7 @@ void check_partner()
 
     call_out("check_partner", 2);
     if( !env || is_crossing() || !other_bank() ) { together = 0; return; }
-    ro = present("shipman ro", env);
+    ro = present("ferryman ro", env);
     if( !objectp(ro) || ro->is_crossing() ) { together = 0; return; }
     if( ++together < 3 ) return;
     together = 0;
@@ -26,7 +26,7 @@ void check_partner()
 void create()
 {
     seteuid(getuid());
-    set_name("小黃", ({ "shipman huang", "huang", "shipman" }));
+    set_name("小黃", ({ "ferryman huang", "huang", "ferryman" }));
     set_race("human");
     set_class("commoner");
     set_level(1);

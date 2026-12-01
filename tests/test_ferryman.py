@@ -22,7 +22,7 @@ def test_ferryman_rules():
         assert 'set("boat_room", "/d/wutang/%s");' % boat in s
         assert '五十文錢' in s and 'set("chat_chance", 15);' in s
     s = read('d/ziyan/npc/huang.c')
-    assert 'present("ship' + 'man ro", env)' in s and '++together < 3' in s
+    assert 'present("ferry' + 'man ro", env)' in s and '++together < 3' in s
 
 
 def test_no_fight():
