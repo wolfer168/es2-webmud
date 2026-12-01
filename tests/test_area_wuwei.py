@@ -326,3 +326,20 @@ def test_soldier_wuwei_help_follows_soldier_ber_layout():
     for field in ('技能種類：', '學習條件：', '特殊能力：', '練成等級：', '能力提昇：', '歷練提昇：'):
         assert t.count(field) >= 5, field
     assert 'tactic arrow' in t and 'tactic snake' in t and 'tactic circle' in t
+
+
+def test_task_three_progress_survives_logout():
+    """進度記在玩家身上（set/query，會存檔）；奸細與線索物品不會跟著存，所以每個斷點都要能接回來。"""
+    h = read(NPC / 'han_muzhi.c')
+    # 進度 4、5：奸細不在了（下線、重開機、時間到）就退回 4 並重放一個奸細
+    assert 'case 4:\n    case 5:' in h
+    assert 'who->set(GS_STAGE, 4);\n            spawn_spy(who);' in h
+    # 進度 3 弄丟密信（下線時物品不存）：可以回馬廄再翻一次
+    s = read(W / 'stable.c')
+    assert 'if( stage != 2 && stage != 3 )' in s and 'if( stage == 2 ) who->set(GS_STAGE, 3);' in s
+    # 進度 6 下線：回來向軍師問一次就領獎
+    assert 'who->query(GS_STAGE) != 6' in h
+    # 進度只用 set/query（不是 set_temp），才會存檔
+    for f in ('han_muzhi.c', 'spy.c'):
+        assert 'set_temp(GS_' not in read(NPC / f)
+    assert 'set_temp(GS_' not in read(W / 'granary.c') and 'set_temp(GS_' not in s
