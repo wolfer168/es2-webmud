@@ -4,6 +4,6 @@
 　 特殊能力：
 　 　●tactic：施展戰術兵法的指令，比照咒術與 cast：先用 enable
 　 　　　　　　選好兵法，再用 tactic <陣式名稱> [on 目標] 布陣。
-　 　●目前有：虎賁陣訣（help tiger_array）。
+　 　●目前有：虎賁陣訣（help tiger_array）、野戰技巧（help survival）。
 　 能力提昇：基本技能本身升級不加屬性。
 

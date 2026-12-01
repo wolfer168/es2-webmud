@@ -62,7 +62,7 @@ private int still_here(object who)
 void welcome_recruit(object who)
 {
     if( !still_here(who) ) return;
-    command("say 好小子，敢在徵兵石上按手印，算你有種！");
+    command("say 好小子，敢在五十斤大石上按手印，算你有種！");
     call_out("welcome_recruit_2", 2, who);
 }
 
@@ -90,5 +90,5 @@ void welcome_recruit_4(object who)
 void welcome_recruit_5(object who)
 {
     if( !still_here(who) ) return;
-    tell_object(who, HIY "你在徵兵石上按下手印，正式成為振武軍營的一名軍人！\n" NOR);
+    tell_object(who, HIY "你在五十斤大石上按下手印，正式成為振武軍營的一名軍人！\n" NOR);
 }
