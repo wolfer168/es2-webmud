@@ -6,7 +6,7 @@ inherit F_SWORD;
 
 void create()
 {
-    set_name("\x1b[1;36m風神之羽\x1b[m", ({ "storm-lord's feather", "sword" }));
+    set_name("\x1b[1;36m風神之羽\x1b[m", ({ "storm-lord's feather", "sword", "feather" }));
     set_weight(21200);
     init_damage(4, 19, 160, 5, "twohanded sword");
 
