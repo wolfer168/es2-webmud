@@ -9,6 +9,7 @@
  *   set <顏色> viper as <名稱>，或 set viper <第幾條> as <名稱>（依當時身上的排序，
  *   沒寫數字就是第一條）；名稱寫 none 取消。名稱記在主人身上（rainner/snake_name/<顏色>），
  *   登入重建時照樣套上。取名後所有訊息都顯示 白蛇「名稱」；ID 只有 <顏色> viper 與 viper。
+ *   look 敘述一律帶命名指令提示；取了名字再多一行取消名字的提示（使用者指示，2026-12-04）。
  *   名稱規則同白甌繡袋題名：最多 6 個中文字（12 格），不可換行、顏色碼、$ % |，只限 Big5 的字。
  */
 #include <ansi.h>
@@ -81,19 +82,29 @@ void refresh() {
     worn = query("equipped") != 0;
     if (worn) { destructing = 1; this_object()->unequip(); destructing = 0; }
     set("apply_armor/" + part, now);
-    set("long", "一條雨師妾以自己鮮血餵養長大的" + snake_data[color][0]
-        + (spots ? "，身上已經有" + chinese_number(spots) + "個斑點" : "，身上還沒有斑點")
-        + (spots >= MAX_SPOTS ? "，成長已達極限。\n" : "。\n可以用 feed 指令餵養牠。\n"));
     if (worn) this_object()->wear();
 }
 
-// 依主人身上記的名字設定顯示名稱：白蛇 或 白蛇「名稱」。
+// look 敘述：斑點、餵養提示（長滿就不寫）、命名提示（一律寫）、取消名字提示（取了名才寫）。
+void update_long(object owner) {
+    int spots = query_spots();
+    string id = snake_data[color][1];
+    set("long", "一條雨師妾以自己鮮血餵養長大的" + snake_data[color][0]
+        + (spots ? "，身上已經有" + chinese_number(spots) + "個斑點" : "，身上還沒有斑點")
+        + (spots >= MAX_SPOTS ? "，成長已達極限。\n" : "。\n可以用 feed 指令餵養牠。\n")
+        + "可以用 set " + id + " as 名字 指令替牠取名。\n"
+        + (objectp(owner) && owner->query("rainner/snake_name/" + color)
+            ? "可以用 set " + id + " as none 指令取消牠的名字。\n" : ""));
+}
+
+// 依主人身上記的名字設定顯示名稱：白蛇 或 白蛇「名稱」；同時更新 look 敘述。
 void apply_name(object owner) {
     string label;
     if (!color) return;
     if (objectp(owner)) label = owner->query("rainner/snake_name/" + color);
     set_name(snake_data[color][0] + (stringp(label) && label != "" ? "「" + label + "」" : ""),
         ({ snake_data[color][1], "viper" }));
+    update_long(owner);
 }
 
 void set_owner(object owner, string c) {

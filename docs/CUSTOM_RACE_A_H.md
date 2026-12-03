@@ -81,6 +81,7 @@ Neolith `HEARTBEAT_INTERVAL` is 2,000,000 microseconds, so 1 tick = one 2-second
 
 - `set <顏色> viper as <名字>`，或 `set viper <第幾條> as <名字>`（依當時身上小蛇的排序，沒寫數字就是第一條）。
 - 取名後所有訊息都顯示 `白蛇「名字」`；可以重複改名，名字寫 `none` 就是取消。
+- look 小蛇時一律帶一行命名提示「可以用 set <顏色> viper as 名字 指令替牠取名。」；取了名字的再多一行「可以用 set <顏色> viper as none 指令取消牠的名字。」。look 不顯示名字本身。
 - 名字記在主人身上（`rainner/snake_name/<顏色>`），登出、死亡後照樣保留。
 - 名字規則同白甌繡袋題名：最多 6 個中文字（12 格），不可換行、顏色碼、`$ % |`，只限 Big5 的字。
 - 小蛇的 ID 只有 `<顏色> viper` 與 `viper`（拿掉了 `snake`）。
