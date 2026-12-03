@@ -82,7 +82,7 @@ void refresh() {
     if (worn) { destructing = 1; this_object()->unequip(); destructing = 0; }
     set("apply_armor/" + part, now);
     set("long", "一條雨師妾以自己鮮血餵養長大的" + snake_data[color][0]
-        + "，身上已經有" + chinese_number(spots) + "個斑點"
+        + (spots ? "，身上已經有" + chinese_number(spots) + "個斑點" : "，身上還沒有斑點")
         + (spots >= MAX_SPOTS ? "，成長已達極限。\n" : "。\n可以用 feed 指令餵養牠。\n"));
     if (worn) this_object()->wear();
 }
