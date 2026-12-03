@@ -77,6 +77,14 @@ Neolith `HEARTBEAT_INTERVAL` is 2,000,000 microseconds, so 1 tick = one 2-second
 
 - If gin is below the cost the feed still happens; gin bottoms out and the character falls unconscious.
 
+命名（使用者指示，2026-12-04）：
+
+- `set <顏色> viper as <名字>`，或 `set viper <第幾條> as <名字>`（依當時身上小蛇的排序，沒寫數字就是第一條）。
+- 取名後所有訊息都顯示 `白蛇「名字」`；可以重複改名，名字寫 `none` 就是取消。
+- 名字記在主人身上（`rainner/snake_name/<顏色>`），登出、死亡後照樣保留。
+- 名字規則同白甌繡袋題名：最多 6 個中文字（12 格），不可換行、顏色碼、`$ % |`，只限 Big5 的字。
+- 小蛇的 ID 只有 `<顏色> viper` 與 `viper`（拿掉了 `snake`）。
+
 ## 巫首 (malik)
 
 - Race numbers follow the original data: gin/kee/sen 70/40/100, karma 30, 基數 150.
