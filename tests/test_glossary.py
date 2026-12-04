@@ -18,7 +18,7 @@ def rows():
 def test_glossary_matches_dictionary():
     # 備註寫「依字典」的列，字典裡的詞必須一樣。
     checked = 0
-    for code, name, note in rows():
+    for code, name, note in (r for r in rows() if len(r) == 3):
         if '依字典' not in note:
             continue
         key = code if code in DICT else None
@@ -38,5 +38,17 @@ def test_attributes_match_score_screen():
     for c in codes:
         if c not in seen:
             seen.append(c)
-    table = {code: name for code, name, note in rows() if code in seen}
+    table = {code: name for code, name, note in (r for r in rows() if len(r) == 3) if code in seen}
     assert [table[c] for c in seen[:8]] == labels
+
+
+def test_abbreviations_match_who_options():
+    # 職業、種族縮寫要和 who 指令的選項一致（和尚的內部代碼目前仍是 monk）。
+    who = (MUD / 'cmds' / 'usr' / 'who.c').read_text(encoding='utf-8')
+    code_of = dict(re.findall(r'"-(\w\w)":\s*"(\w+)"', who))
+    n = 0
+    for cells in rows():
+        if len(cells) >= 4 and re.fullmatch(r'[a-z]{2}', cells[0]):
+            assert code_of.get(cells[0]) == cells[2], cells
+            n += 1
+    assert n == 19
