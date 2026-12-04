@@ -34,6 +34,7 @@ void create()
     if( !objectp(axe) || environment(axe) != this_object() )
         axe = carry_object("/custom/zhenwu/npc/obj/steel_axe");     // 精鋼戰斧
     if( objectp(axe) ) axe->wield("twohanded axe");
+    carry_object("/custom/zhenwu/npc/obj/qiyong_military_manual");   // 【杞庸兵書】（使用者指定，2026-12-04）
     carry_object("/obj/books/book_of_assault");   // 【奇兵精意】（使用者指定，2026-10-16）
 }
 

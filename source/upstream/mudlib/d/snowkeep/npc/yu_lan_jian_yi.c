@@ -55,6 +55,7 @@ void create()
     carry_object("/d/npc/obj/spider_boots")->wear();   // 玄蛛皂白靴
     carry_object("/d/snowkeep/npc/obj/dragon_armor")->wear();   // 怒龍錦冑
     carry_object("/d/snowkeep/npc/obj/skin_gloves")->wear();   // 鹿皮手套
+    carry_object("/d/snowkeep/npc/obj/yulan_military_treatise");   // 【於蘭兵書】（使用者指定，2026-12-04）
 }
 
 // ------------------------------------------------------------------
