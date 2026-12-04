@@ -38,6 +38,10 @@ private void create()
     mm_minus = 40;
     mm_coef  = 10;
 
+    /* 中文名稱登記到字典：skills 等指令顯示中文（字典沒載到新的 data/chinese.o 時也不會顯示英文）。 */
+    if( to_chinese("survival") == "survival" ) CHINESE_D->add_translate("survival", "野戰技巧");
+    if( to_chinese("strategy") == "strategy" ) CHINESE_D->add_translate("strategy", "戰術兵法");
+
     DAEMON_D->register_skill_daemon("survival");
     setup();
 }

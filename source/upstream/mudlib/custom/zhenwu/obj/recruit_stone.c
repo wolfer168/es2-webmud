@@ -47,7 +47,7 @@ int halt_train(object me, object from, string how)
 
 int train_step(object me)
 {
-    int cost, intellect;
+    int cost, intellect, gain;
 
     if( !me || environment(me) != environment(this_object()) ) return 0;
     cost = train_cost(me);
@@ -58,11 +58,14 @@ int train_step(object me)
     me->consume_stat("sen", cost);
     intellect = me->query_attr("int");
     // 和讀書相同：悟性 × random(悟性)；累積點數最多到升上限那一級所需的點數。
-    if( me->query_learn("survival") < me->skill_threshold("survival", TRAIN_CAP) )
-        me->improve_skill_exact("survival", intellect * random(intellect),
-            me->skill_threshold("survival", TRAIN_CAP));
-    else
-        me->improve_skill_exact("survival", 1);
+    // 野戰技巧要 enable 在基本技能戰術兵法（strategy）上，基本技能一起累積同樣的點數。
+    gain = intellect * random(intellect);
+    foreach(string sk in ({ "survival", "strategy" })) {
+        if( me->query_learn(sk) < me->skill_threshold(sk, TRAIN_CAP) )
+            me->improve_skill_exact(sk, gain, me->skill_threshold(sk, TRAIN_CAP));
+        else
+            me->improve_skill_exact(sk, 1);
+    }
     if( train_capped(me) ) {
         halt_train(me, 0, 0);
         return 0;
@@ -82,10 +85,11 @@ int do_train(string arg)
     if( me->query("soldier/from_fighter") )
         return notify_fail("你看不懂這塊大石有什麼門道。\n");
     // 野戰技巧不由魯熙年給，第一次在大石上練習時才開始（使用者定案，2026-12-01）。
-    if( !me->query_learn("survival") ) {
-        me->set_skill("survival", 1);
-        me->set_learn("survival", 1);
-    }
+    foreach(string sk in ({ "survival", "strategy" }))
+        if( !me->query_learn(sk) ) {
+            me->set_skill(sk, 1);
+            me->set_learn(sk, 1);
+        }
     if( train_capped(me) ) {
         tell_object(me, "這塊大石你早已舉得得心應手，再練也沒有長進了。\n");
         return 1;
