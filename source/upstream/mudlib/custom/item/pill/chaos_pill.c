@@ -34,3 +34,19 @@ int stuff_ob(object me)
 
 	return 1;
 }
+
+// 巫師可以把丹藥交給玩家，但玩家拿到後不能丟棄、不能送人（使用者指示，2026-12-04）。
+// give / drop 都靠 no_drop 擋；巫師與 NPC 身上的不設，這樣巫師才送得出去，
+// 一進到玩家身上才設上。
+varargs int move(mixed dest, int silent)
+{
+	object env;
+
+	if( !::move(dest, silent) ) return 0;
+	env = environment();
+	if( objectp(env) && userp(env) && !wizardp(env) )
+		set("no_drop", "這是巫師所賜的丹藥，不能丟棄，也不能送人。\n");
+	else
+		delete("no_drop");
+	return 1;
+}
