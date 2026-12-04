@@ -70,7 +70,7 @@ private void grand_mastery(object me)
     message("system",
         HIY + me->name() + "的步玄心法終於大成，只覺氣血精神渾身舒暢，"
         + "忍不住仰天長嘯，嘯聲綿延數十里，久久不絕！\n" NOR,
-        users(), ({ me }));
+        filter_array(users(), (: environment($1) :)), ({ me }));
 
     foreach(attr in grand_attrs) {
         me->set_attr(attr, me->query_attr(attr, 1) + 1);
