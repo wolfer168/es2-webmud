@@ -202,6 +202,17 @@ int valid_wield(object me, object ob, string skill)
     weapon = me->query_temp("weapon");
     if( !mapp(weapon) || !sizeof(sk = keys(weapon)) ) return 1;
 
+    // 左手只能裝備一種武器（使用者指示，2026-12-04）：已經裝備了左手劍，就不能再裝左手匕首；
+    // 同一種左手武器（例如劍 a 換劍 b）在 wield() 裡會先取下舊的，所以不會走到這裡被擋。
+    if( skill[0..9]=="secondhand" ) {
+        string used;
+
+        foreach(used in sk)
+            if( used[0..9]=="secondhand" && used != skill )
+                return notify_fail("你的左手已經裝備了" + weapon[used]->name()
+                    + "，無法再裝備" + ob->name() + "。\n");
+    }
+
     if( sizeof(sk) >= 2 )
 	return notify_fail("你的雙手都沒有空可以裝備這個武器。\n");
     if( skill[0..8]=="twohanded" )
