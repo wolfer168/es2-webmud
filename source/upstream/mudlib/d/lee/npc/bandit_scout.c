@@ -132,6 +132,7 @@ int accept_object(object who, object ob)
     delete_temp(REPLY);
     RAID_D->paid(who);
     who->delete_temp("lee_raid/ok");
+    set_temp("raid_payer", who);      // 放煙火的廣播要點出是誰交的銀子
     talk(who, ({
         "say 老子收都收了，不給點回禮倒顯得小氣了",
         "emote 「嘿嘿嘿....」地奸笑了幾聲。",
@@ -140,12 +141,19 @@ int accept_object(object who, object ob)
     return 1;
 }
 
-// 放煙火通知山寨：全頻廣播（沒有頻道標籤、玩家無法關掉），整句一行不斷行。
+// 放煙火通知山寨：全頻廣播（沒有頻道標籤、玩家無法關掉；還在登入畫面的人看不到），
+// 前面空一行、每句一行不斷行（使用者指示，2026-12-04）。
 private void fireworks()
 {
+    object payer = query_temp("raid_payer");
+    string who_txt = objectp(payer)
+        ? payer->name(1) + " (" + capitalize(payer->query("id")) + ")" : "某人";
+
+    delete_temp("raid_payer");
     message("system",
-        HIG "「砰」的一聲，一枚青綠色的煙火在空中迸射開來，化成了一顆羊頭的形狀。\n" NOR,
-        users());
+        HIG "\n野羊山探子才拿了 " + who_txt + " 的銀子\n"
+        "一轉身就「砰」的一聲，一枚青綠色的煙火在空中迸射開來，化成了一顆羊頭的形狀。\n\n" NOR,
+        filter_array(users(), (: environment($1) :)));
     RAID_D->signal_sent();
 }
 

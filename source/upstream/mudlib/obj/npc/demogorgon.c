@@ -38,7 +38,7 @@ void start_shutdown()
                 HIW     "死神" HIR "冷酷低沉的聲音傳入你的耳內：\n\n"
                         "\t\t想要命的，你們還有五分鐘可以趕快離開吧！！\n\n"
                         "\t\t不然的話，後果自行負責～～\n\n" NOR,
-                users() );
+                filter_array(users(), (: environment($1) :)) );
         call_out("countdown", 240, 61);
 }
 
@@ -50,21 +50,21 @@ private void countdown(int sec)
                         HIW "\n死神" HIR "冷酷低沉的聲音傳進你的耳內：\n\n"
                 "\t\t你們還有" + chinese_number(sec) + "秒鐘可以離開。\n\n"
                     "\t\t不要命的你就試試看吧！！\n\n" NOR,
-                        users() );
+                        filter_array(users(), (: environment($1) :)) );
                 call_out("countdown", 49, 11);
         }else if( sec > 0) {
                 message("system",
                         HIW "\n死神" HIR "冷酷低沉的聲音傳進你的耳內：\n\n"
                                 "\t\t你們還有" + chinese_number(sec) + "秒鐘的時間可以逃！！\n\n"
                                 "\t\t不想死的就趕快逃吧！！！\n\n" NOR,
-                        users() );
+                        filter_array(users(), (: environment($1) :)) );
                 call_out("countdown", 1, sec);
         }
         else {
                 message("system",
                         HIW "\n死神" HIR "用憤怒的聲音咆哮道：\n\n"
                             "\t\t天啊～ 地啊～  神啊～ \n\n" NOR,
-                        users() );
+                        filter_array(users(), (: environment($1) :)) );
                 call_out("do_shutdown", 2);
         }
 }
@@ -77,7 +77,7 @@ private void do_shutdown()
                 HIR "\t\t聲音一畢，天空立刻變得血紅，不....你眼前的一切都變得血紅...\n\n"
                         "\t\t所有的一切都在瞬間陷入火海....\n\n"
                         "\t\t然後你的眼前是一片黑暗....無止盡的黑暗....\n\n" NOR,
-                users() );
+                filter_array(users(), (: environment($1) :)) );
         // 關機前替所有玩家存檔（含斷線但角色還留在世界裡的），
         // 不然會損失最近一次自動存檔（每 5 分鐘）之後的進度（使用者同意，2026-11-02）。
         foreach (object u in children(USER_OB))
@@ -99,7 +99,7 @@ void die()
                 HIR "\n\n你聽到一聲帶著憤恨、驚恐、與野獸般的咆哮聲響徹整個天空。\n\n"
                 HIW "死神" HIR "嘶啞地吼著﹕可惡的" + ob->short() + "﹐我一定會報仇的～～～\n\n"
                         "然後一道黑色火焰呼嘯著衝上雲端﹐大地又恢復了寧靜。\n\n" NOR,
-                users() );
+                filter_array(users(), (: environment($1) :)) );
         
         destruct(this_object());
 }
