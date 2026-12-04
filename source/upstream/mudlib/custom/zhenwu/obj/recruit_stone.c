@@ -24,7 +24,7 @@ void init()
 }
 
 // 野戰技巧練到這一級為止（使用者定案，2026-12-01）。
-#define TRAIN_CAP 50
+#define TRAIN_CAP 60
 
 private int train_cost(object me)
 {
