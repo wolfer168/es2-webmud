@@ -15,7 +15,6 @@ void create()
 	set_level(1);
 
 	set("age", 14);
-	set("no_fight", 1);
 	set("long",
 		"一個梳著雙髻的童子﹐懷裡抱著一只藥箱﹐箱裡整整齊齊擺著幾排丹藥。\n"
 		"他專門替巫師們準備賞給玩家的丹藥。\n");

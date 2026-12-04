@@ -32,3 +32,4 @@ def test_guildhall_shop():
     assert '/custom/wizroom/npc/pill_boy' in (mud / 'adm' / 'guild' / 'guildhall.c').read_text(encoding='utf-8')
     s = (mud / 'custom' / 'wizroom' / 'npc' / 'pill_boy.c').read_text(encoding='utf-8')
     assert '/custom/item/pill/providence_pill' in s and '/custom/item/pill/chaos_pill' in s
+    assert 'no_fight' not in s   # buy 指令遇到 no_fight 的對象會回「什麼??」，不能設
