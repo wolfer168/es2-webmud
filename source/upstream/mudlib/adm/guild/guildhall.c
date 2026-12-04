@@ -19,6 +19,10 @@ LONG
         "north" : __DIR__"meetingroom",
     ]));
 
+    set ("objects", ([
+        "/custom/wizroom/npc/pill_boy" : 1,
+    ]));
+
     setup();
     load_object("/daemon/board/wizard_board");   // 巫師留言板
     replace_program (ROOM);
