@@ -94,6 +94,7 @@ do_berserk(object me)
 
     me->add_temp("apply/attack", skill/4);
     me->add_temp("apply/strength", power);
+    me->set_temp("berserking", 1);      // 對手招架時格擋上限打 5 折（feature/char/combat.c）
 
 
     enemy = me->query_enemy();
@@ -119,6 +120,7 @@ do_berserk(object me)
 
     me->add_temp("apply/attack", - skill/4);
     me->add_temp("apply/strength", - power);
+    me->delete_temp("berserking");
 
 
     if( userp(me) )
