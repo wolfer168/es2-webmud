@@ -27,5 +27,7 @@ LONG
     set_power("B");
     setup();
     carry_object("/d/wutang/npc/obj/white_taoist_robe")->wear();
-    carry_object("/obj/example/weapon/longsword")->wield();
+    // 長劍與短劍都是一般武器，產生時會隨機擲詞綴（docs/WEAPON_AFFIX.md）；短劍拿在左手（使用者指示，2026-12-04）。
+    carry_object("/obj/area/obj/longsword")->wield();
+    carry_object("/obj/area/obj/shortsword")->wield("secondhand sword");
 }
