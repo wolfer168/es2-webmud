@@ -134,7 +134,7 @@ private void confirm_rank(string yn, object me)
         me->save();
 #endif
 	message("system", HIW"天朝公告: "+me->query("clan/clan_name")
-	+"已由"+me->name()+"創立完成, 開始招收幫眾!!\n"NOR, users());
+	+"已由"+me->name()+"創立完成, 開始招收幫眾!!\n"NOR, filter_array(users(), (: environment($1) :)));
 	mark = new("/obj/clan_symbol");
 	mark->move(me);
 	return;		

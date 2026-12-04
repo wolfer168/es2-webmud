@@ -245,6 +245,7 @@ def test_skills_and_command():
     assert '"你終於練成了擒拿術。\\n"' in g and 'MERIT_NEEDED 50000' in g and 'art_entry     = 10;' in g
     t = read(MUD / 'daemon/skill/tiger_array.c')
     assert 'MERIT_NEEDED 30000' in t and 'usage == "strategy"' in t and 'tactic_action' in t
+    assert 'gain_exp(me, team)' in t and 'improve_skill_exact("tiger_array"' in t and 'improve_skill_exact("strategy"' in t
     c = read(MUD / 'cmds/std/tactic.c')
     assert 'skill_mapped("strategy")' in c and 'tactic_action' in c
     i = read(MUD / 'daemon/skill/iron_wall_steps.c')

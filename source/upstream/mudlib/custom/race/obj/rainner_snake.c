@@ -4,14 +4,25 @@
  * 裝備；每次登入由雨師妾種族重建。能力依斑點線性成長，斑點 120 時達到上限。
  * 不能丟棄（丟下會自己爬回來）、給人、放進容器或被偷（偷牠一定被發現），
  * 主人昏倒、死亡時也拿不走、不會掉進屍體，其他人無法穿戴。
+ *
+ * 命名（使用者指示，2026-12-04）：
+ *   set <顏色> viper as <名稱>，或 set viper <第幾條> as <名稱>（依當時身上的排序，
+ *   沒寫數字就是第一條）；名稱寫 none 取消。名稱記在主人身上（rainner/snake_name/<顏色>），
+ *   登入重建時照樣套上。取名後所有訊息都顯示 白蛇「名稱」；ID 只有 <顏色> viper 與 viper。
+ *   look 敘述一律帶命名指令提示；取了名字再多一行取消名字的提示（使用者指示，2026-12-04）。
+ *   名稱規則同白甌繡袋題名：最多 6 個中文字（12 格），不可換行、顏色碼、$ % |，只限 Big5 的字。
  */
 #include <ansi.h>
 #include <armor.h>
+#include <daemon.h>
 
 #define MAX_SPOTS 120
+#define LABEL_MAX_WIDTH 12
 
 private string owner_id, color;
 private int destructing;
+
+void apply_name(object owner);
 
 // 顏色 : ({ 中文名, 英文名, 部位, 滿級能力 })
 // 青蛇的 spell / magic_ability 是咒術技巧 / 法術技巧的額外附加（query_ability）。
@@ -30,7 +41,7 @@ private mapping snake_data = ([
 
 void create() {
     seteuid(getuid());
-    set_name("小蛇", ({ "viper", "snake" }));
+    set_name("小蛇", ({ "viper" }));
     set_weight(0);
     setup();
     set("unit", "條");
@@ -62,6 +73,7 @@ void refresh() {
     int spots, worn;
 
     if (!color) return;
+    apply_name(environment());
     part = snake_data[color][2];
     full = snake_data[color][3];
     spots = query_spots();
@@ -70,19 +82,102 @@ void refresh() {
     worn = query("equipped") != 0;
     if (worn) { destructing = 1; this_object()->unequip(); destructing = 0; }
     set("apply_armor/" + part, now);
-    set("long", "一條雨師妾以自己鮮血餵養長大的" + snake_data[color][0]
-        + "，身上已經有 " + spots + " 個斑點"
-        + (spots >= MAX_SPOTS ? "，成長已達極限" : "")
-        + "。\n可以用 feed 指令餵養牠。\n");
     if (worn) this_object()->wear();
+}
+
+// look 敘述：斑點、餵養提示（長滿就不寫）、命名提示（一律寫）、取消名字提示（取了名才寫）。
+void update_long(object owner) {
+    int spots = query_spots();
+    string id = snake_data[color][1];
+    set("long", "一條雨師妾以自己鮮血餵養長大的" + snake_data[color][0]
+        + (spots ? "，身上已經有" + chinese_number(spots) + "個斑點" : "，身上還沒有斑點")
+        + (spots >= MAX_SPOTS ? "，成長已達極限。\n" : "。\n可以用 feed 指令餵養牠。\n")
+        + "可以用 set " + id + " as 名字 指令替牠取名。\n"
+        + (objectp(owner) && owner->query("rainner/snake_name/" + color)
+            ? "可以用 set " + id + " as none 指令取消牠的名字。\n" : ""));
+}
+
+// 依主人身上記的名字設定顯示名稱：白蛇 或 白蛇「名稱」；同時更新 look 敘述。
+void apply_name(object owner) {
+    string label;
+    if (!color) return;
+    if (objectp(owner)) label = owner->query("rainner/snake_name/" + color);
+    set_name(snake_data[color][0] + (stringp(label) && label != "" ? "「" + label + "」" : ""),
+        ({ snake_data[color][1], "viper" }));
+    update_long(owner);
 }
 
 void set_owner(object owner, string c) {
     owner_id = owner->query("id");
     color = c;
-    set_name(snake_data[color][0], ({ snake_data[color][1], "viper", "snake" }));
+    apply_name(owner);
     set("rainner_snake", color);
     set("wear_as", snake_data[color][2]);
+}
+
+string query_color() { return color; }
+string query_base_name() { return color ? snake_data[color][0] : "小蛇"; }
+
+void init() {
+    add_action("do_name", "set");
+}
+
+// 命名指令只由主人身上的第一條小蛇處理，其他小蛇直接略過，避免重複處理。
+int do_name(string arg) {
+    object me = this_player(), ob, *snakes;
+    string item, label, c, ch;
+    int n = 1, width = 0;
+
+    if (!arg || environment() != me || me->query("id") != owner_id) return 0;
+    snakes = filter_array(all_inventory(me),
+        (: $1->query("rainner_snake") && $1->query_owner_id() == $2 :), owner_id);
+    if (!sizeof(snakes) || snakes[0] != this_object()) return 0;
+
+    if (sscanf(arg, "%s as %s", item, label) != 2) {
+        if (sscanf(arg, "%s as", item) == 1 && (item == "viper" || sscanf(item, "viper %d", n) == 1
+        ||  sscanf(item, "%s viper", c) == 1))
+            return notify_fail("指令格式 : set <顏色> viper as <名稱>  或  set viper <第幾條> as <名稱>\n");
+        return 0;
+    }
+
+    if (item == "viper" || sscanf(item, "viper %d", n) == 1) {
+        if (n < 1 || n > sizeof(snakes))
+            return notify_fail("你身上沒有那麼多條小蛇。\n");
+        ob = snakes[n - 1];
+    } else if (sscanf(item, "%s viper", c) == 1) {
+        if (undefinedp(snake_data[c])) return 0;
+        foreach (object o in snakes)
+            if (o->query("rainner_snake") == c) { ob = o; break; }
+        if (!ob) return notify_fail("你身上沒有" + snake_data[c][0] + "。\n");
+    } else return 0;
+
+    c = ob->query_color();
+    if (label == "none") {
+        if (!me->query("rainner/snake_name/" + c))
+            return notify_fail(ob->query_base_name() + "本來就沒有名字。\n");
+        me->delete("rainner/snake_name/" + c);
+        ob->apply_name(me);
+        write("你不再叫" + ob->query_base_name() + "的名字了。\n");
+        return 1;
+    }
+
+    // 名稱只能是一行乾淨的文字：不可換行，不可夾帶顏色碼與控制字元，頭尾不留空白。
+    if (label[0] == ' ' || label[<1] == ' ')
+        return notify_fail("名字的頭尾不能留空白。\n");
+    foreach (ch in explode(label, "")) {
+        if (strlen(ch) == 1 && (ch[0] < ' ' || ch[0] == 127 || ch == "$" || ch == "%" || ch == "|"))
+            return notify_fail("名字不能換行，也不能夾帶顏色碼或特殊字元。\n");
+        width += (strlen(ch) > 1) ? 2 : 1;
+    }
+    if (width > LABEL_MAX_WIDTH)
+        return notify_fail("名字太長了﹐最多六個中文字。\n");
+    if (!BIG5_D->valid_text(label))
+        return notify_fail("名字裡有些字太罕見了﹐請換成常用的字。\n");
+
+    me->set("rainner/snake_name/" + c, label);
+    ob->apply_name(me);
+    write("你替" + ob->query_base_name() + "取名叫「" + label + "」。\n");
+    return 1;
 }
 
 string query_owner_id() { return owner_id; }

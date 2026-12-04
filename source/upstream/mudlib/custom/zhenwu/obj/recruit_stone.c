@@ -1,4 +1,4 @@
-// recruit_stone.c -- 徵兵石, an immovable prop at 魯熙年's post that lets a
+// recruit_stone.c -- 五十斤大石（原徵兵石）, an immovable prop at 魯熙年's post that lets a
 // qualifying commoner or fighter "enlist" to become a soldier. Once a
 // character has left "commoner" for any class, that choice is permanent
 // (see the origin-class check below) -- so this is also the one place that
@@ -10,9 +10,9 @@ inherit ITEM;
 
 void create()
 {
-    set_name("徵兵石", ({"recruit stone", "recruitstone", "recruit", "stone"}));
-    set("no_get", "徵兵石深植地下，任你怎麼使力也搬不動它。\n");
-    set("long", "振武軍營徵兵處，可在此登記 (enlist) 成為軍人。\n");
+    set_name("五十斤大石", ({"recruit stone", "recruitstone", "recruit", "stone", "rock"}));
+    set("no_get", "這塊大石深植地下，任你怎麼使力也搬不動它。\n");
+    set("long", "一塊五十斤重的大石，是振武軍營新兵登記 (enlist) 的地方，也是軍士平日舉重練力的器具，可在此練習 (train) 野戰的本事。\n");
     set_weight(999999);
     setup();
 }
@@ -20,6 +20,82 @@ void create()
 void init()
 {
     add_action("do_enlist", "enlist");
+    add_action("do_train", "train");
+}
+
+// 野戰技巧練到這一級為止（使用者定案，2026-12-01）。
+#define TRAIN_CAP 50
+
+private int train_cost(object me)
+{
+    int divisor = me->query_attr("wis") / 7;
+
+    if( divisor < 1 ) divisor = 1;
+    return 10 - (1 + random(divisor));
+}
+
+private int train_capped(object me)
+{
+    return me->query_skill("survival", 1) >= TRAIN_CAP;
+}
+
+int halt_train(object me, object from, string how)
+{
+    message_vision("$N喘著大氣放下大石，甩了甩痠麻的手臂。\n", me);
+    return 1;
+}
+
+int train_step(object me)
+{
+    int cost, intellect;
+
+    if( !me || environment(me) != environment(this_object()) ) return 0;
+    cost = train_cost(me);
+    if( train_capped(me) || me->query_stat("sen") < cost ) {
+        halt_train(me, 0, 0);
+        return 0;
+    }
+    me->consume_stat("sen", cost);
+    intellect = me->query_attr("int");
+    // 和讀書相同：悟性 × random(悟性)；累積點數最多到升上限那一級所需的點數。
+    if( me->query_learn("survival") < me->skill_threshold("survival", TRAIN_CAP) )
+        me->improve_skill_exact("survival", intellect * random(intellect),
+            me->skill_threshold("survival", TRAIN_CAP));
+    else
+        me->improve_skill_exact("survival", 1);
+    if( train_capped(me) ) {
+        halt_train(me, 0, 0);
+        return 0;
+    }
+    return 1;
+}
+
+int do_train(string arg)
+{
+    object me = this_player();
+
+    if( !me || environment(me) != environment(this_object()) ) return 0;
+    if( me->is_busy() ) return notify_fail("你正忙著其他事呢！\n");
+    if( me->is_fighting() ) return notify_fail("你還是先應付眼前的敵人吧！\n");
+    if( me->query("custom_faction") != "soldier.ber" )
+        return notify_fail("你看不懂這塊大石有什麼門道。\n");
+    if( me->query("soldier/from_fighter") )
+        return notify_fail("你看不懂這塊大石有什麼門道。\n");
+    // 野戰技巧不由魯熙年給，第一次在大石上練習時才開始（使用者定案，2026-12-01）。
+    if( !me->query_learn("survival") ) {
+        me->set_skill("survival", 1);
+        me->set_learn("survival", 1);
+    }
+    if( train_capped(me) ) {
+        tell_object(me, "這塊大石你早已舉得得心應手，再練也沒有長進了。\n");
+        return 1;
+    }
+    if( me->query_stat("sen") < train_cost(me) )
+        return notify_fail("你的神不足以繼續練習。\n");
+
+    me->start_busy((: train_step :), (: halt_train :));
+    message_vision("$N雙手抱住五十斤的大石，沉腰吐氣舉了起來。\n", me);
+    return 1;
 }
 
 int do_enlist(string arg)

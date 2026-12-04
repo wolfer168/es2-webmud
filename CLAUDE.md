@@ -86,6 +86,9 @@
 | 蕭 | hsiao | 郭 | kuo | 李 | lee |
 | 肖 | hsiao | 施 | shih | 柳 | liuh |
 | 鍾 | chung | 崇 | chung | 劉 | liu |
+| 樊 | fan | 姜 | jiang | 呂 | lu |
+| 韓 | han | 孫 | sun | 華 | hua |
+| 萬 | wan | | | | |
 
 - 李一律用 `lee`，不另外保留 `li` 的別名。
 - 柳（`liuh`）與劉（`liu`）分開拼，不混用。

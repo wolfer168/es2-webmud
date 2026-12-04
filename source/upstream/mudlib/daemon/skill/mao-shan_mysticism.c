@@ -337,8 +337,15 @@ void serve_owner(object ob, object master)
     // 重新登入的主人是新的人物物件，要重新跟隨與保護（斷線連回則不必）。
     if( ob->query_leader() != master || ob->query_guarding() != master )
         start_serving(ob, master);
-    foreach(object enemy in master->query_enemy()) {
-        if( !objectp(enemy) || enemy == ob || environment(enemy) != environment(ob) ) continue;
+    // 敵人有兩種：主人正在打的，以及正在打主人的。
+    // 後者要另外找：像土匪這種一見人就下殺手的 NPC，是在主人踏進房間的當下出手，
+    // 那時傀儡還沒跟進來，遊戲原有的保護機制叫不到它；主人也還沒還手，
+    // 所以這個敵人不在主人的敵人名單裡，要從房間裡找出正在攻擊主人的人。
+    foreach(object enemy in master->query_enemy()
+                          + filter(all_inventory(environment(ob)),
+                                   (: living($1) && $1->is_fighting($(master)) :))) {
+        if( !objectp(enemy) || enemy == ob || enemy == master ) continue;
+        if( environment(enemy) != environment(ob) ) continue;
         if( puppet_owner(enemy) == master->query("id") ) continue;
         if( !ob->is_fighting(enemy) ) {
             ob->kill_ob(enemy);

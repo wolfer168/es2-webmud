@@ -206,6 +206,18 @@ private int do_circle(object me, object victim, object weapon, int team)
     return 1;
 }
 
+/* 經驗（使用者定案，2026-12-01）：每次成功布陣，虎賁陣訣與戰術兵法各加一次智力公式的點數
+ * （同戰鬥中武功的算法）；同房隊友越多加得越多（每位隊友多加一半）。 */
+private void gain_exp(object me, int team)
+{
+    int exp;
+
+    exp = COMBAT_D->int_formula_exp(me);
+    exp += exp * team / 2;
+    me->improve_skill_exact("tiger_array", exp);
+    me->improve_skill_exact("strategy", exp);
+}
+
 /* tactic 指令（cmds/std/tactic.c）呼叫：act 是陣式名稱（arrow、snake、circle），target 可以是 0。 */
 int tactic_action(object me, string act, object target)
 {
@@ -247,6 +259,7 @@ int tactic_action(object me, string act, object target)
 
     me->consume_stat(res, cost);
     me->set_temp("tiger_array/cd/" + act, time() + cd * TICK_SECS);
+    gain_exp(me, team);
 
     switch( act ) {
     case "arrow":  return do_arrow(me, victim, weapon, team);

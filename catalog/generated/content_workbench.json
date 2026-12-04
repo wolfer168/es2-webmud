@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "3.20.77 MAP V7 READONLY WORLD",
-  "generated": "2026-11-22T15:43:23",
+  "generated": "2026-12-02T22:25:58",
   "sourceBoundary": "taedlar/es2_mudlib only",
   "readOnlyIndex": true,
   "summary": {
@@ -441,20 +441,6 @@
       "sha256": "f72bec02f87087793aa1d8bf870c04a8c2b457a6440224d3db6439f40368dcca"
     },
     {
-      "path": "/d/snow/npc/guard",
-      "file": "d/snow/npc/guard.c",
-      "type": "npc",
-      "short": null,
-      "name": "青衣漢子",
-      "ids": [
-        "guard"
-      ],
-      "reasons": [
-        "custom_action"
-      ],
-      "sha256": "88c867193035be064b95075b1fb9ed1a2bb0370ac369dff69e5c51e9a71ba105"
-    },
-    {
       "path": "/d/snow/npc/herbalist",
       "file": "d/snow/npc/herbalist.c",
       "type": "npc",
@@ -484,21 +470,6 @@
       "sha256": "e52e2ed3e7a711d314f074688f21c2184860a07cb50849ac09ecf262881847e1"
     },
     {
-      "path": "/d/snow/npc/obj/crate",
-      "file": "d/snow/npc/obj/crate.c",
-      "type": "npc",
-      "short": null,
-      "name": "大木箱",
-      "ids": [
-        "big crate",
-        "crate"
-      ],
-      "reasons": [
-        "custom_action"
-      ],
-      "sha256": "5e6be0e1d44d9ffc830550d47d88bbc34d5dea1192f80c39c3fb69f84d2375d3"
-    },
-    {
       "path": "/d/snow/npc/obj/syndicator",
       "file": "d/snow/npc/obj/syndicator.c",
       "type": "npc",
@@ -511,20 +482,6 @@
         "damage_logic"
       ],
       "sha256": "d01cce36146ad6a2976981d750a742f00d50ca335f6837e1812192c72a3688e7"
-    },
-    {
-      "path": "/d/snow/npc/obj/wagon",
-      "file": "d/snow/npc/obj/wagon.c",
-      "type": "npc",
-      "short": null,
-      "name": "運貨驢車",
-      "ids": [
-        "wagon"
-      ],
-      "reasons": [
-        "custom_action"
-      ],
-      "sha256": "f7a35e30416f416cd37a21fbc5cd650dff7ad5039d41d736aa1fc166e42fbc83"
     },
     {
       "path": "/d/snow/npc/smith",
@@ -591,6 +548,49 @@
         "vendor_logic"
       ],
       "sha256": "13f7015f2a130bf3c3ba87ceef6f47f054e760120c2d4b9702390eb05a1df9d4"
+    },
+    {
+      "path": "/d/snow/obj/crate",
+      "file": "d/snow/obj/crate.c",
+      "type": "npc",
+      "short": null,
+      "name": "大木箱",
+      "ids": [
+        "big crate",
+        "crate"
+      ],
+      "reasons": [
+        "custom_action"
+      ],
+      "sha256": "5e6be0e1d44d9ffc830550d47d88bbc34d5dea1192f80c39c3fb69f84d2375d3"
+    },
+    {
+      "path": "/d/snow/obj/wagon",
+      "file": "d/snow/obj/wagon.c",
+      "type": "npc",
+      "short": null,
+      "name": "運貨驢車",
+      "ids": [
+        "wagon"
+      ],
+      "reasons": [
+        "custom_action"
+      ],
+      "sha256": "f7a35e30416f416cd37a21fbc5cd650dff7ad5039d41d736aa1fc166e42fbc83"
+    },
+    {
+      "path": "/d/snowkeep/npc/guard",
+      "file": "d/snowkeep/npc/guard.c",
+      "type": "npc",
+      "short": null,
+      "name": "青衣漢子",
+      "ids": [
+        "guard"
+      ],
+      "reasons": [
+        "custom_action"
+      ],
+      "sha256": "88c867193035be064b95075b1fb9ed1a2bb0370ac369dff69e5c51e9a71ba105"
     },
     {
       "path": "/feature/npc/vendor",
@@ -822,19 +822,19 @@
       "/d/snow/kitchen",
       "/d/snow/lane2",
       "/d/snow/npc/garrison",
-      "/d/snow/npc/guard",
       "/d/snow/npc/herbalist",
       "/d/snow/npc/lieutenant",
-      "/d/snow/npc/obj/crate",
-      "/d/snow/npc/obj/wagon",
       "/d/snow/npc/smith",
       "/d/snow/npc/teacher",
       "/d/snow/npc/yu",
+      "/d/snow/obj/crate",
       "/d/snow/obj/stone",
+      "/d/snow/obj/wagon",
       "/d/snow/post_office",
       "/d/snow/ruin1",
       "/d/snow/ruin2",
       "/d/snow/square",
+      "/d/snowkeep/npc/guard",
       "/feature/char/command",
       "/obj/area/obj/dice",
       "/obj/block",
@@ -2001,7 +2001,7 @@
       ]
     },
     {
-      "path": "/d/snow/npc/guard",
+      "path": "/d/snowkeep/npc/guard",
       "score": 6,
       "reasons": [
         {
@@ -2291,7 +2291,7 @@
       ]
     },
     {
-      "path": "/d/snow/npc/obj/crate",
+      "path": "/d/snow/obj/crate",
       "score": 4,
       "reasons": [
         {
@@ -2305,7 +2305,7 @@
       ]
     },
     {
-      "path": "/d/snow/npc/obj/wagon",
+      "path": "/d/snow/obj/wagon",
       "score": 4,
       "reasons": [
         {
@@ -2542,13 +2542,13 @@
       ]
     },
     {
-      "path": "/d/snow/npc/obj/hoe",
+      "path": "/d/npc/obj/hoe",
       "score": 4,
       "reasons": [
         {
           "kind": "unresolved_dependency",
           "detail": {
-            "from": "/d/snow/npc/obj/hoe",
+            "from": "/d/npc/obj/hoe",
             "kind": "weapon_wield_skill",
             "name": "twohanded pike",
             "matches": []
@@ -2572,13 +2572,13 @@
       ]
     },
     {
-      "path": "/d/snow/npc/obj/woodblade",
+      "path": "/d/snow/obj/woodblade",
       "score": 4,
       "reasons": [
         {
           "kind": "unresolved_dependency",
           "detail": {
-            "from": "/d/snow/npc/obj/woodblade",
+            "from": "/d/snow/obj/woodblade",
             "kind": "weapon_wield_skill",
             "name": "blade",
             "matches": []
@@ -2987,7 +2987,7 @@
       ]
     },
     {
-      "path": "/d/snow/npc/obj/pot",
+      "path": "/d/snow/obj/pot",
       "score": 2,
       "reasons": [
         {
@@ -3027,7 +3027,7 @@
       ]
     },
     {
-      "path": "/obj/area/traveller",
+      "path": "/d/oldpine/npc/traveller",
       "score": 2,
       "reasons": [
         {
@@ -3305,6 +3305,18 @@
       "degree": 3
     },
     {
+      "path": "/d/npc/man",
+      "incoming": 1,
+      "outgoing": 2,
+      "degree": 3
+    },
+    {
+      "path": "/d/npc/obj/tummy_cover",
+      "incoming": 3,
+      "outgoing": 0,
+      "degree": 3
+    },
+    {
       "path": "/d/snow/bazar",
       "incoming": 1,
       "outgoing": 2,
@@ -3347,12 +3359,6 @@
       "degree": 3
     },
     {
-      "path": "/d/snow/npc/obj/tummy_cover",
-      "incoming": 3,
-      "outgoing": 0,
-      "degree": 3
-    },
-    {
       "path": "/d/snow/npc/oldman",
       "incoming": 1,
       "outgoing": 2,
@@ -3383,12 +3389,6 @@
       "degree": 3
     },
     {
-      "path": "/obj/area/man",
-      "incoming": 1,
-      "outgoing": 2,
-      "degree": 3
-    },
-    {
       "path": "/obj/area/obj/shortsword",
       "incoming": 3,
       "outgoing": 0,
@@ -3404,6 +3404,12 @@
       "path": "/adm/guild/meetingroom",
       "incoming": 1,
       "outgoing": 1,
+      "degree": 2
+    },
+    {
+      "path": "/d/oldpine/npc/traveller",
+      "incoming": 0,
+      "outgoing": 2,
       "degree": 2
     },
     {
@@ -3443,15 +3449,15 @@
       "degree": 2
     },
     {
-      "path": "/d/snow/npc/obj/woodsword",
-      "incoming": 2,
-      "outgoing": 0,
-      "degree": 2
-    },
-    {
       "path": "/d/snow/npc/woman",
       "incoming": 1,
       "outgoing": 1,
+      "degree": 2
+    },
+    {
+      "path": "/d/snow/obj/woodsword",
+      "incoming": 2,
+      "outgoing": 0,
       "degree": 2
     },
     {
@@ -3485,16 +3491,64 @@
       "degree": 2
     },
     {
-      "path": "/obj/area/traveller",
-      "incoming": 0,
-      "outgoing": 2,
-      "degree": 2
-    },
-    {
       "path": "/obj/food/dumpling",
       "incoming": 2,
       "outgoing": 0,
       "degree": 2
+    },
+    {
+      "path": "/d/npc/obj/clothboot",
+      "incoming": 1,
+      "outgoing": 0,
+      "degree": 1
+    },
+    {
+      "path": "/d/npc/obj/fur_hat",
+      "incoming": 1,
+      "outgoing": 0,
+      "degree": 1
+    },
+    {
+      "path": "/d/npc/obj/helmet",
+      "incoming": 1,
+      "outgoing": 0,
+      "degree": 1
+    },
+    {
+      "path": "/d/npc/obj/hoe",
+      "incoming": 1,
+      "outgoing": 0,
+      "degree": 1
+    },
+    {
+      "path": "/d/npc/obj/leather_armor",
+      "incoming": 1,
+      "outgoing": 0,
+      "degree": 1
+    },
+    {
+      "path": "/d/npc/obj/roast_chicken",
+      "incoming": 1,
+      "outgoing": 0,
+      "degree": 1
+    },
+    {
+      "path": "/d/npc/obj/smock",
+      "incoming": 1,
+      "outgoing": 0,
+      "degree": 1
+    },
+    {
+      "path": "/d/npc/obj/white_dress",
+      "incoming": 1,
+      "outgoing": 0,
+      "degree": 1
+    },
+    {
+      "path": "/d/qiaoyin/npc/vagabond",
+      "incoming": 0,
+      "outgoing": 1,
+      "degree": 1
     },
     {
       "path": "/d/snow/kitchen",
@@ -3527,12 +3581,6 @@
       "degree": 1
     },
     {
-      "path": "/d/snow/npc/guard",
-      "incoming": 1,
-      "outgoing": 0,
-      "degree": 1
-    },
-    {
       "path": "/d/snow/npc/innkeeper",
       "incoming": 1,
       "outgoing": 0,
@@ -3557,54 +3605,6 @@
       "degree": 1
     },
     {
-      "path": "/d/snow/npc/obj/clothboot",
-      "incoming": 1,
-      "outgoing": 0,
-      "degree": 1
-    },
-    {
-      "path": "/d/snow/npc/obj/crate",
-      "incoming": 1,
-      "outgoing": 0,
-      "degree": 1
-    },
-    {
-      "path": "/d/snow/npc/obj/fur_hat",
-      "incoming": 1,
-      "outgoing": 0,
-      "degree": 1
-    },
-    {
-      "path": "/d/snow/npc/obj/helmet",
-      "incoming": 1,
-      "outgoing": 0,
-      "degree": 1
-    },
-    {
-      "path": "/d/snow/npc/obj/hoe",
-      "incoming": 1,
-      "outgoing": 0,
-      "degree": 1
-    },
-    {
-      "path": "/d/snow/npc/obj/leather_armor",
-      "incoming": 1,
-      "outgoing": 0,
-      "degree": 1
-    },
-    {
-      "path": "/d/snow/npc/obj/pot",
-      "incoming": 1,
-      "outgoing": 0,
-      "degree": 1
-    },
-    {
-      "path": "/d/snow/npc/obj/roast_chicken",
-      "incoming": 1,
-      "outgoing": 0,
-      "degree": 1
-    },
-    {
       "path": "/d/snow/npc/obj/shovel",
       "incoming": 1,
       "outgoing": 0,
@@ -3623,31 +3623,7 @@
       "degree": 1
     },
     {
-      "path": "/d/snow/npc/obj/smock",
-      "incoming": 1,
-      "outgoing": 0,
-      "degree": 1
-    },
-    {
       "path": "/d/snow/npc/obj/syndicator",
-      "incoming": 1,
-      "outgoing": 0,
-      "degree": 1
-    },
-    {
-      "path": "/d/snow/npc/obj/wagon",
-      "incoming": 1,
-      "outgoing": 0,
-      "degree": 1
-    },
-    {
-      "path": "/d/snow/npc/obj/white_dress",
-      "incoming": 1,
-      "outgoing": 0,
-      "degree": 1
-    },
-    {
-      "path": "/d/snow/npc/obj/woodblade",
       "incoming": 1,
       "outgoing": 0,
       "degree": 1
@@ -3659,7 +3635,37 @@
       "degree": 1
     },
     {
+      "path": "/d/snow/obj/crate",
+      "incoming": 1,
+      "outgoing": 0,
+      "degree": 1
+    },
+    {
+      "path": "/d/snow/obj/pot",
+      "incoming": 1,
+      "outgoing": 0,
+      "degree": 1
+    },
+    {
       "path": "/d/snow/obj/stone",
+      "incoming": 1,
+      "outgoing": 0,
+      "degree": 1
+    },
+    {
+      "path": "/d/snow/obj/wagon",
+      "incoming": 1,
+      "outgoing": 0,
+      "degree": 1
+    },
+    {
+      "path": "/d/snow/obj/woodblade",
+      "incoming": 1,
+      "outgoing": 0,
+      "degree": 1
+    },
+    {
+      "path": "/d/snowkeep/npc/guard",
       "incoming": 1,
       "outgoing": 0,
       "degree": 1
@@ -3674,12 +3680,6 @@
       "path": "/obj/area/obj/whip",
       "incoming": 1,
       "outgoing": 0,
-      "degree": 1
-    },
-    {
-      "path": "/obj/area/vagabond",
-      "incoming": 0,
-      "outgoing": 1,
       "degree": 1
     },
     {
