@@ -163,13 +163,20 @@ void signal_sent()
     call_out("launch", (SIGNAL_MIN + random(SIGNAL_RANGE)) * 2);
 }
 
-// 煙火後 3 tick：全頻廣播，前後空一行、亮紅字（沒有頻道標籤、玩家無法關掉）。
+// 還在登入畫面、沒進遊戲的人不該看到全頻廣播。
+private object *in_game_users()
+{
+    return filter_array(users(), (: environment($1) :));
+}
+
+// 煙火後 3 tick：全頻廣播、亮紅字，後面空一行（前面接著探子放煙火那段，已經空過一行）。
+// 沒有頻道標籤、玩家無法關掉。
 void announce()
 {
     if( state != ST_SIGNAL && state != ST_RAID ) return;
     message("system",
-        HIR "\n遠方傳來陣陣殺聲與此起彼落的哭聲，野羊山的匪子正洗劫李家村！\n\n" NOR,
-        users());
+        HIR "遠方傳來陣陣殺聲與此起彼落的哭聲，野羊山的匪子正洗劫李家村！\n\n" NOR,
+        in_game_users());
 }
 
 // ------------------------------------------------------------------
@@ -244,9 +251,24 @@ void finish()
     cur_who = "";
     invaders = ({});
     remove_call_out("watch");
-    // 全頻廣播（沒有頻道標籤、玩家無法關掉），前後空一行。
+    // 全頻廣播（沒有頻道標籤、玩家無法關掉），分三段、每段隔 1 tick（2 秒）（使用者指示，2026-12-04）。
+    remove_call_out("finish_2");
+    remove_call_out("finish_3");
     message("system",
-        HIY "\n山頭方向又砰地升起一枚煙火，在空中散成一團殘紅，隨風飄散。\n" NOR
-        "遠處傳來一陣雜亂的呼喝與腳步聲，野羊山的匪眾丟盔棄甲，一路往山裡奔逃而去。\n\n",
-        users());
+        "\n" RED "山頭方向又砰地升起一枚煙火，在空中散成一團殘紅，隨風飄散。\n" NOR "\n",
+        in_game_users());
+    call_out("finish_2", 2);
+}
+
+void finish_2()
+{
+    message("system",
+        HIW "遠處傳來一陣雜亂的呼喝與腳步聲，野羊山的匪眾丟盔棄甲，一路往山裡奔逃而去。\n" NOR "\n",
+        in_game_users());
+    call_out("finish_3", 2);
+}
+
+void finish_3()
+{
+    message("system", HIY "李家村漸漸地又恢復了平靜......\n" NOR, in_game_users());
 }

@@ -53,8 +53,8 @@ int main(object me, string arg) {
 
     if (snake->query_spots() > spots) {
         snake->refresh();
-        tell_object(me, HIG + snake->name() + HIG "身上多了一個斑點，現在共有 "
-            + snake->query_spots() + " 個斑點了！\n" NOR);
+        tell_object(me, HIG + snake->name() + HIG "身上多了一個斑點，現在共有"
+            + chinese_number(snake->query_spots()) + "個斑點了！\n" NOR);
     }
     me->start_busy(1);
     return 1;

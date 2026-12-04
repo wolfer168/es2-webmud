@@ -57,6 +57,8 @@ varargs int move(mixed dest, int silent)
 {
     object other;
     if (!::move(dest, silent)) return 0;
+    // 拿取時分出來的一堆先不合併（cmds/std/get.c 設 no_combine），否則會把原本那堆併掉造成數量錯亂（2026-12-02）。
+    if (query_temp("no_combine")) return 1;
     foreach (other in all_inventory(environment())) {
         if (other != this_object() && base_name(other) == base_name(this_object())) {
             add_amount(other->query_amount());

@@ -24,6 +24,8 @@ string query_heat_product() { return "lavage"; }
 varargs int move(mixed dest, int silent) {
     object ob;
     if (!::move(dest,silent)) return 0;
+    // 拿取時分出來的一堆先不合併（cmds/std/get.c 設 no_combine），否則會把原本那堆併掉造成數量錯亂（2026-12-02）。
+    if (query_temp("no_combine")) return 1;
     foreach(ob in all_inventory(environment())) if(ob!=this_object() && base_name(ob)==base_name(this_object())) {
         add_amount(ob->query_amount()); destruct(ob);
     }

@@ -32,7 +32,8 @@ query_strength (string application)
     switch(application) {
     case "attack":	// Strength to perform an attack.
 	return query_attr("str") * query_attr("cor") * 150
-		+ query_stat("kee") * 30;
+		+ query_stat("kee") * 30
+		+ query_temp("apply/strength");   // 暫時力道加成（狂擊亂鬥，使用者同意，2026-12-04）
     case "defense":	// Strength to defense against attack.
 	return query_attr("str") * query_attr("cps") * 150
 		+ query_stat("kee") * 30;
@@ -308,6 +309,8 @@ private int parry_attack(int strength, object from)
         int mult = (int)daemon->parry_multiplier(this_object());
         if( mult > 1 ) max *= mult;
     }
+    // 狂擊亂鬥的攻勢毫無章法、難以防禦：對手的格擋上限打 5 折（使用者同意，2026-12-04）。
+    if( objectp(attacker) && attacker->query_temp("berserking") ) max /= 2;
     if( max < 1 ) return 0;
 
     block = 1 + random(max);
