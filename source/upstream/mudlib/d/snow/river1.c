@@ -18,10 +18,6 @@ LONG
 	"water" : "1",
   ]));
   set("objects", ([
-    "/d/snow/npc/fire_taoist": 1,
-    "/d/snow/npc/freeze_taoist": 1,
-    "/d/snow/npc/storm_taoist": 1,
-    "/d/snow/npc/thunder_taoist": 1,
     "/d/npc/ghost/water_goblin": 1
   ]));
   set("outdoors", "snow");

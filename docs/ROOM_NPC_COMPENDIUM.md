@@ -408,10 +408,6 @@
 流彎道沖積，形成一處小石灘，水流衝激的聲音經過溪谷的回音震耳欲
 聾，往南一條小路可以回到岸邊。
     這裡唯一的出口是 south。
-  朱衣派弟子(Red-taoist)
-  素衣派弟子(White-taoist)
-  玄衣派弟子(Black-taoist)
-  紫衣派弟子(Purple-taoist)
   魍魎(Water goblin)
 ```
 
