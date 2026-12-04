@@ -94,8 +94,8 @@
 | `npc/lu_estimator.c` | 陸四爺 | human | commoner | 1 |  |
 | `npc/waiter.c` | 店小二 | human | commoner | 1 |  |
 | `npc/yung_tai.c` | 雍泰 | yenhold | fighter | 20 |  |
-| `npc/white_taoist.c` | 白衣道士 | woochan | taoist | 15 | white_taoist_robe、longsword |
-| `npc/red_taoist.c` | 紅衣道士 | human | taoist | 15 | red_robe、longsword |
+| `npc/white_taoist.c` | 白衣道士 | woochan | taoist | 15 | white_taoist_robe、長劍（左手另持短劍，兩把都會隨機擲詞綴）|
+| `npc/red_taoist.c` | 紅衣道士 | human | taoist | 15 | red_robe、長劍（左手另持短劍，兩把都會隨機擲詞綴）|
 | `npc/jeweller.c` | 珍寶商人 | human | commoner | 10 |  |
 | `npc/young_scholar.c` | 青年書生 | human | commoner | 10 | jeweled_shortsword、blue_cloth、anthology_of_classical_prose |
 | `npc/tao.c` | 小桃 | human | commoner | 5 |  |

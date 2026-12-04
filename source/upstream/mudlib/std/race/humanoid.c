@@ -174,58 +174,61 @@ int valid_wield(object me, object ob, string skill)
 {
     mapping weapon;
     string *sk;
-    int str, best_str;
-
+    int str, best_str, diff;
 
     // Check strength
     str = me->query_attr("str");
     if( skill[0..8]=="twohanded" ) best_str = ob->weight() / 1000;
     else if( skill[0..9]=="secondhand" ) best_str = ob->weight() / 250;
     else best_str = ob->weight() / 500;
+    diff = str - best_str;
 
-    if( str - best_str > 10 )
-	write("這" + ob->query("unit") + ob->name()
-		+ "拿在手裡輕飄飄的，不是十分趁手。\n");
-    else if( str - best_str > 5 )
-	write("這" + ob->query("unit") + ob->name()
-		+ "對你來說有些輕了，使動起來覺得不怎麼實在。\n");
-    else if( str - best_str > -1 )
-	write("這" + ob->query("unit") + ob->name()
-		+ "的重量對你來說剛剛好，相當趁手。\n");
-    else if( str - best_str > -2 )
-	write("這" + ob->query("unit") + ob->name()
-		+ "的份量重了點，不過你勉強使得動。\n");
-    else if( userp(me) )
+    if( diff <= -2 && userp(me) )
 	return notify_fail("這" + ob->query("unit") + ob->name()
 		+ "對你來說太重了，你根本揮不動這麼沉重的兵刃。\n");
 
     weapon = me->query_temp("weapon");
-    if( !mapp(weapon) || !sizeof(sk = keys(weapon)) ) return 1;
+    if( mapp(weapon) && sizeof(sk = keys(weapon)) ) {
+	// 左手只能裝備一種武器（使用者指示，2026-12-04）：已經裝備了左手劍，就不能再裝左手匕首；
+	// 同一種左手武器（例如劍 a 換劍 b）在 wield() 裡會先取下舊的，所以不會走到這裡被擋。
+	if( skill[0..9]=="secondhand" ) {
+	    string used;
 
-    // 左手只能裝備一種武器（使用者指示，2026-12-04）：已經裝備了左手劍，就不能再裝左手匕首；
-    // 同一種左手武器（例如劍 a 換劍 b）在 wield() 裡會先取下舊的，所以不會走到這裡被擋。
-    if( skill[0..9]=="secondhand" ) {
-        string used;
+	    foreach(used in sk)
+		if( used[0..9]=="secondhand" && used != skill )
+		    return notify_fail("你的左手已經裝備了" + weapon[used]->name()
+			+ "，無法再裝備" + ob->name() + "。\n");
+	}
 
-        foreach(used in sk)
-            if( used[0..9]=="secondhand" && used != skill )
-                return notify_fail("你的左手已經裝備了" + weapon[used]->name()
-                    + "，無法再裝備" + ob->name() + "。\n");
-    }
-
-    if( sizeof(sk) >= 2 )
-	return notify_fail("你的雙手都沒有空可以裝備這個武器。\n");
-    if( skill[0..8]=="twohanded" )
-	return notify_fail(ob->name() + "需要雙手。\n");
-    if( sizeof(sk)==1 ) {
-	if( sk[0][0..8]=="twohanded" )
-	    return notify_fail("你正在使用需要雙手的武器。\n");
-	if( sk[0][0..9] !="secondhand" && skill[0..9]!="secondhand" )
-	    return notify_fail("使用兩把以上的武器必須為一主一副。\n");
-	if( me->query_temp("armor/shield") )    
+	if( sizeof(sk) >= 2 )
 	    return notify_fail("你的雙手都沒有空可以裝備這個武器。\n");
+	if( skill[0..8]=="twohanded" )
+	    return notify_fail(ob->name() + "需要雙手。\n");
+	if( sizeof(sk)==1 ) {
+	    if( sk[0][0..8]=="twohanded" )
+		return notify_fail("你正在使用需要雙手的武器。\n");
+	    if( sk[0][0..9] !="secondhand" && skill[0..9]!="secondhand" )
+		return notify_fail("使用兩把以上的武器必須為一主一副。\n");
+	    if( me->query_temp("armor/shield") )
+		return notify_fail("你的雙手都沒有空可以裝備這個武器。\n");
+	}
     }
-        
+
+    // 手感的敘述要等確定裝得上去才顯示；被擋下來（左手已有武器、雙手沒空…）時不顯示
+    // （使用者指示，2026-12-04）。
+    if( diff > 10 )
+	write("這" + ob->query("unit") + ob->name()
+		+ "拿在手裡輕飄飄的，不是十分趁手。\n");
+    else if( diff > 5 )
+	write("這" + ob->query("unit") + ob->name()
+		+ "對你來說有些輕了，使動起來覺得不怎麼實在。\n");
+    else if( diff > -1 )
+	write("這" + ob->query("unit") + ob->name()
+		+ "的重量對你來說剛剛好，相當趁手。\n");
+    else if( diff > -2 )
+	write("這" + ob->query("unit") + ob->name()
+		+ "的份量重了點，不過你勉強使得動。\n");
+
     return 1;
 }
 
