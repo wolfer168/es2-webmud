@@ -130,7 +130,9 @@ string chinese_date(int date)
         chinese_number(local[LT_MON]+1),
         chinese_number(local[LT_MDAY] + (local[LT_HOUR]>23? 1 : 0)),
         sym_dee[((local[LT_HOUR]+1)%24)/2],
-        chinese_number((local[LT_MIN]+1)%2 * 2 + local[LT_MIN]/30 + 1) );
+        // 一個時辰兩個小時（120 分），從奇數點開始（子時 23:00、丑時 1:00…）。
+        // 分成四刻、每刻 30 分，依序一刻、二刻、三刻、四刻。
+        chinese_number((((local[LT_HOUR]+1)%2) * 60 + local[LT_MIN]) / 30 + 1) );
 }
 
 string chinese_period(int t)
