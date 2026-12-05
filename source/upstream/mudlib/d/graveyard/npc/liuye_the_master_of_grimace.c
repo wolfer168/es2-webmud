@@ -12,7 +12,8 @@ inherit "/custom/legacy_npc/legacy_npc";
 #define FACTION "fighter.huge"
 
 #define FULL_HEAL_MAX   6       // 補滿的次數上限（每次重生重新計算；使用者指示，2026-11-19）
-#define FULL_HEAL_RATIO 20      // 氣或 HP 低於上限的百分之幾時補滿
+#define RECOVER_DAMAGE  50      // 每次恢復提高的傷害力（使用者指示，2026-12-05：六位 NPC 一致）
+#define FULL_HEAL_RATIO 10      // 精、氣、神、HP 任一項低於上限的百分之幾時恢復（使用者指示，2026-12-05：統一 10%，不論是否戰鬥）
 #define PERFORM_CHANCE  30      // 打鬥中每個心跳施展絕招的機率（%）
 
 void create()
@@ -61,7 +62,7 @@ void create()
 }
 
 // ------------------------------------------------------------------
-// 戰鬥行為：氣或 HP 低於兩成時噴血補滿，每次重生最多六次（設計與梅影風、柳東蘆相同；
+// 戰鬥行為：精氣神或 HP 任一項低於一成時噴血補滿，每次重生最多六次（設計與梅影風、柳東蘆相同；
 // 另外在受傷的當下就檢查，避免兩次心跳之間連吃重擊直接倒下，2026-11-19）；
 // 打鬥中每個心跳有 30% 機會施展青邪杖法絕招：50% crazy、30% stun、20% hide（使用者指示，2026-11-19）。
 // ------------------------------------------------------------------
@@ -74,16 +75,17 @@ private int low_stat(string what)
 
 private void full_heal()
 {
-    foreach( string what in ({ "kee", "HP" }) ) {
+    foreach( string what in ({ "gin", "kee", "sen", "HP" }) ) {
         if( query_stat_maximum(what) <= 0 ) continue;
         set_stat_effective(what, query_stat_maximum(what));
         set_stat_current(what, query_stat_maximum(what));
     }
+    add_temp("apply/damage", RECOVER_DAMAGE);
     add_temp("liuye/full_heal", 1);
     message_vision(HIR "$N怪叫一聲﹐「哇」地噴出一大灘鮮血﹐雙眼卻突然精光大盛！！\n" NOR, this_object());
 }
 
-/* 受傷時先檢查：這一下會讓氣掉到兩成以下（或打死）就先補滿再吃傷害。
+/* 受傷時先檢查：這一下會讓氣掉到一成以下（或打死）就先補滿再吃傷害。
  * 只在 heart_beat 檢查的話，兩次心跳之間連吃幾下重擊就會直接倒下，來不及補。 */
 varargs int receive_damage(int damage, object from, object attacker)
 {
@@ -97,10 +99,12 @@ varargs int receive_damage(int damage, object from, object attacker)
 static void heart_beat()
 {
     ::heart_beat();
-    if( !this_object() || !living(this_object()) || !is_fighting() ) return;
+    if( !this_object() || !living(this_object()) ) return;
 
-    if( query_temp("liuye/full_heal") < FULL_HEAL_MAX && (low_stat("kee") || low_stat("HP")) )
+    if( query_temp("liuye/full_heal") < FULL_HEAL_MAX && (low_stat("gin") || low_stat("kee") || low_stat("sen") || low_stat("HP")) )
         full_heal();
+
+    if( !is_fighting() ) return;
 
     if( !is_busy() && random(100) < PERFORM_CHANCE ) {
         int r = random(100);

@@ -7,14 +7,15 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 封山派師父（使用者定案，2026-10-17）：平民可拜師，拜師後成為「封山派弟子」。
 武功見 docs/martial_arts/封山派_封山劍法與倒亂七星步法.md。
 戰鬥行為（使用者定案，2026-10-28）：凝神專注、使用未開放的封山劍法特殊招式、
-氣或 HP 低於兩成時補滿（每次重生最多四次）。
+精氣神或 HP 任一項低於一成時補滿（每次重生最多四次）。
 */
 inherit "/custom/legacy_npc/legacy_npc";
 
 #define FACTION "fighter.fonxan"
 
 #define FULL_HEAL_MAX   4       // 補滿的次數上限（每次重生重新計算）
-#define FULL_HEAL_RATIO 20      // 氣或 HP 低於上限的百分之幾時補滿
+#define RECOVER_DAMAGE  50      // 每次恢復提高的傷害力（使用者指示，2026-12-05：六位 NPC 一致）
+#define FULL_HEAL_RATIO 10      // 精、氣、神、HP 任一項低於上限的百分之幾時恢復（使用者指示，2026-12-05：統一 10%，不論是否戰鬥）
 
 void create()
 {
@@ -58,7 +59,7 @@ void create()
 }
 
 // ------------------------------------------------------------------
-// 戰鬥行為：凝神專注（效果結束後再運）；氣或 HP 低於兩成時以封山真氣補滿，最多四次。
+// 戰鬥行為：凝神專注（效果結束後再運）；精氣神或 HP 任一項低於一成時以封山真氣補滿，最多四次。
 // ------------------------------------------------------------------
 
 private int low_stat(string what)
@@ -69,11 +70,12 @@ private int low_stat(string what)
 
 private void full_heal()
 {
-    foreach( string what in ({ "kee", "HP" }) ) {
+    foreach( string what in ({ "gin", "kee", "sen", "HP" }) ) {
         if( query_stat_maximum(what) <= 0 ) continue;
         set_stat_effective(what, query_stat_maximum(what));
         set_stat_current(what, query_stat_maximum(what));
     }
+    add_temp("apply/damage", RECOVER_DAMAGE);
     add_temp("liuh/full_heal", 1);
     message_vision(HIC "$N一聲清嘯，精純的封山真氣灌注週身經脈，氣色頓時好了許多。\n" NOR, this_object());
 }
@@ -81,10 +83,12 @@ private void full_heal()
 static void heart_beat()
 {
     ::heart_beat();
-    if( !this_object() || !living(this_object()) || !is_fighting() ) return;
+    if( !this_object() || !living(this_object()) ) return;
 
-    if( query_temp("liuh/full_heal") < FULL_HEAL_MAX && (low_stat("kee") || low_stat("HP")) )
+    if( query_temp("liuh/full_heal") < FULL_HEAL_MAX && (low_stat("gin") || low_stat("kee") || low_stat("sen") || low_stat("HP")) )
         full_heal();
+
+    if( !is_fighting() ) return;
 
     if( !query_temp("fonxan/focus") && !is_busy() )
         exert_function("focus");

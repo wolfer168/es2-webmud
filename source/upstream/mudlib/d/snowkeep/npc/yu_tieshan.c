@@ -6,7 +6,7 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 舊站區域：雪吟莊；房間：雪吟莊大廳。
 雪吟莊師父：收徒、傳授雪吟莊武功（使用者定案，2026-11-05；docs/martial_arts/雪吟莊_武功.md 第六節）。
 戰鬥行為（使用者定案，2026-11-06）：內功用天邪神功，戰鬥中會發出天邪虎嘯；
-氣或 HP 低於上限的一成時吞丹補滿（每次重生最多四顆）。
+精氣神或 HP 任一項低於上限的一成時（不論是否戰鬥）吞丹補滿，每次傷害力 +50（每次重生最多四顆）。
 */
 #include <ansi.h>
 inherit "/custom/legacy_npc/legacy_npc";
@@ -14,7 +14,8 @@ inherit "/custom/legacy_npc/legacy_npc";
 #define FACTION "fighter.snow"
 
 #define PILL_MAX        4       // 丹藥的數量（每次重生重新計算）
-#define PILL_RATIO      20      // 氣或 HP 低於上限的百分之幾時吞丹（2026-11-21 由一成改為兩成）
+#define RECOVER_DAMAGE  50      // 每次恢復提高的傷害力（使用者指示，2026-12-05：六位 NPC 一致）
+#define PILL_RATIO      10      // 精、氣、神、HP 任一項低於上限的百分之幾時恢復（使用者指示，2026-12-05：統一 10%，不論是否戰鬥）
 #define ROAR_CHANCE     20      // 戰鬥中每次心跳發出天邪虎嘯的機率（%）（2026-11-21 改回 20；NPC 不會內息不順）
 
 void create()
@@ -54,7 +55,7 @@ void create()
 }
 
 // ------------------------------------------------------------------
-// 戰鬥行為：天邪虎嘯；氣或 HP 低於一成時吞丹補滿，最多四顆。
+// 戰鬥行為：天邪虎嘯；精氣神或 HP 任一項低於一成時吞丹補滿，最多四顆。
 // ------------------------------------------------------------------
 
 private int low_stat(string what)
@@ -65,11 +66,12 @@ private int low_stat(string what)
 
 private void take_pill()
 {
-    foreach( string what in ({ "kee", "HP" }) ) {
+    foreach( string what in ({ "gin", "kee", "sen", "HP" }) ) {
         if( query_stat_maximum(what) <= 0 ) continue;
         set_stat_effective(what, query_stat_maximum(what));
         set_stat_current(what, query_stat_maximum(what));
     }
+    add_temp("apply/damage", RECOVER_DAMAGE);
     add_temp("yu_tieshan/pill", 1);
     // 整句一行、前後各空一行（使用者指示，2026-11-06）。
     // 紅色、一行、前後各空一行（使用者指示，2026-11-21）。
@@ -80,10 +82,12 @@ private void take_pill()
 static void heart_beat()
 {
     ::heart_beat();
-    if( !this_object() || !living(this_object()) || !is_fighting() ) return;
+    if( !this_object() || !living(this_object()) ) return;
 
-    if( query_temp("yu_tieshan/pill") < PILL_MAX && (low_stat("kee") || low_stat("HP")) )
+    if( query_temp("yu_tieshan/pill") < PILL_MAX && (low_stat("gin") || low_stat("kee") || low_stat("sen") || low_stat("HP")) )
         take_pill();
+
+    if( !is_fighting() ) return;
 
     if( !is_busy() && random(100) < ROAR_CHANCE )
         exert_function("roar");

@@ -7,15 +7,15 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 門派「天邪派」尚未列入門派武功對照表，先不設門派記號。
 放在雪吟莊地牢深處 d/snowkeep/dungeon_e.c（2026-11-06）。
 武功與戰鬥行為（使用者定案，2026-11-07）：會天邪神功、天邪神掌；進入戰鬥就擺出天邪掌
-（perform unarmed:cele zarn，效果結束再擺）；戰鬥中會發出天邪虎嘯；氣或 HP 低於上限的一成時
+（perform unarmed:cele zarn，效果結束再擺）；戰鬥中會發出天邪虎嘯；精氣神或 HP 任一項低於上限的一成時，不論是否戰鬥，每次再加 50 傷害力；
 強行催谷天邪神功，精氣神與 HP 全部補滿、傷害力 +50，每次重生最多兩次。
 */
 #include <ansi.h>
 inherit "/custom/legacy_npc/legacy_npc";
 
 #define SURGE_MAX       2       // 強行催谷的次數（每次重生重新計算）
-#define SURGE_RATIO     10      // 氣或 HP 低於上限的百分之幾時催谷
-#define SURGE_DAMAGE    50      // 每次催谷提高的傷害力
+#define SURGE_RATIO     10      // 精、氣、神、HP 任一項低於上限的百分之幾時恢復（使用者指示，2026-12-05：統一 10%，不論是否戰鬥）
+#define RECOVER_DAMAGE  50      // 每次恢復提高的傷害力（使用者指示，2026-12-05：六位 NPC 一致）
 #define ROAR_CHANCE     20      // 戰鬥中每次心跳發出天邪虎嘯的機率（%）
 
 void create()
@@ -59,7 +59,7 @@ void create()
 }
 
 // ------------------------------------------------------------------
-// 戰鬥行為：天邪掌、天邪虎嘯；氣或 HP 低於一成時強行催谷天邪神功，最多兩次。
+// 戰鬥行為：天邪掌、天邪虎嘯；精氣神或 HP 任一項低於一成時強行催谷天邪神功，最多兩次。
 // ------------------------------------------------------------------
 
 private int low_stat(string what)
@@ -75,7 +75,7 @@ private void surge()
         set_stat_effective(what, query_stat_maximum(what));
         set_stat_current(what, query_stat_maximum(what));
     }
-    add_temp("apply/damage", SURGE_DAMAGE);
+    add_temp("apply/damage", RECOVER_DAMAGE);
     add_temp("yu_lan/surge", 1);
     message_vision(HIR "\n$N雙目一睜﹐強行催谷天邪神功﹐週身骨節格格作響﹐一股霸道的真氣直衝百脈﹐"
         "傷勢竟在轉眼間盡數平復﹐出手更見凌厲！\n\n" NOR, this_object(), 0, 1);
@@ -84,10 +84,12 @@ private void surge()
 static void heart_beat()
 {
     ::heart_beat();
-    if( !this_object() || !living(this_object()) || !is_fighting() ) return;
+    if( !this_object() || !living(this_object()) ) return;
 
-    if( query_temp("yu_lan/surge") < SURGE_MAX && (low_stat("kee") || low_stat("HP")) )
+    if( query_temp("yu_lan/surge") < SURGE_MAX && (low_stat("gin") || low_stat("kee") || low_stat("sen") || low_stat("HP")) )
         surge();
+
+    if( !is_fighting() ) return;
 
     if( is_busy() ) return;
     if( !query_temp("celestial_palm/zarn") )
