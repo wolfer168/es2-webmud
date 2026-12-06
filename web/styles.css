@@ -24,22 +24,22 @@ a{color:#9bd7a6}
 .brand{display:flex;align-items:baseline;gap:12px;min-width:0}.brand strong{font-family:"Noto Serif TC","PMingLiU",serif;color:#eccb79;font-size:20px;letter-spacing:.12em}.brand span{color:#d6ba70}.brand small{color:#7f9187;letter-spacing:.15em}.connection{color:#9bc7a6;font-size:12px}
 .game-shell{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 440px}
 .console-panel{min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:12px 10px 10px 12px;border-right:1px solid #294238;background:#070b09}
-#terminal{min-height:0;overflow:auto;white-space:pre-wrap;word-break:break-word;line-height:1.58;padding:8px 12px 18px 4px;font-size:15px}
+:is(#terminal,#terminalLive){min-height:0;overflow:auto;white-space:pre-wrap;word-break:break-word;line-height:1.58;padding:8px 12px 18px 4px;font-size:15px}
 /* 訊息欄捲動條加寬（約原本兩倍）。Chrome 設了 scrollbar-color 就不能自訂寬度，
    所以 scrollbar-color 只給不支援 ::-webkit-scrollbar 的瀏覽器（Firefox）。 */
-#terminal::-webkit-scrollbar{width:24px}
-#terminal::-webkit-scrollbar-track{background:#0a100d}
-#terminal::-webkit-scrollbar-thumb{background:#445e53;border:4px solid #0a100d;border-radius:12px;min-height:40px}
-#terminal::-webkit-scrollbar-thumb:hover{background:#5b7d6f}
-@supports not selector(::-webkit-scrollbar){#terminal{scrollbar-color:#445e53 #0a100d}}
+:is(#terminal,#terminalLive)::-webkit-scrollbar{width:24px}
+:is(#terminal,#terminalLive)::-webkit-scrollbar-track{background:#0a100d}
+:is(#terminal,#terminalLive)::-webkit-scrollbar-thumb{background:#445e53;border:4px solid #0a100d;border-radius:12px;min-height:40px}
+:is(#terminal,#terminalLive)::-webkit-scrollbar-thumb:hover{background:#5b7d6f}
+@supports not selector(::-webkit-scrollbar){:is(#terminal,#terminalLive){scrollbar-color:#445e53 #0a100d}}
 .console-panel{position:relative}
 .scroll-latest{position:absolute;right:40px;bottom:78px;z-index:5;width:34px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid #4a7a66;border-radius:50%;background:rgba(10,24,18,.92);color:#cfe8da;font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.45)}
 .scroll-latest:hover{background:#1b3a2d;color:#fff}
 .scroll-latest[hidden]{display:none}
-#terminal .room-line{color:#43e48b;font-weight:400;font-size:1.05em}
-#terminal .exit-line{color:#f0c95f;font-weight:400}
-#terminal .stat-cell{display:inline-block;width:.9em;height:1em;margin-right:1px;vertical-align:-.15em;box-sizing:border-box}
-#terminal .stat-cell-empty{background:transparent;border:1px solid}
+:is(#terminal,#terminalLive) .room-line{color:#43e48b;font-weight:400;font-size:1.05em}
+:is(#terminal,#terminalLive) .exit-line{color:#f0c95f;font-weight:400}
+:is(#terminal,#terminalLive) .stat-cell{display:inline-block;width:.9em;height:1em;margin-right:1px;vertical-align:-.15em;box-sizing:border-box}
+:is(#terminal,#terminalLive) .stat-cell-empty{background:transparent;border:1px solid}
 .login-welcome{margin:28px auto 30px;max-width:760px;text-align:center;padding:24px 18px 22px;border-top:1px solid rgba(224,185,82,.25);border-bottom:1px solid rgba(224,185,82,.25);background:linear-gradient(90deg,transparent,rgba(42,34,17,.35),transparent)}
 .login-title{font-family:"DFKai-SB","BiauKai","Noto Serif TC","PMingLiU",serif;font-size:clamp(38px,4vw,68px);font-weight:700;letter-spacing:.18em;color:#f1c968;text-shadow:0 2px 12px rgba(196,139,31,.25)}
 .login-subtitle{margin-top:8px;font-family:"Noto Serif TC","PMingLiU",serif;font-size:clamp(24px,2.4vw,38px);letter-spacing:.35em;color:#e7b953}
@@ -221,7 +221,7 @@ label{display:block;margin:12px 0 5px;color:#b6c9bb}.form input,.form textarea{w
 .console-panel{border-right:0;padding:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:linear-gradient(180deg,rgba(3,7,5,.86),rgba(3,7,5,.98));cursor:text}
 .console-heading{display:flex;align-items:center;justify-content:space-between;padding:12px 18px 10px;border-bottom:1px solid #21392f;background:linear-gradient(90deg,rgba(71,54,20,.18),rgba(8,17,13,.35))}
 .console-heading>div{display:grid;gap:3px}.console-heading small{font-size:9px;letter-spacing:.22em;color:#81958b}.console-heading strong{font-family:"Noto Serif TC","PMingLiU",serif;color:#e2c46f;font-size:16px;letter-spacing:.07em}.console-heading>span{font-size:10px;color:#71837a}
-#terminal{font-size:var(--terminal-font-size);padding:16px 20px 24px;line-height:1.64;background:radial-gradient(circle at 60% 15%,rgba(38,59,46,.12),transparent 44%)}
+:is(#terminal,#terminalLive){font-size:var(--terminal-font-size);padding:16px 20px 24px;line-height:1.64;background:radial-gradient(circle at 60% 15%,rgba(38,59,46,.12),transparent 44%)}
 .commandbar{margin:0 14px 13px;padding:9px 10px;border:1px solid #31564a;border-radius:8px;background:#07100d;box-shadow:0 0 22px rgba(72,149,120,.05);align-items:center}
 .console-panel button,.console-panel a{cursor:pointer}.console-panel input,.console-panel textarea{cursor:text}
 .commandbar input{border:0;background:transparent;padding:8px 6px;outline:0}.commandbar button{min-width:80px;border-color:#548c77;background:linear-gradient(180deg,#214537,#102c22);color:#dff8ed}.command-prompt{font-size:22px;color:#e4bd59;padding-left:2px}.input-mode{background:transparent;color:#72897d;padding:0 5px}
@@ -246,7 +246,7 @@ label{display:block;margin:12px 0 5px;color:#b6c9bb}.form input,.form textarea{w
 @media(max-width:1450px){.game-shell{grid-template-columns:205px minmax(var(--console-min),1fr) 6px var(--side-width,385px)}.nav-content{padding-left:10px;padding-right:10px}.nav-brand strong{font-size:21px}.local-map.topology-map{height:300px;min-height:300px}.center-stack{grid-template-rows:minmax(0,1fr)}}
 @media(max-width:1180px){.game-shell{grid-template-columns:188px minmax(var(--console-min),1fr) 6px var(--side-width,350px)}.context-panel{display:none}.center-stack{grid-template-rows:minmax(0,1fr)}.nav-item{height:46px}.nav-brand{padding-bottom:16px}.local-map.topology-map{height:275px;min-height:275px}}
 @media(max-width:900px){.game-body{overflow:auto}.game-app{height:auto;min-height:100vh}.game-shell{height:auto;min-height:100vh;grid-template-columns:78px minmax(0,1fr)}.game-nav{position:sticky;top:0;height:100vh}.nav-brand strong{font-size:17px}.nav-brand span,.nav-brand small,.nav-item span:last-child,.nav-footer small{display:none}.nav-item{grid-template-columns:1fr;padding:0;place-items:center}.nav-icon{width:32px;height:32px}.game-side,.side-splitter{display:none!important}.center-stack{min-height:70vh}.console-panel{min-height:70vh}.side-card{margin:0}}
-@media(max-width:620px){.game-shell{grid-template-columns:58px minmax(0,1fr)}.nav-content{padding:12px 5px}.nav-brand{padding:2px 0 12px}.nav-brand strong{font-size:12px;writing-mode:vertical-rl;display:inline-block}.nav-item{height:42px}.commandbar{margin:0 7px 7px}.console-heading{padding-left:10px;padding-right:10px}#terminal{padding-left:10px;padding-right:10px}.input-mode{display:none}.local-map.topology-map{height:300px;min-height:300px}}
+@media(max-width:620px){.game-shell{grid-template-columns:58px minmax(0,1fr)}.nav-content{padding:12px 5px}.nav-brand{padding:2px 0 12px}.nav-brand strong{font-size:12px;writing-mode:vertical-rl;display:inline-block}.nav-item{height:42px}.commandbar{margin:0 7px 7px}.console-heading{padding-left:10px;padding-right:10px}:is(#terminal,#terminalLive){padding-left:10px;padding-right:10px}.input-mode{display:none}.local-map.topology-map{height:300px;min-height:300px}}
 
 .map-node-label-inside{font-size:10px;stroke-width:2px;pointer-events:none}.map-node-current .map-node-label-inside{font-weight:800}
 /* MAP V5: fixed-world tile labels. */
@@ -285,10 +285,10 @@ label{display:block;margin:12px 0 5px;color:#b6c9bb}.form input,.form textarea{w
 @font-face{font-family:"ES2 Mono";src:url("/fonts/es2-mono-regular.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0020-007E,U+00A0-024F,U+2000-206F,U+2100-21FF,U+2500-26FF}
 @font-face{font-family:"ES2 Mono";src:url("/fonts/es2-mono-bold.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0020-007E,U+00A0-024F,U+2000-206F,U+2100-21FF,U+2500-26FF}
 :root{--term-font:"ES2 Mono","Noto Sans TC","MingLiU","Noto Sans Mono CJK TC","Microsoft JhengHei",monospace}
-#terminal{font-family:var(--term-font);font-variant-ligatures:none}
+:is(#terminal,#terminalLive){font-family:var(--term-font);font-variant-ligatures:none}
 #scoreHud .hud-num{font-family:var(--term-font)}
 /* score 的進度格：每格剛好一個中文字寬（兩個英文字），跟文字格線對齊。 */
-#terminal .stat-cell{width:calc(1em - 2px);margin-right:2px}
+:is(#terminal,#terminalLive) .stat-cell{width:calc(1em - 2px);margin-right:2px}
 
 /* 觸發與計時器 */
 .automation-toggle{flex:none;height:34px;min-width:0!important;padding:0 10px;border-radius:7px;border:1px solid #548c77;background:linear-gradient(180deg,#214537,#102c22);color:#9fe6c4;font-size:13px;line-height:1;white-space:nowrap;cursor:pointer}
@@ -357,7 +357,7 @@ label{display:block;margin:12px 0 5px;color:#b6c9bb}.form input,.form textarea{w
 .chat-other{color:#efd06b}
 .chat-empty{color:#667d72;padding:8px 0}
 /* 訊息欄行頭：按一下反白並複製整行 */
-#terminal.line-pick{cursor:pointer}
+:is(#terminal,#terminalLive).line-pick{cursor:pointer}
 
 /* 左側選單：說明與設定放在最下面。 */
 .nav-menu-bottom{margin-top:auto;padding-top:12px}
@@ -396,7 +396,7 @@ label{display:block;margin:12px 0 5px;color:#b6c9bb}.form input,.form textarea{w
 
 /* 設定 → 文字顏色。--term-fg 是訊息欄與聊天視窗的基礎文字顏色（遊戲指定的白色也跟著它）。 */
 :root{--term-fg:#e3ece5}
-#terminal,.chat-window-log{color:var(--term-fg)}
+:is(#terminal,#terminalLive),.chat-window-log{color:var(--term-fg)}
 .text-color{display:grid;gap:8px;padding-top:12px;border-top:1px solid #24372f}
 .text-color-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9d6cd}
 .text-color-head button{padding:3px 10px;font-size:11px}
@@ -453,7 +453,7 @@ label{display:block;margin:12px 0 5px;color:#b6c9bb}.form input,.form textarea{w
 .board-field-grow{flex:1;min-height:0;grid-template-rows:auto minmax(0,1fr)}
 .board-field textarea{resize:none;min-height:120px;line-height:1.6}
 /* 手機版：終端機左右留白縮小、捲軸變細，讓文字有更多橫向空間（字級由 app.js 自動貼合 80 欄）。只在窄螢幕生效。 */
-@media(max-width:620px){#terminal{padding-left:4px;padding-right:4px;line-height:1.5}#terminal::-webkit-scrollbar{width:6px}#terminal::-webkit-scrollbar-thumb{border-width:1px}}
+@media(max-width:620px){:is(#terminal,#terminalLive){padding-left:4px;padding-right:4px;line-height:1.5}:is(#terminal,#terminalLive)::-webkit-scrollbar{width:6px}:is(#terminal,#terminalLive)::-webkit-scrollbar-thumb{border-width:1px}}
 /* iOS Safari 會自動把小字放大（文字自動調整），讓手機縮小後的終端機字級失效；關掉它，字級才會照我們算的。 */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* 手機版：主畫面的欄寬不要被輸入列等內容撐寬（原本會比螢幕寬一截，文字被切掉、換行位置跑到螢幕外）。 */
@@ -579,3 +579,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .float-resize-se::after{right:5px;bottom:5px;width:10px;height:10px}
   .automation-dialog .float-resize-se::after{content:"";position:absolute;border-right:2px solid #8a7740;border-bottom:2px solid #8a7740}
 }
+
+/* 計時器：執行時機與循環按鈕放在主頁面 */
+.tmr-run-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tmr-fire{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+/* 往上翻看先前訊息時：上方是翻到的位置，下方持續顯示最新訊息，中間的分隔線可上下拖曳。 */
+.console-panel.term-split-on{grid-template-rows:auto minmax(0,1fr) 9px var(--term-live-h,180px) auto}
+.term-split{position:relative;cursor:row-resize;touch-action:none;background:linear-gradient(180deg,transparent 3px,rgba(224,184,93,.55) 3px,rgba(224,184,93,.55) 5px,transparent 5px)}
+.term-split:hover,.is-resizing-term .term-split{background:rgba(224,184,93,.38)}
+.is-resizing-term{cursor:row-resize;user-select:none}
+.term-split[hidden],#terminalLive[hidden]{display:none}
+#terminalLive{min-height:0;overflow:hidden}
+.console-panel.term-split-on .scroll-latest{bottom:calc(78px + var(--term-live-h,180px) + 9px)}
