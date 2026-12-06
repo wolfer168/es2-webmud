@@ -27,7 +27,7 @@ LONG
     ({ "/obj/alchemist/heat_firewood",     5000 }), \
     ({ "/obj/alchemist/heat_furnace",        20 }), \
     ({ "/obj/food/manto",                   300 }), \
-    ({ "/d/lee/npc/obj/medicine_bottle",    100 }), \
+    ({ "/obj/alchemist/heat_reactor",       100 }), \
 })
 
 int *stock;

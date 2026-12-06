@@ -56,9 +56,9 @@
 | 松柴 | `/obj/alchemist/heat_firewood` | 5000 根 | 5 文 |
 | 青銅丹爐 | `/obj/alchemist/heat_furnace` | 20 座 | 1 兩黃金 |
 | 饅頭 | `/obj/food/manto` | 300 個 | 10 文 |
-| 小藥瓶 | `/d/lee/npc/obj/medicine_bottle` | 100 個 | 30 文 |
+| 青銅丹鼎 | `/obj/alchemist/heat_reactor` | 100 座 | 2 兩碎銀 50 文 |
 
-- 先確認拿得動、身上有空位才收錢；丹爐、小藥瓶這類不能疊的一次最多買十個。
+- 先確認拿得動、身上有空位才收錢；丹爐、丹鼎這類不能疊的一次最多買十個。
 - 庫存每個幫派各自計算（每幫一份庫房）。
 
 共用的擋人、清除、重置補貨的規則寫在 `/d/snow/clan_room.h`。

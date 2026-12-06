@@ -83,7 +83,7 @@ def test_store_goods():
     s = read('d/snow/clan_store.c')
     for f, n in (('/custom/item/scroll/blank', 5000), ('/obj/alchemist/heat_firewood', 5000),
                  ('/obj/alchemist/heat_furnace', 20), ('/obj/food/manto', 300),
-                 ('/d/lee/npc/obj/medicine_bottle', 100)):
+                 ('/obj/alchemist/heat_reactor', 100)):
         assert '"%s",' % f in s and ' %d }' % n in s, f
         assert (MUD / (f.lstrip('/') + '.c')).exists(), f
     assert 'add_action("do_list", "list");' in s and 'add_action("do_buy", "buy");' in s
