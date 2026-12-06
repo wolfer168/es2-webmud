@@ -556,3 +556,36 @@ string set_affix_by_name(object ob, string prefix, string suffix)
     apply_affix(ob, affix);
     return "完成：" + ob->query("name");
 }
+
+/* 巫師用 call 指定一般布衣的詞綴（使用者同意，2026-12-06）：只限一般的「布衣」
+ * （婦人身上穿的那種，只有 /obj/area/obj/cloth 這一個物件），其他布衣、繡花布衣、衣服、防具都不行。
+ * 前綴用衣服的名稱（錦繡、金絲…），例如
+ *   call /adm/daemons/enhanced->set_cloth_affix_by_name(cloth,"錦繡","風波")
+ * 後綴留空字串表示只有前綴；前綴也留空則拿掉詞綴。穿在身上時不能改，以免脫下時能力算錯。
+ * 傳回結果說明。 */
+#define PLAIN_CLOTH "/obj/area/obj/cloth"
+string set_cloth_affix_by_name(object ob, string prefix, string suffix)
+{
+    mapping affix = ([]);
+
+    if( !this_player(1) || !wizardp(this_player(1)) ) return "只有巫師可以指定詞綴。";
+    if( !objectp(ob) ) return "找不到這件衣服。";
+    if( base_name(ob) != PLAIN_CLOTH ) return "只有一般的布衣可以指定詞綴。";
+    if( ob->query("equipped") ) return "衣服穿在身上，請先脫下再改。";
+    init_cloth_tables();
+    if( stringp(prefix) && prefix != "" ) {
+        if( undefinedp(cloth_prefix_tab[prefix]) ) {
+            if( stringp(CLOTH_RENAME[prefix]) )
+                return "衣服沒有「" + prefix + "」這個前綴，請改用「" + CLOTH_RENAME[prefix] + "」。";
+            return "衣服沒有「" + prefix + "」這個前綴。";
+        }
+        affix["prefix"] = prefix;
+    }
+    if( stringp(suffix) && suffix != "" ) {
+        if( undefinedp(AFFIX_SUFFIX[suffix]) ) return "沒有「" + suffix + "」這個後綴。";
+        if( !affix["prefix"] ) return "必須有前綴才能加後綴。";
+        affix["suffix"] = suffix;
+    }
+    apply_cloth_affix(ob, affix);
+    return "完成：" + ob->query("name");
+}
