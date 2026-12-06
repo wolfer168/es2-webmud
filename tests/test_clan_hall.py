@@ -104,3 +104,9 @@ def test_recall_blocked_both_ways():
     s = read('daemon/skill/mao-shan_mysticism.c')
     assert 'environment(me)->query("no_recall")' in s
     assert 'room->query("no_magic") || room->query("no_recall")' in s
+
+
+def test_daemon_reload_keeps_rooms():
+    s = read('daemon/misc/clan_d.c')
+    assert 'adopt_rooms();' in s and 'children(file)' in s
+    assert 'rs[key]->set("clan_room_key", key);' in s

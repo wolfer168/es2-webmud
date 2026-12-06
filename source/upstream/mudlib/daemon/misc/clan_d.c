@@ -56,12 +56,39 @@ mapping pending = ([]);
 static mapping rooms = ([]);    // 幫派名稱 -> ([ "hall" : 房間, "herb" : 房間, "store" : 房間 ])
 static mapping revive = ([]);   // 等還陽的人 -> 開始等的時間
 
+void adopt_rooms();
+
 void create()
 {
     seteuid(getuid());
     restore();
     if( !pointerp(clans) ) clans = ({});
     if( !mapp(pending) ) pending = ([]);
+    adopt_rooms();
+}
+
+// 這個程式重新載入（update）時，把遊戲裡已經有的幫派房間複本認回來，
+// 房間與地上的東西都保留，直到伺服器重開（使用者指示，2026-12-06）。
+// 複本記著自己的代號（clan_room_key）；更早做的複本沒有代號，照範本對回 hall／herb／store。
+void adopt_rooms()
+{
+    string file, key;
+    object ob;
+
+    foreach(file in ({ "/d/snow/clan_hall", "/d/snow/clan_herb",
+                       "/d/snow/clan_store", "/d/snow/clan_arena" })) {
+        if( !find_object(file) ) continue;
+        foreach(ob in children(file)) {
+            if( !clonep(ob) || !stringp(ob->query("clan_name")) ) continue;
+            key = ob->query("clan_room_key");
+            if( !stringp(key) ) key = ([ "/d/snow/clan_hall" : "hall",
+                "/d/snow/clan_herb" : "herb", "/d/snow/clan_store" : "store" ])[file];
+            if( !stringp(key) ) continue;
+            if( !mapp(rooms[ob->query("clan_name")]) ) rooms[ob->query("clan_name")] = ([]);
+            if( !objectp(rooms[ob->query("clan_name")][key]) )
+                rooms[ob->query("clan_name")][key] = ob;
+        }
+    }
 }
 
 string query_save_file() { return DATA_DIR + "daemon/clan"; }
@@ -201,6 +228,7 @@ object query_room(string name, string which)
         rs[key] = new(file);
         if( !objectp(rs[key]) ) return 0;
         rs[key]->set("clan_name", name);
+        rs[key]->set("clan_room_key", key);
         rebuilt = 1;
     }
     if( rebuilt ) {
