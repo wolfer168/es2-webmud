@@ -71,10 +71,11 @@ def test_accept_and_establish_closed_but_kept():
     assert 'input_to("get_clan_name", me);' in s
 
 
-def test_hall_pot_and_firewood():
+def test_hall_pot_and_restock():
     assert 'set("objects", ([ "/d/snow/obj/pot" : 1 ]));' in read('d/snow/clan_hall.c')
     h = read('d/snow/clan_room.h')
-    assert '#define CLAN_FIREWOOD_EACH 1000' in h and 'wood->set_burning(1);' in h
+    assert 'this_object()->restock();' in h
+    assert 'heat_firewood' not in h     # 房間不會清空，地上不另放松柴
 
 
 def test_store_goods():
