@@ -35,7 +35,12 @@ LONG
     set_weight(5000); set_max_encumbrance(16000); setup();
     HEAT_D->track_furnace(this_object());
 }
-int accept_object(object me, object ob) { return 1; }
+// A-17：沒架設的丹爐放不進東西（使用者指示，2026-12-06）。
+int accept_object(object me, object ob)
+{
+    if (!direction) return notify_fail(NOT_SET_UP + "\n");
+    return 1;
+}
 // A-12：房間裡顯示「青銅丹爐 (Bronze furnace) <坎位>」。
 varargs string short(int raw)
 {
@@ -116,6 +121,9 @@ int do_dispose(string arg)
     if (!ob || !ob->is_heat_furnace()) return 0;
     if (!ob->query_direction()) return notify_fail("這座丹爐並未架設。\n");
     where = ob->query_direction_name();
+    // A-18：爐裡還有東西（丹鼎、松柴、焦灰等）就不能拆（使用者指示，2026-12-06）。
+    if (sizeof(all_inventory(ob)))
+        return notify_fail(where + "的" + ob->name() + "裡還有東西，得先取出來才能請下來。\n");
     ob->take_down();
     tell_object(me, gender_self(me) + "將" + where + "的" + ob->name() + "請了下來。\n");
     tell_room(room, me->name() + "將" + where + "的" + ob->name() + "請了下來。\n", ({me}));
