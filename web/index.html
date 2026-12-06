@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- 終端機中文字型：Noto Sans TC（思源黑體繁體），英文與符號用網站自帶的 ES2 Mono（更紗黑體） -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mobilewin-1119">
+  <link rel="stylesheet" href="/styles.css?v=split-1206">
 </head>
 <body class="game-body">
   <div id="gameApp" class="game-app">
@@ -51,6 +51,9 @@
             <span>原生 ES2 指令輸出</span>
           </div>
           <div id="terminal" aria-live="polite"></div>
+          <!-- 往上翻看先前訊息時才出現：分隔線（可上下拖曳）與下方持續更新的最新訊息。 -->
+          <div class="term-split" id="termSplit" role="separator" aria-orientation="horizontal" aria-label="拖曳調整下方最新訊息的高度" title="拖曳調整下方最新訊息的高度（按兩下恢復預設）" hidden></div>
+          <div id="terminalLive" aria-hidden="true" hidden></div>
           <button type="button" id="scrollLatest" class="scroll-latest" title="捲到最新訊息" aria-label="捲到最新訊息" hidden>▼</button>
           <form class="commandbar" id="form">
             <button type="button" id="automationToggle" class="automation-toggle" aria-pressed="false" title="自動功能（觸發與計時器）">自動</button>
@@ -243,25 +246,17 @@
             </div>
           </aside>
           <div class="trg-right">
-            <div class="trg-subtabs" role="tablist">
-              <button type="button" data-tmr-tab="main" role="tab">計時器</button>
-              <button type="button" data-tmr-tab="options" role="tab">選項</button>
-            </div>
             <div class="trg-panel" data-tmr-panel="main">
               <p class="trg-intro"><span class="trg-arrow" aria-hidden="true">▶</span>按「開始」後倒數，倒數到「剩幾秒時執行」那一刻，「指令」欄的指令就會執行。</p>
               <label class="trg-row"><span>名稱</span><input id="tmrName" spellcheck="false" placeholder="例：吃飯（可不填）"></label>
               <label class="trg-row"><span>倒數秒數</span><input id="tmrSeconds" type="number" min="1" step="1" placeholder="例：60"></label>
               <label class="trg-row"><span>指令</span><input id="tmrCommand" spellcheck="false" placeholder="例：eat dumpling;drink water　（多個指令用 ; 分隔）"></label>
-              <div class="trg-row"><span></span><button type="button" id="tmrRunBtn" class="trg-enabled off" aria-pressed="false"><i aria-hidden="true"></i><b>已停止</b></button></div>
+              <div class="trg-row"><span>執行時機</span><label class="tmr-fire">倒數剩 <input id="tmrFireAt" type="number" min="0" step="1" value="0" class="tmr-num"> 秒時執行（0 表示倒數到底才執行）</label></div>
+              <div class="trg-row"><span></span><div class="tmr-run-row">
+                <button type="button" id="tmrRunBtn" class="trg-enabled off" aria-pressed="false"><i aria-hidden="true"></i><b>已停止</b></button>
+                <button type="button" id="tmrLoopBtn" class="trg-enabled tmr-loop off" aria-pressed="false" title="倒數結束後重新從倒數秒數開始；按「確定」才儲存"><i aria-hidden="true"></i><b>循環：關</b></button>
+              </div></div>
               <div class="trg-class-state" id="tmrRunNote"></div>
-            </div>
-            <div class="trg-panel" data-tmr-panel="options" hidden>
-              <fieldset class="trg-box"><legend>執行時機</legend>
-                <label>倒數剩 <input id="tmrFireAt" type="number" min="0" step="1" value="0" class="tmr-num"> 秒時執行指令（0 表示倒數到底才執行）</label>
-              </fieldset>
-              <fieldset class="trg-box"><legend>倒數結束後</legend>
-                <label><input type="checkbox" id="tmrLoop"> 循環（重新從倒數秒數開始）</label>
-              </fieldset>
               <p class="auto-note">計時器要按「開始」才會倒數；重新整理或斷線後需要再按一次。輸入欄左邊的按鈕暫停時，計時器照常倒數，但不會送出指令。</p>
             </div>
             <div id="tmrError" class="auto-error"></div>
@@ -309,6 +304,6 @@
     </section>
   </div>
 
-  <script type="module" src="/app.js?v=mobilewin-1119"></script>
+  <script type="module" src="/app.js?v=split-1206"></script>
 </body>
 </html>

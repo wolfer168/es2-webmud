@@ -816,6 +816,88 @@ function appendTerminalHtml(html,endsLine){
   }
   termBlock.insertAdjacentHTML('beforeend',html);
   termBlockOpen=!endsLine;
+  if(termSplitOn)appendLiveHtml(html,endsLine);
+}
+// ---- 往上翻看先前訊息時，訊息欄分成上下兩區（使用者指示，2026-12-06）----
+// 上方（#terminal）停在玩家翻到的位置；下方（#terminalLive）持續顯示最新訊息、永遠貼底。
+// 中間的分隔線可上下拖曳，高度記在瀏覽器；回到最新訊息（捲到底、按 ▼、連按兩下 End）就合回一區。
+const consolePanel=document.querySelector('.console-panel');
+const termSplitBar=document.querySelector('#termSplit');
+const termLive=document.querySelector('#terminalLive');
+const TERM_LIVE_KEY='es2-term-live-height';
+const TERM_LIVE_MAX_NODES=400,TERM_LIVE_TRIM_TO=300,TERM_LIVE_SEED=200;
+let termSplitOn=false,liveBlock=null,liveBlockOpen=false,liveScrollFrame=0;
+function termLiveHeight(){
+  let h=0;try{h=Number(localStorage.getItem(TERM_LIVE_KEY))||0;}catch(_){}
+  const total=(term?.clientHeight||0)+(termSplitOn?(termLive?.clientHeight||0)+9:0);
+  if(!h)h=Math.round(total/3)||180;               // 預設：下方約佔三分之一
+  return clampTermLive(h,total);
+}
+function clampTermLive(h,total){
+  const max=Math.max(60,(total||600)-90);          // 上方至少留幾行可讀
+  return Math.round(Math.min(Math.max(60,h),max));
+}
+function scrollLiveToBottom(){
+  if(liveScrollFrame||!termLive)return;
+  liveScrollFrame=requestAnimationFrame(()=>{liveScrollFrame=0;termLive.scrollTop=termLive.scrollHeight;});
+}
+function appendLiveHtml(html,endsLine){
+  if(!liveBlockOpen||!liveBlock||liveBlock.parentNode!==termLive){
+    liveBlock=document.createElement('div');liveBlock.className='term-block';termLive.appendChild(liveBlock);
+  }
+  liveBlock.insertAdjacentHTML('beforeend',html);
+  liveBlockOpen=!endsLine;
+  if(termLive.childNodes.length>TERM_LIVE_MAX_NODES){
+    const n=termLive.childNodes.length-TERM_LIVE_TRIM_TO;
+    for(let i=0;i<n;i++)termLive.firstChild.remove();
+  }
+  scrollLiveToBottom();
+}
+function openTermSplit(){
+  if(termSplitOn||!termLive||!termSplitBar||!consolePanel)return;
+  const top=term.scrollTop;
+  consolePanel.style.setProperty('--term-live-h',termLiveHeight()+'px');
+  // 下方先放最近的訊息（複製上方最後一段），之後的新訊息兩邊同時寫入。
+  const kids=[...term.childNodes].slice(-TERM_LIVE_SEED);
+  termLive.replaceChildren(...kids.map(n=>n.cloneNode(true)));
+  liveBlock=termLive.lastChild;liveBlockOpen=termBlockOpen;
+  termSplitOn=true;termSplitBar.hidden=false;termLive.hidden=false;consolePanel.classList.add('term-split-on');
+  term.scrollTop=top;autoScrollTop=-1;          // 上方維持在玩家翻到的位置
+  termLive.scrollTop=termLive.scrollHeight;scrollLiveToBottom();
+}
+function closeTermSplit(){
+  if(!termSplitOn)return;
+  termSplitOn=false;termSplitBar.hidden=true;termLive.hidden=true;consolePanel.classList.remove('term-split-on');
+  termLive.replaceChildren();liveBlock=null;liveBlockOpen=false;
+  if(stickToBottom){term.scrollTop=term.scrollHeight;autoScrollTop=term.scrollTop;}
+}
+function syncTermSplit(){if(stickToBottom)closeTermSplit();else openTermSplit();}
+if(termSplitBar){
+  let drag=null;
+  termSplitBar.addEventListener('pointerdown',e=>{
+    if(e.button!==0)return;
+    drag={id:e.pointerId};termSplitBar.setPointerCapture(e.pointerId);
+    document.body.classList.add('is-resizing-term');e.preventDefault();
+  });
+  termSplitBar.addEventListener('pointermove',e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    const bottom=termLive.getBoundingClientRect().bottom;
+    const total=term.clientHeight+termLive.clientHeight+termSplitBar.offsetHeight;
+    const h=clampTermLive(bottom-e.clientY-termSplitBar.offsetHeight/2,total);
+    consolePanel.style.setProperty('--term-live-h',h+'px');scrollLiveToBottom();
+  });
+  const end=e=>{
+    if(!drag||e.pointerId!==drag.id)return;drag=null;
+    document.body.classList.remove('is-resizing-term');
+    try{localStorage.setItem(TERM_LIVE_KEY,String(termLive.clientHeight));}catch(_){}
+  };
+  termSplitBar.addEventListener('pointerup',end);
+  termSplitBar.addEventListener('pointercancel',end);
+  termSplitBar.addEventListener('dblclick',()=>{
+    try{localStorage.removeItem(TERM_LIVE_KEY);}catch(_){}
+    consolePanel.style.setProperty('--term-live-h',termLiveHeight()+'px');scrollLiveToBottom();
+  });
+  window.addEventListener('resize',()=>{if(termSplitOn){consolePanel.style.setProperty('--term-live-h',termLiveHeight()+'px');scrollLiveToBottom();}});
 }
 // 訊息欄只保留最近的內容。原本每段輸出都永久留在 DOM，掛 3~4 小時（尤其戰鬥中）
 // 會累積數十萬個節點，每次新訊息都要對整棵樹排版，瀏覽器越跑越吃 CPU/記憶體。
@@ -1585,7 +1667,7 @@ term?.addEventListener('mousedown',e=>{
 
 // 訊息欄往上翻時出現「▼」按鈕，按下直接捲到最新的訊息。
 const scrollLatest=document.querySelector('#scrollLatest');
-function updateScrollLatest(){if(scrollLatest)scrollLatest.hidden=stickToBottom;}
+function updateScrollLatest(){if(scrollLatest)scrollLatest.hidden=stickToBottom;syncTermSplit();}
 term?.addEventListener('scroll',()=>{
   // 自動捲到底後、捲動事件送達前可能又有新文字進來；位置沒變就視為自己的捲動，維持貼底。
   if(term.scrollTop!==autoScrollTop)stickToBottom=isNearBottom();
