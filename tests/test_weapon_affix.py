@@ -105,3 +105,17 @@ def test_wizard_can_set_affix_by_name():
     assert 'apply_affix(ob, affix);' in body
     doc = (MUD.parents[2] / 'docs/WEAPON_AFFIX.md').read_text(encoding='utf-8')
     assert 'set_affix_by_name(sword,"焦僥","風波")' in doc and '普通 80%、只有前綴 15%、前綴＋後綴 5%' in doc
+
+
+def test_wizard_can_set_cloth_affix_by_name():
+    # 巫師用 call 指定繡花布衣詞綴（使用者同意，2026-12-06）：只限繡花布衣，穿著時不能改，名稱要在衣服前綴表內。
+    src = (MUD / 'adm/daemons/enhanced.c').read_text(encoding='utf-8')
+    body = src.split('string set_cloth_affix_by_name(object ob, string prefix, string suffix)', 1)[1].split('\n}\n', 1)[0]
+    assert 'wizardp(this_player(1))' in body
+    assert 'ob->query("embroidered")' in body and 'ob->query("wear_as") != "cloth"' in body
+    assert 'ob->query("equipped")' in body
+    assert 'undefinedp(cloth_prefix_tab[prefix])' in body and 'undefinedp(AFFIX_SUFFIX[suffix])' in body
+    assert 'if( !affix["prefix"] ) return' in body
+    assert 'apply_cloth_affix(ob, affix);' in body and 'custom_name' in body
+    doc = (MUD.parents[2] / 'docs/EMBROIDERY.md').read_text(encoding='utf-8')
+    assert 'set_cloth_affix_by_name(cloth,"錦繡","風波")' in doc
