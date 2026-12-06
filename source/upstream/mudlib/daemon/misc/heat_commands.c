@@ -257,6 +257,9 @@ int execute(object me, string verb, string arg)
             return fail(me, "你要將什麼東西放進哪裡﹖");
         env = me; dest = direct_container(me, target);
         if (!dest) return fail(me, "這裡沒有這樣東西。");
+        // 丹爐要先架設才放得進東西（使用者指示，2026-12-06，A-17）；put all 也只說一次。
+        if (dest->is_heat_furnace() && !dest->query_direction())
+            return fail(me, NOT_SET_UP);
     } else { item = arg; env = me; dest = environment(me); }
     // 神農之術 S-12：封住的丹鼎拿不出東西；不說明原因，只顯示 Ok.
     if (verb == "get" && env->is_heat_reactor() && stringp(env->query_seal())) {
