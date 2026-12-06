@@ -16,7 +16,7 @@ void create()
 庫房裏光線昏暗，一排排木架直頂到樑下，堆滿了封箱的貨物、成綑的布匹與繩索。地上的木箱貼著封條，角落擱著幾袋米糧，透著乾草與桐油的氣味。門邊一張舊帳桌，帳簿翻得起了毛邊，看得出進出頻繁。
 LONG
     );
-    set("no_magic", 1);
+    set("no_recall", 1);    // 佈有禁制，陰風飛不進來也飛不出去（其他法術照常）
     set("no_fight", 1);
     setup();
 }
@@ -27,7 +27,7 @@ LONG
     ({ "/obj/alchemist/heat_firewood",     5000 }), \
     ({ "/obj/alchemist/heat_furnace",        20 }), \
     ({ "/obj/food/manto",                   300 }), \
-    ({ "/d/lee/npc/obj/medicine_bottle",    100 }), \
+    ({ "/obj/alchemist/heat_reactor",       100 }), \
 })
 
 int *stock;
@@ -89,15 +89,18 @@ int do_buy(string arg)
     string what, *words, unit_name;
     int i, idx, count, price, weight;
 
-    if( !arg ) return say_no("你要買什麼東西﹖先看看貨單 (list) 吧。\n");
+    if( !arg ) return say_no("你要買什麼東西﹖先看看貨單 (list) 吧。用法﹕buy <名稱或編號> <數量>﹐例如 buy manto 20。\n");
     if( !pointerp(stock) ) restock();
 
-    // buy <名稱或編號> [數量]
+    // buy <名稱或編號> [數量]，也接受系統 buy 的寫法 buy <數量> <名稱>
     words = explode(arg, " ") - ({ "" });
     count = 1;
     if( sizeof(words) > 1 && sscanf(words[<1], "%d", i) == 1 && ("" + i) == words[<1] ) {
         count = i;
         words = words[0..<2];
+    } else if( sizeof(words) > 1 && sscanf(words[0], "%d", i) == 1 && ("" + i) == words[0] ) {
+        count = i;
+        words = words[1..];
     }
     what = implode(words, " ");
     if( count < 1 ) return say_no("你要買多少﹖\n");
