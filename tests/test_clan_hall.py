@@ -1,0 +1,71 @@
+from pathlib import Path
+
+# 幫派信物與幫派專屬房間（docs/CLAN_HALL.md，使用者指示 2026-12-06）。
+ROOT = Path(__file__).resolve().parents[1]
+MUD = ROOT / 'source' / 'upstream' / 'mudlib'
+
+
+def read(p):
+    return (MUD / p).read_text(encoding='utf-8')
+
+
+def test_design_doc_exists():
+    assert (ROOT / 'docs' / 'CLAN_HALL.md').exists()
+
+
+def test_clanset_is_arch_only():
+    s = read('cmds/arch/clanset.c')
+    assert 'SECURED_ARCH_COMMAND;' in s
+    assert 'name == "none"' in s
+    assert 'ensure_offline_symbol' in s and 'CLAN_D->set_pending(id, name);' in s
+    # 存檔不能有空行
+    assert '(: $1 != "" :)' in s
+
+
+def test_daemon_only_trusts_clanset():
+    s = read('daemon/misc/clan_d.c')
+    assert '#define CLANSET_CMD  "/cmds/arch/clanset"' in s
+    for fn in ('int register_clan', 'int set_pending', 'int grant'):
+        body = s[s.index(fn):]
+        body = body[:body.index('\n}\n')]
+        assert '!from_clanset()' in body, fn
+    assert '#define ENTRANCE     "/d/snow/square_w"' in s
+    assert '"out"   : "/d/snow/square"' in s
+
+
+def test_three_room_templates():
+    for f, short, base in (('clan_hall', '大廳', 'ROOM'), ('clan_herb', '藥舖', 'HERB'),
+                           ('clan_store', '庫房', 'ROOM')):
+        s = read('d/snow/%s.c' % f)
+        assert 'inherit %s;' % base in s, f
+        assert 'set("short", "%s");' % short in s, f
+        assert '#include "/d/snow/clan_room.h"' in s, f
+        assert 'set("no_magic", 1);' in s, f
+        assert 'set("exits"' not in s and 'replace_program' not in s, f
+        # 房間敘述不寫指令
+        assert 'checkin' not in s.split('LONG')[1], f
+    h = read('d/snow/clan_room.h')
+    assert 'int receive_object' in h and 'query("clan_name")' in h
+
+
+def test_entrance_hidden():
+    s = read('d/snow/square_w.c')
+    assert 'replace_program' not in s
+    assert 'wizardp(me) && !present("clan symbol", me)' in s
+    assert 'checkin' not in s.split('LONG')[1]
+
+
+def test_symbol():
+    s = read('obj/clan_symbol.c')
+    assert 'add_action("do_checkin", "checkin");' in s
+    assert 'CLAN_D->watch_revive(environment());' in s
+    assert 'CLAN_D->settle(environment())' in s
+
+
+def test_accept_and_establish_closed_but_kept():
+    s = read('cmds/std/ccmd.c')
+    assert '#define ACCEPT_OPEN 0' in s and 'if( !ACCEPT_OPEN )' in s
+    assert 'who->set("clan/clan_level", 1);' in s     # 原本的收人程式還在
+    s = read('cmds/std/cestablish.c')
+    assert '#define ESTABLISH_OPEN 0' in s and 'if( !ESTABLISH_OPEN )' in s
+    assert 'input_to("get_clan_name", me);' in s

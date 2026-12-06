@@ -4,6 +4,10 @@
 #include <ansi.h>
 inherit F_CLEAN_UP;
 
+// 幫眾一律由巫師以 clanset 發放（docs/CLAN_HALL.md，使用者指示 2026-12-06）：
+// 長老收人（accept）暫時關閉，程式保留；日後要開放，把 0 改成 1。
+#define ACCEPT_OPEN 0
+
 varargs int clan_line(string msg,int emote);
 
 int main(object me, string arg)
@@ -73,6 +77,8 @@ int main(object me, string arg)
 
     // function 5: join - apply to join a clan
     if( arg == "join" ) {
+	if( !ACCEPT_OPEN )
+	    return notify_fail("入幫之事﹐眼下一律由天朝統一安排﹐不受理私下申請。\n");
         if( me->query("clan/clan_name") ) 
 	    return notify_fail("你已加入過幫派，請先脫離原來幫派。\n");
 	if( who->query("clan/clan_level") < 2 )
@@ -95,6 +101,8 @@ int main(object me, string arg)
 
     // function 6: accept - accept somebody join my clan
     if( arg == "accept" ) {
+	if( !ACCEPT_OPEN )
+	    return notify_fail("入幫之事﹐眼下一律由天朝統一安排﹐幫中不得自行收人。\n");
 	if( !arg ) return notify_fail("你想收誰入幫??\n");
 
         if( !present(target, environment(me)) )
@@ -299,13 +307,13 @@ write(@HELP
    2. ccmd verify: 補發信物
    3. ccmd leave: 叛幫
    4. ccmd nick <敘述>: 更改你在幫派的匿稱
-   5. ccmd join <玩家id>: 申請加入幫派
+   5. ccmd join <玩家id>: 申請加入幫派（暫停，幫眾由巫師發放）
 HELP
 	);
 
     if( me->query("clan/clan_level") > 1 ) {
 write(@HELP
-   6. ccmd accept <玩家id>: 接受加入幫派申請
+   6. ccmd accept <玩家id>: 接受加入幫派申請（暫停）
    7. ccmd kickout <玩家id>: 取消該玩家之幫派資格
 HELP
         );

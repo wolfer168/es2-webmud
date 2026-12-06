@@ -9,11 +9,15 @@ mapping levels = ([]);
 
 varargs int clan_line(string msg,int emote);
 
+// 幫派信物。2026-12-06 擴充（設計見 docs/CLAN_HALL.md）：
+//   ●只由巫師以 clanset 發放、回收；不在線上的人等上線時套用（/daemon/misc/clan_d.c）。
+//   ●在雪亭鎮廣場西邊 checkin，進入自己幫派的大廳。
+//   ●被殺時信物毀掉，還陽後自動補一個。
+#define CLAN_D "/daemon/misc/clan_d"
+
 void create()
 {
-    object me = this_player();
-    set_name(HIY + me->query("clan/clan_name") + NOR + "信物",
-	({"clan symbol", "symbol"}));
+    set_name("幫派信物", ({"clan symbol", "symbol"}));
     set_weight(1);
     if( !clonep() ) {
 	set("unit", "個");
@@ -35,10 +39,39 @@ void create()
 
 int query_autoload() { return 1; }
 
-void owner_is_killed(object killer) { destruct(this_object()); }
+// 名稱帶上主人的幫派名。
+void refresh_name()
+{
+    object owner = environment();
+    string clan;
+
+    if( !owner || !stringp(clan = owner->query("clan/clan_name")) ) return;
+    set_name(HIY + clan + NOR + "信物", ({"clan symbol", "symbol"}));
+}
+
+// 上線自動載入時：先套用巫師在對方離線時做的發放或回收；已經不是幫眾就消失。
+void autoload(string param)
+{
+    if( !CLAN_D->settle(environment()) ) {
+	destruct(this_object());
+	return;
+    }
+    refresh_name();
+}
+
+// 被殺時信物毀掉，還陽後由 CLAN_D 補一個。
+void owner_is_killed(object killer)
+{
+    CLAN_D->watch_revive(environment());
+    destruct(this_object());
+}
 
 void init()
 {
+    if( this_player() == environment() ) {
+	refresh_name();
+	add_action("do_checkin", "checkin");
+    }
     add_action("help", "help");
     add_action("info", "info");
     add_action("do_members","clans");
@@ -62,9 +95,8 @@ int do_members()
  	destruct(this_object());
     }
 
-    if( wiz_level(usr[i]) > wiz_level(me) && !usr[i]->visible(me) )
-	usr -= ({ usr[i] });
-    usr = filter_array( users(), "filter_clan", this_object() );
+    usr = filter_array( usr, "filter_clan", this_object() );
+    usr = filter_array( usr, (: wiz_level($1) <= wiz_level($(me)) || $1->visible($(me)) :) );
     usr = sort_array( usr, "sort_usrs", this_object() );
     if ( sizeof(usr) ) {
 	i = sizeof(usr);
@@ -140,6 +172,11 @@ int do_chat_emote(string arg)
     return clan_line(msg,1);
 }
 
+int do_checkin(string arg)
+{
+    return CLAN_D->do_checkin(this_player(), arg);
+}
+
 int info(string arg)
 {
     object me = this_player();
@@ -157,7 +194,8 @@ int info(string arg)
     幫派提供下列用途:
 
     clans	可以看線上有那些幫派的成員
-    clan	幫派專用頻道\n");
+    clan	幫派專用頻道
+    checkin	在雪亭鎮廣場西邊﹐進入本幫的大廳\n");
     return 1;
 }
 
