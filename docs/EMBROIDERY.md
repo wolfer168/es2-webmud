@@ -133,7 +133,7 @@
 call /adm/daemons/enhanced->set_cloth_affix_by_name(cloth,"錦繡","風波")
 ```
 
-- 只限一般布衣：`/obj/area/obj/cloth`、`/obj/cloth`、`/obj/armor/cloth`。繡花布衣、其他衣服、防具一律不行。
+- 只限 `/obj/area/obj/cloth` 這一個物件。另外兩個布衣（`/obj/cloth`、`/obj/armor/cloth`）、繡花布衣、其他衣服、防具一律不行。
 - 後綴留空 `""` 表示只有前綴；前綴也留空則拿掉詞綴。名稱為「前綴＋後綴＋衣」。
 - 名稱打錯、只給後綴、衣服還穿在身上時，不會改動並回覆原因；打成武器的前綴名稱（例如黑鋼）會提示改用衣服的名稱（錦繡）。
 - 一般布衣沒有存檔資料，放進家園儲物箱再取出時詞綴不會保留。只有巫師能用。

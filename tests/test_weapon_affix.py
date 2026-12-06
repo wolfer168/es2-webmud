@@ -112,8 +112,8 @@ def test_wizard_can_set_cloth_affix_by_name():
     src = (MUD / 'adm/daemons/enhanced.c').read_text(encoding='utf-8')
     body = src.split('string set_cloth_affix_by_name(object ob, string prefix, string suffix)', 1)[1].split('\n}\n', 1)[0]
     assert 'wizardp(this_player(1))' in body
-    assert 'member_array(base_name(ob), PLAIN_CLOTH) < 0' in body
-    assert '#define PLAIN_CLOTH ({ "/obj/area/obj/cloth", "/obj/cloth", "/obj/armor/cloth" })' in src
+    assert 'base_name(ob) != PLAIN_CLOTH' in body
+    assert '#define PLAIN_CLOTH "/obj/area/obj/cloth"' in src
     assert 'ob->query("equipped")' in body
     assert 'undefinedp(cloth_prefix_tab[prefix])' in body and 'undefinedp(AFFIX_SUFFIX[suffix])' in body
     assert 'if( !affix["prefix"] ) return' in body
