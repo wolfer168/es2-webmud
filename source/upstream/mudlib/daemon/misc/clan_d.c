@@ -2,7 +2,7 @@
 // 設計見 docs/CLAN_HALL.md（使用者指示，2026-12-06）。
 //
 // 負責四件事：
-//   1. 幫派房間：大廳、藥舖、庫房只有三個範本（/d/snow/clan_hall、clan_herb、clan_store），
+//   1. 幫派房間：大廳、藥舖、庫房、演武場四個範本（/d/snow/clan_hall、clan_herb、clan_store、clan_arena），
 //      每個幫派第一次有人進去時才各複製一份，之後一直留著；不同幫派的複本互相看不到、走不過去。
 //   2. checkin：在雪亭鎮廣場西邊，持有信物的幫眾進入自己幫派的大廳；巫師可指定幫派。
 //   3. 還陽補發：被殺時信物毀掉，主人還陽後自動補一個。
@@ -16,9 +16,34 @@ inherit F_SAVE;
 #define SYMBOL       "/obj/clan_symbol"
 #define CLANSET_CMD  "/cmds/arch/clanset"
 #define ENTRANCE     "/d/snow/square_w"
-#define ROOM_FILES   ([ "hall"  : "/d/snow/clan_hall", \
-                        "herb"  : "/d/snow/clan_herb", \
-                        "store" : "/d/snow/clan_store" ])
+// 每個幫派的房間：代號 -> 範本。藥舖、演武場各四間，用同一個範本（使用者指示，2026-12-06）。
+#define ROOM_FILES   ([ "hall"    : "/d/snow/clan_hall", \
+                        "store"   : "/d/snow/clan_store", \
+                        "herb"    : "/d/snow/clan_herb", \
+                        "herb_n"  : "/d/snow/clan_herb", \
+                        "herb_s"  : "/d/snow/clan_herb", \
+                        "herb_w"  : "/d/snow/clan_herb", \
+                        "arena"   : "/d/snow/clan_arena", \
+                        "arena_n" : "/d/snow/clan_arena", \
+                        "arena_e" : "/d/snow/clan_arena", \
+                        "arena_s" : "/d/snow/clan_arena" ])
+// 出口：({ 從哪間, 方向, 到哪間 })。
+//           藥舖    庫房    演武場
+//            |       |       |
+//    藥舖 - 藥舖 - 大廳 - 演武場 - 演武場
+//            |               |
+//           藥舖           演武場
+#define ROOM_LINKS   ({ \
+    ({ "hall",  "west",  "herb"  }), ({ "herb",    "east",  "hall"  }), \
+    ({ "hall",  "north", "store" }), ({ "store",   "south", "hall"  }), \
+    ({ "hall",  "east",  "arena" }), ({ "arena",   "west",  "hall"  }), \
+    ({ "herb",  "north", "herb_n" }), ({ "herb_n", "south", "herb"  }), \
+    ({ "herb",  "south", "herb_s" }), ({ "herb_s", "north", "herb"  }), \
+    ({ "herb",  "west",  "herb_w" }), ({ "herb_w", "east",  "herb"  }), \
+    ({ "arena", "north", "arena_n" }), ({ "arena_n", "south", "arena" }), \
+    ({ "arena", "east",  "arena_e" }), ({ "arena_e", "west",  "arena" }), \
+    ({ "arena", "south", "arena_s" }), ({ "arena_s", "north", "arena" }), \
+})
 #define REVIVE_CHECK 5          // 幾秒看一次死者還陽了沒
 #define REVIVE_LIMIT 10800      // 等還陽最多等多久（秒）
 
@@ -179,13 +204,10 @@ object query_room(string name, string which)
         rebuilt = 1;
     }
     if( rebuilt ) {
-        rs["hall"]->set("exits", ([
-            "west"  : file_name(rs["herb"]),
-            "north" : file_name(rs["store"]),
-            "out"   : "/d/snow/square",
-        ]));
-        rs["herb"]->set("exits", ([ "east" : file_name(rs["hall"]) ]));
-        rs["store"]->set("exits", ([ "south" : file_name(rs["hall"]) ]));
+        foreach(key in keys(rs)) rs[key]->set("exits", ([]));
+        foreach(mixed *link in ROOM_LINKS)
+            rs[link[0]]->set("exits/" + link[1], file_name(rs[link[2]]));
+        rs["hall"]->set("exits/out", "/d/snow/square");
     }
     return rs[which];
 }

@@ -30,7 +30,7 @@ def test_daemon_only_trusts_clanset():
         body = body[:body.index('\n}\n')]
         assert '!from_clanset()' in body, fn
     assert '#define ENTRANCE     "/d/snow/square_w"' in s
-    assert '"out"   : "/d/snow/square"' in s
+    assert 'rs["hall"]->set("exits/out", "/d/snow/square");' in s
 
 
 def test_three_room_templates():
@@ -40,7 +40,8 @@ def test_three_room_templates():
         assert 'inherit %s;' % base in s, f
         assert 'set("short", "%s");' % short in s, f
         assert '#include "/d/snow/clan_room.h"' in s, f
-        assert 'set("no_magic", 1);' in s and 'set("no_fight", 1);' in s, f
+        assert 'set("no_recall", 1);' in s and 'set("no_fight", 1);' in s, f
+        assert 'no_magic' not in s, f
         assert 'set("exits"' not in s and 'replace_program' not in s, f
         # 房間敘述不寫指令
         assert 'checkin' not in s.split('LONG')[1], f
@@ -86,3 +87,20 @@ def test_store_goods():
         assert '"%s",' % f in s and ' %d }' % n in s, f
         assert (MUD / (f.lstrip('/') + '.c')).exists(), f
     assert 'add_action("do_list", "list");' in s and 'add_action("do_buy", "buy");' in s
+
+
+def test_arena_and_layout():
+    s = read('d/snow/clan_arena.c')
+    assert 'set("short", "演武場");' in s and 'set("no_recall", 1);' in s
+    assert '"/custom/zhenwu/npc/target_stake" : 4' in s
+    assert 'no_fight' not in s and 'no_magic' not in s     # 要能打木樁；其他法術照常
+    d = read('daemon/misc/clan_d.c')
+    for k in ('herb_n', 'herb_s', 'herb_w', 'arena_n', 'arena_e', 'arena_s'):
+        assert '"%s"' % k in d, k
+    assert '({ "hall",  "east",  "arena" })' in d and '({ "hall",  "west",  "herb"  })' in d
+
+
+def test_recall_blocked_both_ways():
+    s = read('daemon/skill/mao-shan_mysticism.c')
+    assert 'environment(me)->query("no_recall")' in s
+    assert 'room->query("no_magic") || room->query("no_recall")' in s

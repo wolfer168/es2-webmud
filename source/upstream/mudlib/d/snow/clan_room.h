@@ -15,7 +15,7 @@ void reset()
 int receive_object(object ob, int from_inventory)
 {
     if( userp(ob) && !wizardp(ob)
-    &&  ob->query("clan/clan_name") != query("clan_name") )
+    &&  (!query("clan_name") || ob->query("clan/clan_name") != query("clan_name")) )
         return 0;
     return ::receive_object(ob, from_inventory);
 }
@@ -26,7 +26,8 @@ void init()
     object me = this_player();
 
     ::init();
-    if( me && userp(me) && !wizardp(me) && me->query("clan/clan_name") != query("clan_name") ) {
+    if( me && userp(me) && !wizardp(me)
+    &&  (!query("clan_name") || me->query("clan/clan_name") != query("clan_name")) ) {
         tell_object(me, "這裡不是閣下該來的地方﹐你只得退了出去。\n");
         me->move("/d/snow/square");
         return;
