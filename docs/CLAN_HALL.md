@@ -46,7 +46,7 @@
 | 大廳 | `/d/snow/clan_hall.c` | west 藥舖、north 庫房、east 演武場、out 廣場中央 | 出入口，放大水缸 |
 | 藥舖 ×4 | `/d/snow/clan_herb.c` | 見上圖 | 系統的丹藥買賣（`inherit HERB`）：只有方士能查、能買、能賣回（武陀灸堂弟子除外，同各地藥鋪） |
 | 演武場 ×4 | `/d/snow/clan_arena.c` | 見上圖 | 各放四具木樁（`/custom/zhenwu/npc/target_stake`）供練功，開放戰鬥 |
-| 庫房 | `/d/snow/clan_store.c` | south 大廳 | 不經 NPC，直接 `list` 看貨單、`buy <名稱或編號> [數量]` 購買；價格照物品本身的價值，庫存每次重置補滿 |
+| 庫房 | `/d/snow/clan_store.c` | south 大廳 | 不經 NPC，直接 `list` 看貨單、`buy <名稱或編號> [數量]` 或 `buy <數量> <名稱>` 購買；價格照物品本身的價值，庫存每次重置補滿 |
 
 ### 庫房貨單（使用者指示，2026-12-06）
 

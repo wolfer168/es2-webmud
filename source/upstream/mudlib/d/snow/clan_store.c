@@ -89,15 +89,18 @@ int do_buy(string arg)
     string what, *words, unit_name;
     int i, idx, count, price, weight;
 
-    if( !arg ) return say_no("你要買什麼東西﹖先看看貨單 (list) 吧。\n");
+    if( !arg ) return say_no("你要買什麼東西﹖先看看貨單 (list) 吧。用法﹕buy <名稱或編號> <數量>﹐例如 buy manto 20。\n");
     if( !pointerp(stock) ) restock();
 
-    // buy <名稱或編號> [數量]
+    // buy <名稱或編號> [數量]，也接受系統 buy 的寫法 buy <數量> <名稱>
     words = explode(arg, " ") - ({ "" });
     count = 1;
     if( sizeof(words) > 1 && sscanf(words[<1], "%d", i) == 1 && ("" + i) == words[<1] ) {
         count = i;
         words = words[0..<2];
+    } else if( sizeof(words) > 1 && sscanf(words[0], "%d", i) == 1 && ("" + i) == words[0] ) {
+        count = i;
+        words = words[1..];
     }
     what = implode(words, " ");
     if( count < 1 ) return say_no("你要買多少﹖\n");
