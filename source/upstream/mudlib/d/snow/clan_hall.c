@@ -16,5 +16,7 @@ void create()
 LONG
     );
     set("no_magic", 1);     // 佈有禁制，陰風飛不進來
+    set("no_fight", 1);
+    set("objects", ([ "/d/snow/obj/pot" : 1 ]));     // 雪亭廣場同款大水缸，重置時補滿水
     setup();
 }

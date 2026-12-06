@@ -40,7 +40,7 @@ def test_three_room_templates():
         assert 'inherit %s;' % base in s, f
         assert 'set("short", "%s");' % short in s, f
         assert '#include "/d/snow/clan_room.h"' in s, f
-        assert 'set("no_magic", 1);' in s, f
+        assert 'set("no_magic", 1);' in s and 'set("no_fight", 1);' in s, f
         assert 'set("exits"' not in s and 'replace_program' not in s, f
         # 房間敘述不寫指令
         assert 'checkin' not in s.split('LONG')[1], f
@@ -69,3 +69,19 @@ def test_accept_and_establish_closed_but_kept():
     s = read('cmds/std/cestablish.c')
     assert '#define ESTABLISH_OPEN 0' in s and 'if( !ESTABLISH_OPEN )' in s
     assert 'input_to("get_clan_name", me);' in s
+
+
+def test_hall_pot_and_firewood():
+    assert 'set("objects", ([ "/d/snow/obj/pot" : 1 ]));' in read('d/snow/clan_hall.c')
+    h = read('d/snow/clan_room.h')
+    assert '#define CLAN_FIREWOOD_EACH 1000' in h and 'wood->set_burning(1);' in h
+
+
+def test_store_goods():
+    s = read('d/snow/clan_store.c')
+    for f, n in (('/custom/item/scroll/blank', 5000), ('/obj/alchemist/heat_firewood', 5000),
+                 ('/obj/alchemist/heat_furnace', 20), ('/obj/food/manto', 300),
+                 ('/d/lee/npc/obj/medicine_bottle', 100)):
+        assert '"%s",' % f in s and ' %d }' % n in s, f
+        assert (MUD / (f.lstrip('/') + '.c')).exists(), f
+    assert 'add_action("do_list", "list");' in s and 'add_action("do_buy", "buy");' in s

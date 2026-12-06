@@ -15,5 +15,6 @@ void create()
 LONG
     );
     set("no_magic", 1);
+    set("no_fight", 1);
     setup();
 }
