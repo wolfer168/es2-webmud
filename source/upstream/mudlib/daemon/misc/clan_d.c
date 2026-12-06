@@ -6,7 +6,8 @@
 //      每個幫派第一次有人進去時才各複製一份，之後一直留著；不同幫派的複本互相看不到、走不過去。
 //   2. checkin：在雪亭鎮廣場西邊，持有信物的幫眾進入自己幫派的大廳；巫師可指定幫派。
 //   3. 還陽補發：被殺時信物毀掉，主人還陽後自動補一個。
-//   4. 離線發放與回收：巫師用 clanset 處理不在線上的人時，先記在這裡，
+//   4. 幫派佈告欄：每個幫派的大廳各掛一面，留言依幫派序號分開存（使用者指示，2026-12-07）。
+//   5. 離線發放與回收：巫師用 clanset 處理不在線上的人時，先記在這裡，
 //      等那人上線、信物自動載入時再套用（見 /cmds/arch/clanset.c）。
 
 #include <ansi.h>
@@ -14,6 +15,7 @@
 inherit F_SAVE;
 
 #define SYMBOL       "/obj/clan_symbol"
+#define CLAN_BOARD   "/daemon/board/clan_board"
 #define CLANSET_CMD  "/cmds/arch/clanset"
 #define ENTRANCE     "/d/snow/square_w"
 // 每個幫派的房間：代號 -> 範本。藥舖、演武場各四間，用同一個範本（使用者指示，2026-12-06）。
@@ -57,6 +59,7 @@ static mapping rooms = ([]);    // 幫派名稱 -> ([ "hall" : 房間, "herb" : 
 static mapping revive = ([]);   // 等還陽的人 -> 開始等的時間
 
 void adopt_rooms();
+void hang_board(string name, object hall);
 
 void create()
 {
@@ -87,6 +90,7 @@ void adopt_rooms()
             if( !mapp(rooms[ob->query("clan_name")]) ) rooms[ob->query("clan_name")] = ([]);
             if( !objectp(rooms[ob->query("clan_name")][key]) )
                 rooms[ob->query("clan_name")][key] = ob;
+            if( key == "hall" ) hang_board(ob->query("clan_name"), ob);
         }
     }
 }
@@ -212,6 +216,27 @@ void check_revive()
 
 // ---------- 幫派房間 ----------
 
+// 大廳沒有佈告欄就掛一面。留言存檔以幫派建立的先後序號區分（clan_1、clan_2…），
+// 幫派名稱是中文，不拿來當檔名。
+void hang_board(string name, object hall)
+{
+    object board;
+    int idx;
+
+    if( !objectp(hall) || present("clan board", hall) ) return;
+    // 早年用舊辦法建立、不在名單上的幫派，補登進名單，才有固定的序號。
+    if( (idx = member_array(name, clans)) < 0 ) {
+        clans += ({ name });
+        save();
+        idx = sizeof(clans) - 1;
+    }
+    board = new(CLAN_BOARD);
+    if( !objectp(board) ) return;
+    board->set("board_id", "clan_" + (idx + 1));
+    board->setup();
+    if( !board->move(hall) ) destruct(board);
+}
+
 // 取得某幫派某一間房間的複本；缺了就補做，並重新接好三間的出口。
 object query_room(string name, string which)
 {
@@ -237,6 +262,7 @@ object query_room(string name, string which)
             rs[link[0]]->set("exits/" + link[1], file_name(rs[link[2]]));
         rs["hall"]->set("exits/out", "/d/snow/square");
     }
+    hang_board(name, rs["hall"]);
     return rs[which];
 }
 

@@ -115,5 +115,16 @@ def test_daemon_reload_keeps_rooms():
 def test_reconnect_to_template_redirects():
     # 斷線重連只記得範本檔名，範本要把人送回自己幫派的複本，不然會卡在最後樂園。
     h = read('d/snow/clan_room.h')
-    assert 'call_out("send_to_copy", 0, ob);' in h
+    # 範本不能擋人：存成起點的人上線時進不了，會被直接請下線。
+    assert '!clonep()' in h and 'send_to_copy(me);' in h
+    assert 'ob->move("/d/snow/square_w")' in h
     assert '"/daemon/misc/clan_d"->query_room(clan, key)' in h
+
+
+def test_hall_startroom_and_board():
+    hall = read('d/snow/clan_hall.c')
+    assert 'set("valid_startroom", 1);' in hall and 'inherit INN' not in hall
+    b = read('daemon/board/clan_board.c')
+    assert 'inherit BULLETIN_BOARD;' in b and '"幫派佈告欄"' in b and 'set("capacity", 50);' in b
+    d = read('daemon/misc/clan_d.c')
+    assert '"clan_" + (idx + 1)' in d and 'hang_board(name, rs["hall"]);' in d
