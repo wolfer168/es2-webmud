@@ -110,3 +110,10 @@ def test_daemon_reload_keeps_rooms():
     s = read('daemon/misc/clan_d.c')
     assert 'adopt_rooms();' in s and 'children(file)' in s
     assert 'rs[key]->set("clan_room_key", key);' in s
+
+
+def test_reconnect_to_template_redirects():
+    # 斷線重連只記得範本檔名，範本要把人送回自己幫派的複本，不然會卡在最後樂園。
+    h = read('d/snow/clan_room.h')
+    assert 'call_out("send_to_copy", 0, ob);' in h
+    assert '"/daemon/misc/clan_d"->query_room(clan, key)' in h

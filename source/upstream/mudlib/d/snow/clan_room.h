@@ -12,8 +12,29 @@ void reset()
 }
 
 // 不是這個幫派的人一律進不來（巫師除外）。範本本身不屬於任何幫派，玩家也進不去。
+// 斷線時遊戲只記得房間的檔名（不含複本編號），重新連線或在最後樂園打 out 時，
+// 會被送到範本本身。範本不收人，改把他送回自己幫派的那一間複本；
+// 已經不是幫眾的，送到雪亭鎮廣場中央。
+void send_to_copy(object ob)
+{
+    string clan, key;
+    object dest;
+
+    if( !objectp(ob) || environment(ob) == this_object() ) return;
+    key = ([ "/d/snow/clan_hall" : "hall", "/d/snow/clan_herb" : "herb",
+             "/d/snow/clan_store" : "store", "/d/snow/clan_arena" : "arena" ])[base_name(this_object())];
+    if( stringp(clan = ob->query("clan/clan_name")) && stringp(key) )
+        dest = "/daemon/misc/clan_d"->query_room(clan, key);
+    if( !objectp(dest) || !ob->move(dest) )
+        ob->move("/d/snow/square");
+}
+
 int receive_object(object ob, int from_inventory)
 {
+    if( userp(ob) && !wizardp(ob) && !clonep() ) {
+        call_out("send_to_copy", 0, ob);
+        return 0;
+    }
     if( userp(ob) && !wizardp(ob)
     &&  (!query("clan_name") || ob->query("clan/clan_name") != query("clan_name")) )
         return 0;
