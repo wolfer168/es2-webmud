@@ -809,6 +809,9 @@ let termBlock=null;
 let termBlockOpen=false;
 function appendTerminalHtml(html,endsLine){
   if(!html)return;
+  // 分割時上方停住不長新內容（新訊息只寫進下方），玩家往下捲才追得到底、合回一區；
+  // 合回時再把這段期間的訊息補進上方。
+  if(termSplitOn){pushSplitPending(html,endsLine);appendLiveHtml(html,endsLine);return;}
   if(!termBlockOpen||!termBlock||termBlock.parentNode!==term){
     termBlock=document.createElement('div');
     termBlock.className='term-block';
@@ -816,7 +819,6 @@ function appendTerminalHtml(html,endsLine){
   }
   termBlock.insertAdjacentHTML('beforeend',html);
   termBlockOpen=!endsLine;
-  if(termSplitOn)appendLiveHtml(html,endsLine);
 }
 // ---- 往上翻看先前訊息時，訊息欄分成上下兩區（使用者指示，2026-12-06）----
 // 上方（#terminal）停在玩家翻到的位置；下方（#terminalLive）持續顯示最新訊息、永遠貼底。
@@ -827,6 +829,13 @@ const termLive=document.querySelector('#terminalLive');
 const TERM_LIVE_KEY='es2-term-live-height';
 const TERM_LIVE_MAX_NODES=400,TERM_LIVE_TRIM_TO=300,TERM_LIVE_SEED=200;
 let termSplitOn=false,liveBlock=null,liveBlockOpen=false,liveScrollFrame=0;
+// 分割期間的新訊息先存著，合回時補進上方（太多時丟掉最舊的，免得掛機時無限累積）。
+const SPLIT_PENDING_MAX=3000;
+let splitPending=[];
+function pushSplitPending(html,endsLine){
+  splitPending.push([html,endsLine]);
+  if(splitPending.length>SPLIT_PENDING_MAX)splitPending.splice(0,splitPending.length-SPLIT_PENDING_MAX);
+}
 function termLiveHeight(){
   let h=0;try{h=Number(localStorage.getItem(TERM_LIVE_KEY))||0;}catch(_){}
   const total=(term?.clientHeight||0)+(termSplitOn?(termLive?.clientHeight||0)+9:0);
@@ -869,9 +878,14 @@ function closeTermSplit(){
   if(!termSplitOn)return;
   termSplitOn=false;termSplitBar.hidden=true;termLive.hidden=true;consolePanel.classList.remove('term-split-on');
   termLive.replaceChildren();liveBlock=null;liveBlockOpen=false;
+  const pending=splitPending;splitPending=[];
+  for(const [html,endsLine] of pending)appendTerminalHtml(html,endsLine);
+  if(pending.length)trimTerminal(stickToBottom);
   if(stickToBottom){term.scrollTop=term.scrollHeight;autoScrollTop=term.scrollTop;}
 }
 function syncTermSplit(){if(stickToBottom)closeTermSplit();else openTermSplit();}
+// 在下方（最新訊息）區往下捲，就是要回到最新訊息：直接合回一區。
+termLive?.addEventListener('wheel',e=>{if(e.deltaY>0)followLatest();},{passive:true});
 if(termSplitBar){
   let drag=null;
   termSplitBar.addEventListener('pointerdown',e=>{
@@ -1598,6 +1612,7 @@ function insertTab(){
 // 輸入列按 PageUp／PageDown 翻訊息欄；End 照常把游標移到文字最後面，0.5 秒內連按兩下才回到最新訊息並繼續跟著捲動。
 function pageTerminal(dir){
   const line=parseFloat(getComputedStyle(term).lineHeight)||24;
+  markUserScroll();
   term.scrollTop+=dir*Math.max(line,term.clientHeight-line*2);
 }
 let lastEndPress=0;
@@ -1667,10 +1682,24 @@ term?.addEventListener('mousedown',e=>{
 
 // 訊息欄往上翻時出現「▼」按鈕，按下直接捲到最新的訊息。
 const scrollLatest=document.querySelector('#scrollLatest');
+// 記下玩家最近一次自己動手捲訊息欄的時間。
+let lastUserScrollAt=0;
+function markUserScroll(){lastUserScrollAt=Date.now();}
+for(const ev of ['wheel','touchstart','touchmove','pointerdown','keydown'])term?.addEventListener(ev,markUserScroll,{passive:true});
+// 按住捲軸拖曳時可能很久都沒有其他事件，按著的期間都算玩家在捲。
+let termPointerHeld=false;
+term?.addEventListener('pointerdown',()=>{termPointerHeld=true;},{passive:true});
+for(const ev of ['pointerup','pointercancel'])window.addEventListener(ev,()=>{if(termPointerHeld){termPointerHeld=false;markUserScroll();}},{passive:true});
 function updateScrollLatest(){if(scrollLatest)scrollLatest.hidden=stickToBottom;syncTermSplit();}
 term?.addEventListener('scroll',()=>{
   // 自動捲到底後、捲動事件送達前可能又有新文字進來；位置沒變就視為自己的捲動，維持貼底。
-  if(term.scrollTop!==autoScrollTop)stickToBottom=isNearBottom();
+  // 只有玩家自己捲動（滾輪、觸控、拖捲軸、按鍵）才會離開最新訊息、分割畫面；
+  // 瀏覽器自己微調捲動位置（例如 Windows 顯示比例造成的小數點誤差）不算，照樣貼底。
+  if(term.scrollTop!==autoScrollTop){
+    if(isNearBottom())stickToBottom=true;
+    else if(termPointerHeld||Date.now()-lastUserScrollAt<1500)stickToBottom=false;
+    else if(stickToBottom)scheduleStickScroll();
+  }
   updateScrollLatest();
 });
 scrollLatest?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();followLatest();input?.focus();});

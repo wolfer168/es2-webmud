@@ -11,7 +11,13 @@ def test_split_view_present():
     assert 'id="termSplit"' in html and 'id="terminalLive"' in html
     assert 'function openTermSplit()' in app and 'function closeTermSplit()' in app
     # 是否分割跟著「是否貼底」：往上翻就分割，回到最新就合回。
-    assert 'syncTermSplit();}' in app and 'if(termSplitOn)appendLiveHtml(html,endsLine);' in app
+    assert 'syncTermSplit();}' in app
+    # 分割時上方不長新內容（才追得到底、合回），合回時補上這段期間的訊息。
+    assert 'if(termSplitOn){pushSplitPending(html,endsLine);appendLiveHtml(html,endsLine);return;}' in app
+    assert 'for(const [html,endsLine] of pending)appendTerminalHtml(html,endsLine);' in app
+    # 只有玩家自己捲動才會離開最新訊息；瀏覽器微調捲動位置不會自動分割。
+    assert 'else if(termPointerHeld||Date.now()-lastUserScrollAt<1500)stickToBottom=false;' in app
+    assert "termLive?.addEventListener('wheel'" in app
     assert ':is(#terminal,#terminalLive)' in css and '.console-panel.term-split-on' in css
 
 
