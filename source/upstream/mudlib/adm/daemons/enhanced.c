@@ -532,3 +532,27 @@ void roll_cloth_affix(object ob)
     if( random(100) < 20 ) affix["suffix"] = suf[random(sizeof(suf))];
     apply_cloth_affix(ob, affix);
 }
+
+/* 巫師用 call 指定詞綴（使用者同意，2026-12-06）：call 的參數只能是文字或數字，
+ * 所以前綴、後綴用中文名稱傳入，例如
+ *   call /adm/daemons/enhanced->set_affix_by_name(sword,"焦僥","風波")
+ * 後綴留空字串表示只有前綴；前綴也留空則改回普通武器。傳回結果說明。 */
+string set_affix_by_name(object ob, string prefix, string suffix)
+{
+    mapping affix = ([]);
+
+    if( !this_player(1) || !wizardp(this_player(1)) ) return "只有巫師可以指定詞綴。";
+    if( !objectp(ob) ) return "找不到這件武器。";
+    if( !ob->query("wield_as") ) return "這不是武器。";
+    if( stringp(prefix) && prefix != "" ) {
+        if( undefinedp(AFFIX_PREFIX[prefix]) ) return "沒有「" + prefix + "」這個前綴。";
+        affix["prefix"] = prefix;
+    }
+    if( stringp(suffix) && suffix != "" ) {
+        if( undefinedp(AFFIX_SUFFIX[suffix]) ) return "沒有「" + suffix + "」這個後綴。";
+        if( !affix["prefix"] ) return "必須有前綴才能加後綴。";
+        affix["suffix"] = suffix;
+    }
+    apply_affix(ob, affix);
+    return "完成：" + ob->query("name");
+}
