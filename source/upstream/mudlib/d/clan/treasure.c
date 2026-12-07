@@ -82,6 +82,12 @@ int do_list(string arg)
     return 1;
 }
 
+private int is_number(string s)
+{
+    int n;
+    return sscanf(s, "%d", n) == 1 && ("" + n) == s;
+}
+
 // 錯誤也 return 1：不然會被系統的 buy 指令（向 NPC 購買）蓋掉訊息。
 private int say_no(string msg) { write(msg); return 1; }
 
@@ -89,30 +95,42 @@ int do_buy(string arg)
 {
     object me = this_player(), proto, ob;
     string what, *words, unit_name;
-    int i, idx, count, price, weight;
+    int i, idx, count, price, weight, pick, *matches;
 
-    if( !arg ) return say_no("你要買什麼東西﹖先看看貨單 (list) 吧。用法﹕buy <名稱或編號> <數量>﹐例如 buy manto 20。\n");
+    if( !arg ) return say_no("你要買什麼東西﹖先看看貨單 (list) 吧。用法﹕buy <數量> <名稱或編號>﹐例如 buy 20 manto﹔同名的貨在名稱後面加數字指定第幾種﹐例如 buy 10 scroll 2。\n");
     if( !pointerp(stock) ) restock();
 
-    // buy <名稱或編號> [數量]，也接受系統 buy 的寫法 buy <數量> <名稱>
+    // 寫法（使用者指示，2026-12-07，同各地 MUD 的習慣）：
+    //   數量一律放在前面，名稱後面的數字是「第幾種」：
+    //   buy scroll 買一張第一種 scroll、buy scroll 2 買一張第二種、buy 10 scroll 2 買十張第二種；
+    //   buy 20 manto 買二十個饅頭；也可以用貨單編號：buy 3、buy 10 3。
     words = explode(arg, " ") - ({ "" });
-    count = 1;
-    if( sizeof(words) > 1 && sscanf(words[<1], "%d", i) == 1 && ("" + i) == words[<1] ) {
-        count = i;
-        words = words[0..<2];
-    } else if( sizeof(words) > 1 && sscanf(words[0], "%d", i) == 1 && ("" + i) == words[0] ) {
-        count = i;
+    count = 0;
+    if( sizeof(words) > 1 && is_number(words[0]) ) {
+        count = to_int(words[0]);
         words = words[1..];
     }
+    pick = 1;
+    if( sizeof(words) > 1 && is_number(words[<1]) ) {
+        pick = to_int(words[<1]);
+        words = words[0..<2];
+    }
     what = implode(words, " ");
-    if( count < 1 ) return say_no("你要買多少﹖\n");
 
     idx = -1;
-    if( sscanf(what, "%d", i) == 1 && ("" + i) == what ) {
-        if( i >= 1 && i <= sizeof(GOODS) ) idx = i - 1;
-    } else
+    if( is_number(what) ) {
+        i = to_int(what);
+        if( pick == 1 && i >= 1 && i <= sizeof(GOODS) ) idx = i - 1;
+    } else {
+        matches = ({});
         for(i = 0; i < sizeof(GOODS); i++)
-            if( load_object(GOODS[i][0])->id(what) ) { idx = i; break; }
+            if( load_object(GOODS[i][0])->id(what) ) matches += ({ i });
+        if( sizeof(matches) && (pick < 1 || pick > sizeof(matches)) )
+            return say_no("貨單上叫 " + what + " 的只有" + chinese_number(sizeof(matches)) + "種。\n");
+        if( sizeof(matches) ) idx = matches[pick - 1];
+    }
+    if( !count ) count = 1;
+    if( count < 1 ) return say_no("你要買多少﹖\n");
     if( idx < 0 ) return say_no("貨單上沒有這樣東西。\n");
 
     proto = load_object(GOODS[idx][0]);

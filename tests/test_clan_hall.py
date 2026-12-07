@@ -98,6 +98,7 @@ def test_store_goods():
         assert '"%s",' % f in s and ' %d }' % n in s, f
         assert (MUD / (f.lstrip('/') + '.c')).exists(), f
     assert 'add_action("do_list", "list");' in s and 'add_action("do_buy", "buy");' in s
+    assert 'idx = matches[pick - 1];' in s     # buy scroll 2 = 第二種 scroll
 
 
 def test_layout_and_npcs():
