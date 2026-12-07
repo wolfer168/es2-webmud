@@ -91,10 +91,11 @@ def test_hall_pot_and_restock():
 def test_store_goods():
     s = read('d/clan/treasure.c')
     assert 'heat_firewood' not in s      # 2026-12-07 松柴不賣了
-    for f, n in (('/custom/item/scroll/blank', 5000), ('/custom/item/scroll/yin', 1000),
+    for f, n in (('/custom/item/scroll/blank', 3000), ('/custom/item/scroll/yin', 1000),
                  ('/custom/item/scroll/yang', 1000), ('/custom/item/scroll/nature', 1000),
-                 ('/obj/alchemist/heat_furnace', 20), ('/obj/food/manto', 300),
-                 ('/obj/alchemist/heat_reactor', 100)):
+                 ('/obj/alchemist/heat_furnace', 20), ('/obj/food/manto', 50),
+                 ('/obj/alchemist/heat_reactor', 100), ('/custom/item/ancient_bag', 5),
+                 ('/d/npc/obj/waterskin', 5)):
         assert '"%s",' % f in s and ' %d }' % n in s, f
         assert (MUD / (f.lstrip('/') + '.c')).exists(), f
     assert 'add_action("do_list", "list");' in s and 'add_action("do_buy", "buy");' in s

@@ -23,13 +23,15 @@ LONG
 
 // 貨品：檔案、庫存上限。順序就是清單的順序。
 #define GOODS ({ \
-    ({ "/custom/item/scroll/blank",        5000 }), \
+    ({ "/custom/item/scroll/blank",        3000 }), \
     ({ "/custom/item/scroll/yin",          1000 }), \
     ({ "/custom/item/scroll/yang",         1000 }), \
     ({ "/custom/item/scroll/nature",       1000 }), \
     ({ "/obj/alchemist/heat_furnace",        20 }), \
-    ({ "/obj/food/manto",                   300 }), \
+    ({ "/obj/food/manto",                    50 }), \
     ({ "/obj/alchemist/heat_reactor",       100 }), \
+    ({ "/custom/item/ancient_bag",            5 }), \
+    ({ "/d/npc/obj/waterskin",                5 }), \
 })
 
 int *stock;
