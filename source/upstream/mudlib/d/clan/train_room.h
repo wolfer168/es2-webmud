@@ -1,12 +1,13 @@
 // /d/clan/train_room.h — 練功房的回復效果（使用者指示，2026-12-07）。
 // 每 10 個心跳（20 秒）出一行敘述，房裡所有的人（玩家、NPC，戰鬥中也算）：
-//   精、氣、神各回復上限的一成（受損的上限與目前值都補），疲勞減 10。
+//   精、氣、神各回復上限的一成，不到 50 點就回 50（受損的上限與目前值都補，最多補到上限），疲勞減 10。
 // 假人（training_dummy）不算。房裡沒有活人時就停下，有人進來再開始。
 
 #include <ansi.h>
 
 #define TRAIN_TICK      20      // 秒；遊戲一個心跳 2 秒，10 個心跳
 #define TRAIN_FATIGUE   10
+#define TRAIN_MIN       50      // 一成不到 50 點就直接回 50（使用者指示，2026-12-07）
 
 void train_tick();
 
@@ -32,8 +33,9 @@ void train_tick()
     foreach(object ob in all_inventory(this_object())) {
         if( !living(ob) || ob->query("training_dummy") ) continue;
         foreach(string st in ({ "gin", "kee", "sen" })) {
+            if( ob->query_stat_maximum(st) < 1 ) continue;
             n = ob->query_stat_maximum(st) / 10;
-            if( n < 1 ) continue;
+            if( n < TRAIN_MIN ) n = TRAIN_MIN;
             ob->heal_stat(st, n);
             ob->supplement_stat(st, n);
         }
