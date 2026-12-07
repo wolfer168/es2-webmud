@@ -2,9 +2,9 @@
 // 設計見 docs/CLAN_HALL.md（使用者指示，2026-12-06）。
 //
 // 負責四件事：
-//   1. 幫派房間：大廳、藥舖、庫房、演武場四個範本（/d/snow/clan_hall、clan_herb、clan_store、clan_arena），
+//   1. 幫派房間：/d/clan 的十二個範本（大門、大廳、珍寶閣、庫房內、演武場、木樁林、靈丹閣、練功房），
 //      每個幫派第一次有人進去時才各複製一份，之後一直留著；不同幫派的複本互相看不到、走不過去。
-//   2. checkin：在雪亭鎮廣場西邊，持有信物的幫眾進入自己幫派的大廳；巫師可指定幫派。
+//   2. checkin：在雪亭鎮廣場西邊，持有信物的幫眾進入自己幫派的大門；巫師可指定幫派。
 //   3. 還陽補發：被殺時信物毀掉，主人還陽後自動補一個。
 //   4. 幫派佈告欄：每個幫派的大廳各掛一面，留言依幫派序號分開存（使用者指示，2026-12-07）。
 //   5. 離線發放與回收：巫師用 clanset 處理不在線上的人時，先記在這裡，
@@ -18,34 +18,45 @@ inherit F_SAVE;
 #define CLAN_BOARD   "/daemon/board/clan_board"
 #define CLANSET_CMD  "/cmds/arch/clanset"
 #define ENTRANCE     "/d/snow/square_w"
-// 每個幫派的房間：代號 -> 範本。藥舖、演武場各四間，用同一個範本（使用者指示，2026-12-06）。
-#define ROOM_FILES   ([ "hall"    : "/d/snow/clan_hall", \
-                        "store"   : "/d/snow/clan_store", \
-                        "herb"    : "/d/snow/clan_herb", \
-                        "herb_n"  : "/d/snow/clan_herb", \
-                        "herb_s"  : "/d/snow/clan_herb", \
-                        "herb_w"  : "/d/snow/clan_herb", \
-                        "arena"   : "/d/snow/clan_arena", \
-                        "arena_n" : "/d/snow/clan_arena", \
-                        "arena_e" : "/d/snow/clan_arena", \
-                        "arena_s" : "/d/snow/clan_arena" ])
+// 每個幫派的房間：代號 -> 範本，十二間各一個範本，放在 /d/clan（使用者指示，2026-12-07）。
+#define ROOM_FILES   ([ "gate"     : "/d/clan/gate", \
+                        "hall"     : "/d/clan/hall", \
+                        "treasure" : "/d/clan/treasure", \
+                        "vault"    : "/d/clan/vault", \
+                        "arena_w"  : "/d/clan/arena_w", \
+                        "arena_e"  : "/d/clan/arena_e", \
+                        "stake_w"  : "/d/clan/stake_w", \
+                        "stake_e"  : "/d/clan/stake_e", \
+                        "herb_n"   : "/d/clan/herb_n", \
+                        "herb_s"   : "/d/clan/herb_s", \
+                        "train_n"  : "/d/clan/train_n", \
+                        "train_s"  : "/d/clan/train_s" ])
 // 出口：({ 從哪間, 方向, 到哪間 })。
-//           藥舖    庫房    演武場
-//            |       |       |
-//    藥舖 - 藥舖 - 大廳 - 演武場 - 演武場
-//            |               |
-//           藥舖           演武場
+//                       庫房內
+//                         |（enter／out）
+//           靈丹閣      珍寶閣      練功房
+//             |           |           |
+//  木樁林 - 西演武場 - 幫派大廳 - 東演武場 - 木樁林
+//             |           |           |
+//           靈丹閣     幫派大門     練功房
 #define ROOM_LINKS   ({ \
-    ({ "hall",  "west",  "herb"  }), ({ "herb",    "east",  "hall"  }), \
-    ({ "hall",  "north", "store" }), ({ "store",   "south", "hall"  }), \
-    ({ "hall",  "east",  "arena" }), ({ "arena",   "west",  "hall"  }), \
-    ({ "herb",  "north", "herb_n" }), ({ "herb_n", "south", "herb"  }), \
-    ({ "herb",  "south", "herb_s" }), ({ "herb_s", "north", "herb"  }), \
-    ({ "herb",  "west",  "herb_w" }), ({ "herb_w", "east",  "herb"  }), \
-    ({ "arena", "north", "arena_n" }), ({ "arena_n", "south", "arena" }), \
-    ({ "arena", "east",  "arena_e" }), ({ "arena_e", "west",  "arena" }), \
-    ({ "arena", "south", "arena_s" }), ({ "arena_s", "north", "arena" }), \
+    ({ "gate",     "north", "hall"     }), ({ "hall",     "south", "gate"     }), \
+    ({ "hall",     "north", "treasure" }), ({ "treasure", "south", "hall"     }), \
+    ({ "treasure", "enter", "vault"    }), ({ "vault",    "out",   "treasure" }), \
+    ({ "hall",     "west",  "arena_w"  }), ({ "arena_w",  "east",  "hall"     }), \
+    ({ "hall",     "east",  "arena_e"  }), ({ "arena_e",  "west",  "hall"     }), \
+    ({ "arena_w",  "west",  "stake_w"  }), ({ "stake_w",  "east",  "arena_w"  }), \
+    ({ "arena_e",  "east",  "stake_e"  }), ({ "stake_e",  "west",  "arena_e"  }), \
+    ({ "arena_w",  "north", "herb_n"   }), ({ "herb_n",   "south", "arena_w"  }), \
+    ({ "arena_w",  "south", "herb_s"   }), ({ "herb_s",   "north", "arena_w"  }), \
+    ({ "arena_e",  "north", "train_n"  }), ({ "train_n",  "south", "arena_e"  }), \
+    ({ "arena_e",  "south", "train_s"  }), ({ "train_s",  "north", "arena_e"  }), \
 })
+// 舊版放在雪亭鎮的幫派房間檔案已刪除（使用者指示，2026-12-07）。以前把舊大廳存成起點的人，
+// 上線時信物載入（settle）就把起點改到新的幫派大廳；已經不是幫眾的改到雪亭鎮廣場西邊。
+#define LEGACY_PREFIX "/d/snow/clan_"
+#define NEW_HALL      "/d/clan/hall"
+
 #define REVIVE_CHECK 5          // 幾秒看一次死者還陽了沒
 #define REVIVE_LIMIT 10800      // 等還陽最多等多久（秒）
 
@@ -55,7 +66,7 @@ string *clans = ({});
 mapping pending = ([]);
 
 // 以下不存檔。
-static mapping rooms = ([]);    // 幫派名稱 -> ([ "hall" : 房間, "herb" : 房間, "store" : 房間 ])
+static mapping rooms = ([]);    // 幫派名稱 -> ([ 房間代號 : 房間 ])
 static mapping revive = ([]);   // 等還陽的人 -> 開始等的時間
 
 void adopt_rooms();
@@ -72,25 +83,20 @@ void create()
 
 // 這個程式重新載入（update）時，把遊戲裡已經有的幫派房間複本認回來，
 // 房間與地上的東西都保留，直到伺服器重開（使用者指示，2026-12-06）。
-// 複本記著自己的代號（clan_room_key）；更早做的複本沒有代號，照範本對回 hall／herb／store。
+// 舊版雪亭鎮的複本不認回：新的十二間會在下一次有人 checkin 時另外做出來。
 void adopt_rooms()
 {
-    string file, key;
+    string file, key, name;
     object ob;
 
-    foreach(file in ({ "/d/snow/clan_hall", "/d/snow/clan_herb",
-                       "/d/snow/clan_store", "/d/snow/clan_arena" })) {
+    foreach(key, file in ROOM_FILES) {
         if( !find_object(file) ) continue;
         foreach(ob in children(file)) {
-            if( !clonep(ob) || !stringp(ob->query("clan_name")) ) continue;
-            key = ob->query("clan_room_key");
-            if( !stringp(key) ) key = ([ "/d/snow/clan_hall" : "hall",
-                "/d/snow/clan_herb" : "herb", "/d/snow/clan_store" : "store" ])[file];
-            if( !stringp(key) ) continue;
-            if( !mapp(rooms[ob->query("clan_name")]) ) rooms[ob->query("clan_name")] = ([]);
-            if( !objectp(rooms[ob->query("clan_name")][key]) )
-                rooms[ob->query("clan_name")][key] = ob;
-            if( key == "hall" ) hang_board(ob->query("clan_name"), ob);
+            if( !clonep(ob) || !stringp(name = ob->query("clan_name")) ) continue;
+            if( ob->query("clan_room_key") != key ) continue;
+            if( !mapp(rooms[name]) ) rooms[name] = ([]);
+            if( !objectp(rooms[name][key]) ) rooms[name][key] = ob;
+            if( key == "hall" ) hang_board(name, ob);
         }
     }
 }
@@ -159,6 +165,15 @@ int grant(object who, string name)
     return 1;
 }
 
+// 起點還是舊版雪亭鎮幫派房間的，改到新的幫派大廳（不是幫眾的改到雪亭鎮廣場西邊）。
+private void fix_startroom(object owner)
+{
+    string room = owner->query("startroom");
+
+    if( !stringp(room) || strsrch(room, LEGACY_PREFIX) != 0 ) return;
+    owner->set("startroom", stringp(owner->query("clan/clan_name")) ? NEW_HALL : ENTRANCE);
+}
+
 // ---------- 信物載入時的處理（/obj/clan_symbol.c 的 autoload 呼叫） ----------
 
 // 回傳 0 表示這枚信物不該存在（已被回收），由信物自行消失。
@@ -177,6 +192,7 @@ int settle(object owner)
         else
             tell_object(owner, HIY "你收到一枚" + name + "的幫派信物﹐從此便是" + name + "的一員了。\n" NOR);
     }
+    fix_startroom(owner);
     return stringp(owner->query("clan/clan_name"));
 }
 
@@ -260,10 +276,20 @@ object query_room(string name, string which)
         foreach(key in keys(rs)) rs[key]->set("exits", ([]));
         foreach(mixed *link in ROOM_LINKS)
             rs[link[0]]->set("exits/" + link[1], file_name(rs[link[2]]));
-        rs["hall"]->set("exits/out", "/d/snow/square");
+        rs["gate"]->set("exits/out", "/d/snow/square");
     }
     hang_board(name, rs["hall"]);
     return rs[which];
+}
+
+// 範本收到人時，找出他自己幫派的同一間。
+object query_room_by_file(string name, string file)
+{
+    string key, f;
+
+    foreach(key, f in ROOM_FILES)
+        if( f == file ) return query_room(name, key);
+    return query_room(name, "gate");
 }
 
 // checkin：信物與廣場西邊（巫師用）都呼叫這裡。
@@ -293,7 +319,7 @@ int do_checkin(object me, string arg)
     if( me->is_busy() ) return notify_fail("你現在正忙著呢。\n");
     if( me->is_fighting() ) return notify_fail("你正與人交手﹐脫不開身。\n");
 
-    if( !objectp(hall = query_room(name, "hall")) )
+    if( !objectp(hall = query_room(name, "gate")) )
         return notify_fail("一時之間﹐你竟找不著回幫的門路。\n");
 
     message("vision", me->name() + "朝四下望了一眼﹐身形一閃﹐便不知去向。\n", env, me);
