@@ -113,6 +113,8 @@ def test_layout_and_npcs():
     assert 'inherit "/feature/npc/dummy";' in read('d/clan/npc/combat_stake.c')
     b = read('d/clan/obj/storage_box.c')
     assert 'set_max_encumbrance(4500000);' in b and 'water' not in b
+    g = read('d/clan/gate.c')
+    assert 'set("fishing", 1);' in g and '(fish)' in g and '池塘' in g.split('LONG')[1]
     assert '"/d/clan/obj/storage_box" : 1' in read('d/clan/vault.c')
 
 
