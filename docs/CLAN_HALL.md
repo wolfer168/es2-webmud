@@ -63,7 +63,7 @@
 |---|---|---|
 | 幫派護衛（clan guard） | `npc/clan_guard.c` | 人類、武者、25 歲、強度 C。照李家村廣場的小孩可以 `fight`；比試輸了馬上回滿精氣神，可以一直比下去（`npc/guard.h`）。不擋 `kill`，死了等房間重置再出現 |
 | 寶閣護衛（treasure guard） | `npc/treasure_guard.c` | 人類、武者、30 歲、強度 C，其餘同幫派護衛 |
-| 門派供奉（guest leader） | `npc/guest_leader.c` | 人類、軍人、70 歲、強度 B，空身不帶裝備。軍人的狂擊亂鬥（berserk）由系統依強度給，戰鬥中三成機率施展；接受比試、會還手、會死，死了等房間重置再出現 |
+| 門派供奉（guest leader） | `npc/guest_leader.c` | 人類、軍人、70 歲、強度 B，空身不帶裝備。軍人的狂擊亂鬥（berserk）由系統依強度給，戰鬥中五成機率施展（使用者指示，2026-12-07）；接受比試、會還手、會死，死了等房間重置再出現 |
 | 戰魁（combat stake） | `npc/combat_stake.c` | 繼承 `/feature/npc/dummy`（同石製假人） |
 | 置物箱（storage box） | `obj/storage_box.c` | 固定在地上的容器，容量是大水缸的 15 倍（4,500,000），不裝水；伺服器重開就清空 |
 
