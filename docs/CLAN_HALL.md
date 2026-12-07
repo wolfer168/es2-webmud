@@ -69,16 +69,16 @@
 
 幫派佈告欄是 `/daemon/board/clan_board.c`（不在 `/d/clan`，跟其他佈告欄放一起）。
 
-### 珍寶閣貨單（使用者指示，2026-12-06；2026-12-07 拿掉松柴，不賣了；加賣少陰符、正陽符、先天符各 1000 張，太古塵包、牛皮水袋各 5）
+### 珍寶閣貨單（使用者指示，2026-12-06；2026-12-07 拿掉松柴，不賣了；加賣少陰符、正陽符、先天符各 1000 張，太古塵包、牛皮水袋各 5；空白符紙改 3000、饅頭改 50）
 
 | 貨品 | 檔案 | 庫存上限 | 單價 |
 |---|---|---|---|
-| 空白符紙 | `/custom/item/scroll/blank` | 5000 張 | 10 文 |
+| 空白符紙 | `/custom/item/scroll/blank` | 3000 張 | 10 文 |
 | 少陰符 | `/custom/item/scroll/yin` | 1000 張 | 50 文 |
 | 正陽符 | `/custom/item/scroll/yang` | 1000 張 | 50 文 |
 | 先天符 | `/custom/item/scroll/nature` | 1000 張 | 50 文 |
 | 青銅丹爐 | `/obj/alchemist/heat_furnace` | 20 座 | 1 兩黃金 |
-| 饅頭 | `/obj/food/manto` | 300 個 | 10 文 |
+| 饅頭 | `/obj/food/manto` | 50 個 | 10 文 |
 | 青銅丹鼎 | `/obj/alchemist/heat_reactor` | 100 座 | 2 兩碎銀 50 文 |
 | 太古塵包 | `/custom/item/ancient_bag` | 5 隻 | 2 兩黃金 |
 | 牛皮水袋 | `/d/npc/obj/waterskin` | 5 個 | 50 文 |
