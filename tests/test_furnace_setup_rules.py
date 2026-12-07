@@ -31,3 +31,10 @@ def test_furnace_accept_object_and_dispose():
     assert disp.index('if (sizeof(all_inventory(ob)))') < disp.index('ob->take_down();')
     assert '裡還有東西，得先取出來才能請下來。' in disp
     assert 'dispose' not in disp[disp.index('if (sizeof(all_inventory(ob)))'):disp.index('ob->take_down();')].split('notify_fail', 1)[1]
+
+
+def test_direction_shown_bright_green():
+    # A-12：房間裡的 <坎位> 整段亮綠色（使用者指示，2026-12-07）。
+    s = read('obj/alchemist/heat_furnace.c')
+    assert '#include <ansi.h>' in s
+    assert 'str += " " + HIG + "<" + query_direction_name() + ">" + NOR;' in s
