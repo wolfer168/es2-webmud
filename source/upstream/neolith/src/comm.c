@@ -1289,15 +1289,18 @@ void new_interactive (socket_fd_t socket_fd) {
   }
 
   if (i >= max_users) {
+    /* 一次多配 50 格。原本補 0 的迴圈寫到 i + 50 格，比實際配到的多一格，
+     * 會寫出配置範圍外（AddressSanitizer 查到，2026-12-07）。 */
+    int new_max = max_users + 50;
     if (all_users) {
       /* allocate 50 more user slots */
-      all_users = RESIZE (all_users, max_users + 50, interactive_t *, TAG_USERS, "new_user_handler");
+      all_users = RESIZE (all_users, new_max, interactive_t *, TAG_USERS, "new_user_handler");
     }
     else {
       /* first time allocation */
-      all_users = CALLOCATE (50, interactive_t *, TAG_USERS, "new_user_handler");
+      all_users = CALLOCATE (new_max, interactive_t *, TAG_USERS, "new_user_handler");
     }
-    while (max_users < i + 50)
+    while (max_users < new_max)
       all_users[max_users++] = 0;
   }
 
