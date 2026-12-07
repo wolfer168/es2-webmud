@@ -52,12 +52,11 @@ inherit F_SAVE;
     ({ "arena_e",  "north", "train_n"  }), ({ "train_n",  "south", "arena_e"  }), \
     ({ "arena_e",  "south", "train_s"  }), ({ "train_s",  "north", "arena_e"  }), \
 })
-// 舊版放在雪亭鎮的範本（/d/snow/clan_*）只剩轉送用的空殼；以前存在那裡的起點、
-// 斷線時記下的位置，照這張表送到新房間。
-#define LEGACY_FILES ([ "/d/snow/clan_hall"  : "hall", \
-                        "/d/snow/clan_herb"  : "herb_n", \
-                        "/d/snow/clan_store" : "treasure", \
-                        "/d/snow/clan_arena" : "arena_w" ])
+// 舊版放在雪亭鎮的幫派房間檔案已刪除（使用者指示，2026-12-07）。以前把舊大廳存成起點的人，
+// 上線時信物載入（settle）就把起點改到新的幫派大廳；已經不是幫眾的改到雪亭鎮廣場西邊。
+#define LEGACY_PREFIX "/d/snow/clan_"
+#define NEW_HALL      "/d/clan/hall"
+
 #define REVIVE_CHECK 5          // 幾秒看一次死者還陽了沒
 #define REVIVE_LIMIT 10800      // 等還陽最多等多久（秒）
 
@@ -166,6 +165,15 @@ int grant(object who, string name)
     return 1;
 }
 
+// 起點還是舊版雪亭鎮幫派房間的，改到新的幫派大廳（不是幫眾的改到雪亭鎮廣場西邊）。
+private void fix_startroom(object owner)
+{
+    string room = owner->query("startroom");
+
+    if( !stringp(room) || strsrch(room, LEGACY_PREFIX) != 0 ) return;
+    owner->set("startroom", stringp(owner->query("clan/clan_name")) ? NEW_HALL : ENTRANCE);
+}
+
 // ---------- 信物載入時的處理（/obj/clan_symbol.c 的 autoload 呼叫） ----------
 
 // 回傳 0 表示這枚信物不該存在（已被回收），由信物自行消失。
@@ -184,6 +192,7 @@ int settle(object owner)
         else
             tell_object(owner, HIY "你收到一枚" + name + "的幫派信物﹐從此便是" + name + "的一員了。\n" NOR);
     }
+    fix_startroom(owner);
     return stringp(owner->query("clan/clan_name"));
 }
 
@@ -273,12 +282,11 @@ object query_room(string name, string which)
     return rs[which];
 }
 
-// 範本（或舊版雪亭鎮的空殼）收到人時，找出他自己幫派的同一間。
+// 範本收到人時，找出他自己幫派的同一間。
 object query_room_by_file(string name, string file)
 {
     string key, f;
 
-    if( stringp(key = LEGACY_FILES[file]) ) return query_room(name, key);
     foreach(key, f in ROOM_FILES)
         if( f == file ) return query_room(name, key);
     return query_room(name, "gate");

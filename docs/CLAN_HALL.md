@@ -190,9 +190,10 @@
 已不是幫眾的送到雪亭鎮廣場西邊 `/d/snow/square_w`（2026-12-07，同時修好卡在最後樂園）。
 範本不能擋人：上線時進不了起點，遊戲會直接把玩家請下線。
 
-舊版放在雪亭鎮的四個範本（`/d/snow/clan_hall`、`clan_herb`、`clan_store`、`clan_arena`）改成轉送空殼
-（共用 `/d/snow/clan_room.h`）：以前存在舊大廳的起點、斷線時記下的舊位置，上線後依 `clan_d.c` 的 `LEGACY_FILES`
-送到新房間（大廳→幫派大廳、藥舖→北靈丹閣、庫房→珍寶閣、演武場→西演武場）。
+舊版放在雪亭鎮的幫派房間檔案（`/d/snow/clan_hall`、`clan_herb`、`clan_store`、`clan_arena`、`clan_room.h`）
+已經刪除（使用者指示，2026-12-07）。以前把舊大廳存成起點的人，上線時信物一載入，`clan_d.c` 的 `settle()`
+就把起點改成新的幫派大廳 `/d/clan/hall`；已經不是幫眾的（信物被收回）改到雪亭鎮廣場西邊。
+沒有信物、起點又是舊大廳的人上線會落在最後樂園，打 out 到雪亭鎮客棧大堂。
 
 ## 房間保留到伺服器重開
 
@@ -225,22 +226,11 @@ rehash /cmds/arch/
 
 ### 2026-12-07 改版十二間（搬到 /d/clan）
 
-不用重開。主機只拉程式後，在遊戲裡依序 update 四個舊範本（變成轉送空殼）與管理程式：
+不用重開。主機只拉程式後，在遊戲裡 update 管理程式：
 
-```
-update /d/snow/clan_hall
-```
-```
-update /d/snow/clan_herb
-```
-```
-update /d/snow/clan_store
-```
-```
-update /d/snow/clan_arena
-```
 ```
 update /daemon/misc/clan_d
 ```
 
-之後 checkin 就會進到 `/d/clan` 的新房間；舊房間地上的東西拿不回來，要留的請幫眾在 update 前先撿走。
+之後 checkin 就會進到 `/d/clan` 的新房間。舊版雪亭鎮的幫派房間還留在記憶體裡（檔案已刪），沒人走得進去，
+重開時消失；舊房間地上的東西拿不回來，要留的請幫眾在 update 前先撿走。

@@ -149,11 +149,11 @@ def test_reconnect_to_template_redirects():
     assert '!clonep()' in h and 'send_to_copy(me);' in h
     assert 'ob->move("/d/snow/square_w")' in h
     assert 'query_room_by_file(clan, base_name(this_object()))' in h
-    # 舊版雪亭鎮的範本留空殼轉送到新房間。
-    for f in ('clan_hall', 'clan_herb', 'clan_store', 'clan_arena'):
-        assert '#include "/d/snow/clan_room.h"' in read('d/snow/%s.c' % f), f
-        assert '"/d/snow/%s"' % f in read('daemon/misc/clan_d.c'), f
-    assert 'send_to_copy(me);' in read('d/snow/clan_room.h')
+    # 舊版雪亭鎮的幫派房間檔案已刪除；存在舊大廳的起點由信物載入時改到新大廳。
+    for f in ('clan_hall.c', 'clan_herb.c', 'clan_store.c', 'clan_arena.c', 'clan_room.h'):
+        assert not (MUD / 'd' / 'snow' / f).exists(), f
+    d = read('daemon/misc/clan_d.c')
+    assert 'fix_startroom(owner);' in d and '#define NEW_HALL      "/d/clan/hall"' in d
 
 
 def test_hall_startroom_and_board():
