@@ -125,8 +125,8 @@ def test_layout_and_npcs():
 
 def test_training_room():
     t = read('d/clan/train_room.h')
-    assert '#define TRAIN_TICK      20' in t and '#define TRAIN_FATIGUE   10' in t
-    assert 'query_stat_maximum(st) / 10' in t and '#define TRAIN_MIN       50' in t
+    assert '#define TRAIN_TICK      20' in t and '#define TRAIN_FATIGUE   5' in t
+    assert 'query_stat_maximum(st) * 5 / 100' in t and '#define TRAIN_MIN       30' in t
     for k in ('train_n', 'train_s'):
         assert '#include "/d/clan/train_room.h"' in read('d/clan/%s.c' % k)
 
