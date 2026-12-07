@@ -30,22 +30,32 @@ def test_daemon_only_trusts_clanset():
         body = body[:body.index('\n}\n')]
         assert '!from_clanset()' in body, fn
     assert '#define ENTRANCE     "/d/snow/square_w"' in s
-    assert 'rs["hall"]->set("exits/out", "/d/snow/square");' in s
+    assert 'rs["gate"]->set("exits/out", "/d/snow/square");' in s
 
 
-def test_three_room_templates():
-    for f, short, base in (('clan_hall', '大廳', 'ROOM'), ('clan_herb', '藥舖', 'HERB'),
-                           ('clan_store', '庫房', 'ROOM')):
-        s = read('d/snow/%s.c' % f)
-        assert 'inherit %s;' % base in s, f
-        assert 'set("short", "%s");' % short in s, f
-        assert '#include "/d/snow/clan_room.h"' in s, f
-        assert 'set("no_recall", 1);' in s and 'set("no_fight", 1);' in s, f
-        assert 'no_magic' not in s, f
-        assert 'set("exits"' not in s and 'replace_program' not in s, f
-        # 房間敘述不寫指令
-        assert 'checkin' not in s.split('LONG')[1], f
-    h = read('d/snow/clan_room.h')
+ROOMS = {
+    'gate': ('幫派大門', 'ROOM'), 'hall': ('幫派大廳', 'ROOM'), 'treasure': ('珍寶閣', 'ROOM'),
+    'vault': ('庫房內', 'ROOM'), 'arena_w': ('西演武場', 'ROOM'), 'arena_e': ('東演武場', 'ROOM'),
+    'stake_w': ('西木樁林', 'ROOM'), 'stake_e': ('東木樁林', 'ROOM'), 'herb_n': ('北靈丹閣', 'HERB'),
+    'herb_s': ('南靈丹閣', 'HERB'), 'train_n': ('北練功房', 'ROOM'), 'train_s': ('南練功房', 'ROOM'),
+}
+
+
+def test_twelve_room_templates():
+    # 2026-12-07 改版：十二間，放 /d/clan；只有大廳禁止戰鬥、可存成起點。
+    d = read('daemon/misc/clan_d.c')
+    for k, (short, base) in ROOMS.items():
+        s = read('d/clan/%s.c' % k)
+        assert 'inherit %s;' % base in s, k
+        assert 'set("short", "%s");' % short in s, k
+        assert '#include "/d/clan/clan_room.h"' in s, k
+        assert 'set("no_recall", 1);' in s and 'no_magic' not in s, k
+        assert ('set("no_fight", 1);' in s) == (k == 'hall'), k
+        assert ('set("valid_startroom", 1);' in s) == (k == 'hall'), k
+        assert 'set("exits"' not in s and 'replace_program' not in s, k
+        assert 'checkin' not in s.split('LONG')[1], k
+        assert '"/d/clan/%s"' % k in d, k
+    h = read('d/clan/clan_room.h')
     assert 'int receive_object' in h and 'query("clan_name")' in h
 
 
@@ -73,14 +83,13 @@ def test_accept_and_establish_closed_but_kept():
 
 
 def test_hall_pot_and_restock():
-    assert 'set("objects", ([ "/d/snow/obj/pot" : 1 ]));' in read('d/snow/clan_hall.c')
-    h = read('d/snow/clan_room.h')
+    assert '"/d/snow/obj/pot" : 1' in read('d/clan/hall.c')
+    h = read('d/clan/clan_room.h')
     assert 'this_object()->restock();' in h
-    assert 'heat_firewood' not in h     # 房間不會清空，地上不另放松柴
 
 
 def test_store_goods():
-    s = read('d/snow/clan_store.c')
+    s = read('d/clan/treasure.c')
     for f, n in (('/custom/item/scroll/blank', 5000), ('/obj/alchemist/heat_firewood', 5000),
                  ('/obj/alchemist/heat_furnace', 20), ('/obj/food/manto', 300),
                  ('/obj/alchemist/heat_reactor', 100)):
@@ -89,15 +98,30 @@ def test_store_goods():
     assert 'add_action("do_list", "list");' in s and 'add_action("do_buy", "buy");' in s
 
 
-def test_arena_and_layout():
-    s = read('d/snow/clan_arena.c')
-    assert 'set("short", "演武場");' in s and 'set("no_recall", 1);' in s
-    assert '"/custom/zhenwu/npc/target_stake" : 4' in s
-    assert 'no_fight' not in s and 'no_magic' not in s     # 要能打木樁；其他法術照常
+def test_layout_and_npcs():
     d = read('daemon/misc/clan_d.c')
-    for k in ('herb_n', 'herb_s', 'herb_w', 'arena_n', 'arena_e', 'arena_s'):
-        assert '"%s"' % k in d, k
-    assert '({ "hall",  "east",  "arena" })' in d and '({ "hall",  "west",  "herb"  })' in d
+    assert '({ "treasure", "enter", "vault"    })' in d and '({ "vault",    "out",   "treasure" })' in d
+    assert 'query_room(name, "gate")' in d
+    for room, npc, n in (('gate', 'clan_guard', 2), ('treasure', 'treasure_guard', 2),
+                         ('arena_w', 'guest_leader', 4), ('arena_e', 'guest_leader', 4),
+                         ('stake_w', 'combat_stake', 2), ('stake_e', 'combat_stake', 2)):
+        assert '"/d/clan/npc/%s" : %d' % (npc, n) in read('d/clan/%s.c' % room), room
+    g = read('d/clan/npc/guard.h')
+    assert 'int accept_fight(object ob) { return 1; }' in g and 'void lose_fight' in g
+    l = read('d/clan/npc/guest_leader.c')
+    assert 'set_class("soldier");' in l and 'carry_object' not in l
+    assert 'inherit "/feature/npc/dummy";' in read('d/clan/npc/combat_stake.c')
+    b = read('d/clan/obj/storage_box.c')
+    assert 'set_max_encumbrance(4500000);' in b and 'water' not in b
+    assert '"/d/clan/obj/storage_box" : 1' in read('d/clan/vault.c')
+
+
+def test_training_room():
+    t = read('d/clan/train_room.h')
+    assert '#define TRAIN_TICK      20' in t and '#define TRAIN_FATIGUE   10' in t
+    assert 'query_stat_maximum(st) / 10' in t
+    for k in ('train_n', 'train_s'):
+        assert '#include "/d/clan/train_room.h"' in read('d/clan/%s.c' % k)
 
 
 def test_recall_blocked_both_ways():
@@ -114,15 +138,20 @@ def test_daemon_reload_keeps_rooms():
 
 def test_reconnect_to_template_redirects():
     # 斷線重連只記得範本檔名，範本要把人送回自己幫派的複本，不然會卡在最後樂園。
-    h = read('d/snow/clan_room.h')
+    h = read('d/clan/clan_room.h')
     # 範本不能擋人：存成起點的人上線時進不了，會被直接請下線。
     assert '!clonep()' in h and 'send_to_copy(me);' in h
     assert 'ob->move("/d/snow/square_w")' in h
-    assert '"/daemon/misc/clan_d"->query_room(clan, key)' in h
+    assert 'query_room_by_file(clan, base_name(this_object()))' in h
+    # 舊版雪亭鎮的範本留空殼轉送到新房間。
+    for f in ('clan_hall', 'clan_herb', 'clan_store', 'clan_arena'):
+        assert '#include "/d/snow/clan_room.h"' in read('d/snow/%s.c' % f), f
+        assert '"/d/snow/%s"' % f in read('daemon/misc/clan_d.c'), f
+    assert 'send_to_copy(me);' in read('d/snow/clan_room.h')
 
 
 def test_hall_startroom_and_board():
-    hall = read('d/snow/clan_hall.c')
+    hall = read('d/clan/hall.c')
     assert 'set("valid_startroom", 1);' in hall and 'inherit INN' not in hall
     b = read('daemon/board/clan_board.c')
     assert 'inherit BULLETIN_BOARD;' in b and '"幫派佈告欄"' in b and 'set("capacity", 50);' in b
