@@ -90,7 +90,8 @@ def test_hall_pot_and_restock():
 
 def test_store_goods():
     s = read('d/clan/treasure.c')
-    for f, n in (('/custom/item/scroll/blank', 5000), ('/obj/alchemist/heat_firewood', 5000),
+    assert 'heat_firewood' not in s      # 2026-12-07 松柴不賣了
+    for f, n in (('/custom/item/scroll/blank', 5000),
                  ('/obj/alchemist/heat_furnace', 20), ('/obj/food/manto', 300),
                  ('/obj/alchemist/heat_reactor', 100)):
         assert '"%s",' % f in s and ' %d }' % n in s, f
