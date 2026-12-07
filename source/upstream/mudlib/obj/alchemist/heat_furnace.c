@@ -1,4 +1,5 @@
 #include "/daemon/misc/heat_b.h"
+#include <ansi.h>
 inherit ITEM;
 // 丹爐方位（架爐）：docs/martial_arts/龍圖丹派_煉丹流程.md 第 3.4 節（A-01～A-14，2026-10-24）。
 // 指令用八方，顯示用後天八卦位；方位只是位置，不影響火候與成丹。
@@ -41,12 +42,12 @@ int accept_object(object me, object ob)
     if (!direction) return notify_fail(NOT_SET_UP + "\n");
     return 1;
 }
-// A-12：房間裡顯示「青銅丹爐 (Bronze furnace) <坎位>」。
+// A-12：房間裡顯示「青銅丹爐 (Bronze furnace) <坎位>」；<坎位> 整段亮綠色（A-19，使用者指示，2026-12-07）。
 varargs string short(int raw)
 {
     string str;
     str = ::short(raw);
-    if (!raw && direction) str += " <" + query_direction_name() + ">";
+    if (!raw && direction) str += " " + HIG + "<" + query_direction_name() + ">" + NOR;
     return str;
 }
 void init()
