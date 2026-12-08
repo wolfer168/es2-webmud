@@ -335,3 +335,15 @@
 /d/snow/npc/obj/wagon /d/snow/obj/wagon
 /d/snow/npc/obj/woodblade /d/snow/obj/woodblade
 /d/snow/npc/obj/woodsword /d/snow/obj/woodsword
+/custom/legacy_npc/yen_hong /d/chin/npc/yen_hong
+/custom/legacy_npc/senkun_tez /d/chin/npc/senkun_tez
+/custom/legacy_npc/yu_wen /d/chin/npc/yu_wen
+/custom/legacy_npc/taoist_master /d/chin/npc/taoist_master
+/custom/legacy_npc/island_master /d/chin/npc/island_master
+/custom/legacy_npc/jen_commando /d/chin/npc/jen_commando
+/custom/legacy_npc/lieutenant /d/chin/npc/lieutenant
+/custom/legacy_npc/jia_qiu_yu /d/chin/npc/jia_qiu_yu
+/custom/legacy_npc/xu_xiao_e /d/chin/npc/xu_xiao_e
+/custom/legacy_npc/chin_chao_tian /d/chin/npc/chin_chao_tian
+/custom/legacy_npc/liu_shang_min /d/chin/npc/liu_shang_min
+/d/swaylan/npc/swordman /d/npc/swordman

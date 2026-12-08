@@ -1,0 +1,148 @@
+"""青邪宮（d/chin）：房間、出口、圖層、NPC、特殊指令與敘述（docs/AREA_CHIN.md）。"""
+from pathlib import Path
+import json
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+MUD = ROOT / 'source' / 'upstream' / 'mudlib'
+C = MUD / 'd' / 'chin'
+DESIGN = json.loads((ROOT / 'docs' / 'maps' / 'qingxie_design.json').read_text(encoding='utf-8'))
+ROOMS = {r['code']: r for r in DESIGN['rooms']}
+OPP = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east', 'northeast': 'southwest',
+       'southwest': 'northeast', 'northwest': 'southeast', 'southeast': 'northwest',
+       'eastup': 'westdown', 'westdown': 'eastup', 'eastdown': 'westup', 'westup': 'eastdown',
+       'northup': 'southdown', 'southdown': 'northup', 'southup': 'northdown', 'northdown': 'southup',
+       'up': 'down', 'down': 'up'}
+NO_LINE_START = '﹗！？﹖，﹐。﹒、；﹔：﹕」』）】〉》…'
+
+
+def read(p):
+    return Path(p).read_text(encoding='utf-8')
+
+
+def room_src(code):
+    return read(C / (code.lower() + '.c'))
+
+
+def exits(code):
+    m = re.search(r'set\("exits", \(\[(.*?)\]\)\);', room_src(code), re.S)
+    return dict(re.findall(r'"([a-z]+)" : __DIR__"([^"]+)"', m.group(1)))
+
+
+def wrap(s, width=70, first=4):
+    lines, out, n, prev = [], ' ' * first, first, 0
+    for ch in s:
+        w = 2 if len(ch.encode()) > 1 else 1
+        if ch == '\n':
+            if prev > 1:
+                continue
+            ch = ' '
+        prev = w
+        if (w > 1 or ch == ' ') and n + w > width and ch not in NO_LINE_START:
+            lines.append(out)
+            out, n = '', 0
+        if ch == ' ' and n == 0:
+            continue
+        out += ch
+        n += w
+    return lines + [out]
+
+
+def test_rooms_exist_and_match_design():
+    assert len(ROOMS) == 92
+    assert sorted(p.stem for p in C.glob('*.c')) == sorted(c.lower() for c in ROOMS)
+    for code, r in ROOMS.items():
+        assert exits(code) == {d: t.lower() for d, t in r['exits'].items()}, code
+
+
+def test_exits_are_symmetric():
+    for code in ROOMS:
+        for d, t in exits(code).items():
+            if (code, d) in (('F12', 'south'), ('J12', 'up'), ('Z12', 'out')):    # F14 的 north 是個人隱藏出口；H12 jump、Z14 enter 是指令出入
+                continue
+            assert exits(t).get(OPP[d]) == code.lower(), (code, d, t)
+
+
+def test_not_linked_to_main_map():
+    for code in ROOMS:
+        for t in exits(code).values():
+            assert (C / (t + '.c')).exists(), (code, t)
+    assert 'southwest' not in exits('N56')
+
+
+def test_layers_and_area():
+    two = {'F24', 'H24', 'J24'}
+    under = {'F12', 'F14', 'F16', 'H12', 'H14', 'J14', 'L14', 'N14', 'P14', 'R14', 'T14', 'V14', 'X14', 'Z14', 'Z12'}
+    for code in ROOMS:
+        s = room_src(code)
+        assert 'set("map/area", "青邪宮");' in s, code
+        layer = re.search(r'set\("map/layer", "([^"]+)"\)', s)
+        want = '二樓' if code in two else '地下' if code in under else '井底' if code == 'J12' else None
+        assert (layer.group(1) if layer else None) == want, code
+
+
+def test_text_style():
+    for code, r in ROOMS.items():
+        t = r['long']
+        assert not re.search(r'[,!?:;]|\.\.|\s\S', t) or code == 'L42', (code, t)
+        assert '等級' not in t, code
+        assert code == 'L42' or t.strip(), code
+    for code in ('J14', 'L14', 'N14', 'P14', 'T14', 'V14', 'X14'):
+        w = wrap(ROOMS[code]['long'])
+        assert len(w) == 2 and len(w[-1].strip()) * 2 > 30, code
+    for code, r in ROOMS.items():
+        if r['source'] == '新寫' and code not in ('J14', 'L14', 'N14', 'P14', 'T14', 'V14', 'X14'):
+            assert 3 <= len(wrap(r['long'])) <= 4, code
+
+
+def test_special_rooms():
+    s = room_src('F14')
+    assert 'chin/pen_rolled' in s and '"north" : __DIR__"f12"' in s
+    assert exits('F12') == {'south': 'f14'} and 'north' not in exits('F14')
+    assert 'set_temp("chin/pen_rolled", 1)' in room_src('N30')
+    assert 'inherit HOCKSHOP;' in room_src('L44') and 'set("no_fight", 1);' in room_src('L44')
+    assert '"jump"' in room_src('H12') and '__DIR__"j12"' in room_src('H12')
+    assert '"enter"' in room_src('Z14') and '"immerse"' in room_src('Z12')
+    assert '"whistle"' in room_src('R14') and '"touch"' in room_src('J48')
+    assert '(enter)' in room_src('Z14') and '(immerse)' in room_src('Z12')
+    assert 'extra_room_desc' in room_src('N36') and 'extra_room_desc' in room_src('L42')
+
+
+def test_npc_placement():
+    placed = {
+        'J24': {'yen_hong', 'senkun_tez'}, 'L28': {'yu_wen'}, 'T26': {'taoist_master'}, 'T28': {'island_master'},
+        'P42': {'lieutenant', 'jen_commando'}, 'P46': {'jia_qiu_yu', 'xu_xiao_e'}, 'V46': {'chin_chao_tian', 'liu_shang_min'},
+    }
+    for room, names in placed.items():
+        found = set(re.findall(r'"/d/chin/npc/([a-z_]+)" : \d+', room_src(room)))
+        assert found == names, room
+        for n in names:
+            assert (C / 'npc' / (n + '.c')).exists(), n
+    assert '"/d/npc/swordman" : 4' in room_src('N34')
+    assert (MUD / 'd' / 'npc' / 'swordman.c').exists()
+    # 劉乙忘玄、白齊先不放
+    assert 'objects' not in room_src('N22') and 'objects' not in room_src('F24')
+    moved = read(MUD / 'adm' / 'etc' / 'moved_paths')
+    for n in ('yen_hong', 'lieutenant', 'liu_shang_min'):
+        assert f'/custom/legacy_npc/{n} /d/chin/npc/{n}' in moved
+    assert '/d/swaylan/npc/swordman /d/npc/swordman' in moved
+
+
+def test_swordman_equipment():
+    s = read(MUD / 'd' / 'npc' / 'swordman.c')
+    assert '/obj/area/obj/longsword")->wield();' in s
+    assert '/obj/area/obj/shortsword")->wield("secondhand sword");' in s
+    assert '/obj/area/obj/cloth")->wear();' in s
+
+
+def test_web_map():
+    g = json.loads(read(ROOT / 'web/world_static_map.json'))
+    n = {x['id']: x for x in g['nodes'] if x['id'].startswith('/d/chin/')}
+    assert len(n) == 92
+    assert all(x['area'] == '青邪宮' for x in n.values())
+    assert n['/d/chin/h24']['layer'] == '二樓' and n['/d/chin/f16']['layer'] == '地下' and n['/d/chin/j12']['layer'] == '井底'
+    assert n['/d/chin/n40']['x'] == n['/d/chin/n38']['x'] and n['/d/chin/n40']['y'] == n['/d/chin/n38']['y'] + 1
+    ids = {x['id'] for x in g['nodes']}
+    for e in g['edges']:
+        if e['from'].startswith('/d/chin/'):
+            assert e['to'] in ids, e

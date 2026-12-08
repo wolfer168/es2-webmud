@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""青邪（青邪宮區域）設計表 docs/maps/青邪.xlsx → docs/maps/qingxie_design.json 與 docs/AREA_QINGXIE.md（草案，待使用者確認）。
+"""青邪（青邪宮區域）設計表 docs/maps/青邪.xlsx → docs/maps/qingxie_design.json 與 docs/AREA_CHIN.md。
 
 只讀設計表、整理連線與敘述清單；不產生遊戲檔案。設計表格式：左邊是格子地圖（格子代號＝欄字母＋列號，一格兩欄兩列，
 中間夾的是連線符號），右邊 AD～AI 欄是房間表（格子、房名、敘述、NPC）。執行：python3 tools/build_qingxie_design.py
@@ -14,8 +14,8 @@ from openpyxl.utils import column_index_from_string as ci
 ROOT = Path(__file__).resolve().parents[1]
 XLSX = ROOT / 'docs' / 'maps' / '青邪.xlsx'
 OUT_JSON = ROOT / 'docs' / 'maps' / 'qingxie_design.json'
-OUT_MD = ROOT / 'docs' / 'AREA_QINGXIE.md'
-DIR = 'd/qingxie'
+OUT_MD = ROOT / 'docs' / 'AREA_CHIN.md'
+DIR = 'd/chin'
 
 OPP = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east', 'northeast': 'southwest',
        'southwest': 'northeast', 'northwest': 'southeast', 'southeast': 'northwest',
@@ -228,24 +228,48 @@ def gate_art():
     return rows
 
 
+
+# ───────────── 舊敘述的樣式統一（使用者指示，2026-12-08：比照現在各房間，全形標點、改錯字） ─────────────
+TYPO = {'嘔心': '噁心', '神密': '神祕', '景像': '景象', '再你的兩邊': '在你的兩邊', '炙熱得感覺': '炙熱的感覺',
+        '淡旦': '淡淡', '門主- 降天山 劉乙忘玄': '門主──降天山劉乙忘玄', '青邪宮主--': '青邪宮主──', '陰溼': '陰濕', '的的': '的'}
+
+
+def norm(s):
+    for a, b in TYPO.items():
+        s = s.replace(a, b)
+    s = re.sub(r'\s*\.{2,}\s*。?', '……', s)
+    s = re.sub(r'\s*,\s*', '，', s)
+    s = s.replace('!', '！').replace('?', '？')
+    s = re.sub(r'\s*:\s*', '：', s)
+    s = re.sub(r'"\s*(.+?)\s*"', r'「\1」', s)
+    s = re.sub(r'\[\s*(.+?)\s*\]', r'「\1」', s)
+    s = re.sub(r'\s+(?=[^\x00-\x7f])|(?<=[^\x00-\x7f])\s+', '', s)
+    return s.strip()
+
+
 # ───────────── NPC ─────────────
 # 設計表 NPC 欄 → 現成檔案（None＝還沒做）
 MADE = {
     '劉乙忘玄': ('d/graveyard/npc/liuye_the_master_of_grimace.c', 'hold'),
     '白齊': ('d/taiyi/npc/taoist_leader.c', 'hold'),
-    '晏訌': ('custom/legacy_npc/yen_hong.c', 'move'),
-    '上官小翠': ('custom/legacy_npc/senkun_tez.c', 'move'),
-    '宇文嵐胥': ('custom/legacy_npc/yu_wen.c', 'move'),
-    '正閒道長': ('custom/legacy_npc/taoist_master.c', 'move'),
-    '邯逸山': ('custom/legacy_npc/island_master.c', 'move'),
-    '劍客': ('d/swaylan/npc/swordman.c', 'sword'),
-    '任常恩': ('custom/legacy_npc/jen_commando.c', 'move'),
-    '武官': ('custom/legacy_npc/lieutenant.c', 'move'),
-    '賈秋雨': ('custom/legacy_npc/jia_qiu_yu.c', 'move'),
-    '徐小惡': ('custom/legacy_npc/xu_xiao_e.c', 'move'),
-    '秦朝天': ('custom/legacy_npc/chin_chao_tian.c', 'move'),
-    '劉尚民': ('custom/legacy_npc/liu_shang_min.c', 'move'),
+    '晏訌': ('d/chin/npc/yen_hong.c', 'move'),
+    '上官小翠': ('d/chin/npc/senkun_tez.c', 'move'),
+    '宇文嵐胥': ('d/chin/npc/yu_wen.c', 'move'),
+    '正閒道長': ('d/chin/npc/taoist_master.c', 'move'),
+    '邯逸山': ('d/chin/npc/island_master.c', 'move'),
+    '劍客': ('d/npc/swordman.c', 'sword'),
+    '任常恩': ('d/chin/npc/jen_commando.c', 'move'),
+    '武官': ('d/chin/npc/lieutenant.c', 'move'),
+    '賈秋雨': ('d/chin/npc/jia_qiu_yu.c', 'move'),
+    '徐小惡': ('d/chin/npc/xu_xiao_e.c', 'move'),
+    '秦朝天': ('d/chin/npc/chin_chao_tian.c', 'move'),
+    '劉尚民': ('d/chin/npc/liu_shang_min.c', 'move'),
 }
+F12_NAME = '足少陰腎室橫骨房'
+F12_RAW = ('這裡便是哭笑門最為陰森恐怖的八穴鬼徑, 一個八角形的大廳, 八條看不到盡頭的漆黑小徑, 暗藍色的霧氣布滿了每條小徑的盡頭....。'
+           '足少陰腎室之橫骨房, 八穴鬼徑第一大關, 傳說中武林最為忌諱的可怕禁地, 在這裡, 每一秒空氣中都充滿了肅殺的窒息氣氛! '
+           '橫骨房中央的地板上映著一幅詭異的圖畫。')
+SECRET = {'F14': ('north', 'F12')}     # 個人隱藏出口：N30 roll 筆筒後才看得見、走得過
 SKIP = ('大黑熊', '小黑熊')      # 使用者決定不放（2026-12-08）
 
 
@@ -333,8 +357,15 @@ def main():
     ex['J12']['up'] = 'H12'
     ex['Z12']['out'] = 'Z14'      # out 是一般出口（舊站枯井底的 up 也是出口）
     cmd = {'H12': {'jump 古井': 'J12'}, 'Z14': {'enter 破洞': 'Z12'}}
+    # F14 隱藏出口的目的地：設計表沒有，這裡是 Claude 的假設（使用者同意開出口，2026-12-08）：舊 log 的橫骨房
+    rooms['F12'] = dict(code='F12', name=F12_NAME, raw='', npc_raw='', xy=(ci('F'), 12), layer='地下',
+                        file='%s/f12.c' % DIR, source='新增（假設；設計表沒有，取舊 log 的橫骨房）',
+                        long=norm(F12_RAW), tail=[], feats=[], shop='', npc=[])
+    ex['F12'] = {'south': 'F14'}
     # 敘述與描述
     for c, r in rooms.items():
+        if c == 'F12':
+            continue
         if c in NEW:
             r['source'] = '新寫'
             r['long'] = NEW[c]
@@ -357,12 +388,13 @@ def main():
         else:
             r['tail'] = []
         r['source'] = '舊資料（設計表原文）' + ('，帶設計需求' if feats else '')
-        r['long'] = join_lines('\n'.join(main))
+        r['long'] = norm(join_lines('\n'.join(main)))
         r['feats'] = feats
         r['shop'] = note
     # NPC
     for c, r in rooms.items():
-        r['npc'] = parse_npc(r['npc_raw'])
+        if c != 'F12':
+            r['npc'] = parse_npc(r['npc_raw'])
     grass_npc = parse_npc(grass['npc_raw'])
     # 檢查
     probs = []
@@ -424,10 +456,10 @@ def ascii_grid(cells, edges, special):
 
 
 NPC_NOTE = {
-    'copy': '複製一份到 d/qingxie/npc/（原檔留在原處）',
-    'move': '從 custom/legacy_npc/ 搬到 d/qingxie/npc/，並寫入 moved_paths',
+    'copy': '複製一份到 d/chin/npc/（原檔留在原處）',
+    'move': '已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths',
     'hold': '先不動、先不放（使用者決定，2026-12-08）',
-    'sword': '使用水嵐縣現成的劍客；已改成長劍（右手）、短劍（左手）、布衣（兩把劍產生時隨機擲詞綴）。兩區都有，製作時搬到 /d/npc/swordman.c 並寫入 moved_paths',
+    'sword': '使用水嵐縣現成的劍客；已改成長劍（右手）、短劍（左手）、布衣（兩把劍產生時隨機擲詞綴）。兩區都有，已搬到 /d/npc/swordman.c 並寫入 moved_paths',
 }
 
 
@@ -445,15 +477,15 @@ def write(rooms, ex, cmd, edges, special, grass_npc, probs, cells, grid):
     A = L.append
     A('# 新區域：青邪宮（哭笑門、青邪草原、後山山洞）')
     A('')
-    A('狀態：**草案，等使用者確認後才製作（2026-12-08）**。來源：使用者提供的 Excel `docs/maps/青邪.xlsx`（格子地圖＋房間表）；')
+    A('狀態：**已製作（2026-12-08，`d/chin/`）**；房間檔由 `tools/build_chin_area.py` 產生。來源：使用者提供的 Excel `docs/maps/青邪.xlsx`（格子地圖＋房間表）；')
     A('舊站路線整理見 `docs/maps/太乙觀至青邪宮路線.md`（log 與 Excel 的連線互相對過，走過的房間出口全部相符）。')
     A('使用者指示（2026-12-08）：**先不與主地圖連結**，先做地圖；已製作的 NPC 先放上，還沒做的之後再補強度、裝備。')
-    A('資料檔 `docs/maps/qingxie_design.json`、本文件都由 `tools/build_qingxie_design.py` 產生。')
+    A('資料檔 `docs/maps/qingxie_design.json`、本文件都由 `tools/build_qingxie_design.py` 產生；舊敘述已統一成全形標點並改正錯字。')
     A('')
     A('## 一、總覽')
     A('')
     A('- 房間 **%d 間**（草原 25 格共用同一段敘述）；連線 %d 條（設計表畫的線）＋ 指令出入 2 組 ＋ 設計表沒畫但舊 log 走過的樓梯／二樓入口各 1 組。' % (len(rooms), len(edges)))
-    A('- 資料夾 `d/qingxie/`，檔名用格子代號小寫（例 `n40.c`）；`map/area` 暫定「青邪宮」。（請確認，見第七節）')
+    A('- 資料夾 `d/chin/`，檔名用格子代號小寫（例 `n40.c`）；`map/area` 為「青邪宮」。')
     A('- 圖層：地面（預設）、**二樓**（F24、H24、J24 同一層）、**地下**（雜物倉 F16、傳武廳 F14、庭院 H14、庭院盡頭 H12、後院 J14～X14、古牆 Z14、古牆內 Z12）、**井底**（J12）。')
     A('- 不與主地圖連結：後山 N56 往西南（接叉路口、太乙觀）、草原等所有對外的出口都先不開。')
     A('')
@@ -587,27 +619,27 @@ def write(rooms, ex, cmd, edges, special, grass_npc, probs, cells, grid):
 
 
 def grass_text(rooms):
-    return rooms['B32']['raw'].split('\n\n')[0]
+    return norm(join_lines(rooms['B32']['raw'].split('\n\n')[0]))
 
 
 DECIDED = [
     '大黑熊、小黑熊不放（J48 綠沼先沒有 NPC）。',
-    '劍客 x4（N34）使用水嵐縣的劍客，改成長劍＋短劍（都隨機擲詞綴）與布衣；水嵐縣那位同步修改（已改，d/swaylan/npc/swordman.c）。',
+    '劍客 x4（N34）使用水嵐縣的劍客，改成長劍＋短劍（都隨機擲詞綴）與布衣；水嵐縣那位同步修改（已改，兩區共用 /d/npc/swordman.c）。',
     '白齊（F24）、劉乙忘玄（N22）先不動、先不放。',
     '圖層：F24、H24、J24 同一層（二樓）；貨倉 R20 往下接雜物倉 F16（沿用舊 log）。',
     'northup／southup 的畫法（southup 畫左下）：同意，保留標記。',
     '後山 N56 往西南、草原等所有對外出口先不開，不與主地圖連結。',
+    '資料夾 `d/chin/`、檔名用格子代號小寫、`map/area` 為「青邪宮」；圖層：二樓＝F24／H24／J24，地下＝F12／F14／F16／H12／H14／後院 J14～X14／Z14／Z12，井底＝J12。',
+    'F14 傳武廳的隱藏 north 出口要開：N30 roll 筆筒後，該玩家看得見、走得過（效果到離線為止，重複下指令不消失）。',
+    '舊貨商 L44 是當鋪（HOCKSHOP、非戰區）；有效果的指令都要做：immerse 霧氣、touch 綠沼、whistle 老牛、roll 筆筒。',
+    'N48、P46 照原文保留「三十年禁地約」的敘述；舊敘述統一成現在各房間的樣式（全形標點、改錯字）。',
 ]
 
 QUESTIONS = [
-    '資料夾與命名：`d/qingxie/`、檔名用格子代號（`n40.c`）、`map/area` 先用「青邪宮」。要改嗎？',
-    '其餘圖層（地下：傳武廳 F14、雜物倉 F16、庭院 H14／H12、後院、古牆；井底：J12）照上面的分法可以嗎？',
-    'F14（傳武廳）的隱藏 north 出口：設計表沒有目的地（舊站是八穴鬼徑橫骨房，這張圖沒有）。第一版 roll 筆筒只出訊息、先不開出口，OK 嗎？',
-    '舊貨商 L44 是當鋪（非戰區）：房間先做成當鋪房間，掌櫃老婆婆還沒做，之後補。OK 嗎？',
-    '有效果的指令：immerse 深綠色的霧氣（設計表只有慘叫的敘述，沒寫效果）、touch 綠沼（鬼臉蟾還沒做）、whistle 老牛、roll 筆筒開隱藏出口——第一版都不做，只做移動與 look，可以嗎？',
-    'N48 山洞出口、P46 山洞前廣場的舊敘述是「三十年禁地約」盛會的情景（設計表保留原文）。照原文先放，之後再決定要不要改成平常的樣子？',
-    '新寫的 23 間（第六節 A）與牌樓還原（B）請看過；要改的指出房間代號即可。',
-    '舊敘述裡的錯字（「再你的兩邊」「炙熱得感覺」等）與半形標點（`,` `...`）先照原文，之後再統一處理，可以嗎？',
+    '**假設**：F14 隱藏出口的目的地設計表沒有，我新增了 F12「足少陰腎室橫骨房」（取舊 log 的敘述，只有 south 回 F14；舊站還有的 northwest、northeast 兩條八穴鬼徑與褰邵衣都沒做）。要改請說。',
+    '**暫定效果**：immerse 深綠色的霧氣只有設計表的慘叫敘述，我讓它扣一點氣血（5～14 點）；要改成別的效果（中毒、昏倒…）請說。',
+    '**等 NPC 做好才有效果**：touch 綠沼要有鬼臉蟾（`d/chin/npc/ghost_toad.c`）才會跳出來；whistle 要有老牛（`d/chin/npc/old_ox.c`，ID `old ox`）才會叫出來；這兩個檔案做好就自動生效，現在只有描述。鬼臉蟾 ID 要用 `ghost toad`。',
+    '還沒做、先不放的 NPC 見第五節；草原的動物（狻猊、野馬、土撥鼠、小金鼠）也還沒做。',
 ]
 
 

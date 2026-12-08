@@ -3706,6 +3706,669 @@
       "area": "武威軍營",
       "x": -11,
       "y": 13
+    },
+    {
+      "id": "/d/chin/f12",
+      "label": "足少陰腎室橫骨房",
+      "area": "青邪宮",
+      "x": 422,
+      "y": 0,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/chin/h12",
+      "label": "庭院盡頭",
+      "area": "青邪宮",
+      "x": 423,
+      "y": 0,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/chin/j12",
+      "label": "枯井底",
+      "area": "青邪宮",
+      "x": 424,
+      "y": 0,
+      "layer": "井底"
+    },
+    {
+      "id": "/d/chin/z12",
+      "label": "古牆內",
+      "area": "青邪宮",
+      "x": 432,
+      "y": 0,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/chin/f14",
+      "label": "哭笑門傳武廳",
+      "area": "青邪宮",
+      "x": 422,
+      "y": 1,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/chin/h14",
+      "label": "傳武廳旁的庭院",
+      "area": "青邪宮",
+      "x": 423,
+      "y": 1,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/chin/j14",
+      "label": "後院",
+      "area": "青邪宮",
+      "x": 424,
+      "y": 1,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/chin/l14",
+      "label": "後院",
+      "area": "青邪宮",
+      "x": 425,
+      "y": 1,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/chin/n14",
+      "label": "後院",
+      "area": "青邪宮",
+      "x": 426,
+      "y": 1,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/chin/p14",
+      "label": "後院",
+      "area": "青邪宮",
+      "x": 427,
+      "y": 1,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/chin/r14",
+      "label": "爛泥塘",
+      "area": "青邪宮",
+      "x": 428,
+      "y": 1,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/chin/t14",
+      "label": "後院",
+      "area": "青邪宮",
+      "x": 429,
+      "y": 1,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/chin/v14",
+      "label": "後院",
+      "area": "青邪宮",
+      "x": 430,
+      "y": 1,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/chin/x14",
+      "label": "後院",
+      "area": "青邪宮",
+      "x": 431,
+      "y": 1,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/chin/z14",
+      "label": "古牆",
+      "area": "青邪宮",
+      "x": 432,
+      "y": 1,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/chin/f16",
+      "label": "雜物倉",
+      "area": "青邪宮",
+      "x": 422,
+      "y": 2,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/chin/r20",
+      "label": "黑暗的貨倉",
+      "area": "青邪宮",
+      "x": 428,
+      "y": 4
+    },
+    {
+      "id": "/d/chin/n22",
+      "label": "青邪宮哭笑門鎮心",
+      "area": "青邪宮",
+      "x": 426,
+      "y": 5
+    },
+    {
+      "id": "/d/chin/r22",
+      "label": "哭笑門側道",
+      "area": "青邪宮",
+      "x": 428,
+      "y": 5
+    },
+    {
+      "id": "/d/chin/t22",
+      "label": "大廚房",
+      "area": "青邪宮",
+      "x": 429,
+      "y": 5
+    },
+    {
+      "id": "/d/chin/f24",
+      "label": "賓客宿房",
+      "area": "青邪宮",
+      "x": 422,
+      "y": 6,
+      "layer": "二樓"
+    },
+    {
+      "id": "/d/chin/h24",
+      "label": "賓客室走道",
+      "area": "青邪宮",
+      "x": 423,
+      "y": 6,
+      "layer": "二樓"
+    },
+    {
+      "id": "/d/chin/j24",
+      "label": "客房",
+      "area": "青邪宮",
+      "x": 424,
+      "y": 6,
+      "layer": "二樓"
+    },
+    {
+      "id": "/d/chin/n24",
+      "label": "青邪宮哭笑門通道",
+      "area": "青邪宮",
+      "x": 426,
+      "y": 6
+    },
+    {
+      "id": "/d/chin/p24",
+      "label": "哭笑門賓客房",
+      "area": "青邪宮",
+      "x": 427,
+      "y": 6
+    },
+    {
+      "id": "/d/chin/r24",
+      "label": "哭笑門側道",
+      "area": "青邪宮",
+      "x": 428,
+      "y": 6
+    },
+    {
+      "id": "/d/chin/t24",
+      "label": "賓客室側房",
+      "area": "青邪宮",
+      "x": 429,
+      "y": 6
+    },
+    {
+      "id": "/d/chin/n26",
+      "label": "青邪宮哭笑門通道",
+      "area": "青邪宮",
+      "x": 426,
+      "y": 7
+    },
+    {
+      "id": "/d/chin/r26",
+      "label": "哭笑門側道",
+      "area": "青邪宮",
+      "x": 428,
+      "y": 7
+    },
+    {
+      "id": "/d/chin/t26",
+      "label": "賓客室側房",
+      "area": "青邪宮",
+      "x": 429,
+      "y": 7
+    },
+    {
+      "id": "/d/chin/l28",
+      "label": "畫室內堂",
+      "area": "青邪宮",
+      "x": 425,
+      "y": 8
+    },
+    {
+      "id": "/d/chin/n28",
+      "label": "青邪宮哭笑門通道",
+      "area": "青邪宮",
+      "x": 426,
+      "y": 8
+    },
+    {
+      "id": "/d/chin/r28",
+      "label": "哭笑門側道",
+      "area": "青邪宮",
+      "x": 428,
+      "y": 8
+    },
+    {
+      "id": "/d/chin/t28",
+      "label": "賓客室側房",
+      "area": "青邪宮",
+      "x": 429,
+      "y": 8
+    },
+    {
+      "id": "/d/chin/l30",
+      "label": "青邪宮哭笑門通道",
+      "area": "青邪宮",
+      "x": 425,
+      "y": 9
+    },
+    {
+      "id": "/d/chin/n30",
+      "label": "內書房",
+      "area": "青邪宮",
+      "x": 426,
+      "y": 9
+    },
+    {
+      "id": "/d/chin/p30",
+      "label": "青邪宮哭笑門通道",
+      "area": "青邪宮",
+      "x": 427,
+      "y": 9
+    },
+    {
+      "id": "/d/chin/b32",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 420,
+      "y": 10
+    },
+    {
+      "id": "/d/chin/d32",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 421,
+      "y": 10
+    },
+    {
+      "id": "/d/chin/f32",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 422,
+      "y": 10
+    },
+    {
+      "id": "/d/chin/h32",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 423,
+      "y": 10
+    },
+    {
+      "id": "/d/chin/j32",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 424,
+      "y": 10
+    },
+    {
+      "id": "/d/chin/l32",
+      "label": "青邪宮哭笑門通道",
+      "area": "青邪宮",
+      "x": 425,
+      "y": 10
+    },
+    {
+      "id": "/d/chin/n32",
+      "label": "小庫房",
+      "area": "青邪宮",
+      "x": 426,
+      "y": 10
+    },
+    {
+      "id": "/d/chin/p32",
+      "label": "青邪宮哭笑門通道",
+      "area": "青邪宮",
+      "x": 427,
+      "y": 10
+    },
+    {
+      "id": "/d/chin/b34",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 420,
+      "y": 11
+    },
+    {
+      "id": "/d/chin/d34",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 421,
+      "y": 11
+    },
+    {
+      "id": "/d/chin/f34",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 422,
+      "y": 11
+    },
+    {
+      "id": "/d/chin/h34",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 423,
+      "y": 11
+    },
+    {
+      "id": "/d/chin/j34",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 424,
+      "y": 11
+    },
+    {
+      "id": "/d/chin/n34",
+      "label": "門內通道",
+      "area": "青邪宮",
+      "x": 426,
+      "y": 11
+    },
+    {
+      "id": "/d/chin/b36",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 420,
+      "y": 12
+    },
+    {
+      "id": "/d/chin/d36",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 421,
+      "y": 12
+    },
+    {
+      "id": "/d/chin/f36",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 422,
+      "y": 12
+    },
+    {
+      "id": "/d/chin/h36",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 423,
+      "y": 12
+    },
+    {
+      "id": "/d/chin/j36",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 424,
+      "y": 12
+    },
+    {
+      "id": "/d/chin/n36",
+      "label": "青石拱門",
+      "area": "青邪宮",
+      "x": 426,
+      "y": 12
+    },
+    {
+      "id": "/d/chin/b38",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 420,
+      "y": 13
+    },
+    {
+      "id": "/d/chin/d38",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 421,
+      "y": 13
+    },
+    {
+      "id": "/d/chin/f38",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 422,
+      "y": 13
+    },
+    {
+      "id": "/d/chin/h38",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 423,
+      "y": 13
+    },
+    {
+      "id": "/d/chin/j38",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 424,
+      "y": 13
+    },
+    {
+      "id": "/d/chin/n38",
+      "label": "哭笑門前院",
+      "area": "青邪宮",
+      "x": 426,
+      "y": 13
+    },
+    {
+      "id": "/d/chin/b40",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 420,
+      "y": 14
+    },
+    {
+      "id": "/d/chin/d40",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 421,
+      "y": 14
+    },
+    {
+      "id": "/d/chin/f40",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 422,
+      "y": 14
+    },
+    {
+      "id": "/d/chin/h40",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 423,
+      "y": 14
+    },
+    {
+      "id": "/d/chin/j40",
+      "label": "草原",
+      "area": "青邪宮",
+      "x": 424,
+      "y": 14
+    },
+    {
+      "id": "/d/chin/n40",
+      "label": "青邪宮",
+      "area": "青邪宮",
+      "x": 426,
+      "y": 14
+    },
+    {
+      "id": "/d/chin/f42",
+      "label": "草原入口",
+      "area": "青邪宮",
+      "x": 422,
+      "y": 15
+    },
+    {
+      "id": "/d/chin/l42",
+      "label": "青邪宮",
+      "area": "青邪宮",
+      "x": 425,
+      "y": 15
+    },
+    {
+      "id": "/d/chin/p42",
+      "label": "上山小路",
+      "area": "青邪宮",
+      "x": 427,
+      "y": 15
+    },
+    {
+      "id": "/d/chin/h44",
+      "label": "小路",
+      "area": "青邪宮",
+      "x": 423,
+      "y": 16
+    },
+    {
+      "id": "/d/chin/j44",
+      "label": "小路",
+      "area": "青邪宮",
+      "x": 424,
+      "y": 16
+    },
+    {
+      "id": "/d/chin/l44",
+      "label": "舊貨商",
+      "area": "青邪宮",
+      "x": 425,
+      "y": 16
+    },
+    {
+      "id": "/d/chin/n44",
+      "label": "上山小路",
+      "area": "青邪宮",
+      "x": 426,
+      "y": 16
+    },
+    {
+      "id": "/d/chin/p44",
+      "label": "上山小路",
+      "area": "青邪宮",
+      "x": 427,
+      "y": 16
+    },
+    {
+      "id": "/d/chin/r44",
+      "label": "小攤子",
+      "area": "青邪宮",
+      "x": 428,
+      "y": 16
+    },
+    {
+      "id": "/d/chin/t44",
+      "label": "廣場",
+      "area": "青邪宮",
+      "x": 429,
+      "y": 16
+    },
+    {
+      "id": "/d/chin/v44",
+      "label": "驛馬車內",
+      "area": "青邪宮",
+      "x": 430,
+      "y": 16
+    },
+    {
+      "id": "/d/chin/p46",
+      "label": "山洞前廣場",
+      "area": "青邪宮",
+      "x": 427,
+      "y": 17
+    },
+    {
+      "id": "/d/chin/r46",
+      "label": "泥土路",
+      "area": "青邪宮",
+      "x": 428,
+      "y": 17
+    },
+    {
+      "id": "/d/chin/v46",
+      "label": "驛馬車",
+      "area": "青邪宮",
+      "x": 430,
+      "y": 17
+    },
+    {
+      "id": "/d/chin/j48",
+      "label": "綠沼",
+      "area": "青邪宮",
+      "x": 424,
+      "y": 18
+    },
+    {
+      "id": "/d/chin/n48",
+      "label": "山洞出口",
+      "area": "青邪宮",
+      "x": 426,
+      "y": 18
+    },
+    {
+      "id": "/d/chin/t48",
+      "label": "泥土路",
+      "area": "青邪宮",
+      "x": 429,
+      "y": 18
+    },
+    {
+      "id": "/d/chin/v48",
+      "label": "泥土路",
+      "area": "青邪宮",
+      "x": 430,
+      "y": 18
+    },
+    {
+      "id": "/d/chin/l50",
+      "label": "山洞內",
+      "area": "青邪宮",
+      "x": 425,
+      "y": 19
+    },
+    {
+      "id": "/d/chin/n50",
+      "label": "山洞內",
+      "area": "青邪宮",
+      "x": 426,
+      "y": 19
+    },
+    {
+      "id": "/d/chin/n52",
+      "label": "山洞內",
+      "area": "青邪宮",
+      "x": 426,
+      "y": 20
+    },
+    {
+      "id": "/d/chin/n54",
+      "label": "後山小路",
+      "area": "青邪宮",
+      "x": 426,
+      "y": 21
+    },
+    {
+      "id": "/d/chin/n56",
+      "label": "後山",
+      "area": "青邪宮",
+      "x": 426,
+      "y": 22
     }
   ],
   "edges": [
@@ -10223,6 +10886,1302 @@
       "from": "/d/wuwei/tower",
       "to": "/d/wuwei/tent_main",
       "direction": "down",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f12",
+      "to": "/d/chin/f14",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h12",
+      "to": "/d/chin/h14",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/j12",
+      "to": "/d/chin/h12",
+      "direction": "up",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/z12",
+      "to": "/d/chin/z14",
+      "direction": "out",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f14",
+      "to": "/d/chin/h14",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f14",
+      "to": "/d/chin/f16",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h14",
+      "to": "/d/chin/h12",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h14",
+      "to": "/d/chin/f14",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h14",
+      "to": "/d/chin/j14",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/j14",
+      "to": "/d/chin/h14",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/j14",
+      "to": "/d/chin/l14",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/l14",
+      "to": "/d/chin/j14",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/l14",
+      "to": "/d/chin/n14",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n14",
+      "to": "/d/chin/l14",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n14",
+      "to": "/d/chin/p14",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/p14",
+      "to": "/d/chin/n14",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/p14",
+      "to": "/d/chin/r14",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/r14",
+      "to": "/d/chin/p14",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/r14",
+      "to": "/d/chin/t14",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/t14",
+      "to": "/d/chin/r14",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/t14",
+      "to": "/d/chin/v14",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/v14",
+      "to": "/d/chin/t14",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/v14",
+      "to": "/d/chin/x14",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/x14",
+      "to": "/d/chin/v14",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/x14",
+      "to": "/d/chin/z14",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/z14",
+      "to": "/d/chin/x14",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f16",
+      "to": "/d/chin/f14",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f16",
+      "to": "/d/chin/r20",
+      "direction": "up",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/r20",
+      "to": "/d/chin/r22",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/r20",
+      "to": "/d/chin/f16",
+      "direction": "down",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n22",
+      "to": "/d/chin/n24",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/r22",
+      "to": "/d/chin/r20",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/r22",
+      "to": "/d/chin/t22",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/r22",
+      "to": "/d/chin/r24",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/t22",
+      "to": "/d/chin/r22",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f24",
+      "to": "/d/chin/h24",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h24",
+      "to": "/d/chin/f24",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h24",
+      "to": "/d/chin/j24",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h24",
+      "to": "/d/chin/p24",
+      "direction": "down",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/j24",
+      "to": "/d/chin/h24",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n24",
+      "to": "/d/chin/n22",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n24",
+      "to": "/d/chin/p24",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n24",
+      "to": "/d/chin/n26",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/p24",
+      "to": "/d/chin/n24",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/p24",
+      "to": "/d/chin/r24",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/p24",
+      "to": "/d/chin/h24",
+      "direction": "up",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/r24",
+      "to": "/d/chin/r22",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/r24",
+      "to": "/d/chin/p24",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/r24",
+      "to": "/d/chin/t24",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/r24",
+      "to": "/d/chin/r26",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/t24",
+      "to": "/d/chin/r24",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n26",
+      "to": "/d/chin/n24",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n26",
+      "to": "/d/chin/n28",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/r26",
+      "to": "/d/chin/r24",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/r26",
+      "to": "/d/chin/t26",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/r26",
+      "to": "/d/chin/r28",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/t26",
+      "to": "/d/chin/r26",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/l28",
+      "to": "/d/chin/n28",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n28",
+      "to": "/d/chin/n26",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n28",
+      "to": "/d/chin/l28",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n28",
+      "to": "/d/chin/l30",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n28",
+      "to": "/d/chin/p30",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/r28",
+      "to": "/d/chin/r26",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/r28",
+      "to": "/d/chin/t28",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/t28",
+      "to": "/d/chin/r28",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/l30",
+      "to": "/d/chin/n28",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/l30",
+      "to": "/d/chin/l32",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n30",
+      "to": "/d/chin/p30",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/p30",
+      "to": "/d/chin/n28",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/p30",
+      "to": "/d/chin/n30",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/p30",
+      "to": "/d/chin/p32",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/b32",
+      "to": "/d/chin/d32",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/b32",
+      "to": "/d/chin/b34",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/d32",
+      "to": "/d/chin/b32",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/d32",
+      "to": "/d/chin/f32",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/d32",
+      "to": "/d/chin/d34",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f32",
+      "to": "/d/chin/d32",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f32",
+      "to": "/d/chin/h32",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f32",
+      "to": "/d/chin/f34",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h32",
+      "to": "/d/chin/f32",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h32",
+      "to": "/d/chin/j32",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h32",
+      "to": "/d/chin/h34",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/j32",
+      "to": "/d/chin/h32",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/j32",
+      "to": "/d/chin/j34",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/l32",
+      "to": "/d/chin/l30",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/l32",
+      "to": "/d/chin/n34",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n32",
+      "to": "/d/chin/p32",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/p32",
+      "to": "/d/chin/p30",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/p32",
+      "to": "/d/chin/n32",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/p32",
+      "to": "/d/chin/n34",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/b34",
+      "to": "/d/chin/b32",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/b34",
+      "to": "/d/chin/d34",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/b34",
+      "to": "/d/chin/b36",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/d34",
+      "to": "/d/chin/d32",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/d34",
+      "to": "/d/chin/b34",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/d34",
+      "to": "/d/chin/f34",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/d34",
+      "to": "/d/chin/d36",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f34",
+      "to": "/d/chin/f32",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f34",
+      "to": "/d/chin/d34",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f34",
+      "to": "/d/chin/h34",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f34",
+      "to": "/d/chin/f36",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h34",
+      "to": "/d/chin/h32",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h34",
+      "to": "/d/chin/f34",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h34",
+      "to": "/d/chin/j34",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h34",
+      "to": "/d/chin/h36",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/j34",
+      "to": "/d/chin/j32",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/j34",
+      "to": "/d/chin/h34",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/j34",
+      "to": "/d/chin/j36",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n34",
+      "to": "/d/chin/l32",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n34",
+      "to": "/d/chin/p32",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n34",
+      "to": "/d/chin/n36",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/b36",
+      "to": "/d/chin/b34",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/b36",
+      "to": "/d/chin/d36",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/b36",
+      "to": "/d/chin/b38",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/d36",
+      "to": "/d/chin/d34",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/d36",
+      "to": "/d/chin/b36",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/d36",
+      "to": "/d/chin/f36",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/d36",
+      "to": "/d/chin/d38",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f36",
+      "to": "/d/chin/f34",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f36",
+      "to": "/d/chin/d36",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f36",
+      "to": "/d/chin/h36",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f36",
+      "to": "/d/chin/f38",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h36",
+      "to": "/d/chin/h34",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h36",
+      "to": "/d/chin/f36",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h36",
+      "to": "/d/chin/j36",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h36",
+      "to": "/d/chin/h38",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/j36",
+      "to": "/d/chin/j34",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/j36",
+      "to": "/d/chin/h36",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/j36",
+      "to": "/d/chin/j38",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n36",
+      "to": "/d/chin/n34",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n36",
+      "to": "/d/chin/n38",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/b38",
+      "to": "/d/chin/b36",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/b38",
+      "to": "/d/chin/d38",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/b38",
+      "to": "/d/chin/b40",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/d38",
+      "to": "/d/chin/d36",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/d38",
+      "to": "/d/chin/b38",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/d38",
+      "to": "/d/chin/f38",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/d38",
+      "to": "/d/chin/d40",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f38",
+      "to": "/d/chin/f36",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f38",
+      "to": "/d/chin/d38",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f38",
+      "to": "/d/chin/h38",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f38",
+      "to": "/d/chin/f40",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h38",
+      "to": "/d/chin/h36",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h38",
+      "to": "/d/chin/f38",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h38",
+      "to": "/d/chin/j38",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h38",
+      "to": "/d/chin/h40",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/j38",
+      "to": "/d/chin/j36",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/j38",
+      "to": "/d/chin/h38",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/j38",
+      "to": "/d/chin/j40",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n38",
+      "to": "/d/chin/n36",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n38",
+      "to": "/d/chin/n40",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/b40",
+      "to": "/d/chin/b38",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/b40",
+      "to": "/d/chin/d40",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/d40",
+      "to": "/d/chin/d38",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/d40",
+      "to": "/d/chin/b40",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/d40",
+      "to": "/d/chin/f40",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f40",
+      "to": "/d/chin/f38",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f40",
+      "to": "/d/chin/d40",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f40",
+      "to": "/d/chin/h40",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f40",
+      "to": "/d/chin/f42",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h40",
+      "to": "/d/chin/h38",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h40",
+      "to": "/d/chin/f40",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h40",
+      "to": "/d/chin/j40",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/j40",
+      "to": "/d/chin/j38",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/j40",
+      "to": "/d/chin/h40",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n40",
+      "to": "/d/chin/n38",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n40",
+      "to": "/d/chin/l42",
+      "direction": "westdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f42",
+      "to": "/d/chin/f40",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f42",
+      "to": "/d/chin/h44",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/l42",
+      "to": "/d/chin/n40",
+      "direction": "eastup",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/l42",
+      "to": "/d/chin/n44",
+      "direction": "eastdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/p42",
+      "to": "/d/chin/n44",
+      "direction": "southup",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/p42",
+      "to": "/d/chin/p44",
+      "direction": "southdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h44",
+      "to": "/d/chin/f42",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h44",
+      "to": "/d/chin/j44",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/j44",
+      "to": "/d/chin/h44",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/j44",
+      "to": "/d/chin/l44",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/l44",
+      "to": "/d/chin/j44",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/l44",
+      "to": "/d/chin/n44",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n44",
+      "to": "/d/chin/l42",
+      "direction": "westup",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n44",
+      "to": "/d/chin/p42",
+      "direction": "northdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n44",
+      "to": "/d/chin/l44",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/p44",
+      "to": "/d/chin/p42",
+      "direction": "northup",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/p44",
+      "to": "/d/chin/r44",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/p44",
+      "to": "/d/chin/p46",
+      "direction": "southdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/r44",
+      "to": "/d/chin/p44",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/r44",
+      "to": "/d/chin/t44",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/t44",
+      "to": "/d/chin/r44",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/v44",
+      "to": "/d/chin/v46",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/p46",
+      "to": "/d/chin/p44",
+      "direction": "northup",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/p46",
+      "to": "/d/chin/r46",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/p46",
+      "to": "/d/chin/n48",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/r46",
+      "to": "/d/chin/p46",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/r46",
+      "to": "/d/chin/t48",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/v46",
+      "to": "/d/chin/v44",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/v46",
+      "to": "/d/chin/v48",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/j48",
+      "to": "/d/chin/l50",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n48",
+      "to": "/d/chin/p46",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n48",
+      "to": "/d/chin/n50",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/t48",
+      "to": "/d/chin/r46",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/t48",
+      "to": "/d/chin/v48",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/v48",
+      "to": "/d/chin/v46",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/v48",
+      "to": "/d/chin/t48",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/l50",
+      "to": "/d/chin/j48",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/l50",
+      "to": "/d/chin/n52",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n50",
+      "to": "/d/chin/n48",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n50",
+      "to": "/d/chin/n52",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n52",
+      "to": "/d/chin/l50",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n52",
+      "to": "/d/chin/n50",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n52",
+      "to": "/d/chin/n54",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n54",
+      "to": "/d/chin/n52",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n54",
+      "to": "/d/chin/n56",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n56",
+      "to": "/d/chin/n54",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/h12",
+      "to": "/d/chin/j12",
+      "direction": "jump",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/z14",
+      "to": "/d/chin/z12",
+      "direction": "enter",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f14",
+      "to": "/d/chin/f12",
+      "direction": "north",
       "resolved": true
     }
   ],
