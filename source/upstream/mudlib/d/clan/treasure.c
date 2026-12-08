@@ -30,7 +30,7 @@ LONG
     ({ "/obj/alchemist/heat_furnace",        20 }), \
     ({ "/obj/food/manto",                    50 }), \
     ({ "/obj/alchemist/heat_reactor",       100 }), \
-    ({ "/custom/item/ancient_bag",            5 }), \
+    ({ "/custom/item/ancient_bag_plus",       5 }), \
     ({ "/d/npc/obj/waterskin",                5 }), \
 })
 

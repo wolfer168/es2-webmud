@@ -80,7 +80,7 @@
 | 青銅丹爐 | `/obj/alchemist/heat_furnace` | 20 座 | 1 兩黃金 |
 | 饅頭 | `/obj/food/manto` | 50 個 | 10 文 |
 | 青銅丹鼎 | `/obj/alchemist/heat_reactor` | 100 座 | 2 兩碎銀 50 文 |
-| 太古塵包 | `/custom/item/ancient_bag` | 5 隻 | 2 兩黃金 |
+| 太古塵包 | `/custom/item/ancient_bag_plus` | 5 隻 | 2 兩黃金 |
 | 牛皮水袋 | `/d/npc/obj/waterskin` | 5 個 | 50 文 |
 
 - 買法（使用者指示，2026-12-07）：數量放前面，名稱後面的數字是「第幾種」。`buy scroll 2` 買一張第二種 scroll（少陰符）、`buy 10 scroll 2` 買十張、`buy 20 manto` 買二十個饅頭；也可以用貨單編號 `buy 3`、`buy 10 3`。
