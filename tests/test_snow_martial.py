@@ -33,10 +33,12 @@ def test_celestial_force():
     assert 'me->query("celestial_force/tier_" + (i + 1))' in s and 'me->query("celestial_force/" + m[4])' in s
     # heal：扣 sk/20 神，回 sk/2+根骨 的氣與格子
     assert 'n = sk / 2 + me->query_attr("con");' in s and 'me->heal_stat("kee", n);' in s
+    assert 'me->start_busy(2);   // 療傷後自身停頓 2 回合' in s
     # roar：只打交手中的對手，暈 2、傷害 sk/5+根骨、自回 sk/2、自身停頓 1
     assert 'foreach( ob in me->query_enemy() )' in s and 'ob->start_busy(2);' in s
     assert 'dmg = sk / 5 + me->query_attr("con");' in s and 'me->supplement_stat("kee", sk / 2);' in s
-    assert 'me->start_busy(1);' in s and 'me->start_busy(2);' not in s
+    roar = s[s.index('int do_roar(object me)'):s.index('void remove_ghost')]
+    assert 'me->start_busy(1);' in roar and 'me->start_busy(2);' not in roar
     # 內息不順（2026-11-20）
     assert '#define ROAR_LEVEL      140' in s and 'if( sk < ROAR_LEVEL )' in s
     assert 'return 75 - (sk - ROAR_LEVEL) * 55 / 60;' in s and 'c = 25 + (sk - ROAR_LEVEL) * 25 / 60;' in s
