@@ -13,9 +13,6 @@ inherit "/custom/legacy_npc/legacy_npc";
 
 #define FACTION "fighter.snow"
 
-#define PILL_MAX        4       // 丹藥的數量（每次重生重新計算）
-#define RECOVER_DAMAGE  50      // 每次恢復提高的傷害力（使用者指示，2026-12-05：六位 NPC 一致）
-#define PILL_RATIO      10      // 精、氣、神、HP 任一項低於上限的百分之幾時恢復（使用者指示，2026-12-05：統一 10%，不論是否戰鬥）
 #define ROAR_CHANCE     20      // 戰鬥中每次心跳發出天邪虎嘯的機率（%）（2026-11-21 改回 20；NPC 不會內息不順）
 
 void create()
@@ -41,6 +38,9 @@ void create()
     set_stat_maximum("sen", 1200);
     set_power("S");
     setup();
+    set_recovery(4);   // 恢復丹藥（共用機制，見 std/char/npc.c）
+    set("recovery_msg",
+        HIR "\n$N臉色一白﹐眼見情勢危急﹐急忙從懷中掏出一把丹藥塞入口中﹐氣息竟在轉瞬間回復過來！\n\n" NOR);
     foreach( string st, int v in ([ "gin": 3000, "kee": 2800, "sen": 1200 ]) ) {
         set_stat_effective(st, v);
         set_stat_current(st, v);
@@ -58,36 +58,10 @@ void create()
 // 戰鬥行為：天邪虎嘯；精氣神或 HP 任一項低於一成時吞丹補滿，最多四顆。
 // ------------------------------------------------------------------
 
-private int low_stat(string what)
-{
-    int max = query_stat_maximum(what);
-    return max > 0 && query_stat(what) * 100 < max * PILL_RATIO;
-}
-
-private void take_pill()
-{
-    foreach( string what in ({ "gin", "kee", "sen", "HP" }) ) {
-        if( query_stat_maximum(what) <= 0 ) continue;
-        set_stat_effective(what, query_stat_maximum(what));
-        set_stat_current(what, query_stat_maximum(what));
-    }
-    add_temp("apply/damage", RECOVER_DAMAGE);
-    add_temp("yu_tieshan/pill", 1);
-    // 整句一行、前後各空一行（使用者指示，2026-11-06）。
-    // 紅色、一行、前後各空一行（使用者指示，2026-11-21）。
-    message_vision(HIR "\n$N臉色一白﹐眼見情勢危急﹐急忙從懷中掏出一把丹藥塞入口中﹐氣息竟在轉瞬間回復過來！\n\n" NOR,
-        this_object(), 0, 1);
-}
-
 static void heart_beat()
 {
     ::heart_beat();
-    if( !this_object() || !living(this_object()) ) return;
-
-    if( query_temp("yu_tieshan/pill") < PILL_MAX && (low_stat("gin") || low_stat("kee") || low_stat("sen") || low_stat("HP")) )
-        take_pill();
-
-    if( !is_fighting() ) return;
+    if( !this_object() || !living(this_object()) || !is_fighting() ) return;
 
     if( !is_busy() && random(100) < ROAR_CHANCE )
         exert_function("roar");

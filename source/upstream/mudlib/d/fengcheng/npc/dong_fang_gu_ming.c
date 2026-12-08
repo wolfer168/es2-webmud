@@ -33,6 +33,7 @@ void create()
     set("custom_faction", FACTION);   // 玄天派（docs/martial_arts/門派武功對照表.md）
     set_power("S");
     setup();
+    set_recovery(4);   // 恢復丹藥四顆（使用者指示，2026-12-08；共用機制見 std/char/npc.c）
     carry_object("/d/npc/obj/white_jade_girth")->wear();   // 流雲清玉帶
     carry_object("/d/npc/obj/white_scholar_dress")->wear();   // 白色長衫
     carry_object("/d/npc/obj/han_jade_ring")->wear();   // 漢玉戒指

@@ -13,9 +13,6 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 #include <ansi.h>
 inherit "/custom/legacy_npc/legacy_npc";
 
-#define SURGE_MAX       2       // 強行催谷的次數（每次重生重新計算）
-#define SURGE_RATIO     10      // 精、氣、神、HP 任一項低於上限的百分之幾時恢復（使用者指示，2026-12-05：統一 10%，不論是否戰鬥）
-#define RECOVER_DAMAGE  50      // 每次恢復提高的傷害力（使用者指示，2026-12-05：六位 NPC 一致）
 #define ROAR_CHANCE     20      // 戰鬥中每次心跳發出天邪虎嘯的機率（%）
 
 void create()
@@ -47,6 +44,9 @@ void create()
     set_stat_maximum("sen", 1500);
     set_power("S");
     setup();
+    set_recovery(2);   // 恢復丹藥（共用機制，見 std/char/npc.c）
+    set("recovery_msg",
+        HIR "\n$N雙目一睜﹐強行催谷天邪神功﹐週身骨節格格作響﹐一股霸道的真氣直衝百脈﹐傷勢竟在轉眼間盡數平復﹐出手更見凌厲！\n\n" NOR);
     foreach( string st, int v in ([ "gin": 3000, "kee": 4000, "sen": 1500 ]) ) {
         set_stat_effective(st, v);
         set_stat_current(st, v);
@@ -62,34 +62,10 @@ void create()
 // 戰鬥行為：天邪掌、天邪虎嘯；精氣神或 HP 任一項低於一成時強行催谷天邪神功，最多兩次。
 // ------------------------------------------------------------------
 
-private int low_stat(string what)
-{
-    int max = query_stat_maximum(what);
-    return max > 0 && query_stat(what) * 100 < max * SURGE_RATIO;
-}
-
-private void surge()
-{
-    foreach( string what in ({ "gin", "kee", "sen", "HP" }) ) {
-        if( query_stat_maximum(what) <= 0 ) continue;
-        set_stat_effective(what, query_stat_maximum(what));
-        set_stat_current(what, query_stat_maximum(what));
-    }
-    add_temp("apply/damage", RECOVER_DAMAGE);
-    add_temp("yu_lan/surge", 1);
-    message_vision(HIR "\n$N雙目一睜﹐強行催谷天邪神功﹐週身骨節格格作響﹐一股霸道的真氣直衝百脈﹐"
-        "傷勢竟在轉眼間盡數平復﹐出手更見凌厲！\n\n" NOR, this_object(), 0, 1);
-}
-
 static void heart_beat()
 {
     ::heart_beat();
-    if( !this_object() || !living(this_object()) ) return;
-
-    if( query_temp("yu_lan/surge") < SURGE_MAX && (low_stat("gin") || low_stat("kee") || low_stat("sen") || low_stat("HP")) )
-        surge();
-
-    if( !is_fighting() ) return;
+    if( !this_object() || !living(this_object()) || !is_fighting() ) return;
 
     if( is_busy() ) return;
     if( !query_temp("celestial_palm/zarn") )

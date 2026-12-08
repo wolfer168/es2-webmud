@@ -16,9 +16,6 @@ inherit F_FIGHTER;
 #define WHITE_GIRTH     "/d/swaylan/lunmay/npc/obj/white_girth"
 #define SILVER_GIRTH    "/d/swaylan/lunmay/npc/obj/silver_girth"
 
-#define FULL_HEAL_MAX   4       // 補滿的次數上限（每次重生重新計算）
-#define RECOVER_DAMAGE  50      // 每次恢復提高的傷害力（使用者指示，2026-12-05：六位 NPC 一致）
-#define FULL_HEAL_RATIO 10      // 精、氣、神、HP 任一項低於上限的百分之幾時恢復（使用者指示，2026-12-05：統一 10%，不論是否戰鬥）
 
 void create()
 {
@@ -63,6 +60,9 @@ void create()
     set_stat_maximum("sen", 800);
     set_power("S");
     setup();
+    set_recovery(4);   // 恢復丹藥（共用機制，見 std/char/npc.c）
+    set("recovery_msg",
+        HIG "$N從懷中掏出一粒九轉冰心丹，含入口中吞下。\n" NOR);
     foreach( string st, int v in ([ "gin": 2200, "kee": 2500, "sen": 800 ]) ) {
         set_stat_effective(st, v);
         set_stat_current(st, v);
@@ -88,33 +88,10 @@ void create()
 // 戰鬥行為：明鏡止水（效果結束後再運）；精氣神或 HP 任一項低於一成時服九轉冰心丹補滿，最多四次。
 // ------------------------------------------------------------------
 
-private int low_stat(string what)
-{
-    int max = query_stat_maximum(what);
-    return max > 0 && query_stat(what) * 100 < max * FULL_HEAL_RATIO;
-}
-
-private void full_heal()
-{
-    foreach( string what in ({ "gin", "kee", "sen", "HP" }) ) {
-        if( query_stat_maximum(what) <= 0 ) continue;
-        set_stat_effective(what, query_stat_maximum(what));
-        set_stat_current(what, query_stat_maximum(what));
-    }
-    add_temp("apply/damage", RECOVER_DAMAGE);
-    add_temp("may/full_heal", 1);
-    message_vision(HIG "$N從懷中掏出一粒九轉冰心丹，含入口中吞下。\n" NOR, this_object());
-}
-
 static void heart_beat()
 {
     ::heart_beat();
-    if( !this_object() || !living(this_object()) ) return;
-
-    if( query_temp("may/full_heal") < FULL_HEAL_MAX && (low_stat("gin") || low_stat("kee") || low_stat("sen") || low_stat("HP")) )
-        full_heal();
-
-    if( !is_fighting() ) return;
+    if( !this_object() || !living(this_object()) || !is_fighting() ) return;
 
     if( !query_temp("hainmay/mirror") && !is_busy() )
         exert_function("mirror");
