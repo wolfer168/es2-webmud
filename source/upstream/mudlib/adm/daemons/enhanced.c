@@ -533,10 +533,19 @@ void roll_cloth_affix(object ob)
     apply_cloth_affix(ob, affix);
 }
 
+/* 巫師用 call 指定詞綴時，前綴或後綴是空字串、只有空白、或以 @ 開頭（zMUD 變數沒有輸入時，
+ * 會把「@word2」這種字面原樣送出來），都當成不設定（使用者同意，2026-12-08）。 */
+private int blank_affix_arg(mixed arg)
+{
+    if( !stringp(arg) ) return 1;
+    arg = replace_string(arg, " ", "");
+    return arg == "" || arg[0] == '@';
+}
+
 /* 巫師用 call 指定詞綴（使用者同意，2026-12-06）：call 的參數只能是文字或數字，
  * 所以前綴、後綴用中文名稱傳入，例如
  *   call /adm/daemons/enhanced->set_affix_by_name(sword,"焦僥","風波")
- * 後綴留空字串表示只有前綴；前綴也留空則改回普通武器。傳回結果說明。 */
+ * 後綴留空字串（或未展開的 @變數）表示只有前綴；前綴也留空則改回普通武器。傳回結果說明。 */
 string set_affix_by_name(object ob, string prefix, string suffix)
 {
     mapping affix = ([]);
@@ -544,11 +553,11 @@ string set_affix_by_name(object ob, string prefix, string suffix)
     if( !this_player(1) || !wizardp(this_player(1)) ) return "只有巫師可以指定詞綴。";
     if( !objectp(ob) ) return "找不到這件武器。";
     if( !ob->query("wield_as") ) return "這不是武器。";
-    if( stringp(prefix) && prefix != "" ) {
+    if( !blank_affix_arg(prefix) ) {
         if( undefinedp(AFFIX_PREFIX[prefix]) ) return "沒有「" + prefix + "」這個前綴。";
         affix["prefix"] = prefix;
     }
-    if( stringp(suffix) && suffix != "" ) {
+    if( !blank_affix_arg(suffix) ) {
         if( undefinedp(AFFIX_SUFFIX[suffix]) ) return "沒有「" + suffix + "」這個後綴。";
         if( !affix["prefix"] ) return "必須有前綴才能加後綴。";
         affix["suffix"] = suffix;
@@ -561,7 +570,7 @@ string set_affix_by_name(object ob, string prefix, string suffix)
  * （婦人身上穿的那種，只有 /obj/area/obj/cloth 這一個物件），其他布衣、繡花布衣、衣服、防具都不行。
  * 前綴用衣服的名稱（錦繡、金絲…），例如
  *   call /adm/daemons/enhanced->set_cloth_affix_by_name(cloth,"錦繡","風波")
- * 後綴留空字串表示只有前綴；前綴也留空則拿掉詞綴。穿在身上時不能改，以免脫下時能力算錯。
+ * 後綴留空字串（或未展開的 @變數）表示只有前綴；前綴也留空則拿掉詞綴。穿在身上時不能改，以免脫下時能力算錯。
  * 傳回結果說明。 */
 #define PLAIN_CLOTH "/obj/area/obj/cloth"
 string set_cloth_affix_by_name(object ob, string prefix, string suffix)
@@ -573,7 +582,7 @@ string set_cloth_affix_by_name(object ob, string prefix, string suffix)
     if( base_name(ob) != PLAIN_CLOTH ) return "只有一般的布衣可以指定詞綴。";
     if( ob->query("equipped") ) return "衣服穿在身上，請先脫下再改。";
     init_cloth_tables();
-    if( stringp(prefix) && prefix != "" ) {
+    if( !blank_affix_arg(prefix) ) {
         if( undefinedp(cloth_prefix_tab[prefix]) ) {
             if( stringp(CLOTH_RENAME[prefix]) )
                 return "衣服沒有「" + prefix + "」這個前綴，請改用「" + CLOTH_RENAME[prefix] + "」。";
@@ -581,7 +590,7 @@ string set_cloth_affix_by_name(object ob, string prefix, string suffix)
         }
         affix["prefix"] = prefix;
     }
-    if( stringp(suffix) && suffix != "" ) {
+    if( !blank_affix_arg(suffix) ) {
         if( undefinedp(AFFIX_SUFFIX[suffix]) ) return "沒有「" + suffix + "」這個後綴。";
         if( !affix["prefix"] ) return "必須有前綴才能加後綴。";
         affix["suffix"] = suffix;

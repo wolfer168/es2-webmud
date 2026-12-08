@@ -103,6 +103,10 @@ def test_wizard_can_set_affix_by_name():
     assert 'undefinedp(AFFIX_PREFIX[prefix])' in body and 'undefinedp(AFFIX_SUFFIX[suffix])' in body
     assert 'if( !affix["prefix"] ) return' in body
     assert 'apply_affix(ob, affix);' in body
+    # 空字串、只有空白、或未展開的 zMUD 變數（@word2）都當成不設定（2026-12-08）。
+    assert '!blank_affix_arg(prefix)' in body and '!blank_affix_arg(suffix)' in body
+    helper = src.split('private int blank_affix_arg(mixed arg)', 1)[1].split('\n}\n', 1)[0]
+    assert "arg[0] == '@'" in helper and 'arg == ""' in helper
     doc = (MUD.parents[2] / 'docs/WEAPON_AFFIX.md').read_text(encoding='utf-8')
     assert 'set_affix_by_name(sword,"焦僥","風波")' in doc and '普通 80%、只有前綴 15%、前綴＋後綴 5%' in doc
 
@@ -118,5 +122,6 @@ def test_wizard_can_set_cloth_affix_by_name():
     assert 'undefinedp(cloth_prefix_tab[prefix])' in body and 'undefinedp(AFFIX_SUFFIX[suffix])' in body
     assert 'if( !affix["prefix"] ) return' in body
     assert 'apply_cloth_affix(ob, affix);' in body
+    assert '!blank_affix_arg(prefix)' in body and '!blank_affix_arg(suffix)' in body
     doc = (MUD.parents[2] / 'docs/EMBROIDERY.md').read_text(encoding='utf-8')
     assert 'set_cloth_affix_by_name(cloth,"錦繡","風波")' in doc
