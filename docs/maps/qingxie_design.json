@@ -1686,18 +1686,7 @@
     "擊殺後可拾取 毒蛤肉(Poisonfrog) , 物品 不可食用"
    ],
    "shop": "",
-   "npc": [
-    {
-     "text": "大黑熊 (big bear)",
-     "count": 1,
-     "made": "大黑熊"
-    },
-    {
-     "text": "小黑熊x3 (bear)",
-     "count": 3,
-     "made": "小黑熊"
-    }
-   ]
+   "npc": []
   },
   {
    "code": "N48",

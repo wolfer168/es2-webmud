@@ -9,7 +9,7 @@
 
 - 房間 **91 間**（草原 25 格共用同一段敘述）；連線 103 條（設計表畫的線）＋ 指令出入 2 組 ＋ 設計表沒畫但舊 log 走過的樓梯／二樓入口各 1 組。
 - 資料夾 `d/qingxie/`，檔名用格子代號小寫（例 `n40.c`）；`map/area` 暫定「青邪宮」。（請確認，見第七節）
-- 圖層：地面（預設）、**二樓**（F24、H24、J24）、**地下**（雜物倉 F16、傳武廳 F14、庭院 H14、庭院盡頭 H12、後院 J14～X14、古牆 Z14、古牆內 Z12）、**井底**（J12）。
+- 圖層：地面（預設）、**二樓**（F24、H24、J24 同一層）、**地下**（雜物倉 F16、傳武廳 F14、庭院 H14、庭院盡頭 H12、後院 J14～X14、古牆 Z14、古牆內 Z12）、**井底**（J12）。
 - 不與主地圖連結：後山 N56 往西南（接叉路口、太乙觀）、草原等所有對外的出口都先不開。
 
 ## 二、格子圖（照設計表；格子代號＝設計表的欄列）
@@ -163,26 +163,24 @@ B40-----D40-----F40-----H40-----J40             N40
 
 ## 五、NPC：已製作的先放上，還沒做的之後再補
 
-### 已有檔案的（會放進房間）
+### 已有檔案的（會放進房間；劉乙忘玄、白齊先不放）
 
 | 房間 | NPC（設計表） | 現有檔案 | 處理 |
 |---|---|---|---|
-| N22 青邪宮哭笑門鎮心 | 哭笑門門主「哭笑野人」劉乙忘玄(Liuye the Master of Grimace) | `d/graveyard/npc/liuye_the_master_of_grimace.c` | 複製一份到 d/qingxie/npc/（原檔留在原處） |
-| F24 賓客宿房 | 太乙觀觀主 白齊(Taoist leader) | `d/taiyi/npc/taoist_leader.c` | 複製一份到 d/qingxie/npc/（原檔留在原處） |
+| N22 青邪宮哭笑門鎮心 | 哭笑門門主「哭笑野人」劉乙忘玄(Liuye the Master of Grimace) | `d/graveyard/npc/liuye_the_master_of_grimace.c` |  |
+| F24 賓客宿房 | 太乙觀觀主 白齊(Taoist leader) | `d/taiyi/npc/taoist_leader.c` |  |
 | J24 客房 | 老劍山徑第十二代弟子 晏訌(Yen hong) | `custom/legacy_npc/yen_hong.c` | 從 custom/legacy_npc/ 搬到 d/qingxie/npc/，並寫入 moved_paths |
 | J24 客房 | 老劍山徑第十三代弟子 上官小翠(Senkun tez) | `custom/legacy_npc/senkun_tez.c` | 從 custom/legacy_npc/ 搬到 d/qingxie/npc/，並寫入 moved_paths |
 | T26 賓客室側房 | 上清觀觀主「乾坤一道」正閒道長(Taoist master) | `custom/legacy_npc/taoist_master.c` | 從 custom/legacy_npc/ 搬到 d/qingxie/npc/，並寫入 moved_paths |
 | L28 畫室內堂 | 宇文嵐胥(Yu wen) | `custom/legacy_npc/yu_wen.c` | 從 custom/legacy_npc/ 搬到 d/qingxie/npc/，並寫入 moved_paths |
 | T28 賓客室側房 | 陷空島島主「震仙猿鬼」邯逸山(Island master) | `custom/legacy_npc/island_master.c` | 從 custom/legacy_npc/ 搬到 d/qingxie/npc/，並寫入 moved_paths |
-| N34 門內通道 | 劍客 (Swords man)x4 | `d/swaylan/npc/swordman.c` | 有現成的「劍客」（水嵐縣，ID sword man），設計表是 Swords man；是同一種嗎？請確認 |
+| N34 門內通道 | 劍客 (Swords man)x4 | `d/swaylan/npc/swordman.c` |  |
 | P42 上山小路 | 武官(Lieutenant) x2 | `custom/legacy_npc/lieutenant.c` | 從 custom/legacy_npc/ 搬到 d/qingxie/npc/，並寫入 moved_paths |
 | P42 上山小路 | 振武軍營校尉 任常恩(Jen commando) | `custom/legacy_npc/jen_commando.c` | 從 custom/legacy_npc/ 搬到 d/qingxie/npc/，並寫入 moved_paths |
 | P46 山洞前廣場 | 賈秋雨(Gia chiu-wu) | `custom/legacy_npc/jia_qiu_yu.c` | 從 custom/legacy_npc/ 搬到 d/qingxie/npc/，並寫入 moved_paths |
 | P46 山洞前廣場 | 太湖雙惡 徐小惡(Shu shao ea) | `custom/legacy_npc/xu_xiao_e.c` | 從 custom/legacy_npc/ 搬到 d/qingxie/npc/，並寫入 moved_paths |
 | V46 驛馬車 | 秦朝天 (Chin chaotian) | `custom/legacy_npc/chin_chao_tian.c` | 從 custom/legacy_npc/ 搬到 d/qingxie/npc/，並寫入 moved_paths |
 | V46 驛馬車 | 劉尚民 | `custom/legacy_npc/liu_shang_min.c` | 從 custom/legacy_npc/ 搬到 d/qingxie/npc/，並寫入 moved_paths |
-| J48 綠沼 | 大黑熊 (big bear) | `d/oldpine/npc/big_bear.c` | 兩個區域都有的一般動物：建議搬到 /d/npc/（並寫入 moved_paths）；要用現成檔還是另做，請確認 |
-| J48 綠沼 | 小黑熊x3 (bear) | `d/oldpine/npc/little_bear.c` | 兩個區域都有的一般動物：建議搬到 /d/npc/（並寫入 moved_paths）；要用現成檔還是另做，請確認 |
 
 ### 還沒做的（先不放，等您補強度、裝備）
 
@@ -1040,20 +1038,25 @@ B40-----D40-----F40-----H40-----J40             N40
 你似乎聽見許多動物的鳴叫聲, 伴著呼呼的山風, 遠遠送向草原的彼端...。
 ```
 
-## 七、請確認的事項
+## 七、已決定與待確認
+
+### 已決定（使用者，2026-12-08 以前）
+
+- 大黑熊、小黑熊不放（J48 綠沼先沒有 NPC）。
+- 劍客 x4（N34）使用水嵐縣的劍客，改成長劍＋短劍（都隨機擲詞綴）與布衣；水嵐縣那位同步修改（已改，d/swaylan/npc/swordman.c）。
+- 白齊（F24）、劉乙忘玄（N22）先不動、先不放。
+- 圖層：F24、H24、J24 同一層（二樓）；貨倉 R20 往下接雜物倉 F16（沿用舊 log）。
+- northup／southup 的畫法（southup 畫左下）：同意，保留標記。
+- 後山 N56 往西南、草原等所有對外出口先不開，不與主地圖連結。
+
+### 待確認
 
 1. 資料夾與命名：`d/qingxie/`、檔名用格子代號（`n40.c`）、`map/area` 先用「青邪宮」。要改嗎？
-2. 圖層：二樓（F24、H24、J24）、地下（F16、F14、H14、H12、後院、古牆）、井底（J12）。後院與古牆在地下這樣分可以嗎？
-3. 設計表沒畫、但舊 log 走過：貨倉 R20 往下（down）到雜物倉 F16。我照 log 接上，可以嗎？
-4. F14（傳武廳）的隱藏 north 出口：設計表沒有目的地（舊站是八穴鬼徑橫骨房，這張圖沒有）。第一版 roll 筆筒只出訊息、先不開出口，OK 嗎？
-5. 白齊（F24 賓客宿房）：新版太乙觀正殿已有一位白齊，這裡再複製一份（會有兩位白齊同時存在）。照放嗎？
-6. 劉乙忘玄（N22）：目前在亂葬崗走動的那位也叫這名字。這裡再複製一份放鎮心，照放嗎？
-7. 黑熊（J48 綠沼）：老松林已有大黑熊、小黑熊。依擺放規則兩個區域都有要搬到 /d/npc/；也可以只在青邪另做一份。要哪種？
-8. 劍客 x4（N34）：水嵐縣有現成的「劍客」（ID sword man，10 級 C 強度），設計表寫 Swords man。要直接用嗎？
-9. 舊貨商 L44 是當鋪（非戰區）：房間先做成當鋪房間，掌櫃老婆婆還沒做，之後補。OK 嗎？
-10. 有效果的指令：immerse 深綠色的霧氣（設計表只有慘叫的敘述，沒寫效果）、touch 綠沼（鬼臉蟾還沒做）、whistle 老牛、roll 筆筒開隱藏出口——第一版都不做，只做移動與 look，可以嗎？
-11. N48 山洞出口、P46 山洞前廣場的舊敘述是「三十年禁地約」盛會的情景（設計表保留原文）。照原文先放，之後再決定要不要改成平常的樣子？
-12. 新寫的 23 間（第六節 A）與牌樓還原（B）請看過；要改的指出房間代號即可。
-13. 後山 N56 往西南（原本接叉路口）、N54 敘述的「往南可以回到太乙觀」都先不開出口，等日後連主地圖。
-14. 舊敘述裡的錯字（「再你的兩邊」「炙熱得感覺」等）與半形標點（`,` `...`）先照原文，之後再統一處理，可以嗎？
+2. 其餘圖層（地下：傳武廳 F14、雜物倉 F16、庭院 H14／H12、後院、古牆；井底：J12）照上面的分法可以嗎？
+3. F14（傳武廳）的隱藏 north 出口：設計表沒有目的地（舊站是八穴鬼徑橫骨房，這張圖沒有）。第一版 roll 筆筒只出訊息、先不開出口，OK 嗎？
+4. 舊貨商 L44 是當鋪（非戰區）：房間先做成當鋪房間，掌櫃老婆婆還沒做，之後補。OK 嗎？
+5. 有效果的指令：immerse 深綠色的霧氣（設計表只有慘叫的敘述，沒寫效果）、touch 綠沼（鬼臉蟾還沒做）、whistle 老牛、roll 筆筒開隱藏出口——第一版都不做，只做移動與 look，可以嗎？
+6. N48 山洞出口、P46 山洞前廣場的舊敘述是「三十年禁地約」盛會的情景（設計表保留原文）。照原文先放，之後再決定要不要改成平常的樣子？
+7. 新寫的 23 間（第六節 A）與牌樓還原（B）請看過；要改的指出房間代號即可。
+8. 舊敘述裡的錯字（「再你的兩邊」「炙熱得感覺」等）與半形標點（`,` `...`）先照原文，之後再統一處理，可以嗎？
 

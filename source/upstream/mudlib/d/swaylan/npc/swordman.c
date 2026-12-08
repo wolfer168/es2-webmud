@@ -21,6 +21,8 @@ LONG
     set_skill("sword", 20);
     set_power("C");
     setup();
+    // 長劍與短劍都是一般武器，產生時會隨機擲詞綴（docs/WEAPON_AFFIX.md）；短劍拿在左手，身穿布衣（使用者指示，2026-12-08）。
     carry_object("/obj/area/obj/longsword")->wield();
-    carry_object("/obj/area/obj/shortsword");
+    carry_object("/obj/area/obj/shortsword")->wield("secondhand sword");
+    carry_object("/obj/area/obj/cloth")->wear();
 }

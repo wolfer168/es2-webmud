@@ -231,23 +231,22 @@ def gate_art():
 # ───────────── NPC ─────────────
 # 設計表 NPC 欄 → 現成檔案（None＝還沒做）
 MADE = {
-    '劉乙忘玄': ('d/graveyard/npc/liuye_the_master_of_grimace.c', 'copy'),
-    '白齊': ('d/taiyi/npc/taoist_leader.c', 'copy'),
+    '劉乙忘玄': ('d/graveyard/npc/liuye_the_master_of_grimace.c', 'hold'),
+    '白齊': ('d/taiyi/npc/taoist_leader.c', 'hold'),
     '晏訌': ('custom/legacy_npc/yen_hong.c', 'move'),
     '上官小翠': ('custom/legacy_npc/senkun_tez.c', 'move'),
     '宇文嵐胥': ('custom/legacy_npc/yu_wen.c', 'move'),
     '正閒道長': ('custom/legacy_npc/taoist_master.c', 'move'),
     '邯逸山': ('custom/legacy_npc/island_master.c', 'move'),
-    '劍客': ('d/swaylan/npc/swordman.c', 'ask'),
+    '劍客': ('d/swaylan/npc/swordman.c', 'sword'),
     '任常恩': ('custom/legacy_npc/jen_commando.c', 'move'),
     '武官': ('custom/legacy_npc/lieutenant.c', 'move'),
     '賈秋雨': ('custom/legacy_npc/jia_qiu_yu.c', 'move'),
     '徐小惡': ('custom/legacy_npc/xu_xiao_e.c', 'move'),
     '秦朝天': ('custom/legacy_npc/chin_chao_tian.c', 'move'),
     '劉尚民': ('custom/legacy_npc/liu_shang_min.c', 'move'),
-    '大黑熊': ('d/oldpine/npc/big_bear.c', 'share'),
-    '小黑熊': ('d/oldpine/npc/little_bear.c', 'share'),
 }
+SKIP = ('大黑熊', '小黑熊')      # 使用者決定不放（2026-12-08）
 
 
 def parse_npc(raw):
@@ -258,6 +257,8 @@ def parse_npc(raw):
             continue
         m = re.search(r'x\s*(\d+)\s*$|x(\d+)\b', l)
         n = int(m.group(1) or m.group(2)) if m else 1
+        if any(k in l for k in SKIP):
+            continue
         key = None
         for k in MADE:
             if k in l:
@@ -425,8 +426,8 @@ def ascii_grid(cells, edges, special):
 NPC_NOTE = {
     'copy': '複製一份到 d/qingxie/npc/（原檔留在原處）',
     'move': '從 custom/legacy_npc/ 搬到 d/qingxie/npc/，並寫入 moved_paths',
-    'share': '兩個區域都有的一般動物：建議搬到 /d/npc/（並寫入 moved_paths）；要用現成檔還是另做，請確認',
-    'ask': '有現成的「劍客」（水嵐縣，ID sword man），設計表是 Swords man；是同一種嗎？請確認',
+    'hold': '先不動、先不放（使用者決定，2026-12-08）',
+    'sword': '使用水嵐縣現成的劍客；已改成長劍（右手）、短劍（左手）、布衣（兩把劍產生時隨機擲詞綴）。兩區都有，製作時搬到 /d/npc/swordman.c 並寫入 moved_paths',
 }
 
 
@@ -453,7 +454,7 @@ def write(rooms, ex, cmd, edges, special, grass_npc, probs, cells, grid):
     A('')
     A('- 房間 **%d 間**（草原 25 格共用同一段敘述）；連線 %d 條（設計表畫的線）＋ 指令出入 2 組 ＋ 設計表沒畫但舊 log 走過的樓梯／二樓入口各 1 組。' % (len(rooms), len(edges)))
     A('- 資料夾 `d/qingxie/`，檔名用格子代號小寫（例 `n40.c`）；`map/area` 暫定「青邪宮」。（請確認，見第七節）')
-    A('- 圖層：地面（預設）、**二樓**（F24、H24、J24）、**地下**（雜物倉 F16、傳武廳 F14、庭院 H14、庭院盡頭 H12、後院 J14～X14、古牆 Z14、古牆內 Z12）、**井底**（J12）。')
+    A('- 圖層：地面（預設）、**二樓**（F24、H24、J24 同一層）、**地下**（雜物倉 F16、傳武廳 F14、庭院 H14、庭院盡頭 H12、後院 J14～X14、古牆 Z14、古牆內 Z12）、**井底**（J12）。')
     A('- 不與主地圖連結：後山 N56 往西南（接叉路口、太乙觀）、草原等所有對外的出口都先不開。')
     A('')
     A('## 二、格子圖（照設計表；格子代號＝設計表的欄列）')
@@ -496,7 +497,7 @@ def write(rooms, ex, cmd, edges, special, grass_npc, probs, cells, grid):
     A('')
     A('## 五、NPC：已製作的先放上，還沒做的之後再補')
     A('')
-    A('### 已有檔案的（會放進房間）')
+    A('### 已有檔案的（會放進房間；劉乙忘玄、白齊先不放）')
     A('')
     A('| 房間 | NPC（設計表） | 現有檔案 | 處理 |')
     A('|---|---|---|---|')
@@ -570,7 +571,14 @@ def write(rooms, ex, cmd, edges, special, grass_npc, probs, cells, grid):
     L.extend(wrap(join_lines(grass_text(rooms))))
     A('```')
     A('')
-    A('## 七、請確認的事項')
+    A('## 七、已決定與待確認')
+    A('')
+    A('### 已決定（使用者，2026-12-08 以前）')
+    A('')
+    for t in DECIDED:
+        A('- ' + t)
+    A('')
+    A('### 待確認')
     A('')
     for i, t in enumerate(QUESTIONS, 1):
         A('%d. %s' % (i, t))
@@ -582,20 +590,23 @@ def grass_text(rooms):
     return rooms['B32']['raw'].split('\n\n')[0]
 
 
+DECIDED = [
+    '大黑熊、小黑熊不放（J48 綠沼先沒有 NPC）。',
+    '劍客 x4（N34）使用水嵐縣的劍客，改成長劍＋短劍（都隨機擲詞綴）與布衣；水嵐縣那位同步修改（已改，d/swaylan/npc/swordman.c）。',
+    '白齊（F24）、劉乙忘玄（N22）先不動、先不放。',
+    '圖層：F24、H24、J24 同一層（二樓）；貨倉 R20 往下接雜物倉 F16（沿用舊 log）。',
+    'northup／southup 的畫法（southup 畫左下）：同意，保留標記。',
+    '後山 N56 往西南、草原等所有對外出口先不開，不與主地圖連結。',
+]
+
 QUESTIONS = [
     '資料夾與命名：`d/qingxie/`、檔名用格子代號（`n40.c`）、`map/area` 先用「青邪宮」。要改嗎？',
-    '圖層：二樓（F24、H24、J24）、地下（F16、F14、H14、H12、後院、古牆）、井底（J12）。後院與古牆在地下這樣分可以嗎？',
-    '設計表沒畫、但舊 log 走過：貨倉 R20 往下（down）到雜物倉 F16。我照 log 接上，可以嗎？',
+    '其餘圖層（地下：傳武廳 F14、雜物倉 F16、庭院 H14／H12、後院、古牆；井底：J12）照上面的分法可以嗎？',
     'F14（傳武廳）的隱藏 north 出口：設計表沒有目的地（舊站是八穴鬼徑橫骨房，這張圖沒有）。第一版 roll 筆筒只出訊息、先不開出口，OK 嗎？',
-    '白齊（F24 賓客宿房）：新版太乙觀正殿已有一位白齊，這裡再複製一份（會有兩位白齊同時存在）。照放嗎？',
-    '劉乙忘玄（N22）：目前在亂葬崗走動的那位也叫這名字。這裡再複製一份放鎮心，照放嗎？',
-    '黑熊（J48 綠沼）：老松林已有大黑熊、小黑熊。依擺放規則兩個區域都有要搬到 /d/npc/；也可以只在青邪另做一份。要哪種？',
-    '劍客 x4（N34）：水嵐縣有現成的「劍客」（ID sword man，10 級 C 強度），設計表寫 Swords man。要直接用嗎？',
     '舊貨商 L44 是當鋪（非戰區）：房間先做成當鋪房間，掌櫃老婆婆還沒做，之後補。OK 嗎？',
     '有效果的指令：immerse 深綠色的霧氣（設計表只有慘叫的敘述，沒寫效果）、touch 綠沼（鬼臉蟾還沒做）、whistle 老牛、roll 筆筒開隱藏出口——第一版都不做，只做移動與 look，可以嗎？',
     'N48 山洞出口、P46 山洞前廣場的舊敘述是「三十年禁地約」盛會的情景（設計表保留原文）。照原文先放，之後再決定要不要改成平常的樣子？',
     '新寫的 23 間（第六節 A）與牌樓還原（B）請看過；要改的指出房間代號即可。',
-    '後山 N56 往西南（原本接叉路口）、N54 敘述的「往南可以回到太乙觀」都先不開出口，等日後連主地圖。',
     '舊敘述裡的錯字（「再你的兩邊」「炙熱得感覺」等）與半形標點（`,` `...`）先照原文，之後再統一處理，可以嗎？',
 ]
 
