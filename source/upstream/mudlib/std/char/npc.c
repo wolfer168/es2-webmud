@@ -130,10 +130,62 @@ void setup()
     }
 }
 
+// -----------------------
+// 恢復丹藥（使用者指示，2026-12-08；設計見 docs/NPC_SELF_RECOVERY.md）
+// -----------------------
+//
+// NPC 在 create() 裡 set_recovery(4) 就帶四顆丹藥（每次重生重新計算）。
+// 精、氣、神、HP 任一項低於上限的 10%，或已被打到 0（耗盡、重傷）時，
+// 在系統處理昏倒、死亡之前先服丹：四項補滿、傷害力 +50，並清掉耗盡記號。
+// 不論是否戰鬥；沒設丹藥的 NPC 每個心跳只多一次 recovery_left 判斷。
+// 專屬敘述用 set("recovery_msg", "...$N...")（要自己帶顏色與前後換行）。
+
+#define RECOVERY_RATIO      10      // 低於上限的百分之幾時服丹
+#define RECOVERY_DAMAGE     50      // 每次服丹提高的傷害力
+#define RECOVERY_MSG        HIG "\n$N急忙自懷中掏出一把丹藥，匆匆服下。\n\n" NOR
+
+static int recovery_left = 0;
+
+void set_recovery(int n) { recovery_left = n > 0 ? n : 0; }
+int query_recovery() { return recovery_left; }
+
+private int recovery_needed()
+{
+    mapping ex = query_exhausted(), de = query_destroyed();
+    int max;
+
+    foreach( string st in ({ "gin", "kee", "sen", "HP" }) ) {
+        if( (mapp(ex) && ex[st]) || (mapp(de) && de[st]) ) return 1;
+        max = query_stat_maximum(st);
+        if( max > 0 && query_stat(st) * 100 < max * RECOVERY_RATIO ) return 1;
+    }
+    return 0;
+}
+
+private void take_recovery()
+{
+    string msg;
+
+    foreach( string st in ({ "gin", "kee", "sen", "HP" }) ) {
+        if( query_stat_maximum(st) <= 0 ) continue;
+        set_stat_effective(st, query_stat_maximum(st));
+        set_stat_current(st, query_stat_maximum(st));
+    }
+    recovery_left--;
+    add_temp("apply/damage", RECOVERY_DAMAGE);
+    clear_statistic_flags();
+    msg = query("recovery_msg");
+    message_vision(stringp(msg) && msg != "" ? msg : RECOVERY_MSG, this_object(), 0, 1);
+}
+
 static void
 heart_beat()
 {
     mapping schedule;
+
+    // 服丹要趕在系統處理昏倒、死亡（::heart_beat）之前。
+    if( recovery_left > 0 && living(this_object()) && recovery_needed() )
+        take_recovery();
 
     ::heart_beat();
 

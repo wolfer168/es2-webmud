@@ -35,6 +35,7 @@ void create()
     set_stat_maximum("sen", 1000);
     set_power("S");
     setup();
+    set_recovery(4);   // 恢復丹藥四顆（使用者指示，2026-12-08；共用機制見 std/char/npc.c）
     foreach( string st, int v in ([ "gin": 1800, "kee": 2200, "sen": 1000 ]) ) {
         set_stat_effective(st, v);
         set_stat_current(st, v);
