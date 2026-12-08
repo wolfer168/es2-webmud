@@ -26,17 +26,24 @@ create()
     init_day_phase();
 }
 
-private void
-init_day_phase()
+// 依照遊戲時鐘算出現在屬於哪個天色階段，並排定下一次換天色的時間。
+//
+// day_phase 表裡第 k 個階段從「第 0 到第 k 個階段長度的總和」那一分開始
+// （東方微曦 4:00、日出 6:00、上午 9:00、正午 12:00、午後 15:00、傍晚 18:00、
+// 入夜 20:00、午夜 24:00 即 0:00）。舊版開機時用這個算法，之後換階段卻改用
+// 「目前階段的長度」排下一次，兩邊對不上，天色會依開機時間整個偏掉；
+// 現在每次換階段都重新對照時鐘計算，天色永遠跟 time 顯示的時辰一致。
+//
+// 遊戲裡 1 分鐘 = 現實 1 秒，所以剩下的分鐘數可以直接當 call_out 秒數。
+private int
+sync_day_phase()
 {
     mixed *local;
     int i, t;
 
-    // Get minutes of today.
     local = localtime(TIME_TICK);
-    t = local[LT_HOUR] * 60 + local[LT_MIN];	// hour * 60 + minutes
+    t = local[LT_HOUR] * 60 + local[LT_MIN];	// 今天第幾分鐘
 
-    // Find the day phase for now.
     i = 0;
     foreach(mapping phase in day_phase) {
 	if( t < phase["length"] ) break;
@@ -46,22 +53,26 @@ init_day_phase()
 
     current_day_phase = (i==0? sizeof(day_phase)-1: i - 1);
 
-    // Since in our time scale, 1 minute == 1 second in RL, so we don't need
-    // any conversion before using this number as call_out dalay, if you 
-    // changed the time scale, be sure to convert it.
+    remove_call_out("update_day_phase");
+    if( i >= sizeof(day_phase) ) i = 0;	// 長度總和不足一天時的保護
+    t = (int)day_phase[i]["length"] - t;
+    call_out("update_day_phase", t > 0 ? t : 1);
+    return current_day_phase;
+}
 
-    call_out("update_day_phase",
-        (int)day_phase[(current_day_phase+1) % sizeof(day_phase)]["length"] - t);
+private void
+init_day_phase()
+{
+    sync_day_phase();
 }
 
 private void
 update_day_phase()
 {
     object* rcpt;
+    int old_phase = current_day_phase;
 
-    remove_call_out("update_day_phase");
-
-    current_day_phase = (++current_day_phase) % sizeof(day_phase);
+    if( sync_day_phase() == old_phase ) return;	// 提早觸發就只重排時間
 
     rcpt = filter( users(), (: objectp($1) && interactive($1)
 	&& environment($1) && environment($1)->query("outdoors") :));
@@ -71,8 +82,6 @@ update_day_phase()
     if( !undefinedp(day_phase[current_day_phase]["event_fun"]) )
 	call_other(this_object(), day_phase[current_day_phase]["event_fun"]);
 #endif
-
-    call_out("update_day_phase", day_phase[current_day_phase]["length"]);
 }
 
 string outdoor_room_description()

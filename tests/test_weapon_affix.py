@@ -93,3 +93,30 @@ def test_colosus_sword_rolls_affix_three_times_as_often():
     e = (MUD / 'adm/daemons/enhanced.c').read_text(encoding='utf-8')
     assert 'varargs void roll_affix(object ob, int chance_mult)' in e
     assert 'r >= 100 - 20 * chance_mult' in e and 'r >= 100 - 5 * chance_mult' in e
+
+
+def test_wizard_can_set_affix_by_name():
+    # 巫師用 call 指定詞綴（使用者同意，2026-12-06）：只收文字參數，名稱要在表內，必須有前綴才有後綴。
+    src = (MUD / 'adm/daemons/enhanced.c').read_text(encoding='utf-8')
+    body = src.split('string set_affix_by_name(object ob, string prefix, string suffix)', 1)[1].split('\n}\n', 1)[0]
+    assert 'wizardp(this_player(1))' in body
+    assert 'undefinedp(AFFIX_PREFIX[prefix])' in body and 'undefinedp(AFFIX_SUFFIX[suffix])' in body
+    assert 'if( !affix["prefix"] ) return' in body
+    assert 'apply_affix(ob, affix);' in body
+    doc = (MUD.parents[2] / 'docs/WEAPON_AFFIX.md').read_text(encoding='utf-8')
+    assert 'set_affix_by_name(sword,"焦僥","風波")' in doc and '普通 80%、只有前綴 15%、前綴＋後綴 5%' in doc
+
+
+def test_wizard_can_set_cloth_affix_by_name():
+    # 巫師用 call 指定一般布衣詞綴（使用者同意，2026-12-06）：只限一般布衣，穿著時不能改，名稱要在衣服前綴表內。
+    src = (MUD / 'adm/daemons/enhanced.c').read_text(encoding='utf-8')
+    body = src.split('string set_cloth_affix_by_name(object ob, string prefix, string suffix)', 1)[1].split('\n}\n', 1)[0]
+    assert 'wizardp(this_player(1))' in body
+    assert 'base_name(ob) != PLAIN_CLOTH' in body
+    assert '#define PLAIN_CLOTH "/obj/area/obj/cloth"' in src
+    assert 'ob->query("equipped")' in body
+    assert 'undefinedp(cloth_prefix_tab[prefix])' in body and 'undefinedp(AFFIX_SUFFIX[suffix])' in body
+    assert 'if( !affix["prefix"] ) return' in body
+    assert 'apply_cloth_affix(ob, affix);' in body
+    doc = (MUD.parents[2] / 'docs/EMBROIDERY.md').read_text(encoding='utf-8')
+    assert 'set_cloth_affix_by_name(cloth,"錦繡","風波")' in doc

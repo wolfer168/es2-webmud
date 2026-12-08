@@ -2,7 +2,9 @@
 // 李家村復原版。CONFIRMED_MIXED
 // Topology follows the user-provided Li Village map; generated prose is intentionally replaceable.
 
-inherit ROOM;
+#include <room.h>
+
+inherit INN;
 
 void create()
 {
@@ -20,7 +22,7 @@ LONG
         "east" : __DIR__"street2"
     ]));
     set("no_fight", 1);
-    setup();
-    replace_program(ROOM);
+    set("valid_startroom", 1);
     set("map/area", "李家村");
+    setup();
 }

@@ -11,7 +11,7 @@ The character heartbeat is documented by upstream as running every two seconds. 
 `feature/char/attack.c::attack()` selects an opponent if one was not supplied. If weapons are equipped, each mapped weapon skill is resolved with `skill_mapped()` and the weapon receives `attack_with(attacker, opponent, art)`. If no weapon is equipped, mapped `unarmed` is used through the skill daemon.
 
 Opponent selection uses `intimidate` versus the target's `wittiness`, with the final attack opportunity clamped to 20%-80%. A charge target gets priority and an intimidate bonus; charging also penalizes the target's wittiness.
-A target that is busy (spell delay, stun) or forfeited this heartbeat's attack because of busy has its wittiness halved (2026-12-05), so spam-casters are attacked more often.
+A target that is busy (spell delay, stun) or forfeited this heartbeat's attack because of busy has its wittiness set to 0 (the attacker always acts that beat; hit/dodge still apply) (2026-12-05), so spam-casters are attacked more often.
 
 ## Core ability formulas
 From `feature/char/combat.c`:

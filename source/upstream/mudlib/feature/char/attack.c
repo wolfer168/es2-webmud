@@ -308,10 +308,10 @@ select_opponent()
 	    wittiness -= wittiness / 3;	// charge 的負面效果
 
 	/* 對方正處於 delay（施法後的停頓、被定住等 busy 狀態）：施法等於放棄這一回合的
-	 * 出手，守勢也跟著鬆懈，守勢減半，出手機率變高（使用者指示，2026-12-05）。
-	 * 這樣連續施咒的人，對手不會因為他守勢高就一直不出手。 */
+	 * 出手，守勢也跟著鬆懈，守勢歸零，我方這回合必定出手（使用者指示，2026-12-05）。
+	 * 出手之後仍要過命中、閃避與招架的判定。 */
 	if( opp->is_busy() || opp->query_forfeited_round() )
-	    wittiness /= 2;
+	    wittiness = 0;
     }
     else wittiness = 0;
 

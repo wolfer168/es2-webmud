@@ -10,6 +10,13 @@
 #
 #  Note the length of a phase is in minutes of a day.
 #
+#  說明：第 k 個階段從「第 0 到第 k 筆 length 的總和」那一分開始，
+#  所以每筆 length 其實是「上一個階段持續多久」。目前的對應：
+#    東方微曦  4:00 寅時三刻    日出  6:00 卯時三刻    上午  9:00 巳時一刻
+#    正午     12:00 午時三刻    午後 15:00 申時一刻    傍晚 18:00 酉時三刻
+#    入夜     20:00 戌時三刻    午夜  0:00 子時三刻
+#  length 總和要剛好 1440（一天）。
+#
 
 # The two lines defines the data format in 2 lines as
 #
