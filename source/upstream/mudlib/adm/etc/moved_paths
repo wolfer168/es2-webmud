@@ -154,7 +154,8 @@
 /custom/legacy_npc/lin_zheng_yang /d/mengjia/npc/lin_zheng_yang
 /custom/legacy_npc/liuh_chuen_fon /d/kangping/npc/liuh_chuen_fon
 /custom/legacy_npc/liuh_don_lu /d/qiaoyin/npc/liuh_don_lu
-/custom/legacy_npc/liuye_the_master_of_grimace /d/graveyard/npc/liuye_the_master_of_grimace
+/custom/legacy_npc/liuye_the_master_of_grimace /d/chin/npc/liuye_the_master_of_grimace
+/d/graveyard/npc/liuye_the_master_of_grimace /d/chin/npc/liuye_the_master_of_grimace
 /custom/legacy_npc/ma_zhong_shen /d/baobao/npc/ma_zhong_shen
 /custom/legacy_npc/may_lan_wu /d/swaylan/lunmay/npc/may_lan_wu
 /custom/legacy_npc/meng_jiang_hong /d/mengjia/npc/meng_jiang_hong
@@ -166,7 +167,8 @@
 /custom/legacy_npc/ro_yi /d/swaylan/buxuan/npc/ro_yi
 /custom/legacy_npc/si_ma_lei /d/baobao/npc/si_ma_lei
 /custom/legacy_npc/si_ma_wei /d/fengcheng/npc/si_ma_wei
-/custom/legacy_npc/taoist_leader /d/taiyi/npc/taoist_leader
+/custom/legacy_npc/taoist_leader /d/chin/npc/taoist_leader
+/d/taiyi/npc/taoist_leader /d/chin/npc/taoist_leader
 /custom/legacy_npc/tian_yu /d/mengjia/npc/tian_yu
 /custom/legacy_npc/wu_changuei /d/graveyard/npc/wu_changuei
 /custom/legacy_npc/wu_dauton /d/qiaoyin_east/npc/wu_dauton

@@ -169,8 +169,8 @@ B40-----D40-----F40-----H40-----J40             N40
 | 房間 | NPC（設計表） | 現有檔案 | 處理 |
 |---|---|---|---|
 | V14 後院 | 太陽狼草 (Sunwolf herb) | `d/chin/obj/sunwolf_herb.c` | 房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，大水缸（設計表寫引水竹）容量 200 升 |
-| N22 青邪宮哭笑門鎮心 | 哭笑門門主「哭笑野人」劉乙忘玄(Liuye the Master of Grimace) | `d/chin/npc/liuye_the_master_of_grimace.c` | 複製一份到 d/chin/npc/（原檔留在原處；劉乙忘玄的這份坐鎮不巡邏） |
-| F24 賓客宿房 | 太乙觀觀主 白齊(Taoist leader) | `d/chin/npc/taoist_leader.c` | 複製一份到 d/chin/npc/（原檔留在原處；劉乙忘玄的這份坐鎮不巡邏） |
+| N22 青邪宮哭笑門鎮心 | 哭笑門門主「哭笑野人」劉乙忘玄(Liuye the Master of Grimace) | `d/chin/npc/liuye_the_master_of_grimace.c` | 搬到 d/chin/npc/（moved_paths 已寫入；劉乙忘玄在這裡坐鎮，不再巡邏） |
+| F24 賓客宿房 | 太乙觀觀主 白齊(Taoist leader) | `d/chin/npc/taoist_leader.c` | 搬到 d/chin/npc/（moved_paths 已寫入；劉乙忘玄在這裡坐鎮，不再巡邏） |
 | J24 客房 | 老劍山徑第十二代弟子 晏訌(Yen hong) | `d/chin/npc/yen_hong.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | J24 客房 | 老劍山徑第十三代弟子 上官小翠(Senkun tez) | `d/chin/npc/senkun_tez.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | T26 賓客室側房 | 上清觀觀主「乾坤一道」正閒道長(Taoist master) | `d/chin/npc/taoist_master.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
@@ -1045,7 +1045,7 @@ B40-----D40-----F40-----H40-----J40             N40
 
 - 大黑熊、小黑熊不放（J48 綠沼先沒有 NPC）。
 - 劍客 x4（N34）使用水嵐縣的劍客，改成長劍＋短劍（都隨機擲詞綴）與布衣；水嵐縣那位同步修改（已改，兩區共用 /d/npc/swordman.c）。
-- 白齊（F24）、劉乙忘玄（N22）放進房間（2026-12-09）：複製到 d/chin/npc/，原檔不動。
+- 白齊（F24）、劉乙忘玄（N22）搬到新位置（2026-12-09）：從亂葬崗、太乙觀搬到 d/chin/npc/，原處不再有他們。
 - V14 太陽狼草：吃下食物 -200、飲水歸 0；P44 引水竹做成大水缸（容量 200 升）。
 - 圖層：F24、H24、J24 同一層（二樓）；貨倉 R20 往下接雜物倉 F16（沿用舊 log）。
 - northup／southup 的畫法（southup 畫左下）：同意，保留標記。

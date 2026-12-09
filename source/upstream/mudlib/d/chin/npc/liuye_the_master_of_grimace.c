@@ -1,4 +1,4 @@
-// /d/chin/npc/liuye_the_master_of_grimace.c — 舊站 NPC：劉乙忘玄（Liuye the Master of Grimace）。青邪宮哭笑門鎮心（N22）的這一份，複製自 d/graveyard/npc/，坐鎮不巡邏（使用者指示，2026-12-09）。
+// /d/chin/npc/liuye_the_master_of_grimace.c — 舊站 NPC：劉乙忘玄（Liuye the Master of Grimace）。2026-12-09 起搬到青邪宮哭笑門鎮心（N22），原在 d/graveyard/npc/，坐鎮不再巡邏（使用者指示）。
 /*
 LEGACY NPC. 名稱、英文 ID、敘述、年紀、性別、種族、裝備取自舊站畫面紀錄（DOCUMENTED，
 docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行為依使用者提供的

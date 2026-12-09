@@ -16,9 +16,6 @@ LONG
         "east" : __DIR__"cell",
         "north" : __DIR__"yard",
     ]));
-    set("objects", ([
-        "/d/taiyi/npc/taoist_leader" : 1,
-    ]));
     set("map/area", "太乙觀");
     setup();
     replace_program(ROOM);

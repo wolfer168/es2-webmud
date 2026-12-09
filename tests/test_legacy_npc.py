@@ -52,7 +52,7 @@ def test_npc_settings_follow_list():
 def test_user_decisions():
     aggressive = {6, 7, 8, 10, 16, 17, 19, 38, 41, 50, 51, 59, 60, 70, 125, 126}
     assert {int(r[0]) for r in ROWS if '主動攻擊' in r[7]} == aggressive
-    assert {int(r[0]) for r in ROWS if '巡邏' in r[7]} == {15, 16, 17, 19, 21, 39}   # 21 劉乙忘玄 2026-11-17 放在亂葬崗老和尚處巡邏；80 武道通 2026-11-16 搬回武陀灸堂，不再巡邏；39 雷同放白雲觀巡邏
+    assert {int(r[0]) for r in ROWS if '巡邏' in r[7]} == {15, 16, 17, 19, 39}   # 21 劉乙忘玄 2026-12-09 搬到青邪宮坐鎮，不再巡邏；80 武道通 2026-11-16 搬回武陀灸堂，不再巡邏；39 雷同放白雲觀巡邏
     assert '"si-ma lei"' in read(npc('si_ma_lei'))
     assert '"madam han"' in read(npc('madam_han'))
     assert 'set_class("commoner");' in read(npc('yan_she'))

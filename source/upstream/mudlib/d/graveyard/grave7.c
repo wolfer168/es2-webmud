@@ -19,7 +19,6 @@ LONG
     set("objects", ([
         __DIR__"npc/old_bonze" : 1,
         __DIR__"npc/young_bonze" : 1,
-        "/d/graveyard/npc/liuye_the_master_of_grimace" : 1,
     ]));
     set("map/area", "亂葬崗");
     setup();

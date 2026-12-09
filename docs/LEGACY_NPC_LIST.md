@@ -44,7 +44,7 @@
 | 18 | 冥靈子 | Ming ling zi | `custom/legacy_npc/ming_ling_zi.c` | 古墓場／內房 | 巫首族 | 道士 | 20 | A | — | — |
 | 19 | 鬼夜叉 | Ghost yaksa | `custom/legacy_npc/ghost_yaksa.c` | 古墓場／— | 夜叉族 | 武者 | 30 | B | — | 主動攻擊、巡邏 |
 | 20 | 歐陽芝 | Ou-yang zhi | `d/baobao/npc/o_yan_zhi.c` | 名山書肆、八寶樓／歐陽書屋 | 人類 | 書生 | 30 | B | 步玄派（`scholar.myst`） | — |
-| 21 | 劉乙忘玄 | Liuye the Master of Grimace | `d/graveyard/npc/liuye_the_master_of_grimace.c` | 哭笑門、青邪宮／青邪宮哭笑門鎮心 | 厭火族 | 武者 | 70 | S | 哭笑門（`fighter.huge`） | 巡邏 |
+| 21 | 劉乙忘玄 | Liuye the Master of Grimace | `d/chin/npc/liuye_the_master_of_grimace.c` | 哭笑門、青邪宮／青邪宮哭笑門鎮心（2026-12-09 起坐鎮青邪宮 N22，不再巡邏） | 厭火族 | 武者 | 70 | S | 哭笑門（`fighter.huge`） | — |
 | 22 | 劉可 | Liu ko | `custom/legacy_npc/liu_ko.c` | 哭笑門／— | 厭火族 | 平民 | 1 | C | — | — |
 | 23 | 無慾師太 | Wu-yu nun | `d/qiaoyin/npc/wu_yu_nun.c` | 哭笑門／— | 人類 | 和尚 | 30 | B | — | — |
 | 24 | 陰雨巖 | Yin euyen | `d/qiaoyin/npc/yin_euyen.c` | 喬陰縣／— | 人類 | 武者 | 20 | C | — | — |
@@ -54,7 +54,7 @@
 | 28 | 安懶道人 | Old taoist | `d/kangping/npc/old_taoist.c` | 天邪國／草廬 | 人類 | 道士 | 60 | A | 玄衣派（`taoist.storm`） | — |
 | 29 | 於蘭兼毅 | Yu lan jian yi | `d/snowkeep/npc/yu_lan_jian_yi.c` | 天邪國／— | 人類 | 武者 | 70 | S | 天邪派（未列入對照表） | — |
 | 30 | 蕭朗生 | Hsiao lang-sheng | `d/qiaoyin/npc/hsiao_lang_sheng.c` | 天邪國／— | 人類 | 武者 | 50 | A | 天邪派（未列入對照表） | — |
-| 31 | 白齊 | Taoist leader | `d/taiyi/npc/taoist_leader.c` | 太乙觀／賓客宿房（2026-11-09 起放在新做的太乙觀正殿 `d/taiyi/main_hall`，素衣派掌門，可拜師與傳授） | 人類 | 道士 | 50 | A | 素衣派（`taoist.freeze`） | — |
+| 31 | 白齊 | Taoist leader | `d/chin/npc/taoist_leader.c` | 太乙觀／賓客宿房（素衣派掌門，可拜師與傳授；2026-12-09 起搬到青邪宮賓客宿房 `d/chin/f24`） | 人類 | 道士 | 50 | A | 素衣派（`taoist.freeze`） | — |
 | 32 | 孟驚鴻 | Meng jiang-hong | `d/mengjia/npc/meng_jiang_hong.c` | 孟家祖墳／— | 人類 | 武者 | 35 | A | — | — |
 | 33 | 田由 | Tian yu | `d/mengjia/npc/tian_yu.c` | 孟家祖墳／— | 形天族 | 武者 | 30 | B | — | — |
 | 34 | 花興 | Hua xing | `d/mengjia/npc/hua_xing.c` | 孟家祖墳／暗道 | 人類 | 盜賊 | 30 | A | — | — |
