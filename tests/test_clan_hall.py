@@ -164,3 +164,35 @@ def test_hall_startroom_and_board():
     assert 'inherit BULLETIN_BOARD;' in b and '"幫派佈告欄"' in b and 'set("capacity", 50);' in b
     d = read('daemon/misc/clan_d.c')
     assert '"clan_" + (idx + 1)' in d and 'hang_board(name, rs["hall"]);' in d
+
+
+def test_clanset_create_list_dissolve():
+    # 2026-12-09：名稱打錯不再自動建幫；-c 設立、-l 列出、-d 解散（先確認）。
+    s = read('cmds/arch/clanset.c')
+    main = s[s.index('int main('):]
+    main = main[:main.index('\n}\n')]
+    assert main.count('CLAN_D->register_clan(name);') == 1
+    assert 'sscanf(arg, "-c %s", name)' in main
+    assert 'sscanf(arg, "-d %s", name)' in main and 'input_to("confirm_dissolve", me, name);' in main
+    assert 'arg == "-l"' in main
+    assert 'name != "none" && !CLAN_D->is_clan(name)' in main
+    assert 'CLAN_D->dissolve_clan(name)' in s
+
+
+def test_dissolve_keeps_board_numbers():
+    s = read('daemon/misc/clan_d.c')
+    body = s[s.index('int dissolve_clan'):]
+    body = body[:body.index('\n}\n')]
+    assert '!from_clanset()' in body
+    # 位置換成 0，不往前補，其他幫派的佈告欄序號不變
+    assert 'clans[idx] = 0;' in body and 'clans -= ' not in body
+    assert 'destruct(room);' in body
+    assert body.index('destruct(room);') < body.index('rm(DATA_DIR + "board/clan_"')
+    assert 'users()' in body
+    assert 'string *query_clans() { return filter(clans, (: stringp :)); }' in s
+    assert 'implode(clans' not in s
+    # 解散的幫派不再產生房間；離線幫眾上線時除籍
+    q = s[s.index('object query_room('):]
+    assert 'if( is_dissolved(name) ) return 0;' in q[:q.index('\n}\n')]
+    st = s[s.index('int settle('):]
+    assert 'dissolve_member(owner, name, 1);' in st[:st.index('\n}\n')]
