@@ -101,6 +101,8 @@ void counter_attack(object me, object attacker, object weapon)
     if( !objectp(me) || !objectp(attacker) || !living(me) ) return;
     if( environment(me) != environment(attacker) ) return;
     if( me->query_temp("weapon/sword") != weapon ) return;
+    // 延後一拍出手：這一拍之間若比試已經分出勝負（落敗收招），就不能再反擊。
+    if( !me->is_fighting(attacker) ) return;
 
     message_vision("$N架開$n的攻擊﹐順勢舞出二道寒冷的劍氣直指$n週身要害！\n", me, attacker, 1);
     for( i = 0; i < 2; i++ ) {
