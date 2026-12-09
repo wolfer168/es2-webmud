@@ -226,8 +226,7 @@ int ensure_symbol(object owner)
         watch_revive(owner);
         return 0;
     }
-    tell_object(owner, HIY "你摸了摸懷中﹐那枚" + owner->query("clan/clan_name")
-        + "的信物不知何時又回到了身上。\n" NOR);
+    // 悄悄補回，不另外敘述（使用者指示，2026-12-09）。
     return 1;
 }
 
