@@ -9,6 +9,8 @@
 //   4. 幫派佈告欄：每個幫派的大廳各掛一面，留言依幫派序號分開存（使用者指示，2026-12-07）。
 //   5. 離線發放與回收：巫師用 clanset 處理不在線上的人時，先記在這裡，
 //      等那人上線、信物自動載入時再套用（見 /cmds/arch/clanset.c）。
+//   6. 解散幫派：巫師用 clanset -d 解散，名單上的位置空下來（其他幫派的佈告欄序號不變），
+//      房間拆掉、佈告欄留言刪除；線上幫眾立刻除籍，離線的等上線時除籍（使用者指示，2026-12-09）。
 
 #include <ansi.h>
 
@@ -60,8 +62,10 @@ inherit F_SAVE;
 #define REVIVE_CHECK 5          // 幾秒看一次死者還陽了沒
 #define REVIVE_LIMIT 10800      // 等還陽最多等多久（秒）
 
-// 巫師發放過的幫派名稱，依建立先後排列。
+// 巫師發放過的幫派名稱，依建立先後排列。解散的幫派位置換成 0，留住其他幫派的序號。
 string *clans = ({});
+// 已解散的幫派名稱：離線幫眾上線時據此除籍；重新設立同名幫派時移除。
+string *dissolved = ({});
 // 離線發放與回收：玩家 id -> 幫派名稱，或 "none" 表示回收。
 mapping pending = ([]);
 
@@ -79,6 +83,7 @@ void create()
     restore();
     if( !pointerp(clans) ) clans = ({});
     if( !mapp(pending) ) pending = ([]);
+    if( !pointerp(dissolved) ) dissolved = ({});
     adopt_rooms();
 }
 
@@ -107,9 +112,11 @@ string query_save_file() { return DATA_DIR + "daemon/clan"; }
 // 房間複本與等還陽的人都在記憶體裡，有就不清除。
 int clean_up(int inherited) { return 1; }
 
-string *query_clans() { return clans + ({}); }
+string *query_clans() { return filter(clans, (: stringp :)); }
 
-int is_clan(string name) { return member_array(name, clans) >= 0; }
+int is_clan(string name) { return stringp(name) && member_array(name, clans) >= 0; }
+
+int is_dissolved(string name) { return stringp(name) && member_array(name, dissolved) >= 0; }
 
 // ---------- 巫師發放（只接受 clanset 指令呼叫） ----------
 
@@ -123,6 +130,7 @@ int register_clan(string name)
     if( !from_clanset() || !stringp(name) ) return 0;
     if( member_array(name, clans) < 0 ) {
         clans += ({ name });
+        dissolved -= ({ name });
         save();
     }
     return 1;
@@ -166,6 +174,62 @@ int grant(object who, string name)
     return 1;
 }
 
+// 幫派解散時除去一位幫眾的幫籍：收回信物，起點是幫派大廳的改到雪亭鎮廣場西邊。
+// 上線載入信物時（settle）由信物自己消失，不在這裡拆（keep_symbol）。
+private void dissolve_member(object who, string name, int keep_symbol)
+{
+    object ob;
+
+    apply_clan(who, "none");
+    if( who->query("startroom") == NEW_HALL ) who->set("startroom", ENTRANCE);
+    if( !keep_symbol )
+        while( objectp(ob = present("clan symbol", who)) ) destruct(ob);
+    tell_object(who, HIY "你所屬的" + name + "已經解散﹐那枚幫派信物也已收回。\n" NOR);
+}
+
+// 解散幫派。回傳該幫派原本的序號（佈告欄 clan_N 的 N），失敗回傳 0。
+int dissolve_clan(string name)
+{
+    int idx;
+    string id;
+    object room, ob;
+    mapping rs;
+
+    if( !from_clanset() || !is_clan(name) ) return 0;
+    idx = member_array(name, clans);
+    clans[idx] = 0;
+    if( member_array(name, dissolved) < 0 ) dissolved += ({ name });
+    foreach(id in keys(pending))
+        if( pending[id] == name ) map_delete(pending, id);
+    save();
+
+    // 房間裡的人送回雪亭鎮廣場，房間連同地上的東西、佈告欄一起拆掉。
+    if( mapp(rs = rooms[name]) ) {
+        foreach(room in values(rs)) {
+            if( !objectp(room) ) continue;
+            foreach(ob in all_inventory(room)) {
+                if( !userp(ob) ) continue;
+                tell_object(ob, "四周的屋宇樓閣忽然像一場夢般散去﹐你回到了雪亭鎮廣場。\n");
+                ob->move("/d/snow/square");
+            }
+            destruct(room);
+        }
+        map_delete(rooms, name);
+    }
+    // 佈告欄的留言存檔（要在佈告欄拆掉之後刪，免得拆的時候又存回去）。
+    rm(DATA_DIR + "board/clan_" + (idx + 1) + ".o");
+
+    // 線上的幫眾立刻除籍；離線的等上線、信物載入時（settle）再除籍。
+    foreach(ob in users()) {
+        if( ob->query("clan/clan_name") != name ) continue;
+        dissolve_member(ob, name, 0);
+#ifdef SAVE_USER
+        ob->save();
+#endif
+    }
+    return idx + 1;
+}
+
 // 起點還是舊版雪亭鎮幫派房間的，改到新的幫派大廳（不是幫眾的改到雪亭鎮廣場西邊）。
 private void fix_startroom(object owner)
 {
@@ -193,6 +257,9 @@ int settle(object owner)
         else
             tell_object(owner, HIY "你收到一枚" + name + "的幫派信物﹐從此便是" + name + "的一員了。\n" NOR);
     }
+    // 離線時幫派被解散了。
+    if( is_dissolved(name = owner->query("clan/clan_name")) )
+        dissolve_member(owner, name, 1);
     fix_startroom(owner);
     return stringp(owner->query("clan/clan_name"));
 }
@@ -288,6 +355,7 @@ object query_room(string name, string which)
     int rebuilt;
 
     if( !stringp(name) || undefinedp(ROOM_FILES[which]) ) return 0;
+    if( is_dissolved(name) ) return 0;
     rs = rooms[name];
     if( !mapp(rs) ) rs = rooms[name] = ([]);
 
@@ -330,14 +398,14 @@ int do_checkin(object me, string arg)
 
     if( wizardp(me) && stringp(arg) && arg != "" ) {
         if( !is_clan(arg) )
-            return notify_fail("沒有這個幫派。目前的幫派有﹕" + implode(clans, "、") + "\n");
+            return notify_fail("沒有這個幫派。目前的幫派有﹕" + implode(query_clans(), "、") + "\n");
         name = arg;
     } else {
         name = me->query("clan/clan_name");
         if( !stringp(name) || (!wizardp(me) && !present("clan symbol", me)) ) {
             if( wizardp(me) )
-                return notify_fail(sizeof(clans)
-                    ? "要去哪一個幫派﹖目前的幫派有﹕" + implode(clans, "、") + "\n"
+                return notify_fail(sizeof(query_clans())
+                    ? "要去哪一個幫派﹖目前的幫派有﹕" + implode(query_clans(), "、") + "\n"
                     : "目前還沒有任何幫派。\n");
             return 0;
         }
