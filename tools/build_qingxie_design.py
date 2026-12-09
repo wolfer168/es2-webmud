@@ -225,13 +225,7 @@ def gate_art():
         else:
             l, r, l2, r2 = ' ▇▇', '▇ ▇', '▇ ▇', '▇▇ '
         rows.append(l + tw[k] + r + cen[k] + l2 + tw2[k] + r2)
-    return [web_pad(r) for r in rows]
-
-
-def web_pad(row):
-    """舊站（Big5 終端機）裡 ▇ ┌ ─ ◎ 這類符號都是兩格寬；網頁終端機只給一格，圖就會擠歪。
-    符號後面補一個半形空白，網頁上就和舊站一樣寬（使用者指示，2026-12-09）。"""
-    return ''.join(c + ' ' if ord(c) > 127 and not ('\u4e00' <= c <= '\u9fff') else c for c in row)
+    return rows
 
 
 
@@ -597,7 +591,7 @@ def write(rooms, ex, cmd, edges, special, grass_npc, probs, cells, grid):
     A('### B. 牌樓圖（青邪宮 L42）')
     A('')
     show('L42')
-    A('設計表只寫「圖式大門 請試著完整恢復」。舊 log 貼上後排版走樣，我依左右對稱、欄寬一致還原（▇、框線、◎ 在舊站都是 2 格；總寬 80。網頁終端機這些符號只佔 1 格，所以每個符號後面補一個空白，網頁上才和舊站一樣寬，2026-12-09）。最底下是否還有一行，log 看不出來。')
+    A('設計表只寫「圖式大門 請試著完整恢復」。舊 log 貼上後排版走樣，我依左右對稱、欄寬一致還原（▇、框線、◎ 都算 2 格；總寬 80。網頁終端機把這類符號的行排成兩格寬，見 web/app.js 的 artLine()，2026-12-09）。最底下是否還有一行，log 看不出來。')
     A('')
     A('### C. 舊資料（設計表原文）')
     A('')
