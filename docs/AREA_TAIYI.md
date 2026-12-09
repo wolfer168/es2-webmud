@@ -1,6 +1,6 @@
 # 新區域：太乙觀（素衣派師門）
 
-狀態：**已製作（2026-11-09）**：`source/upstream/mudlib/d/taiyi/`（房間 19 間、NPC 3 種）；白齊用 `d/taiyi/npc/taoist_leader.c`，
+狀態：**已製作（2026-11-09）**：`source/upstream/mudlib/d/taiyi/`（房間 19 間、NPC 3 種）；白齊原用 `d/taiyi/npc/taoist_leader.c`（2026-12-09 起搬到青邪宮 `d/chin/npc/taoist_leader.c`，太乙觀正殿現在沒有掌門），
 石獅子用 `d/npc/stone_lion.c`。`d/graveyard/grave8` 新增往西出口接太乙觀門口。測試：`tests/test_area_taiyi.py`。
 來源：使用者提供的 Excel（2026-11-09，格子地圖＋房間表＋NPC 表）；使用者說明：
 太乙觀是素衣派的師門所在，香火鼎盛，位於雪亭鎮往青邪大山的必經之路；白齊是素衣派掌門，精通天師道法【冰咒】，

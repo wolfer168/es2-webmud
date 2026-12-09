@@ -17,7 +17,7 @@ LONG
         "east" : __DIR__"dirt_road",
     ]));
     set("objects", ([
-        __DIR__"npc/swordman" : 1,
+        "/d/npc/swordman" : 1,
     ]));
     set("map/area", "水嵐縣");
     setup();

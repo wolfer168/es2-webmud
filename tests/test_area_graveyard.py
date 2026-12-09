@@ -91,8 +91,7 @@ def test_npcs_placed():
     want = {
         'grave5': ['"/d/graveyard/npc/lady" : 1'],
         'shrine': ['__DIR__"npc/dirty_taoist" : 1'],
-        'grave7': ['__DIR__"npc/old_bonze" : 1', '__DIR__"npc/young_bonze" : 1',
-                  '"/d/graveyard/npc/liuye_the_master_of_grimace" : 1'],
+        'grave7': ['__DIR__"npc/old_bonze" : 1', '__DIR__"npc/young_bonze" : 1'],
         'forest_w': ['"/d/graveyard/npc/wu_changuei" : 1'],
         'forest_e': ['"/d/graveyard/npc/barbarian_chief" : 1', '__DIR__"npc/barbarian" : 2'],
     }

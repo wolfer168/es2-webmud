@@ -21,7 +21,7 @@ def test_shared_mechanism_in_npc_base():
 
 def test_npcs_with_recovery():
     for f, n in [('snowkeep/npc/yu_tieshan.c', 4), ('swaylan/lunmay/npc/may_yin_fong.c', 4),
-                 ('qiaoyin/npc/liuh_don_lu.c', 4), ('graveyard/npc/liuye_the_master_of_grimace.c', 6),
+                 ('qiaoyin/npc/liuh_don_lu.c', 4), ('chin/npc/liuye_the_master_of_grimace.c', 6),
                  ('qiaoyin_east/npc/wu_dauton.c', 1), ('snowkeep/npc/yu_lan_jian_yi.c', 2),
                  ('swaylan/buxuan/npc/ro_yi.c', 4), ('fengcheng/npc/dong_fang_gu_ming.c', 4)]:
         s = read(MUD / 'd' / f)
