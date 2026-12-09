@@ -74,6 +74,7 @@ static mapping rooms = ([]);    // 幫派名稱 -> ([ 房間代號 : 房間 ])
 static mapping revive = ([]);   // 等還陽的人 -> 開始等的時間
 
 void adopt_rooms();
+int is_dissolved(string name);
 void watch_revive(object owner);
 void hang_board(string name, object hall);
 
@@ -93,18 +94,28 @@ void create()
 void adopt_rooms()
 {
     string file, key, name;
-    object ob;
+    object ob, cur;
+    int n, m;
 
     foreach(key, file in ROOM_FILES) {
-        if( !find_object(file) ) continue;
+        // 範本（例如 /d/clan/hall 本身）沒人進去，久了會被系統清掉；複本照樣在，
+        // children() 依檔名找得到，所以不必等範本在記憶體裡（使用者指示，2026-12-09）。
         foreach(ob in children(file)) {
             if( !clonep(ob) || !stringp(name = ob->query("clan_name")) ) continue;
-            if( ob->query("clan_room_key") != key ) continue;
+            if( ob->query("clan_room_key") != key || is_dissolved(name) ) continue;
             if( !mapp(rooms[name]) ) rooms[name] = ([]);
-            if( !objectp(rooms[name][key]) ) rooms[name][key] = ob;
-            if( key == "hall" ) hang_board(name, ob);
+            // 以前的版本認不回來時會另做一間，新舊兩間並存：認編號最大（最新做的）那間，
+            // 它才是 checkin 走得到、出口接好的那一套。
+            if( objectp(cur = rooms[name][key]) ) {
+                sscanf(file_name(cur), "%*s#%d", n);
+                sscanf(file_name(ob), "%*s#%d", m);
+                if( m < n ) continue;
+            }
+            rooms[name][key] = ob;
         }
     }
+    foreach(name in keys(rooms))
+        if( objectp(rooms[name]["hall"]) ) hang_board(name, rooms[name]["hall"]);
 }
 
 string query_save_file() { return DATA_DIR + "daemon/clan"; }

@@ -140,6 +140,11 @@ def test_recall_blocked_both_ways():
 def test_daemon_reload_keeps_rooms():
     s = read('daemon/misc/clan_d.c')
     assert 'adopt_rooms();' in s and 'children(file)' in s
+    body = s[s.index('void adopt_rooms()\n{'):]
+    body = body[:body.index('\n}\n')]
+    # 範本被清掉時也要認得回複本（2026-12-09）
+    assert 'find_object(' not in body
+    assert 'if( m < n ) continue;' in body
     assert 'rs[key]->set("clan_room_key", key);' in s
 
 
