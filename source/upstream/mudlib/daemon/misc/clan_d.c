@@ -203,7 +203,8 @@ int settle(object owner)
 // 現在改成等主人醒過來才補，並由 ensure_symbol 一併整理多出來的信物。
 
 // 幫眾身上的信物整理成剛好一個：多的毀掉；沒有就補一個（昏迷中先記下，醒來再補）。
-// 回傳 1 表示這次補發了一個新的信物。還陽（城隍爺報到、廟裡的漩渦）時呼叫（使用者指示，2026-12-09）。
+// 回傳 1 表示這次補發了一個新的信物。還陽（城隍爺報到、廟裡的漩渦）時，在昏倒之前呼叫，
+// 讓人昏倒時身上就已經有信物（使用者指示，2026-12-09）。昏迷中放不進身上，才等醒來再補。
 int ensure_symbol(object owner)
 {
     object *syms, sym;
@@ -214,7 +215,7 @@ int ensure_symbol(object owner)
     if( !stringp(owner->query("clan/clan_name")) ) return 0;
     for( i = 1; i < sizeof(syms); i++ ) destruct(syms[i]);
     if( sizeof(syms) ) return 0;
-    if( !living(owner) || owner->query("life_form") == "ghost" ) {
+    if( !living(owner) ) {
         watch_revive(owner);
         return 0;
     }

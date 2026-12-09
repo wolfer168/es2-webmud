@@ -174,4 +174,6 @@ def test_revive_reissue_waits_until_awake():
     body = body[:body.index('\n}\n')]
     assert '!living(ob)' in body and 'ensure_symbol(ob);' in body
     for p in ('d/wutang/npc/town_god.c', 'std/room/temple.c'):
-        assert '"/daemon/misc/clan_d"->ensure_symbol(' in read(p), p
+        t = read(p)
+        # 昏倒之前就補，人昏倒時身上已經有信物（使用者指示，2026-12-09）
+        assert t.index('"/daemon/misc/clan_d"->ensure_symbol(') < t.index('make_living_faint'), p

@@ -29,10 +29,10 @@ int do_enter (string arg) {
   }
 
   write (HIW "\n你覺得一陣暈眩 ...\n\n" NOR);
+  /* 幫眾還陽：昏倒之前先把信物整理成剛好一個，沒有就補一個（使用者指示，2026-12-09）。 */
+  "/daemon/misc/clan_d"->ensure_symbol(this_player());
   if( !CHAR_D->make_living_faint (this_player()) )
     CHAR_D->make_living (this_player());   /* 舊版 chard 沒有此函式時的保險 */
-  /* 幫眾還陽：信物整理成剛好一個，沒有就等醒來後補發（使用者指示，2026-12-09）。 */
-  "/daemon/misc/clan_d"->ensure_symbol(this_player());
   return 1;
 }
 
