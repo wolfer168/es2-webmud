@@ -5,7 +5,7 @@
 //   1. 幫派房間：/d/clan 的十二個範本（大門、大廳、珍寶閣、庫房內、演武場、木樁林、靈丹閣、練功房），
 //      每個幫派第一次有人進去時才各複製一份，之後一直留著；不同幫派的複本互相看不到、走不過去。
 //   2. checkin：在雪亭鎮廣場西邊，持有信物的幫眾進入自己幫派的大門；巫師可指定幫派。
-//   3. 還陽補發：被殺時信物毀掉，主人還陽後自動補一個。
+//   3. 還陽補發：被殺時信物毀掉，主人還陽、醒過來後自動補一個；多帶的信物整理成一個。
 //   4. 幫派佈告欄：每個幫派的大廳各掛一面，留言依幫派序號分開存（使用者指示，2026-12-07）。
 //   5. 離線發放與回收：巫師用 clanset 處理不在線上的人時，先記在這裡，
 //      等那人上線、信物自動載入時再套用（見 /cmds/arch/clanset.c）。
@@ -74,6 +74,7 @@ static mapping rooms = ([]);    // 幫派名稱 -> ([ 房間代號 : 房間 ])
 static mapping revive = ([]);   // 等還陽的人 -> 開始等的時間
 
 void adopt_rooms();
+void watch_revive(object owner);
 void hang_board(string name, object hall);
 
 void create()
@@ -264,34 +265,60 @@ int settle(object owner)
 }
 
 // ---------- 還陽補發 ----------
+// 2026-12-09 修正：還陽後會「昏迷不醒」一陣子（make_living_faint），昏迷時負重上限是 0，
+// 信物放不進身上；舊程式不管有沒有放成功都把人從等候名單刪掉，所以從沒補發成功。
+// 現在改成等主人醒過來才補，並由 ensure_symbol 一併整理多出來的信物。
+
+// 幫眾身上的信物整理成剛好一個：多的毀掉；沒有就補一個（昏迷中先記下，醒來再補）。
+// 回傳 1 表示這次補發了一個新的信物。還陽（城隍爺報到、廟裡的漩渦）時，在昏倒之前呼叫，
+// 讓人昏倒時身上就已經有信物（使用者指示，2026-12-09）。昏迷中放不進身上，才等醒來再補。
+int ensure_symbol(object owner)
+{
+    object *syms, sym;
+    int i;
+
+    if( !objectp(owner) || !userp(owner) ) return 0;
+    syms = filter(all_inventory(owner), (: base_name($1) == SYMBOL :));
+    if( !stringp(owner->query("clan/clan_name")) ) return 0;
+    for( i = 1; i < sizeof(syms); i++ ) destruct(syms[i]);
+    if( sizeof(syms) ) return 0;
+    if( !living(owner) ) {
+        watch_revive(owner);
+        return 0;
+    }
+    sym = new(SYMBOL);
+    if( !sym ) return 0;
+    if( !sym->move(owner) ) {
+        destruct(sym);
+        watch_revive(owner);
+        return 0;
+    }
+    // 悄悄補回，不另外敘述（使用者指示，2026-12-09）。
+    return 1;
+}
 
 void watch_revive(object owner)
 {
     if( !objectp(owner) || !userp(owner) ) return;
-    revive[owner] = time();
+    if( undefinedp(revive[owner]) ) revive[owner] = time();
     if( find_call_out("check_revive") < 0 )
         call_out("check_revive", REVIVE_CHECK);
 }
 
 void check_revive()
 {
-    object ob, sym;
-    int since;
+    object ob;
 
     foreach(ob in keys(revive)) {
         if( !objectp(ob) ) continue;
-        since = revive[ob];
-        if( time() - since > REVIVE_LIMIT ) {
+        if( time() - revive[ob] > REVIVE_LIMIT ) {
             map_delete(revive, ob);
             continue;
         }
-        if( ob->query("life_form") == "ghost" ) continue;
+        // 還是鬼魂、或還陽後還昏迷著，下一輪再看。
+        if( ob->query("life_form") == "ghost" || !living(ob) ) continue;
         map_delete(revive, ob);
-        if( !stringp(ob->query("clan/clan_name")) || present("clan symbol", ob) ) continue;
-        sym = new(SYMBOL);
-        if( sym && sym->move(ob) )
-            tell_object(ob, HIY "你摸了摸懷中﹐那枚" + ob->query("clan/clan_name")
-                + "的信物不知何時又回到了身上。\n" NOR);
+        ensure_symbol(ob);
     }
     revive = filter(revive, (: objectp($1) :));
     if( sizeof(revive) ) call_out("check_revive", REVIVE_CHECK);

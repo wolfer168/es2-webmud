@@ -133,7 +133,10 @@ int conjure_magic(object me, string spell, object target)
     if( gold ) me->pay_money(GOLD_COST);
 
     name = target->query("name");
-    message_vision(CYN "$N手捏法訣，對著" + name + "唸動" + (gold ? HIY : HIW) + "「" + cname + "」" + CYN "。\n" NOR, me, 0, 1);
+    // 顏色（使用者指示，2026-12-09）：強化之術暗紫、金咒亮黃、銀咒亮黑，其餘照預設色。
+    // 顏色代碼會被斷行程式算進寬度，這句不自動斷行（整句不到 70 格）。
+    message_vision("$N手捏法訣，對著" + name + "唸動" + MAG "強化之術" NOR "中的「"
+        + (gold ? HIY : HIK) + cname + NOR "」。\n", me, 0, 1);
 
     // 重骰：每一種武器技能各自重新抽（沒有保底，可能變好也可能變差）。
     foreach(sk in keys(target->query("damage"))) {

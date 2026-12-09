@@ -241,7 +241,10 @@ int conjure_magic(object me, string spell, object target)
 
     // W-20：固定消耗 15 神，失敗照扣；一次轉多個也只扣一次（2026-11-14）。
     me->consume_stat("sen", SEN_COST);
-    message_vision("$N手捏法訣，對著" + name + "唸動「" + cname + "」。\n", me);
+    // 顏色（使用者指示，2026-12-09）：黃白之術暗綠、銀咒亮黑、金咒亮黃。
+    // 顏色代碼會被斷行程式算進寬度，這句不自動斷行（整句不到 70 格）。
+    message_vision("$N手捏法訣，對著" + name + "唸動" + GRN "黃白之術" NOR "中的「"
+        + (spell == "gold_seal" ? HIY : HIK) + cname + NOR "」。\n", me, 0, 1);
 
     // W-22、W-23：整批一起擲一次；失敗時物品全部留在身上。
     if( random(400) >= success_chance(me) ) {

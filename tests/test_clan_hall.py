@@ -196,3 +196,16 @@ def test_dissolve_keeps_board_numbers():
     assert 'if( is_dissolved(name) ) return 0;' in q[:q.index('\n}\n')]
     st = s[s.index('int settle('):]
     assert 'dissolve_member(owner, name, 1);' in st[:st.index('\n}\n')]
+
+
+def test_revive_reissue_waits_until_awake():
+    # 還陽後會昏迷，昏迷時負重上限是 0，信物放不進身上；要等醒來才補（使用者指示，2026-12-09）。
+    s = read('daemon/misc/clan_d.c')
+    assert 'int ensure_symbol(object owner)' in s
+    body = s[s.index('void check_revive()'):]
+    body = body[:body.index('\n}\n')]
+    assert '!living(ob)' in body and 'ensure_symbol(ob);' in body
+    for p in ('d/wutang/npc/town_god.c', 'std/room/temple.c'):
+        t = read(p)
+        # 昏倒之前就補，人昏倒時身上已經有信物（使用者指示，2026-12-09）
+        assert t.index('"/daemon/misc/clan_d"->ensure_symbol(') < t.index('make_living_faint'), p

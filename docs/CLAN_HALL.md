@@ -19,7 +19,7 @@
 | 長老收人 `ccmd accept`、申請 `ccmd join` | 暫時關閉，程式保留；`cmds/std/ccmd.c` 的 `ACCEPT_OPEN` 改成 1 即重新開放。 |
 | 玩家聯署建幫 `cestablish` | 暫時關閉，程式保留；`cmds/std/cestablish.c` 的 `ESTABLISH_OPEN` 改成 1 即重新開放。 |
 | 自行脫離 | 可以，`ccmd leave`（原有功能）。 |
-| 被殺 | 信物毀掉（原有規則）；還陽後自動補一個。死後直接下線的，上線後用 `ccmd verify` 補領。 |
+| 被殺 | 信物毀掉（原有規則）；還陽（城隍爺報到 `register`、廟裡的漩渦）時，昏倒之前就補一個；身上多帶的信物整理成一個（2026-12-09）。死後直接下線的，上線後用 `ccmd verify` 補領。 |
 | 巫師 | 一律可以進出所有幫派的房間：在廣場西邊 `checkin <幫派名稱>`。 |
 | 入口 | 雪亭鎮廣場西邊 `/d/snow/square_w`，持有信物的人下 `checkin` 進入本幫的幫派大門。房間敘述不提入口；沒有信物的人打 `checkin` 只會出現「What?」。 |
 | 出口 | 幫派大門 `out` 回到雪亭鎮廣場中央 `/d/snow/square`（2026-12-07 改由大門進出）。 |

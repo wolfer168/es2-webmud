@@ -18,6 +18,8 @@ int do_register(string arg)
         return notify_fail("你陽壽未盡，用不著向城隍爺報到。\n");
     message_vision(CYN + "$N向城隍爺跪拜報到，城隍爺翻了翻生死簿，點了點頭。\n" NOR, me);
     write("城隍爺說道：「你陽壽未盡，回去吧。」\n你覺得一陣暈眩 ...\n");
+    /* 幫眾還陽：昏倒之前先把信物整理成剛好一個，沒有就補一個（使用者指示，2026-12-09）。 */
+    "/daemon/misc/clan_d"->ensure_symbol(me);
     if( !CHAR_D->make_living_faint(me) )
         CHAR_D->make_living(me);   /* 舊版 chard 沒有此函式時的保險 */
     return 1;
