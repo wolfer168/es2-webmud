@@ -193,7 +193,7 @@ int do_retrieve(string arg)
     }
 
     // 三間當鋪共用倉庫：任何一間都能贖回。
-    if( !present(ob, HOCKSHOP_D->query_storage()) || !ob->query("hockshop_pawned") )
+    if( !present(ob, HOCKSHOP_D->query_pawn_storage()) || !ob->query("hockshop_pawned") )
         return fail("這張當票上的典物已經不在當鋪裡了。\n");
 
     value = (int)ob->query("value") * 120 / 100;
@@ -318,11 +318,17 @@ int do_buy(string arg)
     return 1;
 }
 
+// 巫師進倉庫：store 進貨品倉庫，store pawn 進典當倉庫（2026-12-09 分開）。
 int do_store(string arg)
 {
+    object room;
+
     if( !wizardp(this_player()) ) return 0;
-    this_player()->move(HOCKSHOP_D->query_storage());
-    write("Ok.\n");
+    if( arg == "pawn" ) room = HOCKSHOP_D->query_pawn_storage();
+    else if( !arg ) room = HOCKSHOP_D->query_storage();
+    else return fail("store 進貨品倉庫﹐store pawn 進典當倉庫。\n");
+    // 移動後會自動 look，顯示倉庫內容。
+    if( !this_player()->move(room) ) return fail("你進不了倉庫。\n");
     return 1;
 }
 
