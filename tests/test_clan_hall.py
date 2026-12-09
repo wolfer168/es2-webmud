@@ -164,3 +164,14 @@ def test_hall_startroom_and_board():
     assert 'inherit BULLETIN_BOARD;' in b and '"幫派佈告欄"' in b and 'set("capacity", 50);' in b
     d = read('daemon/misc/clan_d.c')
     assert '"clan_" + (idx + 1)' in d and 'hang_board(name, rs["hall"]);' in d
+
+
+def test_revive_reissue_waits_until_awake():
+    # 還陽後會昏迷，昏迷時負重上限是 0，信物放不進身上；要等醒來才補（使用者指示，2026-12-09）。
+    s = read('daemon/misc/clan_d.c')
+    assert 'int ensure_symbol(object owner)' in s
+    body = s[s.index('void check_revive()'):]
+    body = body[:body.index('\n}\n')]
+    assert '!living(ob)' in body and 'ensure_symbol(ob);' in body
+    for p in ('d/wutang/npc/town_god.c', 'std/room/temple.c'):
+        assert '"/daemon/misc/clan_d"->ensure_symbol(' in read(p), p
