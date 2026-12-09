@@ -103,6 +103,8 @@ void counter_attack(object me, object attacker, object weapon)
     if( !objectp(me) || !objectp(attacker) || !living(me) ) return;
     if( environment(me) != environment(attacker) ) return;
     if( blade_in_hand(me) != weapon ) return;
+    // 延後一拍出手：這一拍之間若比試已經分出勝負（落敗收招），就不能再反擊。
+    if( !me->is_fighting(attacker) ) return;
 
     special_hit(me, attacker, weapon, counter_move, 80, 100, 0);
 }
