@@ -14,6 +14,9 @@ LONG
     set("exits", ([
         "south" : __DIR__"n24",
     ]));
+    set("objects", ([
+        "/d/chin/npc/liuye_the_master_of_grimace" : 1,
+    ]));
     set("map/area", "青邪宮");
     setup();
     replace_program(ROOM);

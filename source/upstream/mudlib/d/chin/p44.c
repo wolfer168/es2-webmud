@@ -16,6 +16,9 @@ LONG
         "east" : __DIR__"r44",
         "southdown" : __DIR__"p46",
     ]));
+    set("objects", ([
+        "/d/chin/obj/water_jar" : 1,
+    ]));
     set("outdoors", "chin");
     set("map/area", "青邪宮");
     setup();

@@ -14,6 +14,9 @@ LONG
     set("exits", ([
         "east" : __DIR__"h24",
     ]));
+    set("objects", ([
+        "/d/chin/npc/taoist_leader" : 1,
+    ]));
     set("map/area", "青邪宮");
     set("map/layer", "二樓");
     setup();

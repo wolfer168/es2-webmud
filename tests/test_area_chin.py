@@ -120,8 +120,13 @@ def test_npc_placement():
             assert (C / 'npc' / (n + '.c')).exists(), n
     assert '"/d/npc/swordman" : 4' in room_src('N34')
     assert (MUD / 'd' / 'npc' / 'swordman.c').exists()
-    # 劉乙忘玄、白齊先不放
-    assert 'objects' not in room_src('N22') and 'objects' not in room_src('F24')
+    assert '"/d/chin/npc/liuye_the_master_of_grimace" : 1' in room_src('N22')
+    assert '"/d/chin/npc/taoist_leader" : 1' in room_src('F24')
+    assert 'patrol' not in read(C / 'npc' / 'liuye_the_master_of_grimace.c').lower().replace('legacy_npc', '')
+    assert '"/d/chin/obj/sunwolf_herb" : 1' in room_src('V14') and '"/d/chin/obj/water_jar" : 1' in room_src('P44')
+    herb = read(C / 'obj' / 'sunwolf_herb.c')
+    assert 'consume_stat("food", 200)' in herb and 'consume_stat("water", me->query_stat("water"))' in herb
+    assert '#define JAR_VOLUME 200000' in read(C / 'obj' / 'water_jar.c')
     moved = read(MUD / 'adm' / 'etc' / 'moved_paths')
     for n in ('yen_hong', 'lieutenant', 'liu_shang_min'):
         assert f'/custom/legacy_npc/{n} /d/chin/npc/{n}' in moved

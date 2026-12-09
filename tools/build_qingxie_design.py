@@ -250,8 +250,10 @@ def norm(s):
 # ───────────── NPC ─────────────
 # 設計表 NPC 欄 → 現成檔案（None＝還沒做）
 MADE = {
-    '劉乙忘玄': ('d/graveyard/npc/liuye_the_master_of_grimace.c', 'hold'),
-    '白齊': ('d/taiyi/npc/taoist_leader.c', 'hold'),
+    '劉乙忘玄': ('d/chin/npc/liuye_the_master_of_grimace.c', 'copy'),
+    '白齊': ('d/chin/npc/taoist_leader.c', 'copy'),
+    '太陽狼草': ('d/chin/obj/sunwolf_herb.c', 'item'),
+    '引水竹': ('d/chin/obj/water_jar.c', 'item'),
     '晏訌': ('d/chin/npc/yen_hong.c', 'move'),
     '上官小翠': ('d/chin/npc/senkun_tez.c', 'move'),
     '宇文嵐胥': ('d/chin/npc/yu_wen.c', 'move'),
@@ -456,7 +458,8 @@ def ascii_grid(cells, edges, special):
 
 
 NPC_NOTE = {
-    'copy': '複製一份到 d/chin/npc/（原檔留在原處）',
+    'copy': '複製一份到 d/chin/npc/（原檔留在原處；劉乙忘玄的這份坐鎮不巡邏）',
+    'item': '房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，大水缸（設計表寫引水竹）容量 200 升',
     'move': '已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths',
     'hold': '先不動、先不放（使用者決定，2026-12-08）',
     'sword': '使用水嵐縣現成的劍客；已改成長劍（右手）、短劍（左手）、布衣（兩把劍產生時隨機擲詞綴）。兩區都有，已搬到 /d/npc/swordman.c 並寫入 moved_paths',
@@ -529,7 +532,7 @@ def write(rooms, ex, cmd, edges, special, grass_npc, probs, cells, grid):
     A('')
     A('## 五、NPC：已製作的先放上，還沒做的之後再補')
     A('')
-    A('### 已有檔案的（會放進房間；劉乙忘玄、白齊先不放）')
+    A('### 已有檔案的（會放進房間）')
     A('')
     A('| 房間 | NPC（設計表） | 現有檔案 | 處理 |')
     A('|---|---|---|---|')
@@ -538,7 +541,7 @@ def write(rooms, ex, cmd, edges, special, grass_npc, probs, cells, grid):
         for n in rooms[c]['npc']:
             if n['made']:
                 f, how = MADE[n['made']]
-                A('| %s %s | %s | `%s` | %s |' % (c, rooms[c]['name'], n['text'].replace('|', '／'), f, NPC_NOTE[how] if how in ('share', 'ask', 'copy', 'move') else ''))
+                A('| %s %s | %s | `%s` | %s |' % (c, rooms[c]['name'], n['text'].replace('|', '／'), f, NPC_NOTE[how] if how in ('share', 'ask', 'copy', 'move', 'item', 'sword') else ''))
             else:
                 unmade.append((c, n['text']))
     A('')
@@ -625,7 +628,8 @@ def grass_text(rooms):
 DECIDED = [
     '大黑熊、小黑熊不放（J48 綠沼先沒有 NPC）。',
     '劍客 x4（N34）使用水嵐縣的劍客，改成長劍＋短劍（都隨機擲詞綴）與布衣；水嵐縣那位同步修改（已改，兩區共用 /d/npc/swordman.c）。',
-    '白齊（F24）、劉乙忘玄（N22）先不動、先不放。',
+    '白齊（F24）、劉乙忘玄（N22）放進房間（2026-12-09）：複製到 d/chin/npc/，原檔不動。',
+    'V14 太陽狼草：吃下食物 -200、飲水歸 0；P44 引水竹做成大水缸（容量 200 升）。',
     '圖層：F24、H24、J24 同一層（二樓）；貨倉 R20 往下接雜物倉 F16（沿用舊 log）。',
     'northup／southup 的畫法（southup 畫左下）：同意，保留標記。',
     '後山 N56 往西南、草原等所有對外出口先不開，不與主地圖連結。',

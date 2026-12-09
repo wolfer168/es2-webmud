@@ -164,20 +164,22 @@ B40-----D40-----F40-----H40-----J40             N40
 
 ## 五、NPC：已製作的先放上，還沒做的之後再補
 
-### 已有檔案的（會放進房間；劉乙忘玄、白齊先不放）
+### 已有檔案的（會放進房間）
 
 | 房間 | NPC（設計表） | 現有檔案 | 處理 |
 |---|---|---|---|
-| N22 青邪宮哭笑門鎮心 | 哭笑門門主「哭笑野人」劉乙忘玄(Liuye the Master of Grimace) | `d/graveyard/npc/liuye_the_master_of_grimace.c` |  |
-| F24 賓客宿房 | 太乙觀觀主 白齊(Taoist leader) | `d/taiyi/npc/taoist_leader.c` |  |
+| V14 後院 | 太陽狼草 (Sunwolf herb) | `d/chin/obj/sunwolf_herb.c` | 房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，大水缸（設計表寫引水竹）容量 200 升 |
+| N22 青邪宮哭笑門鎮心 | 哭笑門門主「哭笑野人」劉乙忘玄(Liuye the Master of Grimace) | `d/chin/npc/liuye_the_master_of_grimace.c` | 複製一份到 d/chin/npc/（原檔留在原處；劉乙忘玄的這份坐鎮不巡邏） |
+| F24 賓客宿房 | 太乙觀觀主 白齊(Taoist leader) | `d/chin/npc/taoist_leader.c` | 複製一份到 d/chin/npc/（原檔留在原處；劉乙忘玄的這份坐鎮不巡邏） |
 | J24 客房 | 老劍山徑第十二代弟子 晏訌(Yen hong) | `d/chin/npc/yen_hong.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | J24 客房 | 老劍山徑第十三代弟子 上官小翠(Senkun tez) | `d/chin/npc/senkun_tez.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | T26 賓客室側房 | 上清觀觀主「乾坤一道」正閒道長(Taoist master) | `d/chin/npc/taoist_master.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | L28 畫室內堂 | 宇文嵐胥(Yu wen) | `d/chin/npc/yu_wen.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | T28 賓客室側房 | 陷空島島主「震仙猿鬼」邯逸山(Island master) | `d/chin/npc/island_master.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
-| N34 門內通道 | 劍客 (Swords man)x4 | `d/npc/swordman.c` |  |
+| N34 門內通道 | 劍客 (Swords man)x4 | `d/npc/swordman.c` | 使用水嵐縣現成的劍客；已改成長劍（右手）、短劍（左手）、布衣（兩把劍產生時隨機擲詞綴）。兩區都有，已搬到 /d/npc/swordman.c 並寫入 moved_paths |
 | P42 上山小路 | 武官(Lieutenant) x2 | `d/chin/npc/lieutenant.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | P42 上山小路 | 振武軍營校尉 任常恩(Jen commando) | `d/chin/npc/jen_commando.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
+| P44 上山小路 | 引水竹(Water bamboo) | `d/chin/obj/water_jar.c` | 房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，大水缸（設計表寫引水竹）容量 200 升 |
 | P46 山洞前廣場 | 賈秋雨(Gia chiu-wu) | `d/chin/npc/jia_qiu_yu.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | P46 山洞前廣場 | 太湖雙惡 徐小惡(Shu shao ea) | `d/chin/npc/xu_xiao_e.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | V46 驛馬車 | 秦朝天 (Chin chaotian) | `d/chin/npc/chin_chao_tian.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
@@ -189,7 +191,6 @@ B40-----D40-----F40-----H40-----J40             N40
 |---|---|
 | J12 枯井底 | 「傻姑」阿畋(Fool girl) |
 | H14 傳武廳旁的庭院 | 採藥童(Herb child) |
-| V14 後院 | 太陽狼草 (Sunwolf herb) |
 | F16 雜物倉 | 小老鼠(Tiny mouse) x3 |
 | T22 大廚房 | 老莫(Mowen cook) |
 | F24 賓客宿房 | 太乙觀道士(Taoist) |
@@ -201,7 +202,6 @@ B40-----D40-----F40-----H40-----J40             N40
 | N40 青邪宮 | 青邪宮紅衣衛(Red guard) x2 |
 | N40 青邪宮 | 青邪宮武士(Thin guard) x4 |
 | L44 舊貨商 | 老婆婆(Old woman) |
-| P44 上山小路 | 引水竹(Water bamboo) |
 | V44 驛馬車內 | 劉愾之(Liu kai-zhi) |
 | N48 山洞出口 | 哭笑門二代弟子「一劍秋落」駱聲秋(Lo sen chao) |
 | 草原 | F34 狻猊 破蠡(Nightmare tiger) |
@@ -1045,7 +1045,8 @@ B40-----D40-----F40-----H40-----J40             N40
 
 - 大黑熊、小黑熊不放（J48 綠沼先沒有 NPC）。
 - 劍客 x4（N34）使用水嵐縣的劍客，改成長劍＋短劍（都隨機擲詞綴）與布衣；水嵐縣那位同步修改（已改，兩區共用 /d/npc/swordman.c）。
-- 白齊（F24）、劉乙忘玄（N22）先不動、先不放。
+- 白齊（F24）、劉乙忘玄（N22）放進房間（2026-12-09）：複製到 d/chin/npc/，原檔不動。
+- V14 太陽狼草：吃下食物 -200、飲水歸 0；P44 引水竹做成大水缸（容量 200 升）。
 - 圖層：F24、H24、J24 同一層（二樓）；貨倉 R20 往下接雜物倉 F16（沿用舊 log）。
 - northup／southup 的畫法（southup 畫左下）：同意，保留標記。
 - 後山 N56 往西南、草原等所有對外出口先不開，不與主地圖連結。

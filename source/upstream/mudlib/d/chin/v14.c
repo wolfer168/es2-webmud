@@ -15,6 +15,9 @@ LONG
         "west" : __DIR__"t14",
         "east" : __DIR__"x14",
     ]));
+    set("objects", ([
+        "/d/chin/obj/sunwolf_herb" : 1,
+    ]));
     set("map/area", "青邪宮");
     set("map/layer", "地下");
     setup();
