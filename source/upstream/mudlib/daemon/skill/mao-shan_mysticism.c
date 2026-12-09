@@ -152,6 +152,9 @@ int check_recall(object me)
 
     if( !me->query("mysticism/memory") )
         return notify_fail("你心中沒有記下任何地方﹐不知該往何處去。\n");
+    // 幫派房間這類設了 no_recall 的地方：陰風飛不出去，也飛不進來（docs/CLAN_HALL.md，2026-12-06）。
+    if( environment(me)->query("no_recall") )
+        return notify_fail("此處佈有禁制﹐陰風捲不起來。\n");
     // 自己在打，或有人正在打自己，都算交手中。
     if( me->is_fighting()
     ||  sizeof(filter(all_inventory(environment(me)), (: living($1) && $1->is_fighting($(me)) :))) )
@@ -160,7 +163,7 @@ int check_recall(object me)
         return notify_fail("你記下的那處地方已經無從尋覓了。\n");
     if( room == environment(me) )
         return notify_fail("你此刻就在記下的地方。\n");
-    if( room->query("no_magic") )
+    if( room->query("no_magic") || room->query("no_recall") )
         return notify_fail("那處地方佈有禁制﹐陰風飛不進去。\n");
     return 1;
 }

@@ -1,0 +1,166 @@
+from pathlib import Path
+
+# 幫派信物與幫派專屬房間（docs/CLAN_HALL.md，使用者指示 2026-12-06）。
+ROOT = Path(__file__).resolve().parents[1]
+MUD = ROOT / 'source' / 'upstream' / 'mudlib'
+
+
+def read(p):
+    return (MUD / p).read_text(encoding='utf-8')
+
+
+def test_design_doc_exists():
+    assert (ROOT / 'docs' / 'CLAN_HALL.md').exists()
+
+
+def test_clanset_is_arch_only():
+    s = read('cmds/arch/clanset.c')
+    assert 'SECURED_ARCH_COMMAND;' in s
+    assert 'name == "none"' in s
+    assert 'ensure_offline_symbol' in s and 'CLAN_D->set_pending(id, name);' in s
+    # 存檔不能有空行
+    assert '(: $1 != "" :)' in s
+
+
+def test_daemon_only_trusts_clanset():
+    s = read('daemon/misc/clan_d.c')
+    assert '#define CLANSET_CMD  "/cmds/arch/clanset"' in s
+    for fn in ('int register_clan', 'int set_pending', 'int grant'):
+        body = s[s.index(fn):]
+        body = body[:body.index('\n}\n')]
+        assert '!from_clanset()' in body, fn
+    assert '#define ENTRANCE     "/d/snow/square_w"' in s
+    assert 'rs["gate"]->set("exits/out", "/d/snow/square");' in s
+
+
+ROOMS = {
+    'gate': ('幫派大門', 'ROOM'), 'hall': ('幫派大廳', 'ROOM'), 'treasure': ('珍寶閣', 'ROOM'),
+    'vault': ('庫房內', 'ROOM'), 'arena_w': ('西演武場', 'ROOM'), 'arena_e': ('東演武場', 'ROOM'),
+    'stake_w': ('西木樁林', 'ROOM'), 'stake_e': ('東木樁林', 'ROOM'), 'herb_n': ('北靈丹閣', 'HERB'),
+    'herb_s': ('南靈丹閣', 'HERB'), 'train_n': ('北練功房', 'ROOM'), 'train_s': ('南練功房', 'ROOM'),
+}
+
+
+def test_twelve_room_templates():
+    # 2026-12-07 改版：十二間，放 /d/clan；只有大廳禁止戰鬥、可存成起點。
+    d = read('daemon/misc/clan_d.c')
+    for k, (short, base) in ROOMS.items():
+        s = read('d/clan/%s.c' % k)
+        assert 'inherit %s;' % base in s, k
+        assert 'set("short", "%s");' % short in s, k
+        assert '#include "/d/clan/clan_room.h"' in s, k
+        assert 'set("no_recall", 1);' in s and 'no_magic' not in s, k
+        assert ('set("no_fight", 1);' in s) == (k == 'hall'), k
+        assert ('set("valid_startroom", 1);' in s) == (k == 'hall'), k
+        assert 'set("exits"' not in s and 'replace_program' not in s, k
+        assert 'checkin' not in s.split('LONG')[1], k
+        assert '"/d/clan/%s"' % k in d, k
+    h = read('d/clan/clan_room.h')
+    assert 'int receive_object' in h and 'query("clan_name")' in h
+
+
+def test_entrance_hidden():
+    s = read('d/snow/square_w.c')
+    assert 'replace_program' not in s
+    assert 'wizardp(me) && !present("clan symbol", me)' in s
+    assert 'checkin' not in s.split('LONG')[1]
+
+
+def test_symbol():
+    s = read('obj/clan_symbol.c')
+    assert 'add_action("do_checkin", "checkin");' in s
+    assert 'CLAN_D->watch_revive(environment());' in s
+    assert 'CLAN_D->settle(environment())' in s
+
+
+def test_accept_and_establish_closed_but_kept():
+    s = read('cmds/std/ccmd.c')
+    assert '#define ACCEPT_OPEN 0' in s and 'if( !ACCEPT_OPEN )' in s
+    assert 'who->set("clan/clan_level", 1);' in s     # 原本的收人程式還在
+    s = read('cmds/std/cestablish.c')
+    assert '#define ESTABLISH_OPEN 0' in s and 'if( !ESTABLISH_OPEN )' in s
+    assert 'input_to("get_clan_name", me);' in s
+
+
+def test_hall_pot_and_restock():
+    assert '"/d/snow/obj/pot" : 1' in read('d/clan/hall.c')
+    h = read('d/clan/clan_room.h')
+    assert 'this_object()->restock();' in h
+
+
+def test_store_goods():
+    s = read('d/clan/treasure.c')
+    assert 'heat_firewood' not in s      # 2026-12-07 松柴不賣了
+    for f, n in (('/custom/item/scroll/blank', 3000), ('/custom/item/scroll/yin', 1000),
+                 ('/custom/item/scroll/yang', 1000), ('/custom/item/scroll/nature', 1000),
+                 ('/obj/alchemist/heat_furnace', 20), ('/obj/food/manto', 50),
+                 ('/obj/alchemist/heat_reactor', 100), ('/custom/item/ancient_bag_plus', 5),
+                 ('/d/npc/obj/waterskin', 5)):
+        assert '"%s",' % f in s and ' %d }' % n in s, f
+        assert (MUD / (f.lstrip('/') + '.c')).exists(), f
+    assert 'add_action("do_list", "list");' in s and 'add_action("do_buy", "buy");' in s
+    assert 'idx = matches[pick - 1];' in s     # buy scroll 2 = 第二種 scroll
+
+
+def test_layout_and_npcs():
+    d = read('daemon/misc/clan_d.c')
+    assert '({ "treasure", "enter", "vault"    })' in d and '({ "vault",    "out",   "treasure" })' in d
+    assert 'query_room(name, "gate")' in d
+    for room, npc, n in (('gate', 'clan_guard', 2), ('treasure', 'treasure_guard', 2),
+                         ('arena_w', 'guest_leader', 4), ('arena_e', 'guest_leader', 4),
+                         ('stake_w', 'combat_stake', 2), ('stake_e', 'combat_stake', 2)):
+        assert '"/d/clan/npc/%s" : %d' % (npc, n) in read('d/clan/%s.c' % room), room
+    g = read('d/clan/npc/guard.h')
+    assert 'int accept_fight(object ob) { return 1; }' in g and 'void lose_fight' in g
+    l = read('d/clan/npc/guest_leader.c')
+    assert 'set_class("soldier");' in l and 'carry_object' not in l
+    assert 'set("chat_chance_combat", 50);' in l
+    assert 'inherit "/feature/npc/dummy";' in read('d/clan/npc/combat_stake.c')
+    b = read('d/clan/obj/storage_box.c')
+    assert 'set_max_encumbrance(4500000);' in b and 'water' not in b
+    g = read('d/clan/gate.c')
+    assert 'set("fishing", 1);' in g and '(fish)' in g and '池塘' in g.split('LONG')[1]
+    assert '"/d/clan/obj/storage_box" : 1' in read('d/clan/vault.c')
+
+
+def test_training_room():
+    t = read('d/clan/train_room.h')
+    assert '#define TRAIN_TICK      20' in t and '#define TRAIN_FATIGUE   5' in t
+    assert 'query_stat_maximum(st) * 5 / 100' in t and '#define TRAIN_MIN       30' in t
+    for k in ('train_n', 'train_s'):
+        assert '#include "/d/clan/train_room.h"' in read('d/clan/%s.c' % k)
+
+
+def test_recall_blocked_both_ways():
+    s = read('daemon/skill/mao-shan_mysticism.c')
+    assert 'environment(me)->query("no_recall")' in s
+    assert 'room->query("no_magic") || room->query("no_recall")' in s
+
+
+def test_daemon_reload_keeps_rooms():
+    s = read('daemon/misc/clan_d.c')
+    assert 'adopt_rooms();' in s and 'children(file)' in s
+    assert 'rs[key]->set("clan_room_key", key);' in s
+
+
+def test_reconnect_to_template_redirects():
+    # 斷線重連只記得範本檔名，範本要把人送回自己幫派的複本，不然會卡在最後樂園。
+    h = read('d/clan/clan_room.h')
+    # 範本不能擋人：存成起點的人上線時進不了，會被直接請下線。
+    assert '!clonep()' in h and 'send_to_copy(me);' in h
+    assert 'ob->move("/d/snow/square_w")' in h
+    assert 'query_room_by_file(clan, base_name(this_object()))' in h
+    # 舊版雪亭鎮的幫派房間檔案已刪除；存在舊大廳的起點由信物載入時改到新大廳。
+    for f in ('clan_hall.c', 'clan_herb.c', 'clan_store.c', 'clan_arena.c', 'clan_room.h'):
+        assert not (MUD / 'd' / 'snow' / f).exists(), f
+    d = read('daemon/misc/clan_d.c')
+    assert 'fix_startroom(owner);' in d and '#define NEW_HALL      "/d/clan/hall"' in d
+
+
+def test_hall_startroom_and_board():
+    hall = read('d/clan/hall.c')
+    assert 'set("valid_startroom", 1);' in hall and 'inherit INN' not in hall
+    b = read('daemon/board/clan_board.c')
+    assert 'inherit BULLETIN_BOARD;' in b and '"幫派佈告欄"' in b and 'set("capacity", 50);' in b
+    d = read('daemon/misc/clan_d.c')
+    assert '"clan_" + (idx + 1)' in d and 'hang_board(name, rs["hall"]);' in d

@@ -214,6 +214,12 @@ int do_smoke(object me)
 // 施咒
 // ------------------------------------------------------------------
 
+/* 攻擊性咒文：cast 指令在禁止戰鬥的房間（no_fight）會擋下這類咒文；障眼的 smoke 不是攻擊。 */
+int is_attack_spell(string spell)
+{
+    return stringp(spell) && !undefinedp(SPELLS[spell]) && spell != "smoke";
+}
+
 varargs int cast_spell(object me, string spell, object target)
 {
     object scroll, *enemies;

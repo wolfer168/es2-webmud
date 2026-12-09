@@ -20,6 +20,10 @@ int main(object me, string arg)
     if( userp(me) && me->query_stat("fatigue") >= 80 )
 	return notify_fail("你現在過於疲勞，需要略作調息。\n");
  
+    /* 比試落敗的人氣力已盡（氣被補正回 0），不能立刻再主動比試 */
+    if( me->query_stat_maximum("kee") > 0 && me->query_stat_current("kee") <= 0 )
+	return notify_fail("你氣力已盡，沒有餘力再與人比試。\n");
+
     if( !arg
     ||	!objectp(obj = present(arg, environment(me)))
     ||	!obj->is_character()
@@ -27,6 +31,10 @@ int main(object me, string arg)
 	return notify_fail("你想攻擊誰﹖\n");
 
     if( obj->query("no_fight") ) return notify_fail("不行。\n");
+
+    /* 對方剛落敗（氣是 0）也不能立刻再找他比試；木人、假人沒有氣，不受限 */
+    if( obj != me && obj->query_stat_maximum("kee") > 0 && obj->query_stat_current("kee") <= 0 )
+	return notify_fail( obj->name() + "已經落敗，無力再戰了。\n");
 
     // 不可攻擊已斷線玩家 -Dragoon
     if( userp(obj) && !interactive(obj) ) 

@@ -115,9 +115,16 @@ heart_beat()
 	clean_up_enemy();
 
       if (is_busy())
-	continue_action();
-      else if (is_fighting())
-	attack();
+	{
+	  continue_action();
+	  forfeited_round = 1;	// 這一回合因 busy（施法等）放棄出手，守勢鬆懈
+	}
+      else
+	{
+	  forfeited_round = 0;
+	  if (is_fighting())
+	    attack();
+	}
     }
 
   if (tick--)

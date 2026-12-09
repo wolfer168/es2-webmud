@@ -49,3 +49,22 @@ def test_help_topics_list_new_help_files():
                       ('enhance', '強化之術')):
         assert tid in topics and name in topics, tid
         assert (MUD / 'docs/help' / (tid + '.txt')).exists(), tid
+
+
+def test_hua_zi_yi_casts_thunder_in_combat():
+    # 咒術要靠 chat_msg_combat 下 cast 指令才會在戰鬥中施放（只設技能不會自己施法）。
+    s = read(MUD / 'd/fengcheng/npc/hua_zi_yi.c')
+    assert 'map_skill("spells", "taoism-thunder");' in s
+    assert 'set("chat_chance_combat", 50);' in s
+    for n in '1234':
+        assert '(: command, "cast %s" :)' % n in s
+
+
+def test_hua_zi_yi_unique_sword_pattern():
+    # 虛靈劍是唯一物品：拿得到就裝備，拿不到改拿桃木劍（照蔚楓的寫法），不能讓 NPC 建立失敗。
+    s = read(MUD / 'd/fengcheng/npc/hua_zi_yi.c')
+    assert 'sword = carry_object("/d/fengcheng/npc/obj/numinous_sword");' in s
+    assert 'if( !objectp(sword) || environment(sword) != this_object() )' in s
+    assert 'sword = carry_object("/d/npc/obj/peachwood_sword");' in s
+    assert 'if( objectp(sword) ) sword->wield();' in s
+    assert (MUD / 'd/npc/obj/peachwood_sword.c').exists()

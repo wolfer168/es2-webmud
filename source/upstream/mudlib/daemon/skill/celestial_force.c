@@ -176,6 +176,7 @@ int do_heal(object me)
         } else
             tell_object(me, "你試著導引內息﹐胸口仍隱隱窒悶﹐看來還得再調息一番。\n");
     }
+    me->start_busy(2);   // 療傷後自身停頓 2 回合（使用者指示，2026-12-08）
     return 1;
 }
 

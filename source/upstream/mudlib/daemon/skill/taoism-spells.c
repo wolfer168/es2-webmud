@@ -505,6 +505,16 @@ void say_color(object me, object target, string color, string msg)
 // 施咒
 // ------------------------------------------------------------------
 
+/* 攻擊性咒文：cast 指令在禁止戰鬥的房間（no_fight）會擋下這類咒文。
+ * 天師四系（火、冰、風、雷）的咒文全部都是攻擊。 */
+int is_attack_spell(string spell)
+{
+    string kind = school();
+
+    if( kind != "fire" && kind != "freeze" && kind != "storm" && kind != "thunder" ) return 0;
+    return spell_rank(kind, spell) > 0;
+}
+
 varargs int cast_spell(object me, string spell, object target)
 {
     string kind;

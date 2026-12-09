@@ -814,7 +814,7 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
     return s>=60?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:`${s} 秒`;
   }
   // ---------- 計時器（同觸發的排版；好幾組可以同時倒數） ----------
-  let tmrTab='main',tmrDirty=false;
+  let tmrTab='main',tmrDirty=false,tmrLoop=false;
   function renderTimers(){
     // 依名稱排（沒有名稱的用指令），同 Windows 檔案排序。
     const rows=byField(auto.state.timers,t=>t.name||t.command).map(t=>{
@@ -834,6 +834,10 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
     btn.classList.toggle('off',!running);btn.setAttribute('aria-pressed',running?'true':'false');
     btn.querySelector('b').textContent=running?`倒數中 ${fmt(left)}（按一下停止）`:'已停止（按一下開始）';
     btn.disabled=!editingTimer;
+    // 循環按鈕：放在倒數按鈕右邊，亮燈表示開啟。
+    const loopBtn=$('#tmrLoopBtn');
+    loopBtn.classList.toggle('off',!tmrLoop);loopBtn.setAttribute('aria-pressed',tmrLoop?'true':'false');
+    loopBtn.querySelector('b').textContent=tmrLoop?'循環：開':'循環：關';
     $('#tmrRunNote').textContent=editingTimer?'':'新的計時器要先按「確定」儲存，才能開始倒數。';
     $('#tmrDelete').disabled=$('#tmrCopy').disabled=!editingTimer;
     $('#tmrState').textContent=editingTimer?(tmrDirty?'有修改尚未儲存（儲存後若正在倒數會從頭開始）':''):(tmrDirty?'新的計時器，按「確定」儲存':'新的計時器');
@@ -854,7 +858,7 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
     $('#tmrSeconds').value=t?.seconds??'';
     $('#tmrFireAt').value=t?.fireAt??0;
     $('#tmrCommand').value=t?.command||'';
-    $('#tmrLoop').checked=!!t?.loop;
+    tmrLoop=!!t?.loop;
     $('#tmrError').textContent='';
     tmrDirty=false;
     lastStructure='';render();
@@ -985,8 +989,8 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
   $('#trgSave').addEventListener('click',()=>{
     const x=readTriggerForm();
     if(!x.pattern){trgTab='main';renderTriggerExtras();$('#trgError').textContent='請輸入句型。';return;}
-    // 確定：存檔並關閉視窗；句型有誤時留在視窗裡顯示錯誤。
-    try{const saved=auto.upsertTrigger(x);fillTriggerForm(saved);dialog.close();}
+    // 確定：存檔，視窗留著繼續編輯；句型有誤時顯示錯誤。
+    try{const saved=auto.upsertTrigger(x);fillTriggerForm(saved);}
     catch(err){$('#trgError').textContent='句型有誤：'+err.message;}
   });
   // 取消：放棄這次的修改並關閉視窗。
@@ -1017,12 +1021,12 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
     const err=m=>{$('#tmrError').textContent=m;};
     const seconds=Number($('#tmrSeconds').value),fireAt=Number($('#tmrFireAt').value||0);
     if(!Number.isFinite(seconds)||seconds<1){tmrTab='main';renderTimerExtras();err('倒數秒數至少 1 秒。');return;}
-    if(!Number.isFinite(fireAt)||fireAt<0){tmrTab='options';renderTimerExtras();err('「剩幾秒時執行」不能小於 0。');return;}
+    if(!Number.isFinite(fireAt)||fireAt<0){err('「剩幾秒時執行」不能小於 0。');return;}
     if(!$('#tmrCommand').value.trim()){tmrTab='main';renderTimerExtras();err('請輸入要執行的指令。');return;}
     try{
       const saved=auto.upsertTimer({id:editingTimer||undefined,name:$('#tmrName').value.trim(),seconds,fireAt,
-        command:$('#tmrCommand').value.trim(),loop:$('#tmrLoop').checked});
-      fillTimerForm(saved);dialog.close();
+        command:$('#tmrCommand').value.trim(),loop:tmrLoop});
+      fillTimerForm(saved);
     }catch(e){err(e.message);}
   });
   $('#tmrCancel').addEventListener('click',()=>{fillTimerForm(auto.state.timers.find(x=>x.id===editingTimer)||null);dialog.close();});
@@ -1035,6 +1039,7 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
     const x=auto.state.timers.find(y=>y.id===editingTimer);
     if(x&&confirm(`刪除計時器「${x.name||x.command}」？`)){auto.removeTimer(x.id);fillTimerForm(null);}
   });
+  $('#tmrLoopBtn').addEventListener('click',()=>{tmrLoop=!tmrLoop;tmrDirty=true;renderTimerExtras();});
   $('#tmrRunBtn').addEventListener('click',()=>{
     if(!editingTimer)return;
     if(auto.running.has(editingTimer))auto.stopTimer(editingTimer);else auto.startTimer(editingTimer);

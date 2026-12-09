@@ -230,6 +230,12 @@ int do_rain(object me, int sk)
 // 施咒
 // ------------------------------------------------------------------
 
+/* 攻擊性咒文：cast 指令在禁止戰鬥的房間（no_fight）會擋下這類咒文；喚猿、喚蟒是攻擊，召犬與祈天不是。 */
+int is_attack_spell(string spell)
+{
+    return spell == "monkey" || spell == "hydra";
+}
+
 varargs int cast_spell(object me, string spell, object target)
 {
     object scroll, *enemies;

@@ -183,6 +183,13 @@ private int release(object me, object target, string spell, int power)
 // 施咒：傷害 = 人物附加傷害 + 招式數字；耗神 = 總傷害的一半；自身停頓 1 回合。
 // ------------------------------------------------------------------
 
+/* 攻擊性咒文：cast 指令在禁止戰鬥的房間（no_fight）會擋下這類咒文；幻劍術全是攻擊。 */
+int is_attack_spell(string spell)
+{
+    if( stringp(spell) ) spell = replace_string(spell, "_", "-");
+    return stringp(spell) && !undefinedp(SPELLS[spell]);
+}
+
 varargs int cast_spell(object me, string spell, object target)
 {
     object *enemies;

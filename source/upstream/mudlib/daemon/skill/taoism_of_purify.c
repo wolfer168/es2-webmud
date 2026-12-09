@@ -195,6 +195,12 @@ int do_bolt(object me, object target, string spell)
     return 1;
 }
 
+/* 攻擊性咒文：cast 指令在禁止戰鬥的房間（no_fight）會擋下這類咒文；幽冥三箭全是攻擊。 */
+int is_attack_spell(string spell)
+{
+    return stringp(spell) && !undefinedp(SPELLS[spell]);
+}
+
 varargs int cast_spell(object me, string spell, object target)
 {
     object scroll, *enemies;

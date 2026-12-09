@@ -15,6 +15,10 @@ static object guarding = 0, *guarded = ({});
 static object *enemy = ({});
 static mapping killer = ([]);
 static int attack_patience;
+/* 這個心跳是否因為 busy（施法後的停頓、被定住等）而放棄出手。
+ * 由 std/char.c 的 heart_beat() 每個心跳更新；busy 在同一個心跳內就被扣掉，
+ * 所以光看 is_busy() 會漏掉「剛施完咒的這一回合」（使用者指示，2026-12-05）。 */
+static int forfeited_round;
 
 static object current_target;
 
@@ -32,6 +36,7 @@ mapping query_killer() { return killer; }
 object query_charging() { return charge_target; }
 object query_guarding() { return guarding; }
 object query_opponent() { return current_target; }
+int query_forfeited_round() { return forfeited_round; }
 
 varargs int
 is_fighting (object ob)
@@ -301,6 +306,12 @@ select_opponent()
 	wittiness = opp->query_ability("wittiness");
 	if( opp->query_charging() )
 	    wittiness -= wittiness / 3;	// charge 的負面效果
+
+	/* 對方正處於 delay（施法後的停頓、被定住等 busy 狀態）：施法等於放棄這一回合的
+	 * 出手，守勢也跟著鬆懈，守勢歸零，我方這回合必定出手（使用者指示，2026-12-05）。
+	 * 出手之後仍要過命中、閃避與招架的判定。 */
+	if( opp->is_busy() || opp->query_forfeited_round() )
+	    wittiness = 0;
     }
     else wittiness = 0;
 
