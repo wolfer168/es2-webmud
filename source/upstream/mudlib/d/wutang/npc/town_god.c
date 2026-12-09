@@ -20,6 +20,8 @@ int do_register(string arg)
     write("城隍爺說道：「你陽壽未盡，回去吧。」\n你覺得一陣暈眩 ...\n");
     if( !CHAR_D->make_living_faint(me) )
         CHAR_D->make_living(me);   /* 舊版 chard 沒有此函式時的保險 */
+    /* 幫眾還陽：信物整理成剛好一個，沒有就等醒來後補發（使用者指示，2026-12-09）。 */
+    "/daemon/misc/clan_d"->ensure_symbol(me);
     return 1;
 }
 
