@@ -241,7 +241,7 @@ int conjure_magic(object me, string spell, object target)
 
     // W-20：固定消耗 15 神，失敗照扣；一次轉多個也只扣一次（2026-11-14）。
     me->consume_stat("sen", SEN_COST);
-    message_vision("$N手捏法訣，對著" + name + "唸動「" + cname + "」。\n", me);
+    message_vision("$N手捏法訣，對著" + name + "唸動黃白之術中的「" + cname + "」。\n", me);
 
     // W-22、W-23：整批一起擲一次；失敗時物品全部留在身上。
     if( random(400) >= success_chance(me) ) {
