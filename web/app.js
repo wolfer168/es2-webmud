@@ -526,11 +526,13 @@ function renderChunk(s){
   if(mobile){
     for(const p of parts){const m=SKILL_LINE_RE.exec(p);if(m)skillMax=Math.max(skillMax,cjkCols(m[4]));}
   }else descState=0;
-  let lineStart=!midLine,pending=false,contCount=0,lastText=false;
+  let lineStart=!midLine,pending=false,contCount=0,lastText=false,artBlock=false;
   for(let i=0;i<parts.length;i++){
     let p=parts[i];
     if(p==='\n'||p==='\r'||p==='\r\n'){
       lastText=false;lineStart=true;
+      // 符號圖的行自己是一個區塊（行距較緊），後面的換行不用再補 <br>。
+      if(artBlock){artBlock=false;continue;}
       if(descState===2){
         if(pending){out+='<br><br>';pending=false;descState=0;}
         else pending=true;
@@ -558,6 +560,7 @@ function renderChunk(s){
         continue;
       }
     }
+    if(ART_LINE_RE.test(cleanText(p))&&i+1<parts.length){out+=`<span class="art-line">${ansi(p)}</span>`;artBlock=true;continue;}
     const cls=classifyLine(p);out+=cls?`<span class="${cls}">${ansi(p)}</span>`:ansi(p);
   }
   if(pending){out+='<br>';}
