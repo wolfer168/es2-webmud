@@ -369,10 +369,18 @@ function terminalSafe(s){
 // 圖就和舊站一樣整齊；遊戲文字不動，zMUD 照舊（2026-12-09）。
 const ART_LINE_RE=/[\u2500-\u259f\u25e2\u25e3]/;
 const ART_SYM_RE=/[\u2500-\u259f\u25a1\u25ce\u25e2\u25e3]/;
+// 方塊（█▇）與三角（◢◣）畫成實心方格；帶橫線的框線（─═┌┐…）橫向拉長到整格，線才連得起來；
+// 直線（│║）、◎、□ 照字型原樣置中。效果比照 zMUD 的顯示。
+const ART_FILL_RE=/[\u2580-\u259f]/;
+const ART_STRETCH_RE=/[\u2500\u2501\u2504-\u250b\u250c-\u251b\u251c-\u254b\u2550\u2552-\u2557\u2558-\u255d\u255e-\u256c\u256d-\u2570\u2571-\u2573\u2574-\u257f]/;
 function artLine(text){
   let out='';
   for(const ch of text){
     if(ch===' ')out+='<span class="art-sp"> </span>';
+    else if(ch==='\u25e2')out+='<span class="art-w2"><span class="art-fill art-tri-r"></span></span>';
+    else if(ch==='\u25e3')out+='<span class="art-w2"><span class="art-fill art-tri-l"></span></span>';
+    else if(ART_FILL_RE.test(ch))out+='<span class="art-w2"><span class="art-fill"></span></span>';
+    else if(ART_STRETCH_RE.test(ch))out+='<span class="art-w2"><span class="art-x">'+esc(ch)+'</span></span>';
     else if(ART_SYM_RE.test(ch))out+='<span class="art-w2">'+esc(ch)+'</span>';
     else out+=esc(ch);
   }

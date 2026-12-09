@@ -592,4 +592,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #terminalLive{min-height:0;overflow:hidden}
 .console-panel.term-split-on .scroll-latest{bottom:calc(78px + var(--term-live-h,180px) + 9px)}
 
-.art-w2{display:inline-block;width:1em;text-align:center}.art-sp{display:inline-block;width:.5em;overflow:hidden}
+.art-w2{display:inline-block;width:1em;text-align:center;overflow:hidden;vertical-align:bottom}.art-sp{display:inline-block;width:.5em;overflow:hidden}.art-x{display:inline-block;transform:scaleX(2)}.art-fill{display:inline-block;width:.84em;height:.84em;background:currentColor;vertical-align:-.12em}.art-tri-r{clip-path:polygon(100% 0,100% 100%,0 100%)}.art-tri-l{clip-path:polygon(0 0,0 100%,100% 100%)}
