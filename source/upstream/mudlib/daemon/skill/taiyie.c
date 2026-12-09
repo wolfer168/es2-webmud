@@ -87,5 +87,7 @@ void parry_success(object me, object attacker, int full)
 void auto_virtual_sword(object me, object attacker)
 {
     if( !objectp(me) || !objectp(attacker) ) return;
+    // 延後一拍出手：這一拍之間若比試已經分出勝負（落敗收招），就不能再施法反擊。
+    if( !living(me) || !me->is_fighting(attacker) ) return;
     "/daemon/skill/virtual_sword"->auto_cast(me, attacker);
 }

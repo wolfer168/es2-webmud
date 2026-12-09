@@ -412,6 +412,8 @@ void award_spell_hit(object me, int amount)
 void pure_fire_burst(object me, object target, int damage)
 {
     if( !objectp(me) || !alive_here(me, target) ) return;
+    // 比試已經分出勝負（雙方收招）就不再爆發；假人不算交戰，照舊。
+    if( !is_dummy(target) && !me->is_fighting(target) ) return;
     blank(me);
     // 假人是死物：換成死物的敘述，也不停頓（使用者定案，2026-11-19）。
     if( is_dummy(target) ) {

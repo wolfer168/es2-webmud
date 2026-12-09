@@ -91,6 +91,8 @@ void do_reflect(object me, object attacker)
 
     if( !objectp(me) || !objectp(attacker) || !living(me) || !attacker->is_character() ) return;
     if( environment(me) != environment(attacker) ) return;
+    // 延後一拍反震：這一拍之間若比試已經分出勝負（落敗收招），就不能再反震。
+    if( !me->is_fighting(attacker) ) return;
 
     f = me->query_skill("huge force", 1);
     dmg = f / 4 + random(f / 3 - f / 4 + 1);
@@ -157,7 +159,8 @@ private object staff_in_hand(object me)
 private int can_follow(object me, object victim)
 {
     return objectp(me) && objectp(victim) && living(me) && living(victim)
-        && environment(me) == environment(victim);
+        && environment(me) == environment(victim)
+        && me->is_fighting(victim);   // 比試已分出勝負（雙方收招）就不再追擊或爆發
 }
 
 /* 天生與法術等附加的護甲值：目前的護甲值扣掉穿戴的防具、手持武器提供的部分。 */
