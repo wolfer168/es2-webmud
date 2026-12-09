@@ -7,6 +7,39 @@
 
 static string *msg_buffer = ({});
 
+// 剛送出提示字元「> 」、後面還沒有任何輸出（使用者指示，2026-12-09）。
+// 這時冒出來的訊息（心跳、別人的動作、丹爐藥香等）會接在「> 」同一行，
+// zMUD 的觸發如果從行首比對就對不到，所以先補一個換行讓它從新的一行開始。
+static int prompt_pending;
+
+// 訊息開頭（略過色碼）是不是已經換行。
+private int
+starts_with_newline(string msg)
+{
+    int i = 0, n = strlen(msg);
+
+    while( i < n && msg[i] == 27 ) {
+	while( i < n && msg[i] != 'm' ) i++;
+	i++;
+    }
+    return i < n && (msg[i] == '\n' || msg[i] == '\r');
+}
+
+// 送出訊息；提示字元之後的第一則主動訊息先換行。
+// 自己下指令時的回應不補（玩家按 Enter 時用戶端已經換行）。
+private void
+send_message(string msg)
+{
+    if( prompt_pending ) {
+	prompt_pending = 0;
+	if( msg != ""
+	&&  !(this_player() == this_object() && query_verb())
+	&&  !starts_with_newline(msg) )
+	    receive("\n");
+    }
+    receive( msg );
+}
+
 void
 receive_message(string msgclass, string msg)
 {
@@ -49,7 +82,7 @@ receive_message(string msgclass, string msg)
         if( sizeof(msg_buffer) < MAX_MSG_BUFFER )
             msg_buffer += ({ msg });
     } else
-	receive( msg );
+	send_message( msg );
 }
 
 private void
@@ -73,6 +106,7 @@ write_prompt()
 	msg_buffer = ({});
     }
     receive("> ");
+    prompt_pending = 1;
 }
 
 private void
