@@ -364,6 +364,20 @@ function terminalSafe(s){
 // becomes its own fixed-size square cell: ■ / a colored space becomes a
 // solid-filled cell, □ becomes a hollow (border-only) cell so the
 // filled/unfilled distinction the original glyphs conveyed still reads.
+// 牌樓之類的符號圖（框線、方塊、◎）：舊站（Big5）裡每個符號佔兩格，但網頁字型只給一格，
+// 圖會擠歪。含框線／方塊的行，把符號撐成一個中文字寬（1em）、半形空白縮成半個字寬（.5em），
+// 圖就和舊站一樣整齊；遊戲文字不動，zMUD 照舊（2026-12-09）。
+const ART_LINE_RE=/[\u2500-\u259f\u25e2\u25e3]/;
+const ART_SYM_RE=/[\u2500-\u259f\u25a1\u25ce\u25e2\u25e3]/;
+function artLine(text){
+  let out='';
+  for(const ch of text){
+    if(ch===' ')out+='<span class="art-sp"> </span>';
+    else if(ART_SYM_RE.test(ch))out+='<span class="art-w2">'+esc(ch)+'</span>';
+    else out+=esc(ch);
+  }
+  return out;
+}
 function isBarRun(text,fg,bg){ return (fg||bg) && /^[■□ ]+$/.test(text); }
 function barCells(text,fg,bg){
   let html='';
@@ -385,7 +399,8 @@ function ansi(s){
     // 跟一般文字（--term-fg）區分；其他顏色的粗體照舊（2026-10-31）。
     if(bold&&(!fg||fg===baseColors[37]))fg=baseColors[97];
     const st=(underline?'text-decoration:underline;':'')+(fg?`color:${fg};`:'')+(bg?`background:${bg};`:'');
-    html+= st? `<span style="${st}">${esc(text)}</span>` : esc(text);
+    const body=ART_LINE_RE.test(text)?artLine(text):esc(text);
+    html+= st? `<span style="${st}">${body}</span>` : body;
   };
   while((m=re.exec(s))){
     emit(s.slice(last,m.index),fg,bg,bold,underline);

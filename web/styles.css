@@ -591,3 +591,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .term-split[hidden],#terminalLive[hidden]{display:none}
 #terminalLive{min-height:0;overflow:hidden}
 .console-panel.term-split-on .scroll-latest{bottom:calc(78px + var(--term-live-h,180px) + 9px)}
+
+.art-w2{display:inline-block;width:1em;text-align:center}.art-sp{display:inline-block;width:.5em;overflow:hidden}
