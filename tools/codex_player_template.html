@@ -163,7 +163,7 @@ svg.map .nm-long { font-size: 10px; }
 .calc-field input:focus, .calc-field select:focus { outline: 2px solid var(--accent); outline-offset: 0; }
 /* 等級下拉選單：點開時一次最多顯示 10 級，其餘捲動（使用者指示，2026-12-11） */
 .lv-wrap { position: relative; display: block; min-height: 2.2em; }
-.lv-wrap select.open { position: absolute; top: 0; left: 0; right: 0; z-index: 5; height: auto; padding: 2px 0; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+.lv-wrap select.open { overflow-y: scroll; scrollbar-color: var(--accent) transparent; position: absolute; top: 0; left: 0; right: 0; z-index: 5; height: auto; padding: 2px 0; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
 .lv-wrap select.open option { padding: 3px 10px; }
 .calc-out { display: grid; gap: 10px; }
 .calc-out h3 { margin: 0; }
