@@ -293,6 +293,7 @@ EXTRA_NPC = {
     'P32': [('d/chin/npc/blade_guard.c', 2)],   # 潘焦（N32）東邊
     'R26': [('d/chin/npc/blade_guard.c', 2)],   # 正閒道長（T26）西邊
     'L42': [('d/chin/npc/blade_guard.c', 5)],   # 牌樓
+    'L30': [('d/chin/npc/blade_man.c', 1)],     # 哭笑門通道的路人刀客（使用者，2026-12-10）
     'F42': [('d/chin/npc/yu_shao_me.c', 1)],    # 草原入口（25 格外，接草原那格）
 }
 F12_NAME = '足少陰腎室-橫骨房'

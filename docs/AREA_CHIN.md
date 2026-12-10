@@ -218,6 +218,7 @@ B40-----D40-----F40-----H40-----J40             N40
 | P32 青邪宮哭笑門通道 | blade_guard x2 | `d/chin/npc/blade_guard.c` |
 | R26 哭笑門側道 | blade_guard x2 | `d/chin/npc/blade_guard.c` |
 | L42 青邪宮 | blade_guard x5 | `d/chin/npc/blade_guard.c` |
+| L30 青邪宮哭笑門通道 | blade_man x1 | `d/chin/npc/blade_man.c` |
 | F42 草原入口 | yu_shao_me x1 | `d/chin/npc/yu_shao_me.c` |
 
 - 狻猊、小金鼠只在草原（25 格）裡走動；青邪帶刀衛在青邪宮地面巡邏（不下地底、不進草原）。

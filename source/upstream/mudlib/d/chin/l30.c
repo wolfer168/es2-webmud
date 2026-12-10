@@ -15,6 +15,9 @@ LONG
         "northeast" : __DIR__"n28",
         "south" : __DIR__"l32",
     ]));
+    set("objects", ([
+        "/d/chin/npc/blade_man" : 1,
+    ]));
     set("map/area", "青邪宮");
     setup();
     replace_program(ROOM);

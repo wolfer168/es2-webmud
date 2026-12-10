@@ -192,6 +192,13 @@ def test_new_npcs_2026_12_10():
     assert 'command("say 是誰！大膽！");' in k and '"/d/chin/v46"' in k and 'is_fighting()' in k
 
 
+def test_blade_man():
+    assert '"/d/chin/npc/blade_man" : 1' in room_src('L30')
+    b = read(C / 'npc' / 'blade_man.c')
+    assert 'set_name("刀客", ({ "blade man", "man" }));' in b
+    assert 'carry_object("/obj/area/obj/blade")->wield();' in b and 'carry_object("/obj/area/obj/cloth")->wear();' in b
+
+
 def test_swordman_equipment():
     s = read(MUD / 'd' / 'npc' / 'swordman.c')
     assert '/obj/area/obj/longsword")->wield();' in s
