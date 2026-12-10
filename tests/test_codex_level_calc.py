@@ -28,7 +28,10 @@ def test_template_has_level_calc():
     s = (ROOT / 'tools/codex_player_template.html').read_text(encoding='utf-8')
     assert "{ key: 'level', label: '升級經驗' }" in s
     assert 'if (cur === \'level\') return renderLevel();' in s
-    assert '這個種族不能擔任這個職業' in s
+    # 職業只列能擔任的，目前／目標等級是下拉選單，結果分「下一級」「目標等級」兩段並列尚需
+    assert 'R.caps[c.id] > 1' in s
+    assert 'id="level-cur"' in s and '<select id="level-lv"' in s
+    assert '升到下一級' in s and '升到目標等級' in s and '起尚需' in s
 
 
 def test_jeweller_draw_list_in_player_codex():

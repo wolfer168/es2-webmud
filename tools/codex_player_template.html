@@ -783,52 +783,73 @@ html.embed .tools { padding-top: 10px; }
   document.addEventListener('change', onAttr);
 
   // ---- 升級經驗：規則全部來自遊戲程式（daemon/class/*.c 與 daemon/race/*.c），由 build_player_codex.py 讀進 D.levelCalc。
+  // 職業只列該種族能擔任的；目前等級、目標等級都是下拉選單，只開放到該種族該職業的等級上限（使用者指示，2026-12-11）。
   const LC = D.levelCalc;
-  const levelVals = { race: LC.races[0].id, cls: LC.classes[0].id, lv: '' };
-  try { Object.assign(levelVals, JSON.parse(localStorage.getItem('es2codex-level') || '{}')); } catch (e) {}
-  if (!LC.races.some(r => r.id === levelVals.race)) levelVals.race = LC.races[0].id;
-  if (!LC.classes.some(c => c.id === levelVals.cls)) levelVals.cls = LC.classes[0].id;
+  const levelVals = { race: LC.races[0].id, cls: LC.classes[0].id, cur: 1, lv: 2 };
+  try { Object.assign(levelVals, JSON.parse(localStorage.getItem('es2codex-level2') || '{}')); } catch (e) {}
   const lcFn = {};
   function lcCalc(expr, lv, coef) {
     const f = lcFn[expr] || (lcFn[expr] = new Function('L', 'C', 'N', 'return Math.floor(' + expr + ');'));
     return f(lv, coef, lv - 1);
   }
+  const lcClasses = R => LC.classes.filter(c => R.caps[c.id] > 1);
+  // 選項改變後把不合理的值拉回範圍內：職業要能擔任，1 ≦ 目前 < 目標 ≦ 上限。
+  function levelFix() {
+    const R = LC.races.find(r => r.id === levelVals.race) || LC.races[0];
+    levelVals.race = R.id;
+    const cs = lcClasses(R);
+    if (!cs.some(c => c.id === levelVals.cls)) levelVals.cls = cs[0].id;
+    const cap = R.caps[levelVals.cls];
+    levelVals.cur = Math.min(Math.max(1, Math.floor(num(levelVals.cur)) || 1), cap - 1);
+    levelVals.lv = Math.min(Math.max(levelVals.cur + 1, Math.floor(num(levelVals.lv)) || 0), cap);
+    return { R, C: LC.classes.find(c => c.id === levelVals.cls), cap };
+  }
+  function levelTable(head, rows) {
+    return `<div class="tbl-wrap"><table><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${
+      rows.map(r => `<tr><td>${esc(r[0])}</td>${r.slice(1).map(v => `<td class="v">${v.toLocaleString('en-US')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
   function levelResult() {
-    const R = LC.races.find(r => r.id === levelVals.race), C = LC.classes.find(c => c.id === levelVals.cls);
-    if (levelVals.lv === '') return '<h3>結果</h3><p class="hint" style="margin:0">填入目標等級後，這裡會顯示升到那一級需要的各項經驗。</p>';
-    const lv = num(levelVals.lv);
-    if (lv < 1) return '<h3>結果</h3><p class="calc-verdict no">目標等級最低是 1 級</p>';
-    const cap = R.caps[C.id];
-    if (cap < 0) return `<h3>結果</h3><p class="calc-verdict no">這個種族不能擔任這個職業</p>`;
-    const rows = C.items.map(it => [it.name, lcCalc(it.expr, lv, R.base)]).filter(r => r[1] > 0);
-    const warn = lv > cap ? `<p class="calc-note" style="margin:0">超過等級上限（${esc(R.name)}${esc(C.name)}最高 ${cap} 級），無法升到這一級；以下數字僅供參考。</p>` : '';
-    const body = rows.length
-      ? `<div class="tbl-wrap"><table><thead><tr><th>項目</th><th>升到 ${lv} 級的累積需求</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r[0])}</td><td class="v">${r[1].toLocaleString('en-US')}</td></tr>`).join('')}</tbody></table></div>`
-      : '<p style="margin:0">這一級不需要任何經驗。</p>';
-    return `<h3>結果</h3>${warn}${body}<p class="hint" style="margin:0">種族基數 ${R.base}%。數字是整個人生累積的點數，不是每一級重新計算。</p>`;
+    const { R, C } = levelFix();
+    const cur = levelVals.cur, lv = levelVals.lv, next = cur + 1;
+    const need = L => C.items.map(it => [it.name, lcCalc(it.expr, L, R.base)]);
+    const have = need(cur), nx = need(next), tg = need(lv);
+    const nextRows = nx.filter(r => r[1] > 0);
+    const tgRows = tg.map((r, i) => [r[0], r[1], Math.max(0, r[1] - have[i][1])]).filter(r => r[1] > 0);
+    const none = '<p style="margin:0">這一級不需要任何經驗。</p>';
+    return `<h3>升到下一級（${next} 級）</h3>${nextRows.length ? levelTable(['項目', `升到 ${next} 級的累積需求`], nextRows) : none}
+      <h3>升到目標等級（${lv} 級）</h3>${tgRows.length ? levelTable(['項目', '累積需求', `從 ${cur} 級起尚需`], tgRows) : none}
+      <p class="hint" style="margin:0">種族基數 ${R.base}%。數字是整個人生累積的點數，不是每一級重新計算；「尚需」是從剛升上 ${cur} 級算起，已經多累積的部分要再扣掉。</p>`;
   }
   function renderLevel() {
+    const { R, C, cap } = levelFix();
+    const opts = (from, to, sel) => { let o = ''; for (let i = from; i <= to; i++) o += `<option value="${i}"${i === sel ? ' selected' : ''}>${i}</option>`; return o; };
     const chips = `<div class="chips" role="group" aria-label="計算機">` + CALCS.map(c =>
       `<button class="chip" data-sub="${esc(c.key)}" aria-pressed="${c.key === 'level'}">${esc(c.label)}</button>`).join('') + '</div>';
     return `<div class="tools">${chips}</div><div class="calc">
-      <p class="calc-intro">選擇種族和職業，填入目標等級，查看升到那一級需要累積的各項經驗。</p>
+      <p class="calc-intro">選擇種族、職業、目前等級與目標等級，查看升到下一級與目標等級需要累積的各項經驗。等級只開放到這個種族擔任這個職業的上限（${esc(R.name)}${esc(C.name)}最高 ${cap} 級）。</p>
       <div class="calc-form"><fieldset><legend>升級所需經驗</legend>
-        <label class="calc-field" for="level-race"><span>種族</span><select id="level-race" data-level="race">${LC.races.map(r => `<option value="${esc(r.id)}"${r.id === levelVals.race ? ' selected' : ''}>${esc(r.name)}</option>`).join('')}</select></label>
-        <label class="calc-field" for="level-cls"><span>職業</span><select id="level-cls" data-level="cls">${LC.classes.map(c => `<option value="${esc(c.id)}"${c.id === levelVals.cls ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
-        <label class="calc-field" for="level-lv"><span>目標等級</span><input id="level-lv" data-level="lv" type="number" inputmode="numeric" min="1" step="1" value="${esc(levelVals.lv)}" placeholder="例：40"></label>
+        <label class="calc-field" for="level-race"><span>種族</span><select id="level-race" data-level="race">${LC.races.map(r => `<option value="${esc(r.id)}"${r.id === R.id ? ' selected' : ''}>${esc(r.name)}</option>`).join('')}</select></label>
+        <label class="calc-field" for="level-cls"><span>職業</span><select id="level-cls" data-level="cls">${lcClasses(R).map(c => `<option value="${esc(c.id)}"${c.id === C.id ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
+        <label class="calc-field" for="level-cur"><span>目前等級</span><select id="level-cur" data-level="cur">${opts(1, cap - 1, levelVals.cur)}</select></label>
+        <label class="calc-field" for="level-lv"><span>目標等級</span><select id="level-lv" data-level="lv">${opts(levelVals.cur + 1, cap, levelVals.lv)}</select></label>
       </fieldset></div>
       <div class="panel calc-out" id="level-out" aria-live="polite">${levelResult()}</div>
     </div>`;
   }
   function onLevel(e) {
     const el = e.target.closest && e.target.closest('[data-level]');
-    if (!el) return;
+    if (!el || e.type !== 'change') return;
     const k = el.dataset.level;
-    levelVals[k] = (k === 'race' || k === 'cls' || el.value === '') ? el.value : String(Math.min(999, num(el.value)));
-    try { localStorage.setItem('es2codex-level', JSON.stringify(levelVals)); } catch (e2) {}
-    $('#level-out').innerHTML = levelResult();
+    levelVals[k] = (k === 'race' || k === 'cls') ? el.value : num(el.value);
+    if (k === 'cur' && levelVals.lv <= levelVals.cur) levelVals.lv = levelVals.cur + 1;
+    levelFix();
+    try { localStorage.setItem('es2codex-level2', JSON.stringify(levelVals)); } catch (e2) {}
+    // 種族、職業、目前等級會改變其他選單的選項，整個分頁重畫。
+    const host = el.closest('.calc').parentElement;
+    host.innerHTML = renderLevel();
+    const again = host.querySelector('#' + el.id);
+    if (again) again.focus();
   }
-  document.addEventListener('input', onLevel);
   document.addEventListener('change', onLevel);
 
   function renderCalc() {
