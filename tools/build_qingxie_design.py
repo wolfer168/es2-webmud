@@ -253,7 +253,7 @@ MADE = {
     '劉乙忘玄': ('d/chin/npc/liuye_the_master_of_grimace.c', 'copy'),
     '白齊': ('d/chin/npc/taoist_leader.c', 'copy'),
     '太陽狼草': ('d/chin/obj/sunwolf_herb.c', 'item'),
-    '引水竹': ('d/chin/obj/water_jar.c', 'item'),
+    '引水竹': ('d/chin/obj/water_bamboo.c', 'item'),
     '晏訌': ('d/chin/npc/yen_hong.c', 'move'),
     '上官小翠': ('d/chin/npc/senkun_tez.c', 'move'),
     '宇文嵐胥': ('d/chin/npc/yu_wen.c', 'move'),
@@ -548,7 +548,7 @@ def ascii_grid(cells, edges, special):
 
 NPC_NOTE = {
     'copy': '搬到 d/chin/npc/（moved_paths 已寫入；劉乙忘玄在這裡坐鎮，不再巡邏）',
-    'item': '房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，大水缸（設計表寫引水竹）容量 200 升',
+    'item': '房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，引水竹（Bamboo）容量 200 升',
     'move': '已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths',
     'hold': '先不動、先不放（使用者決定，2026-12-08）',
     'new': '依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10）',
@@ -756,7 +756,7 @@ DECIDED = [
     '大黑熊、小黑熊不放（J48 綠沼先沒有 NPC）。',
     '劍客 x4（N34）使用水嵐縣的劍客，改成長劍＋短劍（都隨機擲詞綴）與布衣；水嵐縣那位同步修改（已改，兩區共用 /d/npc/swordman.c）。',
     '白齊（F24）、劉乙忘玄（N22）搬到新位置（2026-12-09）：從亂葬崗、太乙觀搬到 d/chin/npc/，原處不再有他們。',
-    'V14 太陽狼草：吃下食物 -200、飲水歸 0；P44 引水竹做成大水缸（容量 200 升）。',
+    'V14 太陽狼草：吃下食物 -200、飲水歸 0；P44 引水竹（Bamboo，容量 200 升，喝完自動補滿）。',
     '圖層：F24、H24、J24 同一層（二樓）；貨倉 R20 往下接雜物倉 F16（沿用舊 log）。',
     'northup／southup 的畫法（southup 畫左下）：同意，保留標記。',
     '後山 N56 往西南接太乙觀叉路口（`/d/taiyi/fork`）；草原等其他對外出口先不開。',

@@ -170,7 +170,7 @@ B40-----D40-----F40-----H40-----J40             N40
 |---|---|---|---|
 | J12 枯井底 | 「傻姑」阿畋(Fool girl) | `d/chin/npc/fool_girl.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | H14 傳武廳旁的庭院 | 採藥童(Herb child) | `d/chin/npc/herb_child.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
-| V14 後院 | 太陽狼草 (Sunwolf herb) | `d/chin/obj/sunwolf_herb.c` | 房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，大水缸（設計表寫引水竹）容量 200 升 |
+| V14 後院 | 太陽狼草 (Sunwolf herb) | `d/chin/obj/sunwolf_herb.c` | 房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，引水竹（Bamboo）容量 200 升 |
 | F16 雜物倉 | 小老鼠(Tiny mouse) x3 | `d/chin/npc/tiny_mouse.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | N22 青邪宮哭笑門鎮心 | 哭笑門門主「哭笑野人」劉乙忘玄(Liuye the Master of Grimace) | `d/chin/npc/liuye_the_master_of_grimace.c` | 搬到 d/chin/npc/（moved_paths 已寫入；劉乙忘玄在這裡坐鎮，不再巡邏） |
 | T22 大廚房 | 老莫(Mowen cook) | `d/chin/npc/mowen_cook.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
@@ -192,7 +192,7 @@ B40-----D40-----F40-----H40-----J40             N40
 | P42 上山小路 | 武官(Lieutenant) x2 | `d/chin/npc/lieutenant.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | P42 上山小路 | 振武軍營校尉 任常恩(Jen commando) | `d/chin/npc/jen_commando.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | L44 舊貨商 | 老婆婆(Old woman) | `d/chin/npc/old_woman.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
-| P44 上山小路 | 引水竹(Water bamboo) | `d/chin/obj/water_jar.c` | 房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，大水缸（設計表寫引水竹）容量 200 升 |
+| P44 上山小路 | 引水竹(Water bamboo) | `d/chin/obj/water_bamboo.c` | 房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，引水竹（Bamboo）容量 200 升 |
 | V44 驛馬車內 | 劉愾之(Liu kai-zhi) | `d/chin/npc/liu_kai_zhi.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | P46 山洞前廣場 | 賈秋雨(Gia chiu-wu) | `d/chin/npc/jia_qiu_yu.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | P46 山洞前廣場 | 太湖雙惡 徐小惡(Shu shao ea) | `d/chin/npc/xu_xiao_e.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
@@ -1085,7 +1085,7 @@ B40-----D40-----F40-----H40-----J40             N40
 - 大黑熊、小黑熊不放（J48 綠沼先沒有 NPC）。
 - 劍客 x4（N34）使用水嵐縣的劍客，改成長劍＋短劍（都隨機擲詞綴）與布衣；水嵐縣那位同步修改（已改，兩區共用 /d/npc/swordman.c）。
 - 白齊（F24）、劉乙忘玄（N22）搬到新位置（2026-12-09）：從亂葬崗、太乙觀搬到 d/chin/npc/，原處不再有他們。
-- V14 太陽狼草：吃下食物 -200、飲水歸 0；P44 引水竹做成大水缸（容量 200 升）。
+- V14 太陽狼草：吃下食物 -200、飲水歸 0；P44 引水竹（Bamboo，容量 200 升，喝完自動補滿）。
 - 圖層：F24、H24、J24 同一層（二樓）；貨倉 R20 往下接雜物倉 F16（沿用舊 log）。
 - northup／southup 的畫法（southup 畫左下）：同意，保留標記。
 - 後山 N56 往西南接太乙觀叉路口（`/d/taiyi/fork`）；草原等其他對外出口先不開。
