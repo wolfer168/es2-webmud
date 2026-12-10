@@ -71,7 +71,7 @@ B40-----D40-----F40-----H40-----J40             N40
 
 | 格子 | 房名 | 圖層 | 出口 | 指令 |
 |---|---|---|---|---|
-| F12 | 足少陰腎室橫骨房 | 地下 | south→F14 |  |
+| F12 | 足少陰腎室-橫骨房 | 地下 | northeast→MAZE2、northwest→F12、south→F14 |  |
 | H12 | 庭院盡頭 | 地下 | south→H14 | jump 古井→J12 |
 | J12 | 枯井底 | 井底 | up→H12 |  |
 | Z12 | 古牆內 | 地下 | out→Z14 |  |
@@ -168,48 +168,87 @@ B40-----D40-----F40-----H40-----J40             N40
 
 | 房間 | NPC（設計表） | 現有檔案 | 處理 |
 |---|---|---|---|
+| J12 枯井底 | 「傻姑」阿畋(Fool girl) | `d/chin/npc/fool_girl.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
+| H14 傳武廳旁的庭院 | 採藥童(Herb child) | `d/chin/npc/herb_child.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | V14 後院 | 太陽狼草 (Sunwolf herb) | `d/chin/obj/sunwolf_herb.c` | 房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，大水缸（設計表寫引水竹）容量 200 升 |
+| F16 雜物倉 | 小老鼠(Tiny mouse) x3 | `d/chin/npc/tiny_mouse.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | N22 青邪宮哭笑門鎮心 | 哭笑門門主「哭笑野人」劉乙忘玄(Liuye the Master of Grimace) | `d/chin/npc/liuye_the_master_of_grimace.c` | 搬到 d/chin/npc/（moved_paths 已寫入；劉乙忘玄在這裡坐鎮，不再巡邏） |
+| T22 大廚房 | 老莫(Mowen cook) | `d/chin/npc/mowen_cook.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | F24 賓客宿房 | 太乙觀觀主 白齊(Taoist leader) | `d/chin/npc/taoist_leader.c` | 搬到 d/chin/npc/（moved_paths 已寫入；劉乙忘玄在這裡坐鎮，不再巡邏） |
+| F24 賓客宿房 | 太乙觀道士(Taoist) | `d/chin/npc/taiyi_taoist.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | J24 客房 | 老劍山徑第十二代弟子 晏訌(Yen hong) | `d/chin/npc/yen_hong.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | J24 客房 | 老劍山徑第十三代弟子 上官小翠(Senkun tez) | `d/chin/npc/senkun_tez.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
+| T24 賓客室側房 | 盲眼漢子 (blindman)x5 | `d/chin/npc/blindman.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | T26 賓客室側房 | 上清觀觀主「乾坤一道」正閒道長(Taoist master) | `d/chin/npc/taoist_master.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
+| T26 賓客室側房 | 上清觀道士(Sonchin taoist) x2 | `d/chin/npc/sonchin_taoist.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | L28 畫室內堂 | 宇文嵐胥(Yu wen) | `d/chin/npc/yu_wen.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
+| T28 賓客室側房 | 雪白巨猿(Huge monkey) x2 | `d/chin/npc/huge_monkey.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | T28 賓客室側房 | 陷空島島主「震仙猿鬼」邯逸山(Island master) | `d/chin/npc/island_master.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
+| N32 小庫房 | 潘焦(Pan chao) | `d/chin/npc/pan_chao.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | N34 門內通道 | 劍客 (Swords man)x4 | `d/npc/swordman.c` | 使用水嵐縣現成的劍客；已改成長劍（右手）、短劍（左手）、布衣（兩把劍產生時隨機擲詞綴）。兩區都有，已搬到 /d/npc/swordman.c 並寫入 moved_paths |
+| N36 青石拱門 | 青邪宮黑衣衛(Black guard) x4 | `d/chin/npc/black_guard.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
+| N40 青邪宮 | 青邪宮紅衣衛(Red guard) x2 | `d/chin/npc/red_guard.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
+| N40 青邪宮 | 青邪宮武士(Thin guard) x4 | `d/chin/npc/chin_guard.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | P42 上山小路 | 武官(Lieutenant) x2 | `d/chin/npc/lieutenant.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | P42 上山小路 | 振武軍營校尉 任常恩(Jen commando) | `d/chin/npc/jen_commando.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
+| L44 舊貨商 | 老婆婆(Old woman) | `d/chin/npc/old_woman.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | P44 上山小路 | 引水竹(Water bamboo) | `d/chin/obj/water_jar.c` | 房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，大水缸（設計表寫引水竹）容量 200 升 |
+| V44 驛馬車內 | 劉愾之(Liu kai-zhi) | `d/chin/npc/liu_kai_zhi.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | P46 山洞前廣場 | 賈秋雨(Gia chiu-wu) | `d/chin/npc/jia_qiu_yu.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | P46 山洞前廣場 | 太湖雙惡 徐小惡(Shu shao ea) | `d/chin/npc/xu_xiao_e.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | V46 驛馬車 | 秦朝天 (Chin chaotian) | `d/chin/npc/chin_chao_tian.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | V46 驛馬車 | 劉尚民 | `d/chin/npc/liu_shang_min.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
+| N48 山洞出口 | 哭笑門二代弟子「一劍秋落」駱聲秋(Lo sen chao) | `d/chin/npc/lo_sen_chao.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 
 ### 還沒做的（先不放，等您補強度、裝備）
 
 | 房間 | NPC／物品（設計表） |
 |---|---|
-| J12 枯井底 | 「傻姑」阿畋(Fool girl) |
-| H14 傳武廳旁的庭院 | 採藥童(Herb child) |
-| F16 雜物倉 | 小老鼠(Tiny mouse) x3 |
-| T22 大廚房 | 老莫(Mowen cook) |
-| F24 賓客宿房 | 太乙觀道士(Taoist) |
-| T24 賓客室側房 | 盲眼漢子 (blindman)x5 |
-| T26 賓客室側房 | 上清觀道士(Sonchin taoist) x2 |
-| T28 賓客室側房 | 雪白巨猿(Huge monkey) x2 |
-| N32 小庫房 | 潘焦(Pan chao) |
-| N36 青石拱門 | 青邪宮黑衣衛(Black guard) x4 |
-| N40 青邪宮 | 青邪宮紅衣衛(Red guard) x2 |
-| N40 青邪宮 | 青邪宮武士(Thin guard) x4 |
-| L44 舊貨商 | 老婆婆(Old woman) |
-| V44 驛馬車內 | 劉愾之(Liu kai-zhi) |
-| N48 山洞出口 | 哭笑門二代弟子「一劍秋落」駱聲秋(Lo sen chao) |
-| 草原 | F34 狻猊 破蠡(Nightmare tiger) |
-| 草原 | H32 野馬 (Wild horse)x4 |
-| 草原 | D38 土撥鼠(Marmot)x4 |
-| 草原 | J40 小金鼠 (Golden rat) 移動 |
+| — | 設計表上的 NPC 都做好了（2026-12-10） |
 
-另：設計表「爛泥塘」敘述提到老牛（可 whistle），NPC 欄沒有列；太陽狼草（V14）看起來是物品／草藥；毒蛤肉是鬼臉蟾的掉落物。
+### 草原的動物與另外指定位置的 NPC（2026-12-10）
+
+| 位置 | NPC | 檔案 |
+|---|---|---|
+| 草原 F34 | 狻猊 破蠡(Nightmare tiger) | `d/chin/npc/nightmare_tiger.c` |
+| 草原 H32 | 野馬 (Wild horse)x4 | `d/chin/npc/wild_horse.c` |
+| 草原 D38 | 土撥鼠(Marmot)x4 | `d/chin/npc/marmot.c` |
+| 草原 J40 | 小金鼠 (Golden rat) 移動 | `d/chin/npc/golden_rat.c` |
+| N38 哭笑門前院 | blade_guard x3 | `d/chin/npc/blade_guard.c` |
+| P32 青邪宮哭笑門通道 | blade_guard x2 | `d/chin/npc/blade_guard.c` |
+| R26 哭笑門側道 | blade_guard x2 | `d/chin/npc/blade_guard.c` |
+| L42 青邪宮 | blade_guard x5 | `d/chin/npc/blade_guard.c` |
+| F42 草原入口 | yu_shao_me x1 | `d/chin/npc/yu_shao_me.c` |
+
+- 狻猊、小金鼠只在草原（25 格）裡走動；青邪帶刀衛在青邪宮地面巡邏（不下地底、不進草原）。
+- 雪白巨猿會保護邯逸山：主人被攻擊時一起出手。
+- 踏天神牛（`old_ox.c`）在爛泥塘吹口哨（whistle）時出現，擊殺後留下老牛筋（目前沒有用途）；
+  鬼臉蟾（`ghost_toad.c`）在綠沼摸一摸（touch）時出現，擊殺後留下毒蛤肉（不能吃）。
+- 潘焦（N32）賣：太古塵包 x20、回籠五陽膏 x50（50 兩，貼 blott：形體 +5＋神農之術/20、氣 +30＋神農之術/2，停 1 tick）、
+  藍涎刀 x2（價值改為 5000 兩）、苦退丹 x30（50 兩；精、氣受傷扣掉的上限各恢復 50，食物 +5、飲水 -30）、混元一氣袋 x2（1000 兩）。
+- 劉愾之（V44）：有人進車廂就喝「是誰！大膽！」把人推回 V46；正在打鬥時不推。身上帶著寫給才丐的信。
+- 設計表寫的 `umber_robe.c`、`black_mandarin_jacket.c` 不存在，劉愾之、駱聲秋先穿布衣（使用者，2026-12-10）。
+
+### 八穴鬼徑（`docs/maps/八穴鬼徑與NPC.xlsx`，2026-12-10）
+
+傳武廳 F14 的隱藏出口 north 進第一關橫骨房（F12）。每一關照「正確出口」走到下一關，其他出口一律回橫骨房；
+第八關沒有正確出口；橫骨房的 south 回傳武廳。守關 NPC 不擋路，可以直接通過。網頁地圖八間疊在同一格（玩家固定在中央）。
+第八關敘述提到通往死牢的暗門，死牢還沒設計（之後再做）。
+
+| 關 | 檔案 | 房間 | 顯示的出口 | 正確出口 | 守關 |
+|---|---|---|---|---|---|
+| 1 | `f12.c` | 足少陰腎室-橫骨房 | northwest、south、northeast | northeast | chen_saou_yi |
+| 2 | `maze2.c` | 足少陰腎室-太赫房 | west、east、south、north | west | ton_ro_han |
+| 3 | `maze3.c` | 足少陰腎室-氣穴房 | southeast、south、southwest、north | southeast | eaname_old_bonze |
+| 4 | `maze4.c` | 足少陰腎室-四滿房 | southeast、south、north、southwest | north | wang_gi |
+| 5 | `maze5.c` | 足少陰腎室-中注房 | southeast、northwest、northeast、southwest | southwest | beili_chi_han、duck x2 |
+| 6 | `maze6.c` | 足少陰腎室-盲俞室 | west、east、south、north | east | secret_taoist |
+| 7 | `maze7.c` | 足少陰腎室-商曲室 | west、east、south、north | south | fire_elephant |
+| 8 | `maze8.c` | 足少陰腎室-廉泉室 | west、northwest、north | （無） | feng_qi_yu |
+
+- 褰邵衣空身（太乙七絕套裝只有戒指有檔案，先都不放）；四尊銅羅漢是一位 NPC；
+  慈顏除障手、行雲舞天腳、引神訣專案裡還沒有，二念老僧、百里七寒、上清觀道士先用基本功夫。
+- 太炎魔象會施火咒（天師道法火術）；野獸強度只給精、氣，另外補了神讓牠能施咒。
 
 ## 六、房間敘述（請確認；模擬遊戲 look 的排版）
 
@@ -1057,8 +1096,7 @@ B40-----D40-----F40-----H40-----J40             N40
 
 ### 待確認
 
-1. **假設**：F14 隱藏出口的目的地設計表沒有，我新增了 F12「足少陰腎室橫骨房」（取舊 log 的敘述，只有 south 回 F14；舊站還有的 northwest、northeast 兩條八穴鬼徑與褰邵衣都沒做）。要改請說。
+1. F14 隱藏出口的目的地是八穴鬼徑第一關橫骨房（F12），八穴鬼徑依 `docs/maps/八穴鬼徑與NPC.xlsx` 製作（2026-12-10），見第五節。
 2. **暫定效果**：immerse 深綠色的霧氣只有設計表的慘叫敘述，我讓它扣一點氣血（5～14 點）；要改成別的效果（中毒、昏倒…）請說。
-3. **等 NPC 做好才有效果**：touch 綠沼要有鬼臉蟾（`d/chin/npc/ghost_toad.c`）才會跳出來；whistle 要有老牛（`d/chin/npc/old_ox.c`，ID `old ox`）才會叫出來；這兩個檔案做好就自動生效，現在只有描述。鬼臉蟾 ID 要用 `ghost toad`。
-4. 還沒做、先不放的 NPC 見第五節；草原的動物（狻猊、野馬、土撥鼠、小金鼠）也還沒做。
+3. touch 綠沼會爬出鬼臉蟾（`d/chin/npc/ghost_toad.c`），whistle 會叫出踏天神牛（`d/chin/npc/old_ox.c`），2026-12-10 做好。
 

@@ -15,6 +15,9 @@ LONG
         "north" : __DIR__"f14",
         "up" : __DIR__"r20",
     ]));
+    set("objects", ([
+        "/d/chin/npc/tiny_mouse" : 3,
+    ]));
     set("map/area", "青邪宮");
     set("map/layer", "地下");
     setup();

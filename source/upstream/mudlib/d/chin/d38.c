@@ -17,6 +17,9 @@ LONG
         "east" : __DIR__"f38",
         "south" : __DIR__"d40",
     ]));
+    set("objects", ([
+        "/d/chin/npc/marmot" : 4,
+    ]));
     set("outdoors", "chin");
     set("map/area", "青邪宮");
     setup();

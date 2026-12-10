@@ -15,6 +15,9 @@ LONG
         "north" : __DIR__"f40",
         "southeast" : __DIR__"h44",
     ]));
+    set("objects", ([
+        "/d/chin/npc/yu_shao_me" : 1,
+    ]));
     set("outdoors", "chin");
     set("map/area", "青邪宮");
     setup();

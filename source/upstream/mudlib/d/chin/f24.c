@@ -16,6 +16,7 @@ LONG
     ]));
     set("objects", ([
         "/d/chin/npc/taoist_leader" : 1,
+        "/d/chin/npc/taiyi_taoist" : 1,
     ]));
     set("map/area", "青邪宮");
     set("map/layer", "二樓");

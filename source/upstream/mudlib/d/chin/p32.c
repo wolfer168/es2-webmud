@@ -16,6 +16,9 @@ LONG
         "west" : __DIR__"n32",
         "southwest" : __DIR__"n34",
     ]));
+    set("objects", ([
+        "/d/chin/npc/blade_guard" : 2,
+    ]));
     set("map/area", "青邪宮");
     setup();
     replace_program(ROOM);

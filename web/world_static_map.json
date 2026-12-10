@@ -3723,7 +3723,63 @@
     },
     {
       "id": "/d/chin/f12",
-      "label": "足少陰腎室橫骨房",
+      "label": "足少陰腎室-橫骨房",
+      "area": "青邪宮",
+      "x": 422,
+      "y": 0,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/chin/maze2",
+      "label": "足少陰腎室-太赫房",
+      "area": "青邪宮",
+      "x": 422,
+      "y": 0,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/chin/maze3",
+      "label": "足少陰腎室-氣穴房",
+      "area": "青邪宮",
+      "x": 422,
+      "y": 0,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/chin/maze4",
+      "label": "足少陰腎室-四滿房",
+      "area": "青邪宮",
+      "x": 422,
+      "y": 0,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/chin/maze5",
+      "label": "足少陰腎室-中注房",
+      "area": "青邪宮",
+      "x": 422,
+      "y": 0,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/chin/maze6",
+      "label": "足少陰腎室-盲俞室",
+      "area": "青邪宮",
+      "x": 422,
+      "y": 0,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/chin/maze7",
+      "label": "足少陰腎室-商曲室",
+      "area": "青邪宮",
+      "x": 422,
+      "y": 0,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/chin/maze8",
+      "label": "足少陰腎室-廉泉室",
       "area": "青邪宮",
       "x": 422,
       "y": 0,
@@ -9529,6 +9585,186 @@
       "resolved": true
     },
     {
+      "from": "/d/chin/f12",
+      "to": "/d/chin/f12",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f12",
+      "to": "/d/chin/f14",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/f12",
+      "to": "/d/chin/maze2",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze2",
+      "to": "/d/chin/maze3",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze2",
+      "to": "/d/chin/f12",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze2",
+      "to": "/d/chin/f12",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze2",
+      "to": "/d/chin/f12",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze3",
+      "to": "/d/chin/maze4",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze3",
+      "to": "/d/chin/f12",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze3",
+      "to": "/d/chin/f12",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze3",
+      "to": "/d/chin/f12",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze4",
+      "to": "/d/chin/f12",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze4",
+      "to": "/d/chin/f12",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze4",
+      "to": "/d/chin/maze5",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze4",
+      "to": "/d/chin/f12",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze5",
+      "to": "/d/chin/f12",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze5",
+      "to": "/d/chin/f12",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze5",
+      "to": "/d/chin/f12",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze5",
+      "to": "/d/chin/maze6",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze6",
+      "to": "/d/chin/f12",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze6",
+      "to": "/d/chin/maze7",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze6",
+      "to": "/d/chin/f12",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze6",
+      "to": "/d/chin/f12",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze7",
+      "to": "/d/chin/f12",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze7",
+      "to": "/d/chin/f12",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze7",
+      "to": "/d/chin/maze8",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze7",
+      "to": "/d/chin/f12",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze8",
+      "to": "/d/chin/f12",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze8",
+      "to": "/d/chin/f12",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/maze8",
+      "to": "/d/chin/f12",
+      "direction": "north",
+      "resolved": true
+    },
+    {
       "from": "/d/chin/n56",
       "to": "/d/taiyi/fork",
       "direction": "southwest",
@@ -10936,12 +11172,6 @@
       "from": "/d/wuwei/tower",
       "to": "/d/wuwei/tent_main",
       "direction": "down",
-      "resolved": true
-    },
-    {
-      "from": "/d/chin/f12",
-      "to": "/d/chin/f14",
-      "direction": "south",
       "resolved": true
     },
     {

@@ -16,6 +16,7 @@ LONG
     ]));
     set("objects", ([
         "/d/chin/npc/taoist_master" : 1,
+        "/d/chin/npc/sonchin_taoist" : 2,
     ]));
     set("map/area", "青邪宮");
     setup();

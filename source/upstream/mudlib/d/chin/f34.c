@@ -17,6 +17,9 @@ LONG
         "east" : __DIR__"h34",
         "south" : __DIR__"f36",
     ]));
+    set("objects", ([
+        "/d/chin/npc/nightmare_tiger" : 1,
+    ]));
     set("outdoors", "chin");
     set("map/area", "青邪宮");
     setup();

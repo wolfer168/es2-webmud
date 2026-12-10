@@ -14,6 +14,9 @@ LONG
     set("exits", ([
         "west" : __DIR__"r24",
     ]));
+    set("objects", ([
+        "/d/chin/npc/blindman" : 5,
+    ]));
     set("map/area", "青邪宮");
     setup();
     replace_program(ROOM);

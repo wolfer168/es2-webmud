@@ -15,6 +15,9 @@ LONG
         "west" : __DIR__"j44",
         "east" : __DIR__"n44",
     ]));
+    set("objects", ([
+        "/d/chin/npc/old_woman" : 1,
+    ]));
     set("no_fight", 1);   // 當鋪是非戰區（使用者指示，2026-12-08）
     set("map/area", "青邪宮");
     setup();

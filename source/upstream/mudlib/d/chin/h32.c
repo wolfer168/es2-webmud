@@ -16,6 +16,9 @@ LONG
         "east" : __DIR__"j32",
         "south" : __DIR__"h34",
     ]));
+    set("objects", ([
+        "/d/chin/npc/wild_horse" : 4,
+    ]));
     set("outdoors", "chin");
     set("map/area", "青邪宮");
     setup();
