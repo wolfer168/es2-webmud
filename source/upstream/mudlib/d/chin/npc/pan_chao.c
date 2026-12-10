@@ -30,6 +30,7 @@ void create()
         "/custom/weapon/blade/blue_poison_blade" : 2,  // 藍涎刀，5000 兩銀子
         "/d/chin/npc/obj/gone_pill" : 30,              // 苦退丹
         "/custom/item/super_skin" : 2,                 // 混元一氣袋，1000 兩銀子
+        "/d/chin/npc/obj/clear_potion" : 10,           // 天清玉露，一瓶 320 兩銀子
     ]));
     set_power("C");
     setup();

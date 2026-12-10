@@ -178,13 +178,16 @@ def test_new_npcs_2026_12_10():
     assert 'ox_tendon' in read(C / 'npc' / 'old_ox.c') and 'poison_frog_meat' in read(C / 'npc' / 'ghost_toad.c')
     pan = read(C / 'npc' / 'pan_chao.c')
     for item, n in (('/custom/item/ancient_bag', 20), ('/d/chin/npc/obj/ointment', 50), ('/custom/weapon/blade/blue_poison_blade', 2),
-                    ('/d/chin/npc/obj/gone_pill', 30), ('/custom/item/super_skin', 2)):
+                    ('/d/chin/npc/obj/gone_pill', 30), ('/custom/item/super_skin', 2), ('/d/chin/npc/obj/clear_potion', 10)):
         assert f'"{item}" : {n},' in pan, item
     assert 'set("value", 500000);' in read(MUD / 'custom/weapon/blade/blue_poison_blade.c')
     o = read(C / 'npc' / 'obj' / 'ointment.c')
     assert 'add_action("do_blott", "blott");' in o and '(blott)' in o and 'start_busy(1);' in o and 'set("value", 5000);' in o
     g = read(C / 'npc' / 'obj' / 'gone_pill.c')
     assert 'heal_stat("gin", 30)' in g and 'heal_stat("kee", 50)' in g and 'supplement_stat("food", 5)' in g and 'consume_stat("water", 30)' in g
+    p = read(C / 'npc' / 'obj' / 'clear_potion.c')
+    assert 'set("base_value", 320);' in p and 'set_volume(SIP_VOLUME * 10);' in p and 'supplement_stat("water", 10)' in p
+    assert '你體內的毒性已盡數化去。' in p
     k = read(C / 'npc' / 'liu_kai_zhi.c')
     assert 'command("say 是誰！大膽！");' in k and '"/d/chin/v46"' in k and 'is_fighting()' in k
 
