@@ -187,6 +187,12 @@ def npc_block(room, grass_npc):
     for n in room['npc']:
         if n['made'] and n['made'] in NPC_FILE:
             cnt[NPC_FILE[n['made']]] = cnt.get(NPC_FILE[n['made']], 0) + n['count']
+    # 草原的動物：設計表寫在草原那一列，開頭是格子代號（例「F34 狻猊 破蠡」）
+    for n in grass_npc or []:
+        if n['text'].startswith(room['code'] + ' ') and n['made'] in NPC_FILE:
+            cnt[NPC_FILE[n['made']]] = cnt.get(NPC_FILE[n['made']], 0) + n['count']
+    for f, c in D.EXTRA_NPC.get(room['code'], []):
+        cnt['/' + f[:-2]] = cnt.get('/' + f[:-2], 0) + c
     if not cnt:
         return ''
     lines = ['    set("objects", ([']
@@ -195,7 +201,7 @@ def npc_block(room, grass_npc):
     return '\n'.join(lines)
 
 
-def room_file(code, r, ex, edges_secret):
+def room_file(code, r, ex, edges_secret, grass_npc=None):
     sp = SPECIAL.get(code, {})
     shop = code == 'L44'
     base = 'HOCKSHOP' if shop else 'ROOM'
@@ -215,7 +221,7 @@ def room_file(code, r, ex, edges_secret):
     for k, v in sp.get('detail', {}).items():
         out.append('    set("detail/%s", "%s");' % (k, v))
     out.append(exits_block(ex[code], code))
-    nb = npc_block(r, None)
+    nb = npc_block(r, grass_npc)
     if nb:
         out.append(nb)
     if code in OUTDOORS or r.get('grass'):
@@ -232,14 +238,45 @@ def room_file(code, r, ex, edges_secret):
     return '\n'.join(out)
 
 
+# ───────────── 八穴鬼徑（F12、maze2～maze8） ─────────────
+def maze_file(i):
+    """八穴鬼徑第 i 間：走錯方向（回橫骨房）時先給一段迷路的敘述。"""
+    n, f, name, _, shown, ok, npcs, carving = D.MAZE[i - 1]
+    ex = D.maze_exits(i)
+    out = ['// /d/chin/%s.c — 八穴鬼徑第%s關：%s。設計：docs/AREA_CHIN.md、docs/maps/八穴鬼徑與NPC.xlsx；'
+           '由 tools/build_chin_area.py 產生。' % (f, '一二三四五六七八'[i - 1], name), '',
+           '#include <room.h>', '', 'inherit ROOM;', '']
+    if carving:
+        out += ['string extra_room_desc()', '{', '    return'] + \
+               ['        "    %s\\n"' % lpc(t) for t in carving] + ['        ;', '}', '']
+    out += ['/* 八條小徑只有一條通往下一關，其他的都在霧裡繞回橫骨房。 */',
+            'int valid_leave(object me, string dir)',
+            '{',
+            '    if( query("exits/" + dir) == __DIR__"f12" && userp(me) )',
+            '        tell_object(me, "你走進漆黑的小徑，暗藍色的霧氣越來越濃，摸索了半天，眼前竟又是橫骨房的八角大廳。\\n");',
+            '    return ::valid_leave(me, dir);',
+            '}', '',
+            'void create()', '{', '    set("short", "%s");' % name,
+            '    set("long", @LONG', D.maze_long(i), 'LONG', '    );']
+    out.append('    set("exits", ([')
+    out += ['        "%s" : __DIR__"%s",' % (d, t) for d, t in ex.items()]
+    out.append('    ]));')
+    out.append('    set("objects", ([')
+    out += ['        __DIR__"npc/%s" : %d,' % (f2, c) for f2, c in npcs]
+    out.append('    ]));')
+    out += ['    set("map/area", "%s");' % AREA, '    set("map/layer", "地下");', '    setup();', '}', '']
+    return '\n'.join(out)
+
+
 def main():
     rooms, ex, cmd, edges, special, grass_npc, probs, cells, grid = D.main()
     assert not probs, probs
     OUT.mkdir(parents=True, exist_ok=True)
     for code, r in rooms.items():
         path = MUD / r['file']
-        path.write_text(room_file(code, r, ex, D.SECRET), encoding='utf-8')
-    # 草原的 NPC 還沒做，不放
+        path.write_text(room_file(code, r, ex, D.SECRET, grass_npc), encoding='utf-8')
+    for i in range(1, len(D.MAZE) + 1):
+        (OUT / (D.MAZE[i - 1][1] + '.c')).write_text(maze_file(i), encoding='utf-8')
     print('寫出房間', len(rooms))
 
 

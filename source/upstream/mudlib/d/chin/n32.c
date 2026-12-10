@@ -14,6 +14,9 @@ LONG
     set("exits", ([
         "east" : __DIR__"p32",
     ]));
+    set("objects", ([
+        "/d/chin/npc/pan_chao" : 1,
+    ]));
     set("map/area", "青邪宮");
     setup();
     replace_program(ROOM);

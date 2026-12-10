@@ -4,35 +4,37 @@
   {
    "text": "F34 狻猊 破蠡(Nightmare tiger)",
    "count": 1,
-   "made": null
+   "made": "狻猊"
   },
   {
    "text": "H32 野馬 (Wild horse)x4",
    "count": 4,
-   "made": null
+   "made": "野馬"
   },
   {
    "text": "D38 土撥鼠(Marmot)x4",
    "count": 4,
-   "made": null
+   "made": "土撥鼠"
   },
   {
    "text": "J40 小金鼠 (Golden rat) 移動",
    "count": 1,
-   "made": null
+   "made": "小金鼠"
   }
  ],
  "rooms": [
   {
    "code": "F12",
-   "name": "足少陰腎室橫骨房",
+   "name": "足少陰腎室-橫骨房",
    "file": "d/chin/f12.c",
    "layer": "地下",
-   "source": "新增（假設；設計表沒有，取舊 log 的橫骨房）",
+   "source": "八穴鬼徑第一關（docs/maps/八穴鬼徑與NPC.xlsx）",
    "long": "這裡便是哭笑門最為陰森恐怖的八穴鬼徑，一個八角形的大廳，八條看不到盡頭的漆黑小徑，暗藍色的霧氣布滿了每條小徑的盡頭……足少陰腎室之橫骨房，八穴鬼徑第一大關，傳說中武林最為忌諱的可怕禁地，在這裡，每一秒空氣中都充滿了肅殺的窒息氣氛！橫骨房中央的地板上映著一幅詭異的圖畫。",
    "tail": [],
    "exits": {
-    "south": "F14"
+    "northwest": "F12",
+    "south": "F14",
+    "northeast": "MAZE2"
    },
    "commands": {},
    "feats": [],
@@ -77,7 +79,7 @@
     {
      "text": "「傻姑」阿畋(Fool girl)",
      "count": 1,
-     "made": null
+     "made": "阿畋"
     }
    ]
   },
@@ -141,7 +143,7 @@
     {
      "text": "採藥童(Herb child)",
      "count": 1,
-     "made": null
+     "made": "採藥童"
     }
    ]
   },
@@ -331,7 +333,7 @@
     {
      "text": "小老鼠(Tiny mouse) x3",
      "count": 3,
-     "made": null
+     "made": "小老鼠"
     }
    ]
   },
@@ -410,7 +412,7 @@
     {
      "text": "老莫(Mowen cook)",
      "count": 1,
-     "made": null
+     "made": "老莫"
     }
    ]
   },
@@ -437,7 +439,7 @@
     {
      "text": "太乙觀道士(Taoist)",
      "count": 1,
-     "made": null
+     "made": "太乙觀道士"
     }
    ]
   },
@@ -561,7 +563,7 @@
     {
      "text": "盲眼漢子 (blindman)x5",
      "count": 5,
-     "made": null
+     "made": "盲眼漢子"
     }
    ]
   },
@@ -623,7 +625,7 @@
     {
      "text": "上清觀道士(Sonchin taoist) x2",
      "count": 2,
-     "made": null
+     "made": "上清觀道士"
     }
    ]
   },
@@ -703,7 +705,7 @@
     {
      "text": "雪白巨猿(Huge monkey) x2",
      "count": 2,
-     "made": null
+     "made": "雪白巨猿"
     },
     {
      "text": "陷空島島主「震仙猿鬼」邯逸山(Island master)",
@@ -891,7 +893,7 @@
     {
      "text": "潘焦(Pan chao)",
      "count": 1,
-     "made": null
+     "made": "潘焦"
     }
    ]
   },
@@ -1149,7 +1151,7 @@
     {
      "text": "青邪宮黑衣衛(Black guard) x4",
      "count": 4,
-     "made": null
+     "made": "黑衣衛"
     }
    ]
   },
@@ -1371,12 +1373,12 @@
     {
      "text": "青邪宮紅衣衛(Red guard) x2",
      "count": 2,
-     "made": null
+     "made": "紅衣衛"
     },
     {
      "text": "青邪宮武士(Thin guard) x4",
      "count": 4,
-     "made": null
+     "made": "青邪宮武士"
     }
    ]
   },
@@ -1506,7 +1508,7 @@
     {
      "text": "老婆婆(Old woman)",
      "count": 1,
-     "made": null
+     "made": "老婆婆"
     }
    ]
   },
@@ -1603,7 +1605,7 @@
     {
      "text": "劉愾之(Liu kai-zhi)",
      "count": 1,
-     "made": null
+     "made": "劉愾之"
     }
    ]
   },
@@ -1723,7 +1725,7 @@
     {
      "text": "哭笑門二代弟子「一劍秋落」駱聲秋(Lo sen chao)",
      "count": 1,
-     "made": null
+     "made": "駱聲秋"
     }
    ]
   },

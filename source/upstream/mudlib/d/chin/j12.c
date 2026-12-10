@@ -14,6 +14,9 @@ LONG
     set("exits", ([
         "up" : __DIR__"h12",
     ]));
+    set("objects", ([
+        "/d/chin/npc/fool_girl" : 1,
+    ]));
     set("map/area", "青邪宮");
     set("map/layer", "井底");
     setup();

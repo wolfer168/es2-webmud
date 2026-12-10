@@ -8,6 +8,8 @@ MUD = ROOT / 'source' / 'upstream' / 'mudlib'
 C = MUD / 'd' / 'chin'
 DESIGN = json.loads((ROOT / 'docs' / 'maps' / 'qingxie_design.json').read_text(encoding='utf-8'))
 ROOMS = {r['code']: r for r in DESIGN['rooms']}
+MAZE = ['f12'] + ['maze%d' % i for i in range(2, 9)]   # 八穴鬼徑（docs/maps/八穴鬼徑與NPC.xlsx）
+MAZE_OK = ['northeast', 'west', 'southeast', 'north', 'southwest', 'east', 'south', None]
 OPP = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east', 'northeast': 'southwest',
        'southwest': 'northeast', 'northwest': 'southeast', 'southeast': 'northwest',
        'eastup': 'westdown', 'westdown': 'eastup', 'eastdown': 'westup', 'westup': 'eastdown',
@@ -50,13 +52,15 @@ def wrap(s, width=70, first=4):
 
 def test_rooms_exist_and_match_design():
     assert len(ROOMS) == 92
-    assert sorted(p.stem for p in C.glob('*.c')) == sorted(c.lower() for c in ROOMS)
+    assert sorted(p.stem for p in C.glob('*.c')) == sorted(set(c.lower() for c in ROOMS) | set(MAZE))
     for code, r in ROOMS.items():
         assert exits(code) == {d: t.lower() for d, t in r['exits'].items()}, code
 
 
 def test_exits_are_symmetric():
     for code in ROOMS:
+        if code == 'F12':   # 八穴鬼徑另外測（test_maze）
+            continue
         for d, t in exits(code).items():
             if (code, d) in (('F12', 'south'), ('J12', 'up'), ('Z12', 'out')):    # F14 的 north 是個人隱藏出口；H12 jump、Z14 enter 是指令出入
                 continue
@@ -101,7 +105,7 @@ def test_text_style():
 def test_special_rooms():
     s = room_src('F14')
     assert 'chin/pen_rolled' in s and '"north" : __DIR__"f12"' in s
-    assert exits('F12') == {'south': 'f14'} and 'north' not in exits('F14')
+    assert exits('F12')['south'] == 'f14' and 'north' not in exits('F14')
     assert 'set_temp("chin/pen_rolled", 1)' in room_src('N30')
     assert 'inherit HOCKSHOP;' in room_src('L44') and 'set("no_fight", 1);' in room_src('L44')
     assert '"jump"' in room_src('H12') and '__DIR__"j12"' in room_src('H12')
@@ -113,7 +117,7 @@ def test_special_rooms():
 
 def test_npc_placement():
     placed = {
-        'J24': {'yen_hong', 'senkun_tez'}, 'L28': {'yu_wen'}, 'T26': {'taoist_master'}, 'T28': {'island_master'},
+        'J24': {'yen_hong', 'senkun_tez'}, 'L28': {'yu_wen'}, 'T26': {'taoist_master', 'sonchin_taoist'}, 'T28': {'island_master', 'huge_monkey'},
         'P42': {'lieutenant', 'jen_commando'}, 'P46': {'jia_qiu_yu', 'xu_xiao_e'}, 'V46': {'chin_chao_tian', 'liu_shang_min'},
     }
     for room, names in placed.items():
@@ -137,6 +141,57 @@ def test_npc_placement():
     assert '/d/swaylan/npc/swordman /d/npc/swordman' in moved
 
 
+def test_maze():
+    # 正確方向走到下一間，其他出口回橫骨房；橫骨房的 south 回傳武廳；第八間沒有正確出口。
+    for i, f in enumerate(MAZE):
+        ex = exits(f)
+        for d, t in ex.items():
+            if d == MAZE_OK[i]:
+                assert t == MAZE[i + 1], (f, d)
+            elif (f, d) == ('f12', 'south'):
+                assert t == 'f14'
+            else:
+                assert t == 'f12', (f, d, t)
+        s = room_src(f)
+        assert 'set("map/layer", "地下");' in s and 'valid_leave' in s and '__DIR__"npc/' in s
+    assert sorted(exits('maze8')) == ['north', 'northwest', 'west']
+    assert '老僧  二念' in room_src('maze3')
+    for f, n in (('f12', 'chen_saou_yi'), ('maze2', 'ton_ro_han'), ('maze3', 'eaname_old_bonze'), ('maze4', 'wang_gi'),
+                 ('maze5', 'beili_chi_han'), ('maze5', 'duck'), ('maze6', 'secret_taoist'), ('maze7', 'fire_elephant'),
+                 ('maze8', 'feng_qi_yu')):
+        assert f'__DIR__"npc/{n}"' in room_src(f) and (C / 'npc' / (n + '.c')).exists(), n
+    assert 'carry_object' not in read(C / 'npc' / 'chen_saou_yi.c')   # 褰邵衣空身（使用者，2026-12-10）
+
+
+def test_new_npcs_2026_12_10():
+    want = {'J12': 'fool_girl', 'H14': 'herb_child', 'F16': 'tiny_mouse', 'T22': 'mowen_cook', 'F24': 'taiyi_taoist',
+            'T24': 'blindman', 'T26': 'sonchin_taoist', 'T28': 'huge_monkey', 'N32': 'pan_chao', 'N36': 'black_guard',
+            'N40': 'red_guard', 'L44': 'old_woman', 'V44': 'liu_kai_zhi', 'N48': 'lo_sen_chao', 'F42': 'yu_shao_me',
+            'F34': 'nightmare_tiger', 'H32': 'wild_horse', 'D38': 'marmot', 'J40': 'golden_rat'}
+    for room, n in want.items():
+        assert f'"/d/chin/npc/{n}" :' in room_src(room), (room, n)
+    assert '"/d/chin/npc/chin_guard" : 4' in room_src('N40')
+    for room, c in (('N38', 3), ('P32', 2), ('R26', 2), ('L42', 5)):
+        assert f'"/d/chin/npc/blade_guard" : {c}' in room_src(room), room
+    assert '/custom/legacy_npc/yu_shao_me /d/chin/npc/yu_shao_me' in read(MUD / 'adm' / 'etc' / 'moved_paths')
+    assert (C / 'npc' / 'old_ox.c').exists() and (C / 'npc' / 'ghost_toad.c').exists()
+    assert 'ox_tendon' in read(C / 'npc' / 'old_ox.c') and 'poison_frog_meat' in read(C / 'npc' / 'ghost_toad.c')
+    pan = read(C / 'npc' / 'pan_chao.c')
+    for item, n in (('/custom/item/ancient_bag', 20), ('/d/chin/npc/obj/ointment', 50), ('/custom/weapon/blade/blue_poison_blade', 2),
+                    ('/d/chin/npc/obj/gone_pill', 30), ('/custom/item/super_skin', 2), ('/d/chin/npc/obj/clear_potion', 10), ('/obj/dust', 5)):
+        assert f'"{item}" : {n},' in pan, item
+    assert 'set("value", 500000);' in read(MUD / 'custom/weapon/blade/blue_poison_blade.c')
+    o = read(C / 'npc' / 'obj' / 'ointment.c')
+    assert 'add_action("do_blott", "blott");' in o and '(blott)' in o and 'start_busy(1);' in o and 'set("value", 5000);' in o
+    g = read(C / 'npc' / 'obj' / 'gone_pill.c')
+    assert 'heal_stat("gin", 30)' in g and 'heal_stat("kee", 50)' in g and 'supplement_stat("food", 5)' in g and 'consume_stat("water", 30)' in g
+    p = read(C / 'npc' / 'obj' / 'clear_potion.c')
+    assert 'set("base_value", 320);' in p and 'set_volume(SIP_VOLUME * 10);' in p and 'supplement_stat("water", 10)' in p
+    assert '你體內的毒性已盡數化去。' in p
+    k = read(C / 'npc' / 'liu_kai_zhi.c')
+    assert 'command("say 是誰！大膽！");' in k and '"/d/chin/v46"' in k and 'is_fighting()' in k
+
+
 def test_swordman_equipment():
     s = read(MUD / 'd' / 'npc' / 'swordman.c')
     assert '/obj/area/obj/longsword")->wield();' in s
@@ -147,7 +202,8 @@ def test_swordman_equipment():
 def test_web_map():
     g = json.loads(read(ROOT / 'web/world_static_map.json'))
     n = {x['id']: x for x in g['nodes'] if x['id'].startswith('/d/chin/')}
-    assert len(n) == 92
+    assert len(n) == 92 + 7
+    assert {(n['/d/chin/' + f]['x'], n['/d/chin/' + f]['y']) for f in MAZE} == {(n['/d/chin/f12']['x'], n['/d/chin/f12']['y'])}
     assert all(x['area'] == '青邪宮' for x in n.values())
     assert n['/d/chin/h24']['layer'] == '二樓' and n['/d/chin/f16']['layer'] == '地下' and n['/d/chin/j12']['layer'] == '井底'
     assert n['/d/chin/n40']['x'] == n['/d/chin/n38']['x'] and n['/d/chin/n40']['y'] == n['/d/chin/n38']['y'] + 1

@@ -14,7 +14,7 @@ void create()
     if( !clonep() ) {
         set("wield_as", ({ "blade", "secondhand blade" }));
         set("unit", "把");
-        set("value", 75000);
+        set("value", 500000);   // 5000 兩銀子（潘焦販售，使用者指示 2026-12-10）
         set("long",
             "這是一把細長的單刀, 在刀鋒的部份有著一絲絲淺藍色的水紋...。\n");
         set("apply_weapon/secondhand blade", ([

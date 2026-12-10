@@ -11,7 +11,9 @@ void create()
 	set("unit", "包");
 	set("base_unit", "份");
 	set("base_weight", 1);
+	set("base_value", 50000);	// 一份 500 兩銀子（青邪宮潘焦販售，使用者定案，2026-12-10）
 	set_amount(1);
+	setup();	// 價錢要靠 COMBINED_ITEM 的 setup() 換算（數量 × base_value）
 }
 
 void init()

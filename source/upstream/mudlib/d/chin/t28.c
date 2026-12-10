@@ -15,6 +15,7 @@ LONG
         "west" : __DIR__"r28",
     ]));
     set("objects", ([
+        "/d/chin/npc/huge_monkey" : 2,
         "/d/chin/npc/island_master" : 1,
     ]));
     set("map/area", "青邪宮");

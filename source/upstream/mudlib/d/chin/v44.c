@@ -14,6 +14,9 @@ LONG
     set("exits", ([
         "south" : __DIR__"v46",
     ]));
+    set("objects", ([
+        "/d/chin/npc/liu_kai_zhi" : 1,
+    ]));
     set("map/area", "青邪宮");
     setup();
     replace_program(ROOM);

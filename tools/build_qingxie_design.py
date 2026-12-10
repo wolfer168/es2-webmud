@@ -266,11 +266,100 @@ MADE = {
     '徐小惡': ('d/chin/npc/xu_xiao_e.c', 'move'),
     '秦朝天': ('d/chin/npc/chin_chao_tian.c', 'move'),
     '劉尚民': ('d/chin/npc/liu_shang_min.c', 'move'),
+    # 2026-12-10 依 docs/maps/八穴鬼徑與NPC.xlsx 新做
+    '阿畋': ('d/chin/npc/fool_girl.c', 'new'),
+    '採藥童': ('d/chin/npc/herb_child.c', 'new'),
+    '小老鼠': ('d/chin/npc/tiny_mouse.c', 'new'),
+    '老莫': ('d/chin/npc/mowen_cook.c', 'new'),
+    '太乙觀道士': ('d/chin/npc/taiyi_taoist.c', 'new'),
+    '盲眼漢子': ('d/chin/npc/blindman.c', 'new'),
+    '上清觀道士': ('d/chin/npc/sonchin_taoist.c', 'new'),
+    '雪白巨猿': ('d/chin/npc/huge_monkey.c', 'new'),
+    '潘焦': ('d/chin/npc/pan_chao.c', 'new'),
+    '黑衣衛': ('d/chin/npc/black_guard.c', 'new'),
+    '紅衣衛': ('d/chin/npc/red_guard.c', 'new'),
+    '青邪宮武士': ('d/chin/npc/chin_guard.c', 'new'),
+    '老婆婆': ('d/chin/npc/old_woman.c', 'new'),
+    '劉愾之': ('d/chin/npc/liu_kai_zhi.c', 'new'),
+    '駱聲秋': ('d/chin/npc/lo_sen_chao.c', 'new'),
+    '狻猊': ('d/chin/npc/nightmare_tiger.c', 'new'),
+    '野馬': ('d/chin/npc/wild_horse.c', 'new'),
+    '土撥鼠': ('d/chin/npc/marmot.c', 'new'),
+    '小金鼠': ('d/chin/npc/golden_rat.c', 'new'),
 }
-F12_NAME = '足少陰腎室橫骨房'
+# 設計表 NPC 欄沒有、另外指定位置的（使用者，2026-12-10）：帶刀衛在青邪宮地面巡邏；語小梅站在草原入口
+EXTRA_NPC = {
+    'N38': [('d/chin/npc/blade_guard.c', 3)],   # 紅衣衛（N40）北邊
+    'P32': [('d/chin/npc/blade_guard.c', 2)],   # 潘焦（N32）東邊
+    'R26': [('d/chin/npc/blade_guard.c', 2)],   # 正閒道長（T26）西邊
+    'L42': [('d/chin/npc/blade_guard.c', 5)],   # 牌樓
+    'F42': [('d/chin/npc/yu_shao_me.c', 1)],    # 草原入口（25 格外，接草原那格）
+}
+F12_NAME = '足少陰腎室-橫骨房'
 F12_RAW = ('這裡便是哭笑門最為陰森恐怖的八穴鬼徑, 一個八角形的大廳, 八條看不到盡頭的漆黑小徑, 暗藍色的霧氣布滿了每條小徑的盡頭....。'
            '足少陰腎室之橫骨房, 八穴鬼徑第一大關, 傳說中武林最為忌諱的可怕禁地, 在這裡, 每一秒空氣中都充滿了肅殺的窒息氣氛! '
            '橫骨房中央的地板上映著一幅詭異的圖畫。')
+
+# ───────────── 八穴鬼徑（docs/maps/八穴鬼徑與NPC.xlsx，使用者 2026-12-10） ─────────────
+# 八間房一條路：照「正確出口」走到下一間，其他顯示的出口一律回第一間橫骨房（F12）；
+# 第八間沒有正確出口；橫骨房的 south 回傳武廳 F14。網頁地圖八間疊在同一格（玩家固定顯示在中央）。
+# 守關 NPC 可以直接通過（使用者，2026-12-10）。
+MAZE_HEAD = ('這裡便是哭笑門最為陰森恐怖的八穴鬼徑, 一個八角形的大廳, 八條看不到盡頭的漆黑小徑, '
+             '暗藍色的霧氣布滿了每條小徑的盡頭....。')
+MAZE = [
+    # (編號, 檔名, 房名, 敘述（MAZE_HEAD 之後）, 顯示的出口, 正確出口, [(NPC 檔, 數量)], 牆上刻字)
+    (1, 'f12', '足少陰腎室-橫骨房', None, ['northwest', 'south', 'northeast'], 'northeast',
+     [('chen_saou_yi', 1)], None),
+    (2, 'maze2', '足少陰腎室-太赫房',
+     '足少陰腎室之太赫房, 八穴鬼徑第二大關, 傳說中武林不朽戰魂「四大羅漢」駐守於此, 驚天動地的羅漢血陣, '
+     '和無生命的可怕殺氣使太赫房成為八穴鬼徑最為可怖的人間煉獄!',
+     ['west', 'east', 'south', 'north'], 'west', [('ton_ro_han', 1)], None),
+    (3, 'maze3', '足少陰腎室-氣穴房',
+     '足少陰腎室之氣穴房, 又稱掌跪房, 為八穴鬼徑第三大關! 你站在這, 竟感到一股完全不屬於八穴鬼徑裡的安祥氣息, '
+     '四周響著喃喃低吟的大悲咒, 和一陣陣敲打木魚的聲音... 靠近你的一面牆上刻著:',
+     ['southeast', 'south', 'southwest', 'north'], 'southeast', [('eaname_old_bonze', 1)],
+     ['開        經        揭', '無  上  甚  深  微  妙  法', '百  千  萬  劫  難  遭  遇',
+      '我  今  見  聞  得  受  持', '願  解  如  來  真  實  義', '老僧  二念']),
+    (4, 'maze4', '足少陰腎室-四滿房',
+     '你聽見一陣陣豪氣但又帶點尖銳的土寨歌聲迴繞在整個房間。四周裝置地氣派非凡, 一張虎眼紫鋼花雕椅, '
+     '三張白額巨獅毯, 一面十尺黃大旗上頭印著勾血二字, 整間四滿房看起來, 竟像個山大王的華麗寨!',
+     ['southeast', 'south', 'north', 'southwest'], 'north', [('wang_gi', 1)], None),
+    (5, 'maze5', '足少陰腎室-中注房',
+     '你見到這裡的擺設非常簡陋, 幾張小小的藤椅倒在木桌的桌腳, 一雙木筷斜斜插在木桌側面。木桌上竟還有一副文房四寶, '
+     '四張白萱, 和一本天朝詞家顧臥笙的倣跡字帖。木桌旁有一個破舊的鐵籠。',
+     ['southeast', 'northwest', 'northeast', 'southwest'], 'southwest', [('beili_chi_han', 1), ('duck', 2)], None),
+    (6, 'maze6', '足少陰腎室-盲俞室',
+     '這裡看起來像是一間小小的道觀, 四周都塗上了許多大大小小的太極圖樣, 中央的小圓茶几旁是一個棕色的劍套, '
+     '茶几上的心字香正點燃著, 一陣陣心字香味傳到你的身旁, 你不禁感到有些暈眩...。',
+     ['west', 'east', 'south', 'north'], 'east', [('secret_taoist', 1)], None),
+    (7, 'maze7', '足少陰腎室-商曲室',
+     '足少陰腎室商曲室，八穴鬼徑第七大關，據說此室內關著一隻千年妖物，凡擅入者無一生還 ... 你忽然感到一股難以忍受的熱浪迎面而來。',
+     ['west', 'east', 'south', 'north'], 'south', [('fire_elephant', 1)], None),
+    (8, 'maze8', '足少陰腎室-廉泉室',
+     '足少陰腎室廉泉室，八穴鬼徑的最後一關，據說此室內有一個暗門可以通往八穴鬼徑的死牢。',
+     ['west', 'northwest', 'north'], None, [('feng_qi_yu', 1)], None),
+]
+
+
+def maze_long(i):
+    body = MAZE[i - 1][3]
+    return norm(F12_RAW) if i == 1 else norm(MAZE_HEAD + body)
+
+
+def maze_exits(i):
+    """八穴鬼徑第 i 間的出口：正確方向到下一間，其他回橫骨房；橫骨房的 south 回傳武廳。"""
+    _, f, _, _, shown, ok, _, _ = MAZE[i - 1]
+    out = {}
+    for d in shown:
+        if d == ok:
+            out[d] = MAZE[i][1]
+        elif i == 1 and d == 'south':
+            out[d] = 'f14'
+        else:
+            out[d] = 'f12'
+    return out
+
+
 SECRET = {'F14': ('north', 'F12')}     # 個人隱藏出口：N30 roll 筆筒後才看得見、走得過
 SKIP = ('大黑熊', '小黑熊')      # 使用者決定不放（2026-12-08）
 
@@ -361,9 +450,9 @@ def main():
     cmd = {'H12': {'jump 古井': 'J12'}, 'Z14': {'enter 破洞': 'Z12'}}
     # F14 隱藏出口的目的地：設計表沒有，這裡是 Claude 的假設（使用者同意開出口，2026-12-08）：舊 log 的橫骨房
     rooms['F12'] = dict(code='F12', name=F12_NAME, raw='', npc_raw='', xy=(ci('F'), 12), layer='地下',
-                        file='%s/f12.c' % DIR, source='新增（假設；設計表沒有，取舊 log 的橫骨房）',
+                        file='%s/f12.c' % DIR, source='八穴鬼徑第一關（docs/maps/八穴鬼徑與NPC.xlsx）',
                         long=norm(F12_RAW), tail=[], feats=[], shop='', npc=[])
-    ex['F12'] = {'south': 'F14'}
+    ex['F12'] = {d: t.upper() for d, t in maze_exits(1).items()}
     # 敘述與描述
     for c, r in rooms.items():
         if c == 'F12':
@@ -462,6 +551,7 @@ NPC_NOTE = {
     'item': '房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，大水缸（設計表寫引水竹）容量 200 升',
     'move': '已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths',
     'hold': '先不動、先不放（使用者決定，2026-12-08）',
+    'new': '依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10）',
     'sword': '使用水嵐縣現成的劍客；已改成長劍（右手）、短劍（左手）、布衣（兩把劍產生時隨機擲詞綴）。兩區都有，已搬到 /d/npc/swordman.c 並寫入 moved_paths',
 }
 
@@ -541,7 +631,7 @@ def write(rooms, ex, cmd, edges, special, grass_npc, probs, cells, grid):
         for n in rooms[c]['npc']:
             if n['made']:
                 f, how = MADE[n['made']]
-                A('| %s %s | %s | `%s` | %s |' % (c, rooms[c]['name'], n['text'].replace('|', '／'), f, NPC_NOTE[how] if how in ('share', 'ask', 'copy', 'move', 'item', 'sword') else ''))
+                A('| %s %s | %s | `%s` | %s |' % (c, rooms[c]['name'], n['text'].replace('|', '／'), f, NPC_NOTE[how] if how in ('share', 'ask', 'copy', 'move', 'item', 'sword', 'new') else ''))
             else:
                 unmade.append((c, n['text']))
     A('')
@@ -552,9 +642,46 @@ def write(rooms, ex, cmd, edges, special, grass_npc, probs, cells, grid):
     for c, t in unmade:
         A('| %s %s | %s |' % (c, rooms[c]['name'], t.replace('|', '／')))
     for t in grass_npc:
-        A('| 草原 | %s |' % t['text'].replace('|', '／'))
+        if not t['made']:
+            A('| 草原 | %s |' % t['text'].replace('|', '／'))
+    if not unmade and not [t for t in grass_npc if not t['made']]:
+        A('| — | 設計表上的 NPC 都做好了（2026-12-10） |')
     A('')
-    A('另：設計表「爛泥塘」敘述提到老牛（可 whistle），NPC 欄沒有列；太陽狼草（V14）看起來是物品／草藥；毒蛤肉是鬼臉蟾的掉落物。')
+    A('### 草原的動物與另外指定位置的 NPC（2026-12-10）')
+    A('')
+    A('| 位置 | NPC | 檔案 |')
+    A('|---|---|---|')
+    for t in grass_npc:
+        if t['made']:
+            A('| 草原 %s | %s | `%s` |' % (t['text'].split()[0], ' '.join(t['text'].split()[1:]), MADE[t['made']][0]))
+    for c, lst in EXTRA_NPC.items():
+        for f, n in lst:
+            A('| %s %s | %s x%d | `%s` |' % (c, rooms[c]['name'], f.split('/')[-1][:-2], n, f))
+    A('')
+    A('- 狻猊、小金鼠只在草原（25 格）裡走動；青邪帶刀衛在青邪宮地面巡邏（不下地底、不進草原）。')
+    A('- 雪白巨猿會保護邯逸山：主人被攻擊時一起出手。')
+    A('- 踏天神牛（`old_ox.c`）在爛泥塘吹口哨（whistle）時出現，擊殺後留下老牛筋（目前沒有用途）；')
+    A('  鬼臉蟾（`ghost_toad.c`）在綠沼摸一摸（touch）時出現，擊殺後留下毒蛤肉（不能吃）。')
+    A('- 潘焦（N32）賣：太古塵包 x20、回籠五陽膏 x50（50 兩，貼 blott：形體 +5＋神農之術/20、氣 +30＋神農之術/2，停 1 tick）、')
+    A('  藍涎刀 x2（價值改為 5000 兩）、苦退丹 x30（50 兩；精受傷扣掉的上限恢復 30、氣恢復 50，食物 +5、飲水 -30）、混元一氣袋 x2（1000 兩）、天清玉露 x10（一瓶 320 兩，共十口；每口飲水 +10、每種毒的發作次數各少 2 次，毒全解時顯示「你體內的毒性已盡數化去。」）、化屍粉 x5（一份 500 兩）。')
+    A('- 劉愾之（V44）：有人進車廂就喝「是誰！大膽！」把人推回 V46；正在打鬥時不推。身上帶著寫給才丐的信。')
+    A('- 設計表寫的 `umber_robe.c`、`black_mandarin_jacket.c` 不存在，劉愾之、駱聲秋先穿布衣（使用者，2026-12-10）。')
+    A('')
+    A('### 八穴鬼徑（`docs/maps/八穴鬼徑與NPC.xlsx`，2026-12-10）')
+    A('')
+    A('傳武廳 F14 的隱藏出口 north 進第一關橫骨房（F12）。每一關照「正確出口」走到下一關，其他出口一律回橫骨房；')
+    A('第八關沒有正確出口；橫骨房的 south 回傳武廳。守關 NPC 不擋路，可以直接通過。網頁地圖八間疊在同一格（玩家固定在中央）。')
+    A('第八關敘述提到通往死牢的暗門，死牢還沒設計（之後再做）。')
+    A('')
+    A('| 關 | 檔案 | 房間 | 顯示的出口 | 正確出口 | 守關 |')
+    A('|---|---|---|---|---|---|')
+    for n, f, name, _, shown, ok, npcs, _ in MAZE:
+        A('| %d | `%s.c` | %s | %s | %s | %s |' % (n, f, name, '、'.join(shown), ok or '（無）',
+                                               '、'.join('%s%s' % (x, '' if c == 1 else ' x%d' % c) for x, c in npcs)))
+    A('')
+    A('- 褰邵衣空身（太乙七絕套裝只有戒指有檔案，先都不放）；四尊銅羅漢是一位 NPC；')
+    A('  慈顏除障手、行雲舞天腳、引神訣專案裡還沒有，二念老僧、百里七寒、上清觀道士先用基本功夫。')
+    A('- 太炎魔象會施火咒（天師道法火術）；野獸強度只給精、氣，另外補了神讓牠能施咒。')
     A('')
     A('## 六、房間敘述（請確認；模擬遊戲 look 的排版）')
     A('')
@@ -640,10 +767,9 @@ DECIDED = [
 ]
 
 QUESTIONS = [
-    '**假設**：F14 隱藏出口的目的地設計表沒有，我新增了 F12「足少陰腎室橫骨房」（取舊 log 的敘述，只有 south 回 F14；舊站還有的 northwest、northeast 兩條八穴鬼徑與褰邵衣都沒做）。要改請說。',
+    'F14 隱藏出口的目的地是八穴鬼徑第一關橫骨房（F12），八穴鬼徑依 `docs/maps/八穴鬼徑與NPC.xlsx` 製作（2026-12-10），見第五節。',
     '**暫定效果**：immerse 深綠色的霧氣只有設計表的慘叫敘述，我讓它扣一點氣血（5～14 點）；要改成別的效果（中毒、昏倒…）請說。',
-    '**等 NPC 做好才有效果**：touch 綠沼要有鬼臉蟾（`d/chin/npc/ghost_toad.c`）才會跳出來；whistle 要有老牛（`d/chin/npc/old_ox.c`，ID `old ox`）才會叫出來；這兩個檔案做好就自動生效，現在只有描述。鬼臉蟾 ID 要用 `ghost toad`。',
-    '還沒做、先不放的 NPC 見第五節；草原的動物（狻猊、野馬、土撥鼠、小金鼠）也還沒做。',
+    'touch 綠沼會爬出鬼臉蟾（`d/chin/npc/ghost_toad.c`），whistle 會叫出踏天神牛（`d/chin/npc/old_ox.c`），2026-12-10 做好。',
 ]
 
 

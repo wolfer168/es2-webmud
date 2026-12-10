@@ -15,6 +15,10 @@ LONG
         "north" : __DIR__"n38",
         "westdown" : __DIR__"l42",
     ]));
+    set("objects", ([
+        "/d/chin/npc/red_guard" : 2,
+        "/d/chin/npc/chin_guard" : 4,
+    ]));
     set("outdoors", "chin");
     set("map/area", "青邪宮");
     setup();

@@ -14,6 +14,9 @@ LONG
     set("exits", ([
         "west" : __DIR__"r22",
     ]));
+    set("objects", ([
+        "/d/chin/npc/mowen_cook" : 1,
+    ]));
     set("map/area", "青邪宮");
     setup();
     replace_program(ROOM);

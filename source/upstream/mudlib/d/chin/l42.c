@@ -31,6 +31,9 @@ LONG
         "eastup" : __DIR__"n40",
         "eastdown" : __DIR__"n44",
     ]));
+    set("objects", ([
+        "/d/chin/npc/blade_guard" : 5,
+    ]));
     set("outdoors", "chin");
     set("map/area", "青邪宮");
     setup();

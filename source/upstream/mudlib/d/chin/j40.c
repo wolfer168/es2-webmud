@@ -15,6 +15,9 @@ LONG
         "north" : __DIR__"j38",
         "west" : __DIR__"h40",
     ]));
+    set("objects", ([
+        "/d/chin/npc/golden_rat" : 1,
+    ]));
     set("outdoors", "chin");
     set("map/area", "青邪宮");
     setup();

@@ -1,6 +1,6 @@
 # 舊站 NPC 清單
 
-> 依使用者提供的「舊有 NPC 待製作清單」（2026-10-15）製作，共 127 位。其中 47 位已放進地圖，檔案搬到所在區域的 npc 資料夾（「檔案」欄是現在的位置，2026-11-23，見 `NPC_ITEM_PLACEMENT.md`）；
+> 依使用者提供的「舊有 NPC 待製作清單」（2026-10-15）製作，共 127 位。其中 48 位已放進地圖，檔案搬到所在區域的 npc 資料夾（「檔案」欄是現在的位置，2026-11-23，見 `NPC_ITEM_PLACEMENT.md`）；
 > 其餘還沒放進地圖的留在 `custom/legacy_npc/`。
 > 名稱、英文 ID、敘述、年紀、性別、種族、裝備取自舊站畫面紀錄（`docs/LEGACY_ROOM_NPC_COMPENDIUM.md`，DOCUMENTED）；
 > 中文名稱與英文 ID 已依 Google 試算表 ES2-new「ID」分頁更新（2026-12-01）；舊站原始 ID 見 `docs/LEGACY_ROOM_NPC_COMPENDIUM.md`。
@@ -91,7 +91,7 @@
 | 65 | 紅衣女子 | Red lady | `custom/legacy_npc/red_lady.c` | 未能判定／— | 人類 | 武者 | 40 | A | — | — |
 | 66 | 肖麗穎 | Hsiao li ying | `custom/legacy_npc/xiao_li_ying.c` | 未能判定／— | 人類 | 方士 | 25 | A | — | — |
 | 67 | 蘇瀟 | Su xiao | `custom/legacy_npc/su_xiao.c` | 未能判定／書房 | 人類 | 武者 | 15 | A | — | — |
-| 68 | 語小梅 | Yu shao me | `custom/legacy_npc/yu_shao_me.c` | 未能判定／— | 人類 | 盜賊 | 25 | B | — | — |
+| 68 | 語小梅 | Yu shao me | `d/chin/npc/yu_shao_me.c` | 青邪宮／草原入口 | 人類 | 盜賊 | 40 | S | — | — |
 | 69 | 賈秋雨 | Jia qiu yu | `d/chin/npc/jia_qiu_yu.c` | 未能判定／— | 人類 | 武者 | 10 | C | — | — |
 | 70 | 野人酋長 | Barbarian chief | `d/graveyard/npc/barbarian_chief.c` | 亂葬崗／密林 | 人類 | 武者 | 15 | A | — | 主動攻擊 |
 | 71 | 鍾貙 | Chung chu | `custom/legacy_npc/zhong_chu.c` | 未能判定／— | 黑齒族 | 軍人 | 40 | A | — | — |
