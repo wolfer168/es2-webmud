@@ -20,8 +20,9 @@ void create()
     set_class("commoner");
     set_level(10);
     set("gender", "male");
-    set("age", 10);
-    set("long", "一個機靈的小鬼頭，守著小庫房裡堆得滿坑滿谷的貨物，專賣些外頭見不著的稀奇玩意兒，生意好得出奇。他一雙眼珠子骨碌碌地轉，嘴裡算盤打得比大人還精。\n");
+    set("age", 45);
+    set("long", "一個四十來歲的乾瘦老頭，鬢角已見斑白，守著小庫房裡堆得滿坑滿谷的貨物，專賣些外頭見不著的稀奇玩意兒，生意好得出奇。他一雙眼珠子骨碌碌地轉，算盤打得比誰都精。
+");
     // merchandise 的數字是庫存份數，價錢是各物品自己的 value。
     set("merchandise", ([
         "/custom/item/ancient_bag" : 20,
