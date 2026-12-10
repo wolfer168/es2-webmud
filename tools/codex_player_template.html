@@ -161,6 +161,10 @@ svg.map .nm-long { font-size: 10px; }
 .calc-field input, .calc-field select { width: 100%; min-width: 0; font: 0.95rem var(--sans); font-variant-numeric: tabular-nums; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
 .calc-field input::placeholder { color: var(--muted); opacity: 0.75; }
 .calc-field input:focus, .calc-field select:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+/* 等級下拉選單：點開時一次最多顯示 10 級，其餘捲動（使用者指示，2026-12-11） */
+.lv-wrap { position: relative; display: block; min-height: 2.2em; }
+.lv-wrap select.open { overflow-y: scroll; scrollbar-color: var(--accent) transparent; position: absolute; top: 0; left: 0; right: 0; z-index: 5; height: auto; padding: 2px 0; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+.lv-wrap select.open option { padding: 3px 10px; }
 .calc-out { display: grid; gap: 10px; }
 .calc-out h3 { margin: 0; }
 .calc-verdict { font: 700 1rem var(--sans); margin: 0; }
@@ -830,8 +834,8 @@ html.embed .tools { padding-top: 10px; }
       <div class="calc-form"><fieldset><legend>升級所需經驗</legend>
         <label class="calc-field" for="level-race"><span>種族</span><select id="level-race" data-level="race">${LC.races.map(r => `<option value="${esc(r.id)}"${r.id === R.id ? ' selected' : ''}>${esc(r.name)}</option>`).join('')}</select></label>
         <label class="calc-field" for="level-cls"><span>職業</span><select id="level-cls" data-level="cls">${lcClasses(R).map(c => `<option value="${esc(c.id)}"${c.id === C.id ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
-        <label class="calc-field" for="level-cur"><span>目前等級</span><select id="level-cur" data-level="cur">${opts(1, cap - 1, levelVals.cur)}</select></label>
-        <label class="calc-field" for="level-lv"><span>目標等級</span><select id="level-lv" data-level="lv">${opts(levelVals.cur + 1, cap, levelVals.lv)}</select></label>
+        <label class="calc-field" for="level-cur"><span>目前等級</span><span class="lv-wrap"><select id="level-cur" data-level="cur" class="lv-pick">${opts(1, cap - 1, levelVals.cur)}</select></span></label>
+        <label class="calc-field" for="level-lv"><span>目標等級</span><span class="lv-wrap"><select id="level-lv" data-level="lv" class="lv-pick">${opts(levelVals.cur + 1, cap, levelVals.lv)}</select></span></label>
       </fieldset></div>
       <div class="panel calc-out" id="level-out" aria-live="polite">${levelResult()}</div>
     </div>`;
@@ -851,6 +855,22 @@ html.embed .tools { padding-top: 10px; }
     if (again) again.focus();
   }
   document.addEventListener('change', onLevel);
+  // 等級選單點開時改成 10 列高的清單（原生下拉選單的長度無法用樣式限制）；選好或離開就收回。
+  const LV_ROWS = 10;
+  function lvClose(el) { el.size = 1; el.classList.remove('open'); }
+  document.addEventListener('mousedown', e => {
+    const el = e.target.closest && e.target.closest('select.lv-pick');
+    if (!el || el.classList.contains('open') || el.options.length <= LV_ROWS) return;
+    e.preventDefault();
+    el.size = LV_ROWS; el.classList.add('open'); el.focus();
+    const o = el.options[el.selectedIndex];
+    if (o) el.scrollTop = Math.max(0, o.offsetTop - el.clientHeight / 2);
+  });
+  document.addEventListener('focusout', e => { if (e.target.matches && e.target.matches('select.lv-pick.open')) lvClose(e.target); });
+  document.addEventListener('keydown', e => {
+    const el = e.target;
+    if (el.matches && el.matches('select.lv-pick.open') && (e.key === 'Escape' || e.key === 'Enter')) { lvClose(el); e.preventDefault(); }
+  });
 
   function renderCalc() {
     const cur = state.sub.calc || CALCS[0].key;
