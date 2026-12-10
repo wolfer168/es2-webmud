@@ -178,7 +178,7 @@ def test_new_npcs_2026_12_10():
     assert 'ox_tendon' in read(C / 'npc' / 'old_ox.c') and 'poison_frog_meat' in read(C / 'npc' / 'ghost_toad.c')
     pan = read(C / 'npc' / 'pan_chao.c')
     for item, n in (('/custom/item/ancient_bag', 20), ('/d/chin/npc/obj/ointment', 50), ('/custom/weapon/blade/blue_poison_blade', 2),
-                    ('/d/chin/npc/obj/gone_pill', 30), ('/custom/item/super_skin', 2), ('/d/chin/npc/obj/clear_potion', 10)):
+                    ('/d/chin/npc/obj/gone_pill', 30), ('/custom/item/super_skin', 2), ('/d/chin/npc/obj/clear_potion', 10), ('/obj/dust', 5)):
         assert f'"{item}" : {n},' in pan, item
     assert 'set("value", 500000);' in read(MUD / 'custom/weapon/blade/blue_poison_blade.c')
     o = read(C / 'npc' / 'obj' / 'ointment.c')
