@@ -1,4 +1,4 @@
-// /d/taiyi/main_hall.c — 太乙觀正殿（L14）。房間敘述依設計表需求撰寫（docs/AREA_TAIYI.md）。
+// /d/taiyi/main_hall.c — 太乙觀正殿（N72）。房間敘述：設計表原文（統一全形標點）；設計見 docs/AREA_TAIYI.md、docs/maps/新太乙.xlsx。
 
 #include <room.h>
 
@@ -12,9 +12,8 @@ void create()
 LONG
     );
     set("exits", ([
-        "west" : __DIR__"hall",
-        "east" : __DIR__"cell",
         "north" : __DIR__"yard",
+        "south" : __DIR__"courtyard",
     ]));
     set("map/area", "太乙觀");
     setup();

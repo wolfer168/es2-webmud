@@ -1,4 +1,4 @@
-// /d/taiyi/cliff.c — 山崖邊（P6）。房間敘述依設計表需求撰寫（docs/AREA_TAIYI.md）。
+// /d/taiyi/cliff.c — 山崖邊（V68）。房間敘述依設計表需求撰寫；設計見 docs/AREA_TAIYI.md、docs/maps/新太乙.xlsx。
 
 #include <room.h>
 

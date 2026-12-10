@@ -1,4 +1,4 @@
-// /d/taiyi/well.c — 井底（L10）。房間敘述依設計表需求撰寫（docs/AREA_TAIYI.md）。
+// /d/taiyi/well.c — 井底（P70）。房間敘述依設計表需求撰寫；設計見 docs/AREA_TAIYI.md、docs/maps/新太乙.xlsx。
 
 #include <room.h>
 

@@ -1,4 +1,4 @@
-// /d/taiyi/passage3.c — 通道（N6）。房間敘述依設計表需求撰寫（docs/AREA_TAIYI.md）。
+// /d/taiyi/passage3.c — 通道（T68）。房間敘述依設計表需求撰寫；設計見 docs/AREA_TAIYI.md、docs/maps/新太乙.xlsx。
 
 #include <room.h>
 

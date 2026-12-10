@@ -1,4 +1,4 @@
-// /d/taiyi/corridor1.c — 觀內走道（H14）。房間敘述依設計表需求撰寫（docs/AREA_TAIYI.md）。
+// /d/taiyi/corridor1.c — 通道（L72）。房間敘述：設計表原文（統一全形標點）；設計見 docs/AREA_TAIYI.md、docs/maps/新太乙.xlsx。
 
 #include <room.h>
 
@@ -6,14 +6,14 @@ inherit ROOM;
 
 void create()
 {
-    set("short", "觀內走道");
+    set("short", "通道");
     set("long", @LONG
-走道兩側是粉牆黛瓦，地面鋪著被鞋底磨得發亮的青石板。一扇扇木門都關著，門縫裏漏出低低的談笑與翻身聲，想來是遠道而來投宿的香客，連廊下的腳步也不由得放輕了。
+這一條通道通往道士們的房間，通道的兩旁有一些盆栽跟花草，通道的西邊有廂房，專門供給行腳道士或是進香客過宿用。
 LONG
     );
     set("exits", ([
-        "east" : __DIR__"hall",
         "north" : __DIR__"corridor2",
+        "south" : __DIR__"pavilion",
         "west" : __DIR__"guest3",
     ]));
     create_door("west", "廂房木門", "east", DOOR_CLOSED);

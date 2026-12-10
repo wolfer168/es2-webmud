@@ -9,7 +9,8 @@ T = MUD / 'd' / 'taiyi'
 OPP = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east', 'northeast': 'southwest',
        'southwest': 'northeast', 'northwest': 'southeast', 'southeast': 'northwest'}
 NO_LINE_START = '﹗！？﹖，﹐。﹒、；﹔：﹕」』）】〉》…'
-OLD_TEXT = {'guest1', 'guest2', 'guest3'}   # 舊資料全文引用（賓客宿房）
+# 設計表原文全文引用（行數不限）；其餘是 Claude 撰寫的敘述（三到四行）。
+OLD_TEXT = {'fork', 'trail1', 'trail2', 'trail3', 'corridor1', 'corridor2', 'corridor3', 'pavilion', 'courtyard', 'gate'}
 
 
 def read(p):
@@ -45,26 +46,28 @@ def wrap(s, width=70, first=4):
     return lines + [out]
 
 
-WANT = {
-    'gate': {'northwest': 'hall', 'east': '/d/graveyard/grave8'},
-    'hall': {'southeast': 'gate', 'west': 'corridor1', 'east': 'main_hall'},
-    'main_hall': {'west': 'hall', 'east': 'cell', 'north': 'yard'},
-    'cell': {'west': 'main_hall'},
-    'corridor1': {'east': 'hall', 'north': 'corridor2', 'west': 'guest3'},
-    'corridor2': {'south': 'corridor1', 'north': 'corridor3', 'west': 'guest2'},
-    'corridor3': {'south': 'corridor2', 'west': 'guest1', 'northeast': 'trail1'},
+WANT = {   # 新太乙觀（2026-12-10，docs/maps/新太乙.xlsx）
+    'fork': {'northeast': '/d/chin/n56', 'south': 'trail3'},
+    'trail3': {'north': 'fork', 'south': 'trail2'},
+    'trail2': {'north': 'trail3', 'southeast': 'trail1'},
+    'trail1': {'northwest': 'trail2', 'southwest': 'corridor3'},
+    'corridor3': {'northeast': 'trail1', 'south': 'corridor2', 'west': 'guest1'},
+    'corridor2': {'north': 'corridor3', 'south': 'corridor1', 'west': 'guest2'},
+    'corridor1': {'north': 'corridor2', 'south': 'pavilion', 'west': 'guest3'},
     'guest1': {'east': 'corridor3'},
     'guest2': {'east': 'corridor2'},
     'guest3': {'east': 'corridor1'},
+    'pavilion': {'north': 'corridor1', 'east': 'courtyard'},
+    'courtyard': {'west': 'pavilion', 'east': 'cell', 'north': 'main_hall', 'south': 'gate'},
+    'cell': {'west': 'courtyard'},
+    'main_hall': {'north': 'yard', 'south': 'courtyard'},
+    'gate': {'north': 'courtyard', 'southeast': '/d/graveyard/grave8'},
     'yard': {'south': 'main_hall'},
     'well': {},
-    'passage1': {'south': 'well', 'north': 'passage2'},
+    'passage1': {'west': 'well', 'north': 'passage2'},
     'passage2': {'south': 'passage1', 'east': 'passage3'},
     'passage3': {'west': 'passage2', 'east': 'cliff'},
     'cliff': {'west': 'passage3'},
-    'trail1': {'southwest': 'corridor3', 'north': 'trail2'},
-    'trail2': {'south': 'trail1', 'northwest': 'trail3'},
-    'trail3': {'southeast': 'trail2'},
 }
 
 
@@ -73,16 +76,19 @@ def test_rooms_and_exits():
     for r, ex in WANT.items():
         assert exits(r) == ex, r
         assert 'set("map/area", "太乙觀");' in read(T / (r + '.c'))
-    # 一般方向出口都能走回來（通道往南回井底、井底沒有一般出口，是單向）。
+    # 一般方向出口都能走回來（通道往西回井底、井底沒有一般出口，是單向）。
     for r, ex in WANT.items():
         for d, t in ex.items():
-            if t.startswith('/') or (r, d) == ('passage1', 'south'):
+            if t.startswith('/') or (r, d) == ('passage1', 'west'):
                 continue
             assert exits(t).get(OPP[d]) == r, (r, d, t)
 
 
-def test_entrance_from_graveyard():
-    assert '"west" : "/d/taiyi/gate"' in read(MUD / 'd/graveyard/grave8.c')
+def test_links_to_graveyard_and_chin():
+    g8 = read(MUD / 'd/graveyard/grave8.c')
+    assert '"northwest" : "/d/taiyi/gate"' in g8 and '東北與西北延伸' in g8
+    assert '"southwest" : "/d/taiyi/fork"' in read(MUD / 'd/chin/n56.c')
+    assert not (T / 'hall.c').exists()   # 前廳拆掉（使用者定案，2026-12-10）
 
 
 def test_doors_closed():
@@ -100,7 +106,7 @@ def test_command_exits():
     assert 'add_action("do_push", "push");' in s and 'me->move(__DIR__"passage1")' in s
     # 暗門找到之後房間記住，直到重置（使用者定案，2026-11-09）。
     assert 'set_temp("door_found", 1);' in s and 'delete_temp("door_found");' in s
-    assert 'if( dir == "south" )' in read(T / 'passage1.c')
+    assert 'if( dir == "west" )' in read(T / 'passage1.c')
 
 
 def test_npcs_placed():
@@ -108,8 +114,11 @@ def test_npcs_placed():
         'gate': ['"/d/npc/stone_lion" : 2'],
         'cell': ['__DIR__"npc/shang_ching" : 1'],
         'cliff': ['__DIR__"npc/hsuan_ching" : 1'],
+        'trail2': ['__DIR__"npc/pilgrim" : 1'],
         'guest1': ['__DIR__"npc/pilgrim" : 1'],
         'guest3': ['__DIR__"npc/pilgrim" : 1'],
+        'pavilion': ['__DIR__"npc/pilgrim" : 1'],
+        'courtyard': ['__DIR__"obj/golden_body" : 1'],
     }
     for r, objs in want.items():
         for o in objs:
@@ -148,11 +157,22 @@ def test_description_layout():
 def test_web_map():
     g = json.loads(read(ROOT / 'web/world_static_map.json'))
     ids = [n for n in g['nodes'] if n['id'].startswith('/d/taiyi/')]
-    assert len(ids) == 19 and {n['area'] for n in ids} == {'太乙觀'}
-    assert len({(n['x'], n['y'], n.get('layer')) for n in ids}) == 19
+    assert sorted(n['id'] for n in ids) == sorted('/d/taiyi/' + r for r in WANT) and {n['area'] for n in ids} == {'太乙觀'}
+    assert len({(n['x'], n['y'], n.get('layer')) for n in ids}) == len(WANT)
     assert {n['id'] for n in ids if n.get('layer') == '地下'} == {'/d/taiyi/' + r for r in ('well', 'passage1', 'passage2', 'passage3')}
-    assert any(e['from'] == '/d/graveyard/grave8' and e['to'] == '/d/taiyi/gate' for e in g['edges'])
-    assert any(e['from'] == '/d/taiyi/gate' and e['to'] == '/d/graveyard/grave8' for e in g['edges'])
+    edges = {(e['from'], e['to'], e['direction']) for e in g['edges']}
+    for r, ex in WANT.items():
+        for d, t in ex.items():
+            assert ('/d/taiyi/' + r, t if t.startswith('/') else '/d/taiyi/' + t, d) in edges, (r, d)
+    assert ('/d/graveyard/grave8', '/d/taiyi/gate', 'northwest') in edges
+    assert ('/d/chin/n56', '/d/taiyi/fork', 'southwest') in edges
+
+
+def test_golden_body():
+    s = read(T / 'obj/golden_body.c')
+    assert 'set_name(HIY "太乙金身" NOR, ({ "golden body", "body" }));' in s
+    assert 'set("no_get", 1);' in s and '開山祖師' in s and '膜拜 (kneel)' in s
+    assert 'add_action("do_kneel", "kneel");' in s
 
 
 if __name__ == '__main__':

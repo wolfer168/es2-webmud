@@ -63,11 +63,14 @@ def test_exits_are_symmetric():
             assert exits(t).get(OPP[d]) == code.lower(), (code, d, t)
 
 
-def test_not_linked_to_main_map():
+def test_only_link_is_taiyi():
+    # 對外只開後山 N56 往西南接太乙觀叉路口（2026-12-10）；其他出口都留在青邪宮內。
     for code in ROOMS:
-        for t in exits(code).values():
+        for d, t in exits(code).items():
+            if (code, d) == ('N56', 'southwest'):
+                continue
             assert (C / (t + '.c')).exists(), (code, t)
-    assert 'southwest' not in exits('N56')
+    assert '"southwest" : "/d/taiyi/fork",' in room_src('N56')
 
 
 def test_layers_and_area():

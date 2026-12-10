@@ -1,4 +1,4 @@
-// /d/taiyi/trail1.c — 後山小路（J8）。房間敘述依設計表需求撰寫（docs/AREA_TAIYI.md）。
+// /d/taiyi/trail1.c — 羊腸小徑（N66）。房間敘述：設計表原文（統一全形標點）；設計見 docs/AREA_TAIYI.md、docs/maps/新太乙.xlsx。
 
 #include <room.h>
 
@@ -6,15 +6,15 @@ inherit ROOM;
 
 void create()
 {
-    set("short", "後山小路");
+    set("short", "羊腸小徑");
     set("long", @LONG
-小路自觀後的石階蜿蜒而上，兩旁古松夾道，松針鋪了一地，踩上去軟軟的不出聲。回頭望去，太乙觀的飛簷隱在松枝之間，鐘磬聲也漸漸淡了，只餘山風一陣一陣拂過林梢。
+走在羊腸小徑上，清風微送，參天古木的枝蔭提供了陰涼的樹影，小徑的石階很乾淨，山壁上長滿了許多的小草，往小徑的旁邊望去，可以看到有一些道士正在下面練習的。
 LONG
     );
     set("outdoors", "snow");
     set("exits", ([
+        "northwest" : __DIR__"trail2",
         "southwest" : __DIR__"corridor3",
-        "north" : __DIR__"trail2",
     ]));
     set("map/area", "太乙觀");
     setup();
