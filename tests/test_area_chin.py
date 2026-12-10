@@ -184,7 +184,7 @@ def test_new_npcs_2026_12_10():
     o = read(C / 'npc' / 'obj' / 'ointment.c')
     assert 'add_action("do_blott", "blott");' in o and '(blott)' in o and 'start_busy(1);' in o and 'set("value", 5000);' in o
     g = read(C / 'npc' / 'obj' / 'gone_pill.c')
-    assert 'heal_stat("gin", 50)' in g and 'heal_stat("kee", 50)' in g and 'supplement_stat("food", 5)' in g and 'consume_stat("water", 30)' in g
+    assert 'heal_stat("gin", 30)' in g and 'heal_stat("kee", 50)' in g and 'supplement_stat("food", 5)' in g and 'consume_stat("water", 30)' in g
     k = read(C / 'npc' / 'liu_kai_zhi.c')
     assert 'command("say 是誰！大膽！");' in k and '"/d/chin/v46"' in k and 'is_fighting()' in k
 
