@@ -111,7 +111,7 @@ def test_command_exits():
 
 def test_npcs_placed():
     want = {
-        'gate': ['"/d/npc/stone_lion" : 2'],
+        'gate': ['"/d/npc/stone_lion" : 2', '__DIR__"npc/young_taoist" : 2'],
         'cell': ['__DIR__"npc/shang_ching" : 1'],
         'cliff': ['__DIR__"npc/hsuan_ching" : 1'],
         'trail2': ['__DIR__"npc/pilgrim" : 1'],
@@ -166,6 +166,14 @@ def test_web_map():
             assert ('/d/taiyi/' + r, t if t.startswith('/') else '/d/taiyi/' + t, d) in edges, (r, d)
     assert ('/d/graveyard/grave8', '/d/taiyi/gate', 'northwest') in edges
     assert ('/d/chin/n56', '/d/taiyi/fork', 'southwest') in edges
+
+
+def test_young_taoist():
+    s = read(T / 'npc/young_taoist.c')
+    assert 'set_name("小道童", ({ "young taoist", "taoist" }));' in s
+    assert 'set_level(3);' in s and 'set_power("C");' in s   # 比照百花村小學童
+    assert 'carry_object("/d/npc/obj/green_robe")->wear();' in s
+    assert 'int accept_fight(object ob)' in s and 'set_stat_current(st, query_stat_maximum(st));' in s
 
 
 def test_golden_body():

@@ -17,6 +17,7 @@ LONG
         "southeast" : "/d/graveyard/grave8",
     ]));
     set("objects", ([
+        __DIR__"npc/young_taoist" : 2,
         "/d/npc/stone_lion" : 2,
     ]));
     set("map/area", "太乙觀");

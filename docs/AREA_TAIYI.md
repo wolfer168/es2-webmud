@@ -1,6 +1,6 @@
 # 新區域：太乙觀（素衣派師門）
 
-狀態：**已製作（2026-11-09）；2026-12-10 依新設計表改版**：`source/upstream/mudlib/d/taiyi/`（房間 21 間、NPC 3 種、擺設 1 件）；白齊原用 `d/taiyi/npc/taoist_leader.c`（2026-12-09 起搬到青邪宮 `d/chin/npc/taoist_leader.c`，太乙觀正殿現在沒有掌門），
+狀態：**已製作（2026-11-09）；2026-12-10 依新設計表改版**：`source/upstream/mudlib/d/taiyi/`（房間 21 間、NPC 4 種、擺設 1 件）；白齊原用 `d/taiyi/npc/taoist_leader.c`（2026-12-09 起搬到青邪宮 `d/chin/npc/taoist_leader.c`，太乙觀正殿現在沒有掌門），
 石獅子用 `d/npc/stone_lion.c`。`d/graveyard/grave8` 往西北接太乙觀觀門；青邪宮後山 `d/chin/n56` 往西南接叉路口。測試：`tests/test_area_taiyi.py`。
 來源：使用者提供的 Excel（2026-11-09，格子地圖＋房間表＋NPC 表）；使用者說明：
 太乙觀是素衣派的師門所在，香火鼎盛，位於雪亭鎮往青邪大山的必經之路；白齊是素衣派掌門，精通天師道法【冰咒】，
@@ -49,7 +49,7 @@
 | N70／P70 | 後院／井底 | `yard`／`well` | 不變；climb 繩索、knock 井壁、push 暗門照舊 | — |
 | R70／R68／T68 | 通道 | `passage1`～`passage3` | 不變；R70 往西（west）回井底 | — |
 | V68 | 山崖邊 | `cliff` | 不變 | 玄清道長 |
-| N76 | 太乙觀觀門 | `gate` | 設計表原文（「上面寫著」改「寫著」，避免標點凸出） | 石獅子 x2 |
+| N76 | 太乙觀觀門 | `gate` | 設計表原文（「上面寫著」改「寫著」，避免標點凸出） | 小道童 x2、石獅子 x2 |
 
 - 前廳 `hall` 拆掉（新設計表沒有，使用者同意，2026-12-10）。
 - grave8 出口由 west 改 northwest，敘述「小路往東北與西邊延伸」改「東北與西北」（使用者同意）。
@@ -57,7 +57,8 @@
 - 太乙金身（`d/taiyi/obj/golden_body.c`）：比照七彩石做成搬不動的擺設，名字亮黃色（HIY）；
   敘述寫明是太乙觀開山祖師留下的金身，在前庭接受來往信眾的膜拜，看它時帶「膜拜 (kneel)」指令提示；
   `kneel golden body`（或 `kneel 金身`）會跪拜三拜，只有敘述，沒有其他效果。
-- 小道童 x2（觀門，Young taoist）尚未製作，先不放。
+- 小道童 x2（觀門，`d/taiyi/npc/young_taoist.c`，ID `young taoist`、`taoist`）：強度比照百花村小學童（3 級、強度 C），
+  身穿青衣道袍（`d/npc/obj/green_robe.c`）；可以反覆 fight：每次接招前把精氣神回滿，只在正和別人比試時拒絕（使用者定案，2026-12-10）。
 - 網頁地圖：`web/world_static_map.json` 太乙觀改為 21 間，座標照新設計表格位（地下層 4 間），並加上 grave8、青邪宮 N56 的連線。
 
 ---
