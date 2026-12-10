@@ -359,11 +359,6 @@ def level_calc_data():
         races.append({'id': f.stem, 'name': zn.group(1), 'base': int(bm.group(1)), 'caps': caps})
     if not classes or not races:
         raise SystemExit('升級經驗計算機：讀不到職業或種族資料')
-    # 縮寫照 docs/名詞對照.md 的「職業與縮寫」「種族與縮寫」表（例如厭火 yd）；沒有縮寫的留空。
-    abbr = {code: ab for ab, code in re.findall(r'^\|\s*([a-z]{2})\s*\|[^|]+\|\s*(\w+)\s*\|',
-                                                 (ROOT / 'docs' / '名詞對照.md').read_text(encoding='utf-8'), re.M)}
-    for x in classes + races:
-        x['abbr'] = abbr.get(x['id'], '')
     order = ['fighter', 'taoist', 'alchemist', 'soldier', 'scholar', 'monk', 'thief', 'commoner']
     classes.sort(key=lambda c: order.index(c['id']) if c['id'] in order else 99)
     races.sort(key=lambda r: {'human': 0, 'avatar': 1}.get(r['id'], 2))

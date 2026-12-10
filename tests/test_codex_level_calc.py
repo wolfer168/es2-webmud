@@ -22,9 +22,6 @@ def test_level_calc_data_from_class_and_race_daemons():
     assert len(races) == 12 and d['races'][0]['id'] == 'human'
     assert races['yaksa']['base'] == 140 and races['yaksa']['caps']['scholar'] == -1
     assert races['human']['caps']['fighter'] == 50 and races['human']['caps']['commoner'] == 50
-    # 縮寫照 docs/名詞對照.md（厭火是 yd）
-    assert races['yenhold']['abbr'] == 'yd' and races['avatar']['abbr'] == ''
-    assert classes['monk']['abbr'] == 'bn'
 
 
 def test_template_has_level_calc():

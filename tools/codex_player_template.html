@@ -792,7 +792,6 @@ html.embed .tools { padding-top: 10px; }
     const f = lcFn[expr] || (lcFn[expr] = new Function('L', 'C', 'N', 'return Math.floor(' + expr + ');'));
     return f(lv, coef, lv - 1);
   }
-  const lcLabel = x => x.abbr ? `${x.name}（${x.abbr}）` : x.name;
   const lcClasses = R => LC.classes.filter(c => R.caps[c.id] > 1);
   // 選項改變後把不合理的值拉回範圍內：職業要能擔任，1 ≦ 目前 < 目標 ≦ 上限。
   function levelFix() {
@@ -829,8 +828,8 @@ html.embed .tools { padding-top: 10px; }
     return `<div class="tools">${chips}</div><div class="calc">
       <p class="calc-intro">選擇種族、職業、目前等級與目標等級，查看升到下一級與目標等級需要累積的各項經驗。等級只開放到這個種族擔任這個職業的上限（${esc(R.name)}${esc(C.name)}最高 ${cap} 級）。</p>
       <div class="calc-form"><fieldset><legend>升級所需經驗</legend>
-        <label class="calc-field" for="level-race"><span>種族</span><select id="level-race" data-level="race">${LC.races.map(r => `<option value="${esc(r.id)}"${r.id === R.id ? ' selected' : ''}>${esc(lcLabel(r))}</option>`).join('')}</select></label>
-        <label class="calc-field" for="level-cls"><span>職業</span><select id="level-cls" data-level="cls">${lcClasses(R).map(c => `<option value="${esc(c.id)}"${c.id === C.id ? ' selected' : ''}>${esc(lcLabel(c))}</option>`).join('')}</select></label>
+        <label class="calc-field" for="level-race"><span>種族</span><select id="level-race" data-level="race">${LC.races.map(r => `<option value="${esc(r.id)}"${r.id === R.id ? ' selected' : ''}>${esc(r.name)}</option>`).join('')}</select></label>
+        <label class="calc-field" for="level-cls"><span>職業</span><select id="level-cls" data-level="cls">${lcClasses(R).map(c => `<option value="${esc(c.id)}"${c.id === C.id ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
         <label class="calc-field" for="level-cur"><span>目前等級</span><select id="level-cur" data-level="cur">${opts(1, cap - 1, levelVals.cur)}</select></label>
         <label class="calc-field" for="level-lv"><span>目標等級</span><select id="level-lv" data-level="lv">${opts(levelVals.cur + 1, cap, levelVals.lv)}</select></label>
       </fieldset></div>
