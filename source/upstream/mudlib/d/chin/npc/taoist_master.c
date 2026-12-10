@@ -26,8 +26,18 @@ void create()
         "四十中旬突領鬼眾道經, 開始修行引神道篇。他的外表看起\n"
         "來有點肥短, 但聲如洪鐘, 臉似初嬰, 一點也不像個快要七\n"
         "十的老頭。\n");
+    set_attr("wis", 45);   // 靈性 45、根骨 50（使用者指示，2026-12-10）
+    set_attr("con", 50);
+    // 精、氣、神固定為 1200／1200／1800（使用者指示，2026-12-10），不隨強度自動計算（作法同劉乙忘玄）。
+    set_stat_maximum("gin", 1200);
+    set_stat_maximum("kee", 1200);
+    set_stat_maximum("sen", 1800);
     set_power("B");
     setup();
+    foreach( string st, int v in ([ "gin": 1200, "kee": 1200, "sen": 1800 ]) ) {
+        set_stat_effective(st, v);
+        set_stat_current(st, v);
+    }
     carry_object("/custom/armor/cloth/taoist_robe")->wear();   // 道袍
     carry_object("/custom/armor/finger/clear_ring")->wear();   // 淨身戒
     // 儀陽劍是唯一的一把；被玩家打走（還在世上）時，正閒道長重生才改帶長劍（2026-11-20）。

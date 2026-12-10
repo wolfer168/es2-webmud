@@ -192,6 +192,12 @@ def test_new_npcs_2026_12_10():
     assert 'command("say 是誰！大膽！");' in k and '"/d/chin/v46"' in k and 'is_fighting()' in k
 
 
+def test_taoist_master_stats():
+    t = read(C / 'npc' / 'taoist_master.c')
+    assert 'set_attr("wis", 45);' in t and 'set_attr("con", 50);' in t
+    assert all(f'set_stat_maximum("{k}", {v});' in t for k, v in (('gin', 1200), ('kee', 1200), ('sen', 1800)))
+
+
 def test_blade_man():
     assert '"/d/chin/npc/blade_man" : 1' in room_src('L30')
     b = read(C / 'npc' / 'blade_man.c')
