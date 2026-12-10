@@ -2800,80 +2800,66 @@
       "layer": "地下"
     },
     {
-      "id": "/d/taiyi/gate",
-      "label": "太乙觀門口",
+      "id": "/d/taiyi/fork",
+      "label": "叉路口",
       "area": "太乙觀",
-      "x": 5,
-      "y": 7
+      "x": 3,
+      "y": 0
     },
     {
-      "id": "/d/taiyi/hall",
-      "label": "太乙觀前廳",
+      "id": "/d/taiyi/trail3",
+      "label": "小路",
+      "area": "太乙觀",
+      "x": 3,
+      "y": 1
+    },
+    {
+      "id": "/d/taiyi/trail2",
+      "label": "羊腸小徑",
+      "area": "太乙觀",
+      "x": 3,
+      "y": 2
+    },
+    {
+      "id": "/d/taiyi/trail1",
+      "label": "羊腸小徑",
       "area": "太乙觀",
       "x": 4,
-      "y": 6
-    },
-    {
-      "id": "/d/taiyi/main_hall",
-      "label": "太乙觀正殿",
-      "area": "太乙觀",
-      "x": 5,
-      "y": 6
-    },
-    {
-      "id": "/d/taiyi/cell",
-      "label": "廂房",
-      "area": "太乙觀",
-      "x": 6,
-      "y": 6
-    },
-    {
-      "id": "/d/taiyi/corridor1",
-      "label": "觀內走道",
-      "area": "太乙觀",
-      "x": 3,
-      "y": 6
-    },
-    {
-      "id": "/d/taiyi/corridor2",
-      "label": "觀內走道",
-      "area": "太乙觀",
-      "x": 3,
-      "y": 5
+      "y": 3
     },
     {
       "id": "/d/taiyi/corridor3",
-      "label": "觀內走道",
+      "label": "通道",
       "area": "太乙觀",
       "x": 3,
       "y": 4
     },
     {
       "id": "/d/taiyi/guest1",
-      "label": "香客廂房",
+      "label": "廂房",
       "area": "太乙觀",
       "x": 2,
       "y": 4
     },
     {
+      "id": "/d/taiyi/corridor2",
+      "label": "通道",
+      "area": "太乙觀",
+      "x": 3,
+      "y": 5
+    },
+    {
       "id": "/d/taiyi/guest2",
-      "label": "香客廂房",
+      "label": "廂房",
       "area": "太乙觀",
       "x": 2,
       "y": 5
     },
     {
-      "id": "/d/taiyi/guest3",
-      "label": "香客廂房",
-      "area": "太乙觀",
-      "x": 2,
-      "y": 6
-    },
-    {
       "id": "/d/taiyi/yard",
       "label": "後院",
       "area": "太乙觀",
-      "x": 5,
+      "x": 4,
       "y": 5
     },
     {
@@ -2881,60 +2867,88 @@
       "label": "井底",
       "area": "太乙觀",
       "x": 5,
-      "y": 4,
+      "y": 5,
       "layer": "地下"
     },
     {
       "id": "/d/taiyi/passage1",
       "label": "通道",
       "area": "太乙觀",
-      "x": 5,
-      "y": 3,
+      "x": 6,
+      "y": 5,
       "layer": "地下"
     },
     {
       "id": "/d/taiyi/passage2",
       "label": "通道",
       "area": "太乙觀",
-      "x": 5,
-      "y": 2,
+      "x": 6,
+      "y": 4,
       "layer": "地下"
     },
     {
       "id": "/d/taiyi/passage3",
       "label": "通道",
       "area": "太乙觀",
-      "x": 6,
-      "y": 2,
+      "x": 7,
+      "y": 4,
       "layer": "地下"
     },
     {
       "id": "/d/taiyi/cliff",
       "label": "山崖邊",
       "area": "太乙觀",
-      "x": 7,
-      "y": 2
+      "x": 8,
+      "y": 4
     },
     {
-      "id": "/d/taiyi/trail1",
-      "label": "後山小路",
-      "area": "太乙觀",
-      "x": 4,
-      "y": 3
-    },
-    {
-      "id": "/d/taiyi/trail2",
-      "label": "後山小路",
-      "area": "太乙觀",
-      "x": 4,
-      "y": 2
-    },
-    {
-      "id": "/d/taiyi/trail3",
-      "label": "後山小路",
+      "id": "/d/taiyi/corridor1",
+      "label": "通道",
       "area": "太乙觀",
       "x": 3,
-      "y": 1
+      "y": 6
+    },
+    {
+      "id": "/d/taiyi/guest3",
+      "label": "廂房",
+      "area": "太乙觀",
+      "x": 2,
+      "y": 6
+    },
+    {
+      "id": "/d/taiyi/main_hall",
+      "label": "太乙觀正殿",
+      "area": "太乙觀",
+      "x": 4,
+      "y": 6
+    },
+    {
+      "id": "/d/taiyi/pavilion",
+      "label": "觀景亭",
+      "area": "太乙觀",
+      "x": 3,
+      "y": 7
+    },
+    {
+      "id": "/d/taiyi/courtyard",
+      "label": "太乙觀前庭",
+      "area": "太乙觀",
+      "x": 4,
+      "y": 7
+    },
+    {
+      "id": "/d/taiyi/cell",
+      "label": "廂房",
+      "area": "太乙觀",
+      "x": 5,
+      "y": 7
+    },
+    {
+      "id": "/d/taiyi/gate",
+      "label": "太乙觀觀門",
+      "area": "太乙觀",
+      "x": 4,
+      "y": 8
     },
     {
       "id": "/d/shuiyue/stone_road",
@@ -9275,93 +9289,57 @@
       "resolved": true
     },
     {
-      "from": "/d/taiyi/gate",
-      "to": "/d/taiyi/hall",
-      "direction": "northwest",
+      "from": "/d/taiyi/fork",
+      "to": "/d/chin/n56",
+      "direction": "northeast",
       "resolved": true
     },
     {
-      "from": "/d/taiyi/gate",
-      "to": "/d/graveyard/grave8",
-      "direction": "east",
-      "resolved": true
-    },
-    {
-      "from": "/d/taiyi/hall",
-      "to": "/d/taiyi/gate",
-      "direction": "southeast",
-      "resolved": true
-    },
-    {
-      "from": "/d/taiyi/hall",
-      "to": "/d/taiyi/corridor1",
-      "direction": "west",
-      "resolved": true
-    },
-    {
-      "from": "/d/taiyi/hall",
-      "to": "/d/taiyi/main_hall",
-      "direction": "east",
-      "resolved": true
-    },
-    {
-      "from": "/d/taiyi/main_hall",
-      "to": "/d/taiyi/hall",
-      "direction": "west",
-      "resolved": true
-    },
-    {
-      "from": "/d/taiyi/main_hall",
-      "to": "/d/taiyi/cell",
-      "direction": "east",
-      "resolved": true
-    },
-    {
-      "from": "/d/taiyi/main_hall",
-      "to": "/d/taiyi/yard",
-      "direction": "north",
-      "resolved": true
-    },
-    {
-      "from": "/d/taiyi/cell",
-      "to": "/d/taiyi/main_hall",
-      "direction": "west",
-      "resolved": true
-    },
-    {
-      "from": "/d/taiyi/corridor1",
-      "to": "/d/taiyi/hall",
-      "direction": "east",
-      "resolved": true
-    },
-    {
-      "from": "/d/taiyi/corridor1",
-      "to": "/d/taiyi/corridor2",
-      "direction": "north",
-      "resolved": true
-    },
-    {
-      "from": "/d/taiyi/corridor1",
-      "to": "/d/taiyi/guest3",
-      "direction": "west",
-      "resolved": true
-    },
-    {
-      "from": "/d/taiyi/corridor2",
-      "to": "/d/taiyi/corridor1",
+      "from": "/d/taiyi/fork",
+      "to": "/d/taiyi/trail3",
       "direction": "south",
       "resolved": true
     },
     {
-      "from": "/d/taiyi/corridor2",
-      "to": "/d/taiyi/corridor3",
+      "from": "/d/taiyi/trail3",
+      "to": "/d/taiyi/fork",
       "direction": "north",
       "resolved": true
     },
     {
-      "from": "/d/taiyi/corridor2",
-      "to": "/d/taiyi/guest2",
-      "direction": "west",
+      "from": "/d/taiyi/trail3",
+      "to": "/d/taiyi/trail2",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/taiyi/trail2",
+      "to": "/d/taiyi/trail3",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/taiyi/trail2",
+      "to": "/d/taiyi/trail1",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/taiyi/trail1",
+      "to": "/d/taiyi/trail2",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/taiyi/trail1",
+      "to": "/d/taiyi/corridor3",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/taiyi/corridor3",
+      "to": "/d/taiyi/trail1",
+      "direction": "northeast",
       "resolved": true
     },
     {
@@ -9377,26 +9355,32 @@
       "resolved": true
     },
     {
-      "from": "/d/taiyi/corridor3",
-      "to": "/d/taiyi/trail1",
-      "direction": "northeast",
-      "resolved": true
-    },
-    {
       "from": "/d/taiyi/guest1",
       "to": "/d/taiyi/corridor3",
       "direction": "east",
       "resolved": true
     },
     {
-      "from": "/d/taiyi/guest2",
-      "to": "/d/taiyi/corridor2",
-      "direction": "east",
+      "from": "/d/taiyi/corridor2",
+      "to": "/d/taiyi/corridor3",
+      "direction": "north",
       "resolved": true
     },
     {
-      "from": "/d/taiyi/guest3",
+      "from": "/d/taiyi/corridor2",
       "to": "/d/taiyi/corridor1",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/taiyi/corridor2",
+      "to": "/d/taiyi/guest2",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/taiyi/guest2",
+      "to": "/d/taiyi/corridor2",
       "direction": "east",
       "resolved": true
     },
@@ -9409,7 +9393,7 @@
     {
       "from": "/d/taiyi/passage1",
       "to": "/d/taiyi/well",
-      "direction": "south",
+      "direction": "west",
       "resolved": true
     },
     {
@@ -9449,39 +9433,105 @@
       "resolved": true
     },
     {
-      "from": "/d/taiyi/trail1",
-      "to": "/d/taiyi/corridor3",
-      "direction": "southwest",
-      "resolved": true
-    },
-    {
-      "from": "/d/taiyi/trail1",
-      "to": "/d/taiyi/trail2",
+      "from": "/d/taiyi/corridor1",
+      "to": "/d/taiyi/corridor2",
       "direction": "north",
       "resolved": true
     },
     {
-      "from": "/d/taiyi/trail2",
-      "to": "/d/taiyi/trail1",
+      "from": "/d/taiyi/corridor1",
+      "to": "/d/taiyi/pavilion",
       "direction": "south",
       "resolved": true
     },
     {
-      "from": "/d/taiyi/trail2",
-      "to": "/d/taiyi/trail3",
-      "direction": "northwest",
+      "from": "/d/taiyi/corridor1",
+      "to": "/d/taiyi/guest3",
+      "direction": "west",
       "resolved": true
     },
     {
-      "from": "/d/taiyi/trail3",
-      "to": "/d/taiyi/trail2",
+      "from": "/d/taiyi/guest3",
+      "to": "/d/taiyi/corridor1",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/taiyi/main_hall",
+      "to": "/d/taiyi/yard",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/taiyi/main_hall",
+      "to": "/d/taiyi/courtyard",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/taiyi/pavilion",
+      "to": "/d/taiyi/corridor1",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/taiyi/pavilion",
+      "to": "/d/taiyi/courtyard",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/taiyi/courtyard",
+      "to": "/d/taiyi/pavilion",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/taiyi/courtyard",
+      "to": "/d/taiyi/cell",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/taiyi/courtyard",
+      "to": "/d/taiyi/main_hall",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/taiyi/courtyard",
+      "to": "/d/taiyi/gate",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/taiyi/cell",
+      "to": "/d/taiyi/courtyard",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/taiyi/gate",
+      "to": "/d/taiyi/courtyard",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/taiyi/gate",
+      "to": "/d/graveyard/grave8",
       "direction": "southeast",
       "resolved": true
     },
     {
       "from": "/d/graveyard/grave8",
       "to": "/d/taiyi/gate",
-      "direction": "west",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/chin/n56",
+      "to": "/d/taiyi/fork",
+      "direction": "southwest",
       "resolved": true
     },
     {

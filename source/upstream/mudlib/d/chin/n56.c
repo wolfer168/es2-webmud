@@ -13,6 +13,7 @@ LONG
     );
     set("exits", ([
         "north" : __DIR__"n54",
+        "southwest" : "/d/taiyi/fork",
     ]));
     set("outdoors", "chin");
     set("map/area", "青邪宮");

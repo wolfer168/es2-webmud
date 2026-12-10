@@ -1,4 +1,4 @@
-// /d/taiyi/trail3.c — 後山小路（H4）。房間敘述依設計表需求撰寫（docs/AREA_TAIYI.md）。
+// /d/taiyi/trail3.c — 小路（L62）。房間敘述：設計表原文（統一全形標點）；設計見 docs/AREA_TAIYI.md、docs/maps/新太乙.xlsx。
 
 #include <room.h>
 
@@ -6,14 +6,15 @@ inherit ROOM;
 
 void create()
 {
-    set("short", "後山小路");
+    set("short", "小路");
     set("long", @LONG
-路到這裡已不成路，只剩一道被樵夫與獵戶踩出來的小徑，隱沒在茂密的灌木與藤蔓之間。山勢在前方陡然拔高，林影深處霧氣瀰漫，向來是這一帶終年不散的景象，青邪大山就在眼前。
+你現在站在小路上，向西邊望去，視野很寬闊，可以看到山腳下的景色，在東面的山壁上長了許多雜草跟植物，地面上依然有著一行足跡通往後山去。
 LONG
     );
     set("outdoors", "snow");
     set("exits", ([
-        "southeast" : __DIR__"trail2",
+        "north" : __DIR__"fork",
+        "south" : __DIR__"trail2",
     ]));
     set("map/area", "太乙觀");
     setup();

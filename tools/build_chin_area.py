@@ -168,10 +168,16 @@ int do_touch(string arg)
 
 
 # ───────────── 房間檔 ─────────────
-def exits_block(ex):
+# 對外出口：後山 N56 往西南接太乙觀叉路口（使用者定案，2026-12-10，docs/AREA_TAIYI.md）。
+EXTERNAL = {'N56': {'southwest': '/d/taiyi/fork'}}
+
+
+def exits_block(ex, code=None):
     lines = ['    set("exits", ([']
     for d, t in ex.items():
         lines.append('        "%s" : __DIR__"%s",' % (d, t.lower()))
+    for d, t in EXTERNAL.get(code, {}).items():
+        lines.append('        "%s" : "%s",' % (d, t))
     lines.append('    ]));')
     return '\n'.join(lines)
 
@@ -208,7 +214,7 @@ def room_file(code, r, ex, edges_secret):
     out += ['void create()', '{', '    set("short", "%s");' % r['name'], '    set("long", @LONG', r['long'] if r['long'] else '', 'LONG', '    );']
     for k, v in sp.get('detail', {}).items():
         out.append('    set("detail/%s", "%s");' % (k, v))
-    out.append(exits_block(ex[code]))
+    out.append(exits_block(ex[code], code))
     nb = npc_block(r, None)
     if nb:
         out.append(nb)

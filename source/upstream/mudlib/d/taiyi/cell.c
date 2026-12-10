@@ -1,4 +1,4 @@
-// /d/taiyi/cell.c — 廂房（N14）。房間敘述依設計表需求撰寫（docs/AREA_TAIYI.md）。
+// /d/taiyi/cell.c — 廂房（P74）。房間敘述：沿用現有敘述；設計見 docs/AREA_TAIYI.md、docs/maps/新太乙.xlsx。
 
 #include <room.h>
 
@@ -12,7 +12,7 @@ void create()
 LONG
     );
     set("exits", ([
-        "west" : __DIR__"main_hall",
+        "west" : __DIR__"courtyard",
     ]));
     set("objects", ([
         __DIR__"npc/shang_ching" : 1,

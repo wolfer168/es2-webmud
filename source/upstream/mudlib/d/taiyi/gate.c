@@ -1,4 +1,4 @@
-// /d/taiyi/gate.c — 太乙觀門口（L16）。房間敘述依設計表需求撰寫（docs/AREA_TAIYI.md）。
+// /d/taiyi/gate.c — 太乙觀觀門（N76）。房間敘述：設計表原文（統一全形標點）；設計見 docs/AREA_TAIYI.md、docs/maps/新太乙.xlsx。
 
 #include <room.h>
 
@@ -6,17 +6,18 @@ inherit ROOM;
 
 void create()
 {
-    set("short", "太乙觀門口");
+    set("short", "太乙觀觀門");
     set("long", @LONG
-山路到了這裡豁然開朗，一座青瓦道觀倚著山勢而建，朱漆大門兩側各蹲著一尊石獅，鬃毛被往來的香客摸得發亮。門內香煙裊裊，鐘磬聲隱隱傳出，進出的人流絡繹不絕，可見此間香火之盛。
+抬頭一望，上面有一塊木匾，寫著「太乙觀」三個大字，筆走龍蛇，蒼勁有力，是太乙觀開山祖師留下的真跡。觀門是用桃木作成，上面貼著兩道符咒，觀門前有兩隻石獅子，一左一右蹲在道觀的兩旁，虎虎生風，令人望而卻步。
 LONG
     );
     set("outdoors", "snow");
     set("exits", ([
-        "northwest" : __DIR__"hall",
-        "east" : "/d/graveyard/grave8",
+        "north" : __DIR__"courtyard",
+        "southeast" : "/d/graveyard/grave8",
     ]));
     set("objects", ([
+        __DIR__"npc/young_taoist" : 2,
         "/d/npc/stone_lion" : 2,
     ]));
     set("map/area", "太乙觀");

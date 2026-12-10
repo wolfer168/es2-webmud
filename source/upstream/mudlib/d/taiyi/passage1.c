@@ -1,14 +1,14 @@
-// /d/taiyi/passage1.c — 通道（L8）。房間敘述依設計表需求撰寫（docs/AREA_TAIYI.md）。
+// /d/taiyi/passage1.c — 通道（R70）。房間敘述依設計表需求撰寫；設計見 docs/AREA_TAIYI.md、docs/maps/新太乙.xlsx。
 
 #include <room.h>
 
 inherit ROOM;
 
-/* 往南走回井底（暗門）。 */
+/* 往西走回井底（暗門）。 */
 int valid_leave(object me, string dir)
 {
-    if( dir == "south" )
-        tell_object(me, "你摸黑沿著通道往南走，從暗門鑽回了井底。\n");
+    if( dir == "west" )
+        tell_object(me, "你摸黑沿著通道往西走，從暗門鑽回了井底。\n");
     return ::valid_leave(me, dir);
 }
 
@@ -20,7 +20,7 @@ void create()
 LONG
     );
     set("exits", ([
-        "south" : __DIR__"well",
+        "west" : __DIR__"well",
         "north" : __DIR__"passage2",
     ]));
     set("map/layer", "地下");
