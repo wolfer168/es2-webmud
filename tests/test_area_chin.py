@@ -198,6 +198,13 @@ def test_taoist_master_stats():
     assert all(f'set_stat_maximum("{k}", {v});' in t for k, v in (('gin', 1200), ('kee', 1200), ('sen', 1800)))
 
 
+def test_saffron():
+    assert '"/d/chin/obj/saffron" : 2' in room_src('J14')
+    f = read(C / 'obj' / 'saffron.c')
+    assert 'set_name("藏紅花", ({ "saffron", "flower" }));' in f and 'set("base_value", 2000);' in f and 'inherit COMBINED_ITEM;' in f
+    assert 'supplement_stat("food", 20)' in f and f.count('10 + random(6)') == 3
+
+
 def test_blade_man():
     assert '"/d/chin/npc/blade_man" : 1' in room_src('L30')
     b = read(C / 'npc' / 'blade_man.c')

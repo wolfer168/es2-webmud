@@ -218,6 +218,7 @@ B40-----D40-----F40-----H40-----J40             N40
 | P32 青邪宮哭笑門通道 | blade_guard x2 | `d/chin/npc/blade_guard.c` |
 | R26 哭笑門側道 | blade_guard x2 | `d/chin/npc/blade_guard.c` |
 | L42 青邪宮 | blade_guard x5 | `d/chin/npc/blade_guard.c` |
+| J14 後院 | saffron x2 | `d/chin/obj/saffron.c` |
 | L30 青邪宮哭笑門通道 | blade_man x1 | `d/chin/npc/blade_man.c` |
 | F42 草原入口 | yu_shao_me x1 | `d/chin/npc/yu_shao_me.c` |
 
@@ -1086,6 +1087,7 @@ B40-----D40-----F40-----H40-----J40             N40
 - 大黑熊、小黑熊不放（J48 綠沼先沒有 NPC）。
 - 劍客 x4（N34）使用水嵐縣的劍客，改成長劍＋短劍（都隨機擲詞綴）與布衣；水嵐縣那位同步修改（已改，兩區共用 /d/npc/swordman.c）。
 - 白齊（F24）、劉乙忘玄（N22）搬到新位置（2026-12-09）：從亂葬崗、太乙觀搬到 d/chin/npc/，原處不再有他們。
+- J14 藏紅花 x2（Saffron，ID saffron／flower，可堆疊）：一朵價值 20 兩，吃下食物 +20、精氣神各回復 10～15。
 - V14 太陽狼草：吃下食物 -200、飲水歸 0；P44 引水竹（Bamboo，容量 200 升，喝完自動補滿）。
 - 圖層：F24、H24、J24 同一層（二樓）；貨倉 R20 往下接雜物倉 F16（沿用舊 log）。
 - northup／southup 的畫法（southup 畫左下）：同意，保留標記。
