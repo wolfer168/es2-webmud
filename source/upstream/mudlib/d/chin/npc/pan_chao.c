@@ -26,7 +26,7 @@ void create()
     // merchandise 的數字是庫存份數，價錢是各物品自己的 value。
     set("merchandise", ([
         "/custom/item/ancient_bag" : 20,
-        "/d/chin/npc/obj/ointment" : 50,               // 回籠五陽膏，一張 50 兩銀子
+        "/d/chin/npc/obj/ointment" : 50,               // 回陽五龍膏，一張 50 兩銀子
         "/custom/weapon/blade/blue_poison_blade" : 2,  // 藍涎刀，5000 兩銀子
         "/d/chin/npc/obj/gone_pill" : 30,              // 苦退丹
         "/custom/item/super_skin" : 2,                 // 混元一氣袋，1000 兩銀子
