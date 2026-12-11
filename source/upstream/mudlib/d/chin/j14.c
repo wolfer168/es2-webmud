@@ -15,6 +15,9 @@ LONG
         "west" : __DIR__"h14",
         "east" : __DIR__"l14",
     ]));
+    set("objects", ([
+        "/d/chin/obj/saffron" : 2,
+    ]));
     set("map/area", "青邪宮");
     set("map/layer", "地下");
     setup();

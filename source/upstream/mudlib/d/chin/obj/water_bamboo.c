@@ -1,24 +1,25 @@
-// /d/chin/obj/water_jar.c — 大水缸（青邪宮上山小路 P44）：固定在房間裡、裝 200 升清水，喝完會補滿。
+// /d/chin/obj/water_bamboo.c — 引水竹（Bamboo，青邪宮上山小路 P44）：固定在房間裡、容量 200 升清水，喝完會補滿。
 // 做法同 d/shuiyue/obj/tea_pot.c（使用者指示，2026-12-09：容量 200）。
 
 inherit ITEM;
 
-#define JAR_VOLUME 200000   // 液體 volume 單位：1000 = 1 升，200000 = 200 升
+#define BAMBOO_VOLUME 200000   // 液體 volume 單位：1000 = 1 升，200000 = 200 升
 
 void create()
 {
     object water;
 
     seteuid(getuid());   // 產生時要放清水，需要有效 UID 才能 new()
-    set_name("大水缸", ({ "water jar", "jar", "vat" }));
+    set_name("引水竹", ({ "bamboo", "water bamboo" }));
     set_max_encumbrance(300000);
-    set("long", "路旁擺著一口半人高的大水缸，一截剖開的長竹從山壁間架過來，把山泉水順著竹管引進缸裡，水聲潺潺，缸裡的水清涼見底。上山的人口渴了，都可以舀水來喝 (drink)。\n");
+    set("long", "一截剖開的長竹從山壁間斜斜架過來，把山泉水順著竹槽引到路旁，底下接著一口半人高的大缸，水聲潺潺，缸裡的水清涼見底。上山的人口渴了，都可以舀水來喝 (drink)。
+");
     set("no_get", 1);
     set("liquid_container", 1);
     setup();
     if( clonep() ) {
         water = new("/obj/water");
-        water->set_volume(JAR_VOLUME);
+        water->set_volume(BAMBOO_VOLUME);
         water->move(this_object());
     }
 }
@@ -41,7 +42,7 @@ void refill()
         liquid = new("/obj/water");
         liquid->move(this_object());
     }
-    liquid->set_volume(JAR_VOLUME);
+    liquid->set_volume(BAMBOO_VOLUME);
 }
 
 void reset()
