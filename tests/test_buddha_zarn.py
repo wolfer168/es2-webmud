@@ -43,6 +43,7 @@ def test_specials():
     assert '"\\n" HIG "$N雙掌合十復又一分﹐使出慈顏除障手的絕學「多羅葉掌」！\\n" NOR' in s
     assert 'if( objectp(opponent) ) show_status(opponent, kee_ratio(opponent));' in s
     assert 'n = 2 + random(me->query_attr("wis") / 4 + 1);' in s
+    assert '#define LEAF_MAX         8' in s and 'if( n > LEAF_MAX ) n = LEAF_MAX;' in s
     assert 'HIT_MUST | HIT_NO_ARMOR | HIT_SILENT' in s
     assert 'random(theirs) : 0) < me->query_attr("wis") / 3' in s
     # 多羅葉掌在打中之後才判斷；沒有施展指令
@@ -70,6 +71,9 @@ def test_bonze_quest():
                  '「普心斷慾咒」來消你心中魔障好嗎', '飯囊一棄﹐方知佛心', '三萬六千個毛孔無不舒服',
                  '再挨老衲一掌只怕撐不住了']:
         assert line in s, line
+    # 二念老僧的動作敘述一行到底，不自動折行
+    for mv in re.findall(r'message_vision\(.*\);', s):
+        assert mv.endswith(', 1);'), mv
     # NPC 說話一句一行，不斷行
     for say in re.findall(r'"say ([^"]*)"', s):
         assert '\\n' not in say

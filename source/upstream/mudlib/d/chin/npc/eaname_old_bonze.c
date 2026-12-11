@@ -96,12 +96,12 @@ private void start(object who, mixed *steps)
 
 void cyn(string msg, object who)
 {
-    message_vision(CYN + msg + "\n" NOR, this_object(), who);
+    message_vision(CYN + msg + "\n" NOR, this_object(), who, 1);   // 敘述一行到底，不自動折行
 }
 
 int kneel_line(object who)
 {
-    message_vision(CYN "$N虔誠地跪了下去﹐準備受$n一跪一掌之諾。\n" NOR, who, this_object());
+    message_vision(CYN "$N虔誠地跪了下去﹐準備受$n一跪一掌之諾。\n" NOR, who, this_object(), 1);
     return 1;
 }
 
@@ -187,7 +187,7 @@ mixed *second_steps()
 int follow_who(object who)
 {
     set_leader(who);
-    message_vision(CYN "$N決定開始跟隨$n一起行動。\n" NOR, this_object(), who);
+    message_vision(CYN "$N決定開始跟隨$n一起行動。\n" NOR, this_object(), who, 1);
     guard_ob(who);   // 顯示「二念老僧開始保護你。」；原本保護的人會看到「不再保護你了」
     return 1;
 }
