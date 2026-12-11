@@ -15,6 +15,7 @@ inherit "/std/martial_art";
 #define LEAF_LEVEL     120   // 多羅葉掌
 #define LEAF_PCT_MIN    35   // 每一掌 35%～45%
 #define LEAF_PCT_MAX    45
+#define LEAF_MAX         8   // 多羅葉掌一次最多 8 掌（使用者定案，2026-12-11）
 
 private void create()
 {
@@ -89,7 +90,7 @@ mapping smash_move()
     ]);
 }
 
-/* 多羅葉掌：連出 2 ＋ random(慧根 ÷ 4 ＋ 1) 掌，每一掌不能閃躲、招架，不扣防具，
+/* 多羅葉掌：連出 2 ＋ random(慧根 ÷ 4 ＋ 1) 掌，最多 8 掌，每一掌不能閃躲、招架，不扣防具，
  * 傷害是平常一掌基礎傷害的 35%～45%；每一掌不耗精。
  * 敘述：先空一行，HIG 起手句一行；之後打幾掌就接幾行對手的體力狀態（使用者定案，2026-12-11）。 */
 void do_leaf_palms(object me, object opponent, object weapon)
@@ -98,6 +99,7 @@ void do_leaf_palms(object me, object opponent, object weapon)
     mapping m;
 
     n = 2 + random(me->query_attr("wis") / 4 + 1);
+    if( n > LEAF_MAX ) n = LEAF_MAX;
     message_vision("\n" HIG "$N雙掌合十復又一分﹐使出慈顏除障手的絕學「多羅葉掌」！\n" NOR, me, opponent, 1);
     for( i = 0; i < n; i++ ) {
         if( !can_follow(me, opponent) ) break;
