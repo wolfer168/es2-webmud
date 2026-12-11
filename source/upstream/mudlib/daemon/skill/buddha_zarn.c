@@ -78,7 +78,8 @@ int valid_learn(object me)
 int can_follow(object me, object opponent)
 {
     return objectp(me) && objectp(opponent) && living(me)
-        && environment(me) == environment(opponent);
+        && environment(me) == environment(opponent)
+        && me->is_fighting(opponent);   // 比試已分出勝負（雙方收招）就不再追擊
 }
 
 /* 碎骨痛心打：整句亮紅，招名白字、字與字之間空一格（使用者定案，2026-12-11）。 */

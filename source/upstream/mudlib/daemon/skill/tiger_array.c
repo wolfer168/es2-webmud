@@ -114,7 +114,8 @@ private object pick_target(object me, object target)
 private int can_follow(object me, object victim)
 {
     return objectp(me) && objectp(victim) && living(me) && living(victim)
-        && environment(me) == environment(victim);
+        && environment(me) == environment(victim)
+        && me->is_fighting(victim);   // 比試已分出勝負（雙方收招）就不再追擊
 }
 
 /* 同房隊友（也正和這個對手交手），最多算 TEAM_MAX 人。 */

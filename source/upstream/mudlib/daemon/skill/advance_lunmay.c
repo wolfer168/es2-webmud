@@ -76,7 +76,8 @@ private void silent_hits(object me, object victim, object weapon, int n, int pct
     int *ratios = ({}), i, r;
 
     for( i = 0; i < n; i++ ) {
-        if( !objectp(victim) ) break;
+        // 比試已分出勝負（雙方收招）就不再出手。
+        if( !objectp(victim) || !me->is_fighting(victim) ) break;
         special_hit(me, victim, weapon, 0, pct, i ? 0 : gin_pct, flags | HIT_SILENT);
         ratios += ({ kee_ratio(victim) });
     }
@@ -117,7 +118,8 @@ private void four_way(object me, object victim, object weapon)
         HIW "$N全力施展快劍﹐幻化出了" HIY "四" HIW "道劍氣將$n團團圍住！" NOR "\n", me, victim, 1);
     me->add_temp("advance_lunmay/points", 4);
     for( i = 0; i < 4; i++ ) {
-        if( !objectp(victim) || environment(victim) != environment(me) ) break;
+        if( !objectp(victim) || environment(victim) != environment(me)
+        ||  !me->is_fighting(victim) ) break;   // 比試已分出勝負就不再出手
         result = special_hit(me, victim, weapon, 0, 100, i ? 0 : 140, 0);
         if( result < 0 || (objectp(victim) && victim->query_temp("parry_result")) ) break;
     }

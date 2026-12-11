@@ -77,7 +77,8 @@ int valid_learn(object me)
 int can_follow(object me, object opponent)
 {
     return objectp(me) && objectp(opponent) && living(me)
-        && environment(me) == environment(opponent);
+        && environment(me) == environment(opponent)
+        && me->is_fighting(opponent);   // 比試已分出勝負（雙方收招）就不再追擊
 }
 
 string weapon_name(object weapon)
