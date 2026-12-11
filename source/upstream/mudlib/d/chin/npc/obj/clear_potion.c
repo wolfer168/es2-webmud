@@ -29,6 +29,8 @@ void create()
         set("long", "一瓶澄澈如水的玉露，湊近一聞，清冽的香氣直透腦門，據說能一點一滴化去體內的毒性。\n");
         set("density", 1);
         set("base_value", 320);   // 每單位 320 文 × 100 = 32000 文，即 320 兩銀子
+        // 商店賣液體時要有容器裝；沒指定就會裝進玻璃瓶，玩家身上只看到「玻璃瓶」。
+        set("default_container", "/d/chin/npc/obj/clear_potion_bottle");
     }
     setup();
     set_volume(SIP_VOLUME * 10);
@@ -40,8 +42,9 @@ int drink_ob(object me)
     mixed *rule;
     mapping data;
     int had, left;
+    object bottle = environment();
 
-    message_vision("$N從" + environment()->name() + "喝了一口天清玉露，一股清涼直透肺腑。\n", me);
+    message_vision("$N拔開瓶塞，喝了一口天清玉露，一股清涼直透肺腑。\n", me);
     me->supplement_stat("water", 10);
 
     foreach(cnd, rule in POISONS) {
@@ -54,6 +57,10 @@ int drink_ob(object me)
     }
     if( had && !left )
         tell_object(me, "你體內的毒性已盡數化去。\n");
+
+    // 最後一口：瓶子改成空瓶（自己的瓶子才改，倒進別的容器就不動）。
+    if( query_volume() <= SIP_VOLUME && bottle && function_exists("set_empty", bottle) )
+        bottle->set_empty();
 
     // add_volume 在喝光時會銷毀自己，放在最後。
     add_volume(-SIP_VOLUME);
