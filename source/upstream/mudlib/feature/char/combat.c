@@ -473,8 +473,12 @@ receive_damage (int damage, object from, object attacker)
     //    code to check, so let give it a chance in next turn.)
     // 3. This character is exhausting in next turn.
     //
+    // 4. 雙方還在交手中。比試一判落敗就收招（remove_all_enemy），之後不在交手中，
+    //    連擊剩下的招式再打中也不會重複判定落敗（使用者指示，2026-12-11）。
+    //    沒有出手者（非戰鬥來源的傷害）照舊判定。
     if(	!kill_mode 
     &&	!is_killing()
+    &&	(!objectp(attacker) || is_fighting(attacker))
     &&	mapp(flag = query_exhausted())
     &&	(flag["gin"] || flag["kee"] || flag["sen"] || flag["HP"]) )
     {

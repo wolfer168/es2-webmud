@@ -159,7 +159,10 @@ int kee_ratio(object ob)
 void show_status(object ob, int ratio)
 {
     // 練武假人是死物，不顯示體力狀態。
-    if( objectp(ob) && ratio >= 0 && !ob->query("training_dummy") )
+    // 比試已分出勝負（雙方收招）後，連擊剩下的招式不會出手（見 COMBAT_D->fight()），
+    // 也就不再顯示體力狀態（使用者指示，2026-12-11）。
+    if( objectp(ob) && ratio >= 0 && !ob->query("training_dummy")
+    &&  (ob->is_fighting() || ob->is_killing()) )
         message_vision(COMBAT_D->status_msg(ratio), ob);
 }
 

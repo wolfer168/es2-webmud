@@ -361,6 +361,10 @@ fight (object me, object victim, string skill, mapping action, object weapon)
     if( ( userp(me) && !interactive(me) ) 
     || ( userp(victim) && !interactive(victim) ) ) return 0;
 
+    // 比試已分出勝負（雙方收招），也不是 kill，就不再出手；連擊剩下的招式一律停住，
+    // 不必每套武功各自檢查（使用者指示，2026-12-11）。
+    if( !me->is_fighting(victim) && !me->is_killing(victim) ) return 0;
+
     me->set_combat_message(action["action"]);
     me->set_temp("last_action", action);
 
