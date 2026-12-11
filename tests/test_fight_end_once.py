@@ -26,8 +26,11 @@ def test_combatd_fight_stops_after_fight_ended():
     assert body.index(guard) < body.index('me->set_combat_message(action["action"]);')
 
 
-def test_show_status_silent_after_fight_ended():
+def test_engine_skips_status_only_for_blocked_hits():
     src = _src("std/martial_art.c")
-    body = src[src.index("void show_status(object ob, int ratio)"):]
-    body = body[:body.index("}")]
-    assert "ob->is_fighting() || ob->is_killing()" in body
+    hit = src[src.index("varargs int special_hit("):]
+    hit = hit[:hit.index("return COMBAT_D->fight")]
+    assert "!me->is_fighting(victim) && !me->is_killing(victim)" in hit
+    assert "blocked_victim = victim;" in hit
+    ratio = src[src.index("int kee_ratio(object ob)"):]
+    assert "if( ob == blocked_victim ) return -1;" in ratio[:ratio.index("}")]

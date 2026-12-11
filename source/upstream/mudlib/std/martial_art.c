@@ -126,6 +126,9 @@ mapping make_action(mapping m, int pct)
     ]);
 }
 
+/* 上一次 special_hit() 因比試已結束而沒出手的對象（見 special_hit()、kee_ratio()）。 */
+static object blocked_victim;
+
 /* 特效用的一擊。flags：HIT_MUST 不能閃躲格擋、HIT_NO_ARMOR 不扣防具、
  * HIT_SILENT 不顯示敘述與體力狀態（由武功自己顯示）。
  * pct 是傷害百分比（以該招平常傷害為準），gin_pct 是耗精百分比（0 不耗精）。
@@ -134,6 +137,16 @@ varargs int special_hit(object me, object victim, object weapon, mapping m,
     int pct, int gin_pct, int flags)
 {
     mapping act;
+
+    // 比試已分出勝負（雙方收招）、也不是 kill：這一擊不出手（COMBAT_D->fight() 也會擋），
+    // 並記下對象，讓緊接著的 kee_ratio() 傳回 -1，不留下這一擊的體力狀態。
+    // 分出勝負的那一擊本身照常顯示（使用者指示，2026-12-11）。
+    if( objectp(me) && objectp(victim)
+    &&  !me->is_fighting(victim) && !me->is_killing(victim) ) {
+        blocked_victim = victim;
+        return 0;
+    }
+    blocked_victim = 0;
 
     if( !objectp(weapon) ) weapon = 0;
     if( !mapp(m) ) m = moves[random(sizeof(moves))];
@@ -151,6 +164,7 @@ int kee_ratio(object ob)
     int max;
 
     if( !objectp(ob) ) return -1;
+    if( ob == blocked_victim ) return -1;   // 上一擊因比試已結束而沒出手
     max = ob->query_stat_maximum("kee");
     if( !max ) return -1;
     return ob->query_stat("kee") * 100 / max;
@@ -159,10 +173,7 @@ int kee_ratio(object ob)
 void show_status(object ob, int ratio)
 {
     // 練武假人是死物，不顯示體力狀態。
-    // 比試已分出勝負（雙方收招）後，連擊剩下的招式不會出手（見 COMBAT_D->fight()），
-    // 也就不再顯示體力狀態（使用者指示，2026-12-11）。
-    if( objectp(ob) && ratio >= 0 && !ob->query("training_dummy")
-    &&  (ob->is_fighting() || ob->is_killing()) )
+    if( objectp(ob) && ratio >= 0 && !ob->query("training_dummy") )
         message_vision(COMBAT_D->status_msg(ratio), ob);
 }
 
