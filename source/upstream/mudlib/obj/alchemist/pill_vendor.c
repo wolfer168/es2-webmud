@@ -4,7 +4,8 @@ rule: NPC 向玩家販售丹藥時，依丹藥的階級（pill_grade）調整售
       目前二階丹藥以原價（base_value）三倍販售（使用者指示 #6，2026-10-23）。
       金液丹另以原價三倍販售（2026-11-07：NPC 售價須高於藥鋪收購價 × 2，見煉丹流程 T-38）。
       其他商品照原價。藥鋪櫃台（HERB）的價格另由 herb_catalog 計算，不受本檔影響。
-note: 實付金額（query_trading_price）與商品清單（do_vendor_list）一律用同一個價格。
+note: 實付金額與商品清單一律用 query_trading_price() 的價格；商品清單沿用 F_VENDOR 的
+      do_vendor_list（它會呼叫本檔的 query_trading_price）。
       要調整某一階的倍數，只改 GRADE_MARKUP。
 ---*/
 
@@ -30,37 +31,4 @@ int query_trading_price(string handle)
     if( !rate ) rate = GRADE_MARKUP[handle->query("pill_grade")];
     if( rate > 0 ) v *= rate;
     return v;
-}
-
-private string price_string(int v)
-{
-    if( v%1000000 == 0 ) return chinese_number(v/1000000) + "錠金元寶";
-    if( v%10000 == 0 ) return chinese_number(v/10000) + "兩黃金";
-    if( v%100 == 0 ) return chinese_number(v/100) + "兩銀子";
-    return chinese_number(v) + "文錢";
-}
-
-// 與 F_VENDOR 的商品清單相同，只是價格改用 query_trading_price()。
-int do_vendor_list(string arg)
-{
-    mapping goods;
-    string list, item;
-    int count;
-
-    if( !mapp(goods = query("merchandise")) ) return 0;
-    if( arg && !id(arg) ) return 0;
-
-    list = "";
-    foreach(item, count in goods) {
-        if( count < 1 ) continue;
-        list += "  " + cjk_pad(item->short(1), 30) + "： "
-            + cjk_pad(price_string(query_trading_price(item)), 18, 1) + "\n";
-    }
-    if( list=="" ) {
-        write( name() + "的貨物已經全部賣光了，下次早一點來吧！\n");
-        return 1;
-    }
-
-    write("你可以購買下列這些東西：\n-------------------------\n" + list);
-    return 1;
 }

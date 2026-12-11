@@ -49,7 +49,7 @@ affirm_merchandise(object buyer, string what, int amount)
 {
     mapping list;
     string item, name_part;
-    int i, index, count;
+    int index;
 
     if( amount < 1 ) amount = 1;
     // 「buy skin 2 from xxx」表示第二種叫 skin 的商品。sscanf 失敗時不能動到 what，
@@ -62,23 +62,18 @@ affirm_merchandise(object buyer, string what, int amount)
 
     if( !mapp(stock) ) stock = copy(list);
 
-    // 和 list 一樣的順序，只數還有存貨（list 上看得到）的商品。
+    // 和 list 一樣的順序；賣完的商品仍留在 list 上，所以也照樣計數（使用者指示，2026-12-11）。
     foreach(item in query_goods_order())
     {
 	if( !item->id(what) ) continue;
-	if( stock[item] < 1 ) {
-	    if( !count ) count = -1;   // 記下有同名但賣完的商品
-	    continue;
-	}
-	count = 1;
 	if( --index ) continue;
+	if( stock[item] < 1 )
+	    return notify_fail(item->name() + "已經賣完了，下次請早。\n");
 	if( stock[item] < amount )
 	    return notify_fail(item->name() + "只剩下" + chinese_number(stock[item])
 		+ (item->query("base_unit") || item->query("unit") || "個") + "了。\n");
 	return item;
     }
-    if( count < 0 )
-	return notify_fail("這樣東西已經賣完了﹐待會兒再來吧。\n");
     return notify_fail(name() + "並沒有賣 " + what + " 這種東西。\n");
 }
 
@@ -209,17 +204,15 @@ do_vendor_list(string arg)
     if( !mapp(goods = query("merchandise")) ) return 0;
     if( arg && !id(arg) ) return 0;
 
-    // 只列還有存貨的商品，順序和 buy 的計數相同。
-    items = filter(query_goods_order(), (: query_stock($1) > 0 :));
-    if( !sizeof(items) ) {
-	write( name() + "的貨物已經全部賣光了，下次早一點來吧！\n");
-	return 1;
-    }
+    // 賣完的商品不從清單移除，價錢欄改寫「售罄」（使用者指示，2026-12-11）；
+    // 順序和 buy 的計數相同。價錢用 query_trading_price()，讓有加價規則的商人（如丹藥商）共用這份清單。
+    items = query_goods_order();
+    if( !sizeof(items) ) return 0;
 
     // 名稱與價錢欄都以最寬的一項為準對齊（使用者定案，2026-10-23）；
     // 名稱與「：」之間多空四個半形（2026-10-24）。
     names = map(items, (: $1->short(1) :));
-    prices = map(items, (: price_string($1->query("value")) :));
+    prices = map(items, (: query_stock($1) > 0 ? price_string(query_trading_price($1)) : "售罄" :));
     for( i = 0; i < sizeof(items); i++ ) {
 	c = glyph_count(names[i]);
 	if( c[0] > wide ) wide = c[0];
