@@ -131,10 +131,10 @@ def test_npc_placement():
     assert '"/d/chin/npc/taoist_leader" : 1' in room_src('F24')
     assert 'patrol' not in read(C / 'npc' / 'liuye_the_master_of_grimace.c').lower().replace('legacy_npc', '')
     assert not (MUD / 'd/graveyard/npc/liuye_the_master_of_grimace.c').exists() and not (MUD / 'd/taiyi/npc/taoist_leader.c').exists()
-    assert '"/d/chin/obj/sunwolf_herb" : 1' in room_src('V14') and '"/d/chin/obj/water_jar" : 1' in room_src('P44')
+    assert '"/d/chin/obj/sunwolf_herb" : 1' in room_src('V14') and '"/d/chin/obj/water_bamboo" : 1' in room_src('P44')
     herb = read(C / 'obj' / 'sunwolf_herb.c')
     assert 'consume_stat("food", 200)' in herb and 'consume_stat("water", me->query_stat("water"))' in herb
-    assert '#define JAR_VOLUME 200000' in read(C / 'obj' / 'water_jar.c')
+    assert '#define BAMBOO_VOLUME 200000' in read(C / 'obj' / 'water_bamboo.c')
     moved = read(MUD / 'adm' / 'etc' / 'moved_paths')
     for n in ('yen_hong', 'lieutenant', 'liu_shang_min'):
         assert f'/custom/legacy_npc/{n} /d/chin/npc/{n}' in moved
@@ -190,6 +190,26 @@ def test_new_npcs_2026_12_10():
     assert '你體內的毒性已盡數化去。' in p
     k = read(C / 'npc' / 'liu_kai_zhi.c')
     assert 'command("say 是誰！大膽！");' in k and '"/d/chin/v46"' in k and 'is_fighting()' in k
+
+
+def test_taoist_master_stats():
+    t = read(C / 'npc' / 'taoist_master.c')
+    assert 'set_attr("wis", 45);' in t and 'set_attr("con", 50);' in t
+    assert all(f'set_stat_maximum("{k}", {v});' in t for k, v in (('gin', 1200), ('kee', 1200), ('sen', 1800)))
+
+
+def test_saffron():
+    assert '"/d/chin/obj/saffron" : 2' in room_src('J14')
+    f = read(C / 'obj' / 'saffron.c')
+    assert 'set_name("藏紅花", ({ "saffron", "flower" }));' in f and 'set("base_value", 2000);' in f and 'inherit COMBINED_ITEM;' in f
+    assert 'supplement_stat("food", 20)' in f and f.count('10 + random(6)') == 3
+
+
+def test_blade_man():
+    assert '"/d/chin/npc/blade_man" : 1' in room_src('L30')
+    b = read(C / 'npc' / 'blade_man.c')
+    assert 'set_name("刀客", ({ "blade man", "man" }));' in b
+    assert 'carry_object("/obj/area/obj/blade")->wield();' in b and 'carry_object("/obj/area/obj/cloth")->wear();' in b
 
 
 def test_swordman_equipment():

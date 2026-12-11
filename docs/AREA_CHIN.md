@@ -170,7 +170,7 @@ B40-----D40-----F40-----H40-----J40             N40
 |---|---|---|---|
 | J12 枯井底 | 「傻姑」阿畋(Fool girl) | `d/chin/npc/fool_girl.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | H14 傳武廳旁的庭院 | 採藥童(Herb child) | `d/chin/npc/herb_child.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
-| V14 後院 | 太陽狼草 (Sunwolf herb) | `d/chin/obj/sunwolf_herb.c` | 房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，大水缸（設計表寫引水竹）容量 200 升 |
+| V14 後院 | 太陽狼草 (Sunwolf herb) | `d/chin/obj/sunwolf_herb.c` | 房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，引水竹（Bamboo）容量 200 升 |
 | F16 雜物倉 | 小老鼠(Tiny mouse) x3 | `d/chin/npc/tiny_mouse.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | N22 青邪宮哭笑門鎮心 | 哭笑門門主「哭笑野人」劉乙忘玄(Liuye the Master of Grimace) | `d/chin/npc/liuye_the_master_of_grimace.c` | 搬到 d/chin/npc/（moved_paths 已寫入；劉乙忘玄在這裡坐鎮，不再巡邏） |
 | T22 大廚房 | 老莫(Mowen cook) | `d/chin/npc/mowen_cook.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
@@ -192,7 +192,7 @@ B40-----D40-----F40-----H40-----J40             N40
 | P42 上山小路 | 武官(Lieutenant) x2 | `d/chin/npc/lieutenant.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | P42 上山小路 | 振武軍營校尉 任常恩(Jen commando) | `d/chin/npc/jen_commando.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | L44 舊貨商 | 老婆婆(Old woman) | `d/chin/npc/old_woman.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
-| P44 上山小路 | 引水竹(Water bamboo) | `d/chin/obj/water_jar.c` | 房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，大水缸（設計表寫引水竹）容量 200 升 |
+| P44 上山小路 | 引水竹(Water bamboo) | `d/chin/obj/water_bamboo.c` | 房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，引水竹（Bamboo）容量 200 升 |
 | V44 驛馬車內 | 劉愾之(Liu kai-zhi) | `d/chin/npc/liu_kai_zhi.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | P46 山洞前廣場 | 賈秋雨(Gia chiu-wu) | `d/chin/npc/jia_qiu_yu.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | P46 山洞前廣場 | 太湖雙惡 徐小惡(Shu shao ea) | `d/chin/npc/xu_xiao_e.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
@@ -218,13 +218,15 @@ B40-----D40-----F40-----H40-----J40             N40
 | P32 青邪宮哭笑門通道 | blade_guard x2 | `d/chin/npc/blade_guard.c` |
 | R26 哭笑門側道 | blade_guard x2 | `d/chin/npc/blade_guard.c` |
 | L42 青邪宮 | blade_guard x5 | `d/chin/npc/blade_guard.c` |
+| J14 後院 | saffron x2 | `d/chin/obj/saffron.c` |
+| L30 青邪宮哭笑門通道 | blade_man x1 | `d/chin/npc/blade_man.c` |
 | F42 草原入口 | yu_shao_me x1 | `d/chin/npc/yu_shao_me.c` |
 
 - 狻猊、小金鼠只在草原（25 格）裡走動；青邪帶刀衛在青邪宮地面巡邏（不下地底、不進草原）。
 - 雪白巨猿會保護邯逸山：主人被攻擊時一起出手。
 - 踏天神牛（`old_ox.c`）在爛泥塘吹口哨（whistle）時出現，擊殺後留下老牛筋（目前沒有用途）；
   鬼臉蟾（`ghost_toad.c`）在綠沼摸一摸（touch）時出現，擊殺後留下毒蛤肉（不能吃）。
-- 潘焦（N32）賣：太古塵包 x20、回籠五陽膏 x50（50 兩，貼 blott：形體 +5＋神農之術/20、氣 +30＋神農之術/2，停 1 tick）、
+- 潘焦（N32）賣：太古塵包 x20、回陽五龍膏 x50（50 兩，貼 blott：形體 +5＋神農之術/20、氣 +30＋神農之術/2，停 1 tick）、
   藍涎刀 x2（價值改為 5000 兩）、苦退丹 x30（50 兩；精受傷扣掉的上限恢復 30、氣恢復 50，食物 +5、飲水 -30）、混元一氣袋 x2（1000 兩）、天清玉露 x10（一瓶 320 兩，共十口；每口飲水 +10、每種毒的發作次數各少 2 次，毒全解時顯示「你體內的毒性已盡數化去。」）、化屍粉 x5（一份 500 兩）。
 - 劉愾之（V44）：有人進車廂就喝「是誰！大膽！」把人推回 V46；正在打鬥時不推。身上帶著寫給才丐的信。
 - 設計表寫的 `umber_robe.c`、`black_mandarin_jacket.c` 不存在，劉愾之、駱聲秋先穿布衣（使用者，2026-12-10）。
@@ -1086,7 +1088,8 @@ B40-----D40-----F40-----H40-----J40             N40
 - 大黑熊、小黑熊不放（J48 綠沼先沒有 NPC）。
 - 劍客 x4（N34）使用水嵐縣的劍客，改成長劍＋短劍（都隨機擲詞綴）與布衣；水嵐縣那位同步修改（已改，兩區共用 /d/npc/swordman.c）。
 - 白齊（F24）、劉乙忘玄（N22）搬到新位置（2026-12-09）：從亂葬崗、太乙觀搬到 d/chin/npc/，原處不再有他們。
-- V14 太陽狼草：吃下食物 -200、飲水歸 0；P44 引水竹做成大水缸（容量 200 升）。
+- J14 藏紅花 x2（Saffron，ID saffron／flower，可堆疊）：一朵價值 20 兩，吃下食物 +20、精氣神各回復 10～15。
+- V14 太陽狼草：吃下食物 -200、飲水歸 0；P44 引水竹（Bamboo，容量 200 升，喝完自動補滿）。
 - 圖層：F24、H24、J24 同一層（二樓）；貨倉 R20 往下接雜物倉 F16（沿用舊 log）。
 - northup／southup 的畫法（southup 畫左下）：同意，保留標記。
 - 後山 N56 往西南接太乙觀叉路口（`/d/taiyi/fork`）；草原等其他對外出口先不開。

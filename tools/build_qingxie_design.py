@@ -253,7 +253,7 @@ MADE = {
     '劉乙忘玄': ('d/chin/npc/liuye_the_master_of_grimace.c', 'copy'),
     '白齊': ('d/chin/npc/taoist_leader.c', 'copy'),
     '太陽狼草': ('d/chin/obj/sunwolf_herb.c', 'item'),
-    '引水竹': ('d/chin/obj/water_jar.c', 'item'),
+    '引水竹': ('d/chin/obj/water_bamboo.c', 'item'),
     '晏訌': ('d/chin/npc/yen_hong.c', 'move'),
     '上官小翠': ('d/chin/npc/senkun_tez.c', 'move'),
     '宇文嵐胥': ('d/chin/npc/yu_wen.c', 'move'),
@@ -293,6 +293,8 @@ EXTRA_NPC = {
     'P32': [('d/chin/npc/blade_guard.c', 2)],   # 潘焦（N32）東邊
     'R26': [('d/chin/npc/blade_guard.c', 2)],   # 正閒道長（T26）西邊
     'L42': [('d/chin/npc/blade_guard.c', 5)],   # 牌樓
+    'J14': [('d/chin/obj/saffron.c', 2)],        # 後院的藏紅花（物品，可堆疊，使用者，2026-12-10）
+    'L30': [('d/chin/npc/blade_man.c', 1)],     # 哭笑門通道的路人刀客（使用者，2026-12-10）
     'F42': [('d/chin/npc/yu_shao_me.c', 1)],    # 草原入口（25 格外，接草原那格）
 }
 F12_NAME = '足少陰腎室-橫骨房'
@@ -548,7 +550,7 @@ def ascii_grid(cells, edges, special):
 
 NPC_NOTE = {
     'copy': '搬到 d/chin/npc/（moved_paths 已寫入；劉乙忘玄在這裡坐鎮，不再巡邏）',
-    'item': '房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，大水缸（設計表寫引水竹）容量 200 升',
+    'item': '房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，引水竹（Bamboo）容量 200 升',
     'move': '已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths',
     'hold': '先不動、先不放（使用者決定，2026-12-08）',
     'new': '依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10）',
@@ -662,7 +664,7 @@ def write(rooms, ex, cmd, edges, special, grass_npc, probs, cells, grid):
     A('- 雪白巨猿會保護邯逸山：主人被攻擊時一起出手。')
     A('- 踏天神牛（`old_ox.c`）在爛泥塘吹口哨（whistle）時出現，擊殺後留下老牛筋（目前沒有用途）；')
     A('  鬼臉蟾（`ghost_toad.c`）在綠沼摸一摸（touch）時出現，擊殺後留下毒蛤肉（不能吃）。')
-    A('- 潘焦（N32）賣：太古塵包 x20、回籠五陽膏 x50（50 兩，貼 blott：形體 +5＋神農之術/20、氣 +30＋神農之術/2，停 1 tick）、')
+    A('- 潘焦（N32）賣：太古塵包 x20、回陽五龍膏 x50（50 兩，貼 blott：形體 +5＋神農之術/20、氣 +30＋神農之術/2，停 1 tick）、')
     A('  藍涎刀 x2（價值改為 5000 兩）、苦退丹 x30（50 兩；精受傷扣掉的上限恢復 30、氣恢復 50，食物 +5、飲水 -30）、混元一氣袋 x2（1000 兩）、天清玉露 x10（一瓶 320 兩，共十口；每口飲水 +10、每種毒的發作次數各少 2 次，毒全解時顯示「你體內的毒性已盡數化去。」）、化屍粉 x5（一份 500 兩）。')
     A('- 劉愾之（V44）：有人進車廂就喝「是誰！大膽！」把人推回 V46；正在打鬥時不推。身上帶著寫給才丐的信。')
     A('- 設計表寫的 `umber_robe.c`、`black_mandarin_jacket.c` 不存在，劉愾之、駱聲秋先穿布衣（使用者，2026-12-10）。')
@@ -756,7 +758,8 @@ DECIDED = [
     '大黑熊、小黑熊不放（J48 綠沼先沒有 NPC）。',
     '劍客 x4（N34）使用水嵐縣的劍客，改成長劍＋短劍（都隨機擲詞綴）與布衣；水嵐縣那位同步修改（已改，兩區共用 /d/npc/swordman.c）。',
     '白齊（F24）、劉乙忘玄（N22）搬到新位置（2026-12-09）：從亂葬崗、太乙觀搬到 d/chin/npc/，原處不再有他們。',
-    'V14 太陽狼草：吃下食物 -200、飲水歸 0；P44 引水竹做成大水缸（容量 200 升）。',
+    'J14 藏紅花 x2（Saffron，ID saffron／flower，可堆疊）：一朵價值 20 兩，吃下食物 +20、精氣神各回復 10～15。',
+    'V14 太陽狼草：吃下食物 -200、飲水歸 0；P44 引水竹（Bamboo，容量 200 升，喝完自動補滿）。',
     '圖層：F24、H24、J24 同一層（二樓）；貨倉 R20 往下接雜物倉 F16（沿用舊 log）。',
     'northup／southup 的畫法（southup 畫左下）：同意，保留標記。',
     '後山 N56 往西南接太乙觀叉路口（`/d/taiyi/fork`）；草原等其他對外出口先不開。',

@@ -12,6 +12,7 @@ void create()
     seteuid(getuid());
     set_name("邯逸山", ({ "island master", "island", "master" }));
     set("title", "陷空島島主");
+    set("nickname", "震仙猿鬼");   // 顯示為「陷空島島主「震仙猿鬼」 邯逸山」（使用者指示，2026-12-10）
     set_race("human");
     set_class("fighter");
     set_level(40);
