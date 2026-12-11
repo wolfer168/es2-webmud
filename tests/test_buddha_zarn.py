@@ -39,8 +39,9 @@ def test_specials():
     assert '#define SMASH_LEVEL    100' in s and '#define SMASH_CHANCE    10' in s and '#define SMASH_PCT      150' in s
     assert '#define LEAF_LEVEL     120' in s and '#define LEAF_PCT_MIN    35' in s and '#define LEAF_PCT_MAX    45' in s
     assert 'HIR "$N臉上慈容倏地一斂﹐" HIW "「碎 骨 痛 心 打」" HIR' in s
-    assert '({ HIG, HIM, HIC, HIW, HIY })[random(5)]' in s
-    assert '使出「多羅葉掌」﹐漫天掌影如貝葉攻向$n的' in s
+    # 多羅葉掌：空一行，HIG 起手句；打幾掌就報幾次體力狀態（使用者定案，2026-12-11）
+    assert '"\\n" HIG "$N雙掌合十復又一分﹐使出慈顏除障手的絕學「多羅葉掌」！\\n" NOR' in s
+    assert 'if( objectp(opponent) ) show_status(opponent, kee_ratio(opponent));' in s
     assert 'n = 2 + random(me->query_attr("wis") / 4 + 1);' in s
     assert 'HIT_MUST | HIT_NO_ARMOR | HIT_SILENT' in s
     assert 'random(theirs) : 0) < me->query_attr("wis") / 3' in s
@@ -60,8 +61,11 @@ def test_bonze_quest():
     assert 'who->supplement_stat("gin", n);' in s and 'who->supplement_stat("kee", n);' in s
     assert 'who->improve_skill_exact(QUEST_SKILL, 1);' in s
     assert 'set_leader(who);' in s and 'guard_ob(who);' in s
-    # 到過第二階段的人只跑第二階段
-    assert 'if( me->query(Q_STAGE) >= 2 ) {' in s
+    # 三拜：第一拜骰慧根才設進度，第二拜不骰，拜完第三拜之後只跑第三拜
+    assert 'if( random(who->query_attr("wis")) > STAGE2_ROLL ) who->set(Q_STEP, 1);' in s
+    assert 'who->set(Q_STEP, 2);' in s
+    assert 'if( me->query(Q_STAGE) >= 2 || me->query(Q_STEP) >= 2 ) {' in s
+    assert 'start(me, me->query(Q_STEP) == 1 ? second_steps() : first_steps());' in s
     for line in ['老衲並無意傷人', '又是何苦來受老衲這一跪一掌之諾', '我不入地獄﹐還有誰肯入呢',
                  '「普心斷慾咒」來消你心中魔障好嗎', '飯囊一棄﹐方知佛心', '三萬六千個毛孔無不舒服',
                  '再挨老衲一掌只怕撐不住了']:

@@ -1,23 +1,24 @@
 // /d/chin/npc/eaname_old_bonze.c — 青邪宮 NPC：二念老僧（Eaname old-bonze），八穴鬼徑第三關氣穴房。設計：docs/AREA_CHIN.md、docs/maps/八穴鬼徑與NPC.xlsx（使用者，2026-12-10）。
 // 慈顏除障手任務「一跪一掌之諾」（使用者定案，2026-12-11，docs/martial_arts/共通_慈顏除障手.md）：
-//   kneel bonze 受他一掌（扣氣 100 - random(慧根)）；random(慧根) > 20 進入第二階段，
-//   他改跟隨、保護這位玩家，問要不要聽「普心斷慾咒」；60 秒內說「好」就念經，
-//   聽完回復精、氣各 50 + random(慧根)，第一次另外學會慈顏除障手。
-//   到過第二階段的人之後每次都只跑第二階段。每行敘述停 1 tick，敘述跑完前不受跪（這就是冷卻）。
+//   三拜（使用者定案，2026-12-11 修訂）：
+//   第一拜受他一掌（扣氣 100 - random(慧根)），random(慧根) > 20 才算過，沒過再拜還是第一拜；
+//   第二拜再受一掌（不骰）；第三拜不出掌，他改跟隨、保護這位玩家，問要不要聽「普心斷慾咒」；
+//   60 秒內說「好」就念經，聽完回復精、氣各 50 + random(慧根)，第一次另外學會慈顏除障手。
+//   拜完第三拜的人之後每次都只跑第三拜。每行敘述停 1 tick，敘述跑完前不受跪（這就是冷卻）。
 #include <ansi.h>
 
 inherit "/custom/legacy_npc/legacy_npc";
 
 #define QUEST_SKILL "buddha_zarn"
-#define Q_STAGE     "quest/buddha_zarn/stage"   // 玩家：到過第二階段就是 2
-#define Q_KNELT     "quest/buddha_zarn/knelt"   // 玩家：跪過第一次
+#define Q_STAGE     "quest/buddha_zarn/stage"   // 玩家：拜完第三拜就是 2（沿用舊值）
+#define Q_STEP      "quest/buddha_zarn/step"    // 玩家：1 過了第一拜、2 拜完第二拜
 #define BUSY        "buddha_zarn/busy"          // 二念：敘述進行中
 #define ASKED       "buddha_zarn/asked"         // 二念：問過要不要聽經的人
 #define ASKED_AT    "buddha_zarn/asked_at"      // 二念：問的時間
 #define TICK        2                           // 1 tick = 2 秒
 #define WAIT_YES    60                          // 等「好」的時限（秒）
 #define MIN_KEE     120                         // 目前的氣不到這個數，二念不出掌
-#define STAGE2_ROLL 20                          // random(慧根) 大於這個數進入第二階段
+#define STAGE2_ROLL 20                          // random(慧根) 大於這個數才算過第一拜
 
 void idle_chat(string cmd);
 
@@ -133,22 +134,19 @@ int chant_line(string line, object who)
     return 1;
 }
 
-mixed *stage2_steps(int with_kneel);
+mixed *stage2_steps();
 
 // ------------------------------------------------------------------
-// 第一階段
+// 第一拜：骰慧根，過了才能接第二拜（敘述過不過都一樣）。
 // ------------------------------------------------------------------
 
-int maybe_stage2(object who)
+int roll_first(object who)
 {
-    if( random(who->query_attr("wis")) > STAGE2_ROLL ) {
-        call_out("run", TICK, who, stage2_steps(0), 0);
-        return -1;
-    }
+    if( random(who->query_attr("wis")) > STAGE2_ROLL ) who->set(Q_STEP, 1);
     return 0;
 }
 
-mixed *stage1_first_steps()
+mixed *first_steps()
 {
     return ({
         (: kneel_line :),
@@ -156,11 +154,21 @@ mixed *stage1_first_steps()
         (: strike_first :),
         "emote 哀聲嘆氣一會﹐滿臉愁容地瞧著自己的雙手。",
         "say 手啊……你可打傷人了……",
-        (: maybe_stage2 :),
+        (: roll_first :),
     });
 }
 
-mixed *stage1_steps()
+// ------------------------------------------------------------------
+// 第二拜：再受一掌，不骰；拜完就能接第三拜。
+// ------------------------------------------------------------------
+
+int pass_second(object who)
+{
+    who->set(Q_STEP, 2);
+    return 0;
+}
+
+mixed *second_steps()
 {
     return ({
         (: kneel_line :),
@@ -168,18 +176,18 @@ mixed *stage1_steps()
         "say 這位施主又是何苦來受老衲這一跪一掌之諾呢……﹖",
         (: strike_again :),
         "say 施主就別再令老衲為難了吧……",
-        (: maybe_stage2 :),
+        (: pass_second :),
     });
 }
 
 // ------------------------------------------------------------------
-// 第二階段：誰進入第二階段，二念就改跟隨、保護誰。
+// 第三拜：誰先拜完第三拜，二念就改跟隨、保護誰。
 // ------------------------------------------------------------------
 
 int follow_who(object who)
 {
     set_leader(who);
-    message_vision("$N決定開始跟隨$n一起行動。\n", this_object(), who);
+    message_vision(CYN "$N決定開始跟隨$n一起行動。\n" NOR, this_object(), who);
     guard_ob(who);   // 顯示「二念老僧開始保護你。」；原本保護的人會看到「不再保護你了」
     return 1;
 }
@@ -195,15 +203,15 @@ int ask_chant(object who)
 int enter_stage2(object who)
 {
     who->set(Q_STAGE, 2);
+    who->delete(Q_STEP);
     command("emote 收掌而立﹐怔怔地思考起來。");
     return 1;
 }
 
-mixed *stage2_steps(int with_kneel)
+mixed *stage2_steps()
 {
-    mixed *steps = with_kneel ? ({ (: kneel_line :) }) : ({});
-
-    return steps + ({
+    return ({
+        (: kneel_line :),
         (: enter_stage2 :),
         "say 我這還算是佛家人麼……",
         "say 看來這真是老衲的宿命了﹐我不入地獄﹐還有誰肯入呢……﹖",
@@ -269,7 +277,6 @@ void relay_say(object who, string msg)
 int do_kneel(string arg)
 {
     object me = this_player();
-    int knelt;
 
     if( !arg || !id(arg) ) return 0;
     if( !living(this_object()) ) return 0;
@@ -298,9 +305,9 @@ int do_kneel(string arg)
         return 1;
     }
 
-    // 到過第二階段的人只跑第二階段（不出掌）。
-    if( me->query(Q_STAGE) >= 2 ) {
-        start(me, stage2_steps(1));
+    // 拜完第二拜、或早已拜完三拜的人跑第三拜（不出掌）。
+    if( me->query(Q_STAGE) >= 2 || me->query(Q_STEP) >= 2 ) {
+        start(me, stage2_steps());
         return 1;
     }
     if( me->query_stat("kee") < MIN_KEE ) {
@@ -309,8 +316,6 @@ int do_kneel(string arg)
         return 1;
     }
 
-    knelt = me->query(Q_KNELT);
-    me->set(Q_KNELT, 1);
-    start(me, knelt ? stage1_steps() : stage1_first_steps());
+    start(me, me->query(Q_STEP) == 1 ? second_steps() : first_steps());
     return 1;
 }
