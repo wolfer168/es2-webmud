@@ -10,7 +10,9 @@ void init()
     add_action("do_immerse", "immerse");
 }
 
-/* immerse 深綠色的霧氣：浸進霧裡，吃一點苦頭（暫定效果：損耗少許氣血，設計表只有敘述）。 */
+/* immerse 深綠色的霧氣：浸進霧裡，吃一點苦頭（損耗少許氣血）。
+   廚燒七訣任務（2026-12-11）：霧氣入體的人身上留下記號 chin/green_mist（離線消失），
+   帶著這個記號到綠沼（J48）touch 綠沼，才引得出鬼臉蟾。 */
 int do_immerse(string arg)
 {
     object me = this_player();
@@ -22,6 +24,7 @@ int do_immerse(string arg)
         "你突然一聲慘叫，綠色霧氣像蛇一般竄進你的胸口！！！\n");
     message("vision", me->name() + "緩緩走向古牆邊，將自己整個人浸進了深綠色的霧氣中，隨即發出一聲慘叫！\n", this_object(), ({ me }));
     me->receive_damage(5 + random(10));
+    me->set_temp("chin/green_mist", 1);
     return 1;
 }
 

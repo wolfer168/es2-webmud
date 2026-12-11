@@ -10,7 +10,8 @@ void init()
     add_action("do_touch", "touch");
 }
 
-/* touch 綠沼：引出鬼臉蟾（鬼臉蟾 NPC 做好後才會出現，還沒做時只有那段描述）。 */
+/* touch 綠沼：身上帶著古牆內霧氣記號（chin/green_mist，Z12 immerse）的人才引得出鬼臉蟾；
+   廚燒七訣任務（2026-12-11），擊殺後取毒蛤肉交給大廚房的老莫。 */
 #define TOAD "/d/chin/npc/ghost_toad"
 
 int do_touch(string arg)
@@ -20,9 +21,13 @@ int do_touch(string arg)
     if( arg != "綠沼" ) return notify_fail("你要摸什麼？\n");
     if( me->is_busy() || me->is_fighting() )
         return notify_fail("你現在沒有辦法這麼做。\n");
-    tell_object(me, "你把右手按在綠沼的表面……你似乎感到有什麼東西爬上了你的手背！\n");
     message("vision", me->name() + "伸手按向綠沼的表面。\n", this_object(), ({ me }));
-    if( file_size(TOAD + ".c") > 0 && !objectp(present("ghost toad", this_object())) ) {
+    if( !me->query_temp("chin/green_mist") ) {
+        tell_object(me, "你把右手按在綠沼的表面……泥底似乎有什麼東西在蠢動，卻始終不肯冒出頭來。\n");
+        return 1;
+    }
+    tell_object(me, "你把右手按在綠沼的表面……你似乎感到有什麼東西爬上了你的手背！\n");
+    if( !objectp(present("ghost toad", this_object())) ) {
         toad = new(TOAD);
         toad->move(this_object());
         tell_room(this_object(), "一隻鬼臉蟾從泥沼裡爬了出來！\n");
