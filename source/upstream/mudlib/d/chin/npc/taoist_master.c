@@ -17,7 +17,7 @@ void create()
     set("nickname", "乾坤一道");
     set_race("human");
     set_class("taoist");
-    set_level(50);
+    set_level(70);   // 等級 70、強度 S（使用者指示，2026-12-11）
     set("gender", "male");
     set("age", 65);
     set("long",
@@ -32,7 +32,18 @@ void create()
     set_stat_maximum("gin", 1200);
     set_stat_maximum("kee", 1200);
     set_stat_maximum("sen", 1800);
-    set_power("B");
+    // 引神篇（神術咒術，docs/martial_arts/上清觀_引神篇.md）：技能照 NPC 主修公式（等級 × 3，最高 200）。
+    set_skill("call-god", 200);
+    set_skill("spells", 200);
+    map_skill("spells", "call-god");
+    set("chat_chance_combat", 30);
+    set("chat_msg_combat", ({
+        (: command, "cast 3" :),
+        (: command, "cast 4" :),
+        (: command, "cast 5" :),
+        (: command, "cast 6" :),
+    }));
+    set_power("S");
     setup();
     foreach( string st, int v in ([ "gin": 1200, "kee": 1200, "sen": 1800 ]) ) {
         set_stat_effective(st, v);

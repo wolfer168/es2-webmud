@@ -24,7 +24,7 @@
 
 | # | 名稱 | 英文 ID | 檔案 | 舊站區域／房間 | 種族 | 職業 | 等級 | 強度 | 門派 | 行為 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 正閒道長 | Taoist master | `d/chin/npc/taoist_master.c` | 上清觀／賓客室側房 | 人類 | 道士 | 50 | B | — | — |
+| 1 | 正閒道長 | Taoist master | `d/chin/npc/taoist_master.c` | 上清觀／賓客室側房 | 人類 | 道士 | 70 | S | — | — |
 | 2 | 墮落的風神 | Evil spirit of storm | `custom/legacy_npc/evil_spirit_of_storm.c` | 京畿、平陽山、神域／後海湖、s路、迷霧中 | 人類族 | 道士 | 70 | S | 玄衣派（`taoist.storm`） | — |
 | 3 | 考核官 | Checker | `custom/legacy_npc/checker.c` | 京畿／考選室 | 人類 | 軍人 | 20 | B | — | — |
 | 4 | 武官 | Lieutenant | `d/chin/npc/lieutenant.c` | 兆隱縣、青邪宮／老王燒烤、上山小路 | 人類 | 軍人 | 25 | B | — | — |
