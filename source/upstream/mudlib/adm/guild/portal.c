@@ -19,6 +19,7 @@ LONG
         "east" : __DIR__"guildhall",
         "snow": "/d/snow/inn_hall",
         "50": "/d/swaylan/inn",
+        "chin": "/d/chin/l44",
     ]));
 
     setup();
