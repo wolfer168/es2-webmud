@@ -1,6 +1,6 @@
 /*---
 description: 擒拿術（NEW 新版武功寫法）。武威軍營捕縛奸細、制伏敵人的徒手功夫，重在制住人；
-             打中時有機會把對手反剪住、讓他停頓；等同武者內功，每升一級加精、氣、神上限。
+             打中時有機會把對手反剪住、讓他停頓；練成後每升一級加精、氣、神上限。
              設計見 docs/martial_arts/武威_擒拿術.md。
 ---*/
 #include <ansi.h>
@@ -74,7 +74,7 @@ void after_strike(object me, object opponent, object weapon, mapping m, int dama
 }
 
 /* 每級獎勵（超過學成等級才給，每級只給一次，grapple/growth_level 記錄已給到第幾級）：
- *   精上限 +2～3、氣上限 +2～3、神上限 +1（等同武者內功）
+ *   精上限 +2～3、氣上限 +2～3、神上限 +1
  *   100 級：根骨 +1、膂力 +1；140 級：根骨 +2、膂力 +2；180 級：根骨 +3、膂力 +3（各只給一次、不累加）。 */
 private void level_reward(object me, int lv)
 {
