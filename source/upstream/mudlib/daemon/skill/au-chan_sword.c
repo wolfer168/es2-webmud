@@ -85,8 +85,7 @@ object sword_in_hand(object me)
 int can_follow(object me, object opponent)
 {
     return objectp(me) && objectp(opponent) && living(me)
-        && environment(me) == environment(opponent)
-        && me->is_fighting(opponent);   // 比試已分出勝負（雙方收招）就不再追擊
+        && environment(me) == environment(opponent);
 }
 
 /* 劍領風騷：每一道劍氣的字、顏色、固定扣氣。 */
