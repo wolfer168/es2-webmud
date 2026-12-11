@@ -136,12 +136,12 @@ void setup()
 //
 // NPC 在 create() 裡 set_recovery(4) 就帶四顆丹藥（每次重生重新計算）。
 // 精、氣、神、HP 任一項低於上限的 10%，或已被打到 0（耗盡、重傷）時，
-// 在系統處理昏倒、死亡之前先服丹：四項補滿、傷害力 +50，並清掉耗盡記號。
+// 在系統處理昏倒、死亡之前先服丹：四項補滿、傷害力 +20，並清掉耗盡記號。
 // 不論是否戰鬥；沒設丹藥的 NPC 每個心跳只多一次 recovery_left 判斷。
 // 專屬敘述用 set("recovery_msg", "...$N...")（要自己帶顏色與前後換行）。
 
 #define RECOVERY_RATIO      10      // 低於上限的百分之幾時服丹
-#define RECOVERY_DAMAGE     50      // 每次服丹提高的傷害力
+#define RECOVERY_DAMAGE     20      // 每次服丹提高的傷害力（2026-12-11 由 50 下修）
 #define RECOVERY_MSG        HIG "\n$N急忙自懷中掏出一把丹藥，匆匆服下。\n\n" NOR
 
 static int recovery_left = 0;

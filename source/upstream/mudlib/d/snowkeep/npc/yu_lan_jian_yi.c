@@ -7,8 +7,8 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 門派「天邪派」尚未列入門派武功對照表，先不設門派記號。
 放在雪吟莊地牢深處 d/snowkeep/dungeon_e.c（2026-11-06）。
 武功與戰鬥行為（使用者定案，2026-11-07）：會天邪神功、天邪神掌；進入戰鬥就擺出天邪掌
-（perform unarmed:cele zarn，效果結束再擺）；戰鬥中會發出天邪虎嘯；精氣神或 HP 任一項低於上限的一成時，不論是否戰鬥，每次再加 50 傷害力；
-強行催谷天邪神功，精氣神與 HP 全部補滿、傷害力 +50，每次重生最多兩次。
+（perform unarmed:cele zarn，效果結束再擺）；戰鬥中會發出天邪虎嘯；精氣神或 HP 任一項低於上限的一成時，不論是否戰鬥，每次再加 20 傷害力；
+強行催谷天邪神功，精氣神與 HP 全部補滿、傷害力 +20，每次重生最多兩次。
 */
 #include <ansi.h>
 inherit "/custom/legacy_npc/legacy_npc";
