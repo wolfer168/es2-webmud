@@ -11,7 +11,7 @@ def read(p):
 def test_shared_mechanism_in_npc_base():
     s = read(MUD / 'std/char/npc.c')
     assert 'void set_recovery(int n)' in s
-    assert '#define RECOVERY_RATIO      10' in s and '#define RECOVERY_DAMAGE     50' in s
+    assert '#define RECOVERY_RATIO      10' in s and '#define RECOVERY_DAMAGE     20' in s
     assert 'HIG "\\n$N急忙自懷中掏出一把丹藥，匆匆服下。\\n\\n" NOR' in s
     # 服丹要在系統處理昏倒、死亡（::heart_beat）之前
     hb = s[s.index('heart_beat()\n{\n    mapping schedule;'):]
