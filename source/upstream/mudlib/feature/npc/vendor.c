@@ -204,7 +204,7 @@ do_vendor_list(string arg)
     if( !mapp(goods = query("merchandise")) ) return 0;
     if( arg && !id(arg) ) return 0;
 
-    // 賣完的商品不從清單移除，價錢欄改寫「賣完」（使用者指示，2026-12-11）；
+    // 賣完的商品不從清單移除，價錢欄改寫「售罄」（使用者指示，2026-12-11）；
     // 順序和 buy 的計數相同。價錢用 query_trading_price()，讓有加價規則的商人（如丹藥商）共用這份清單。
     items = query_goods_order();
     if( !sizeof(items) ) return 0;
@@ -212,7 +212,7 @@ do_vendor_list(string arg)
     // 名稱與價錢欄都以最寬的一項為準對齊（使用者定案，2026-10-23）；
     // 名稱與「：」之間多空四個半形（2026-10-24）。
     names = map(items, (: $1->short(1) :));
-    prices = map(items, (: query_stock($1) > 0 ? price_string(query_trading_price($1)) : "賣完" :));
+    prices = map(items, (: query_stock($1) > 0 ? price_string(query_trading_price($1)) : "售罄" :));
     for( i = 0; i < sizeof(items); i++ ) {
 	c = glyph_count(names[i]);
 	if( c[0] > wide ) wide = c[0];
