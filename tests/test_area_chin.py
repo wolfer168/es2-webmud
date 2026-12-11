@@ -183,6 +183,8 @@ def test_new_npcs_2026_12_10():
     assert 'set("value", 500000);' in read(MUD / 'custom/weapon/blade/blue_poison_blade.c')
     o = read(C / 'npc' / 'obj' / 'ointment.c')
     assert 'add_action("do_blott", "blott");' in o and '(blott)' in o and 'start_busy(1);' in o and 'set("value", 5000);' in o
+    # 可以幫同房間的人貼（blott <id>），藥效看貼的人的神農之術
+    assert 'present(arg, environment(me))' in o and 'target->supplement_stat("kee"' in o and '貼在$n身上' in o
     g = read(C / 'npc' / 'obj' / 'gone_pill.c')
     assert 'heal_stat("gin", 30)' in g and 'heal_stat("kee", 50)' in g and 'supplement_stat("food", 5)' in g and 'consume_stat("water", 30)' in g
     p = read(C / 'npc' / 'obj' / 'clear_potion.c')
