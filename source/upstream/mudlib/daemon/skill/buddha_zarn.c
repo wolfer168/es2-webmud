@@ -89,39 +89,24 @@ mapping smash_move()
     ]);
 }
 
-/* 多羅葉掌：每一掌整句一色，五色隨機。 */
-string leaf_color()
-{
-    return ({ HIG, HIM, HIC, HIW, HIY })[random(5)];
-}
-
-string pick_limb(object ob)
-{
-    string *limbs = ob->query("limbs");
-
-    if( !arrayp(limbs) || !sizeof(limbs) ) return "身上";
-    return limbs[random(sizeof(limbs))];
-}
-
 /* 多羅葉掌：連出 2 ＋ random(慧根 ÷ 4 ＋ 1) 掌，每一掌不能閃躲、招架，不扣防具，
- * 傷害是平常一掌基礎傷害的 35%～45%；每一掌不耗精。 */
+ * 傷害是平常一掌基礎傷害的 35%～45%；每一掌不耗精。
+ * 敘述：先空一行，HIG 起手句一行；之後打幾掌就接幾行對手的體力狀態（使用者定案，2026-12-11）。 */
 void do_leaf_palms(object me, object opponent, object weapon)
 {
-    int i, n, ratio, damage;
+    int i, n;
     mapping m;
 
     n = 2 + random(me->query_attr("wis") / 4 + 1);
+    message_vision("\n" HIG "$N雙掌合十復又一分﹐使出慈顏除障手的絕學「多羅葉掌」！\n" NOR, me, opponent);
     for( i = 0; i < n; i++ ) {
         if( !can_follow(me, opponent) ) break;
-        message_vision(leaf_color() + "$N雙掌合十復又一分﹐使出「多羅葉掌」﹐漫天掌影如貝葉攻向$n的"
-            + pick_limb(opponent) + "﹗\n" NOR, me, opponent, 1);
         m = ([ "attack": 6, "defense": 3, "force": 2, "bonus": 0, "damage_type": "瘀傷",
                "action": "" ]);
-        damage = special_hit(me, opponent, weapon, m,
+        special_hit(me, opponent, weapon, m,
             LEAF_PCT_MIN + random(LEAF_PCT_MAX - LEAF_PCT_MIN + 1), 0,
             HIT_MUST | HIT_NO_ARMOR | HIT_SILENT);
-        if( objectp(opponent) && damage > 0 && (ratio = kee_ratio(opponent)) >= 0 )
-            show_status(opponent, ratio);
+        if( objectp(opponent) ) show_status(opponent, kee_ratio(opponent));
     }
 }
 
