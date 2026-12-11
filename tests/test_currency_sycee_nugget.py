@@ -33,7 +33,8 @@ def test_display_stops_at_sycee():
     # 龍圖心經自 2026-11-09（#45）起不再顯示扣款金額，已無金額寫法，不在檢查之列。
     # 黃白之術自 2026-11-14 起成功訊息不顯示存入金額，同樣不在檢查之列。
     for rel in ["cmds/std/balance.c",
-                "feature/npc/vendor.c", "feature/npc/currency.c", "obj/alchemist/pill_vendor.c",
+                # 丹藥商（pill_vendor）自 2026-12-11 起沿用 vendor.c 的商品清單與價錢寫法。
+                "feature/npc/vendor.c", "feature/npc/currency.c",
                 "std/room/hockshop.c"]:
         s = read(rel)
         assert "錠金元寶" in s, rel
