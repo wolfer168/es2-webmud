@@ -644,6 +644,8 @@ function stripWebHudLines(whole){
   });
 }
 // 最後一道防線：畫面文字裡若還有行首的 @@WEBHUD| 資料行，先解析再刪掉，絕不顯示在終端機上。
+// 這段輸出是不是停在提示字元「> 」（後面沒有其他文字）。
+function endsAtPrompt(text){ return /(?:^|\n)[ \t]*>[ \t]*$/.test(cleanText(String(text))); }
 function consumeHudPollOutput(s){
   const r=consumeHudPollOutputRaw(s);
   if(r.visible&&hasHudLine(r.visible,'')){
@@ -669,7 +671,8 @@ function consumeHudPollOutputRaw(s){
       str=str.replace(/(?:^|[\r\n])[ \t\r\n]*(?=[ \t]*(?:>[ \t]*)*@@WEBHUD\|)/g,(m,off)=>off===0?'':'\n');
       // 整段只是狀態回覆（剩下的只有提示字元「>」和空白）時，什麼都不顯示。
       const rest=removeHudLines(str);
-      return {visible:/[^\s>]/.test(cleanText(rest))?rest:'',done:false};
+      if(/[^\s>]/.test(cleanText(rest)))return {visible:rest,done:false};
+      return {visible:'',done:false,endsAtPrompt:endsAtPrompt(str)};
     }
     return {visible:removeHudLines(str),done:false};
   }
@@ -688,7 +691,9 @@ function consumeHudPollOutputRaw(s){
   const kept=stripWebHudLines(whole);
   // HUD polling is a silent transport. Internal payload/prompt whitespace must never
   // create a visible terminal line. Real asynchronous text is still preserved.
-  return {visible:kept.length?kept.join('\n')+'\n':'',done:true};
+  // 狀態回覆最後的提示字元「> 」已經藏起來；遊戲在提示字元後的第一則訊息前會補一個換行
+  // （feature/char/message.c，給 zMUD 用），網頁要記得把那個換行吃掉，否則每則訊息之間多一行空白。
+  return {visible:kept.length?kept.join('\n')+'\n':'',done:true,endsAtPrompt:endsAtPrompt(whole)};
 }
 function hudPollDue(){
   const now=Date.now();
@@ -798,13 +803,17 @@ function print(s,system=false){
 
   let shown=String(s);
   let prefix='';
+  let hudAtPrompt=false;
   if(!system){
     // 橋接程式連上遊戲時送出的「[ES2 connected]」只給工具判斷用，畫面上不顯示。
     shown=shown.replace(/^[\r\n]*\[ES2 connected\][ \t]*\r?\n?/,'');
-    shown=consumeHudPollOutput(shown).visible;
+    const hud=consumeHudPollOutput(shown);
+    shown=hud.visible;hudAtPrompt=!!hud.endsAtPrompt;
   }
   if(prefix)appendTerminalHtml(prefix,true);
   renderVisible(shown,system,stick);
+  // 背景狀態查詢停在被藏起來的提示字元上：跟一般藏起來的提示字元一樣，下一段開頭的換行不顯示。
+  if(hudAtPrompt)promptPending=true;
 }
 function renderVisible(shown,system,stick){
   // 觸發照常比對；#gag 隱藏的行不顯示、#color 的文字上色。
