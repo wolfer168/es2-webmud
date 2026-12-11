@@ -70,6 +70,9 @@ def test_bonze_quest():
                  '「普心斷慾咒」來消你心中魔障好嗎', '飯囊一棄﹐方知佛心', '三萬六千個毛孔無不舒服',
                  '再挨老衲一掌只怕撐不住了']:
         assert line in s, line
+    # 二念老僧的動作敘述一行到底，不自動折行
+    for mv in re.findall(r'message_vision\(.*\);', s):
+        assert mv.endswith(', 1);'), mv
     # NPC 說話一句一行，不斷行
     for say in re.findall(r'"say ([^"]*)"', s):
         assert '\\n' not in say

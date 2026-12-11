@@ -98,7 +98,7 @@ void do_leaf_palms(object me, object opponent, object weapon)
     mapping m;
 
     n = 2 + random(me->query_attr("wis") / 4 + 1);
-    message_vision("\n" HIG "$N雙掌合十復又一分﹐使出慈顏除障手的絕學「多羅葉掌」！\n" NOR, me, opponent);
+    message_vision("\n" HIG "$N雙掌合十復又一分﹐使出慈顏除障手的絕學「多羅葉掌」！\n" NOR, me, opponent, 1);
     for( i = 0; i < n; i++ ) {
         if( !can_follow(me, opponent) ) break;
         m = ([ "attack": 6, "defense": 3, "force": 2, "bonus": 0, "damage_type": "瘀傷",
