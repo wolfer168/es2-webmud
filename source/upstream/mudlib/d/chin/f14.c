@@ -28,6 +28,9 @@ LONG
         "east" : __DIR__"h14",
         "south" : __DIR__"f16",
     ]));
+    set("objects", ([
+        __DIR__"npc/chen_wei" : 1,
+    ]));
     set("map/area", "青邪宮");
     set("map/layer", "地下");
     setup();
