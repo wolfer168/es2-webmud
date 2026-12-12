@@ -61,15 +61,16 @@ private string kind_name(string kind)
 mapping ACTION = ([
     "fatigue":   ({ CYN "$N拈起$W，在$n足三里、湧泉兩穴各捻入一針。" NOR,
                     HIG "$n長長吁了口氣，臉上的倦色淡了幾分。" NOR }),
-    "awareness": ({ CYN "$N捻起$W，刺入$n耳後翳風穴。" NOR,
-                    HIG "$n頓覺耳聰目明，四周一草一木的動靜都清清楚楚。" NOR }),
-    "move":      ({ CYN "$N持著$W，沿著$n小腿接連扎下三針。" NOR,
-                    HIG "$n只覺一股暖流直通足底，腳步登時輕快了許多。" NOR }),
+    // awareness、move 的敘述照使用者定案（2026-12-12）。
+    "awareness": ({ CYN "$N使出引源針法中的【 沉 定 針 】往$n背上「大椎」「身柱」「中樞」刺去 ..." NOR,
+                    HIG "$n中針後忽然「哼」了一聲﹐但是似乎不是很痛。" NOR }),
+    "move":      ({ CYN "$N使出引源針法中的【 強 盛 針 】往$n背上「風府」「神道」「至陽」刺去 ..." NOR,
+                    HIG "$n中針後忽然「哼」了一聲﹐但是似乎不是很痛。" NOR }),
     "element":   ({ CYN "$N將$W一針扎進$n掌心勞宮穴。" NOR,
                     HIG "$n掌中隱隱發燙，體內元氣躁動，似乎隨時要破掌而出。" NOR }),
 ]);
 
-/* 比照天師道法的格式：下針 → 效果，整句青色；引源針法不取招式名，沒有起手句。 */
+/* 比照天師道法的格式：下針 → 效果，整句青色；沒有起手句。awareness、move 的下針句帶招名。 */
 void show_needle(object me, object target, string kind)
 {
     string act = replace_string(ACTION[kind][0], "$W", needle_name(me)), res = ACTION[kind][1];

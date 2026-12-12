@@ -26,7 +26,7 @@ int valid_learn(object me) { return check_wuto(me); }
 void skill_completed(object me, string skill)
 {
     tell_object(me, HIY + gender_self(me) + "終於練成了五敗針法，五枚銀針在指間流轉，"
-        "膽、骨、膂、韌、敏，針針都落在人身最軟的地方。\n" NOR);
+        "膽、骨、膂、甲、捷，針針都落在人身最軟的地方。\n" NOR);
 }
 
 /* W-01～W-05：屬性、傷害的精氣神、計算方式（avg 平均，sum 相加）。 */
@@ -38,18 +38,18 @@ mapping NEEDLES = ([
     "fail":   ([ "attr": "str", "stats": ({ "kee" }), "calc": "sum",
                  "name": "敗膂三針", "color": HIM ]),
     "fling":  ([ "attr": "cps", "stats": ({ "gin", "sen" }), "calc": "avg",
-                 "name": "敗韌四針", "color": HIY ]),
+                 "name": "敗甲四針", "color": HIY ]),
     "fumble": ([ "attr": "dex", "stats": ({ "gin", "sen" }), "calc": "avg",
-                 "name": "敗敏五針", "color": HIG ]),
+                 "name": "敗捷五針", "color": HIG ]),
 ]);
 
-// 下針敘述：$N 施針者、$n 目標、$W 手上的針、$T 招名（各針起手各不相同）。
+// 下針敘述：$N 施針者、$n 目標、$T 招名（照使用者定的格式，2026-12-12）。
 mapping STRIKE_MSG = ([
-    "fear":   "$N欺近$n身前，一招$T將$W扎進$n心口巨闕穴。",
-    "foul":   "$N身形一側，反手以$W斜刺$n背後腎俞穴，正是$T。",
-    "fail":   "$N左手虛按$n肩頭，右手$W順勢使出$T，扎進$n臂彎曲池穴。",
-    "fling":  "$N搶到$n身後，$W點進$n腦後風池穴，這記$T快得無聲無息。",
-    "fumble": "$N矮身一探，$W貼著$n腕底刺入內關穴，好一記$T。",
+    "fear":   "$N使出五敗針法中的$T往$n的督脈「長強」穴刺去 ...",
+    "foul":   "$N使出五敗針法中的$T往$n的督脈「命門」「腰陽關」二穴雙針齊下 ...",
+    "fail":   "$N使出五敗針法中的$T往$n的手陽明經「曲池」「手三里」「合谷」三穴連刺三針 ...",
+    "fling":  "$N使出五敗針法中的$T往$n任脈「承漿」「神厥」「關元」「會陰」四穴四針刺出 ...",
+    "fumble": "$N使出五敗針法中的$T往$n的任脈「璇璣」「華蓋」「紫宮」「鳩尾」「中極」五穴連珠發出五針 ...",
 ]);
 
 // 中招敘述。
@@ -77,8 +77,8 @@ private string needle_key(string spl)
     case "fear": case "fear_first": case "敗膽一針": return "fear";
     case "foul": case "foul_second": case "敗骨二針": return "foul";
     case "fail": case "fail_third": case "敗膂三針": return "fail";
-    case "fling": case "fling_fourth": case "敗韌四針": return "fling";
-    case "fumble": case "fumble_fifth": case "敗敏五針": return "fumble";
+    case "fling": case "fling_fourth": case "敗甲四針": case "敗韌四針": return "fling";
+    case "fumble": case "fumble_fifth": case "敗捷五針": case "敗敏五針": return "fumble";
     }
     return 0;
 }
@@ -114,8 +114,8 @@ int do_wuto(object me, string key, object target)
     if( damage < 1 ) damage = 1;
 
     // 兩句：下針 → 中招；只有招名上色（高亮色換回青色前先 NOR）。
-    needle_line(me, target, replace_string(replace_string(STRIKE_MSG[key],
-        "$W", needle_name(me)), "$T", "「" + n["color"] + n["name"] + NOR CYN "」"));
+    needle_line(me, target, replace_string(STRIKE_MSG[key],
+        "$T", "【" + n["color"] + n["name"] + NOR CYN "】"));
     needle_blank(me);
     needle_line(me, target, target->query("training_dummy") ? DUMMY_HIT_MSG[key] : HIT_MSG[key]);
 

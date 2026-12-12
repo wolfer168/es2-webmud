@@ -61,7 +61,7 @@ OTHERS = [
       ('acupuncture self_test', '自測')], []),
     ('wuto-needle', 'cauterization', '武陀灸術【五敗針法】', [],
      [('acupuncture fear to stake', '敗膽一針'), ('acupuncture foul to stake', '敗骨二針'), ('acupuncture fail to stake', '敗膂三針'),
-      ('acupuncture fling to stake', '敗韌四針'), ('acupuncture fumble to stake', '敗敏五針')], []),
+      ('acupuncture fling to stake', '敗甲四針'), ('acupuncture fumble to stake', '敗捷五針')], []),
     ('potency-needle', 'cauterization', '武陀灸術【引源針法】', [],
      [('acupuncture fatigue to stake', '消疲'), ('acupuncture awareness to stake', '警覺'),
       ('acupuncture move to stake', '移動'), ('acupuncture element to stake', '元素')], []),
