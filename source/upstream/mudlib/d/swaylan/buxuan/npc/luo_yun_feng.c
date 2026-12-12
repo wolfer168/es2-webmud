@@ -8,7 +8,7 @@ inherit F_SCHOLAR;
 void create()
 {
     seteuid(getuid());
-    set_name("駱雲峰", ({ "luo yun-feng", "luo", "yun-feng" }));
+    set_name("駱雲峰", ({ "ro yun-feng", "ro", "yun-feng" }));
     set_race("human");
     set_class("scholar");
     set_level(40);

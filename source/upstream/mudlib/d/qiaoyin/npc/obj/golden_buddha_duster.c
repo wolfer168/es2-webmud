@@ -6,7 +6,7 @@ inherit F_WHIP;
 
 void create()
 {
-    set_name("\x1b[1;33m金絲拂塵\x1b[m", ({ "golden buddha duster", "whip" }));
+    set_name("\x1b[1;33m金絲拂塵\x1b[m", ({ "golden buddha duster", "buddha duster", "duster" }));
     set_weight(6300);
     init_damage(3, 12, 100, 7, "whip");
 
