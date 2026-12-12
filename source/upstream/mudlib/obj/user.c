@@ -257,8 +257,8 @@ void lose_fight(object opponent) {
 
 void win_fight(object opponent) {
     tell_object(this_object(), opponent->name() + "招架不住，你贏了這場比試。\n");
-    // add to test -Dragoon
-    remove_all_enemy();
+    // 不再叫自己跟所有人收招：輸的一方落敗時已經跟所有人收招，贏家繼續跟其他人比試
+    // （使用者指示，2026-12-12；原本是舊站 -Dragoon 的測試設定 remove_all_enemy()）。
 }
 
 /***********************************************************************

@@ -61,3 +61,10 @@ def test_pending_loser_takes_no_further_stat_loss():
     guard = 'if( !kill_mode && query_temp("fight_lose_pending") ) return damage;'
     assert guard in body
     assert body.index(guard) < body.index('consume_stat("kee", damage, attacker);')
+
+
+def test_winner_keeps_fighting_others():
+    src = _src("obj/user.c")
+    body = src[src.index("void win_fight(object opponent)"):]
+    body = body[:body.index("\n}\n")]
+    assert "remove_all_enemy();" not in body.replace("remove_all_enemy()）", "")
