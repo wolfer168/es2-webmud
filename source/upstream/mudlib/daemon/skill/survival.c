@@ -63,6 +63,15 @@ private int check_member(object me)
     return is_faction(me, FACTION) && !me->query("soldier/from_fighter");
 }
 
+/* 經驗（使用者指示，2026-12-12）：急救、虎襲每次成功施展，野戰技巧與戰術兵法各加一次
+ * 基本公式（悟性公式 COMBAT_D->int_formula_exp，同戰鬥中武功與虎賁陣訣的算法）的點數。
+ * 這是實際使用得到的經驗，不受大石 train 的上限限制；個人上限照系統規則。 */
+private void gain_exp(object me)
+{
+    me->improve_skill_exact("survival", COMBAT_D->int_formula_exp(me));
+    me->improve_skill_exact("strategy", COMBAT_D->int_formula_exp(me));
+}
+
 /* 急救：戰鬥中不能用；耗 50 神，自己停頓 1 tick；精 += dex × 戰術兵法等級 / 50，氣 += con × 戰術兵法等級 / 20（使用者指示，2026-12-04）。 */
 private int do_first_aid(object me)
 {
@@ -82,6 +91,7 @@ private int do_first_aid(object me)
     if( gin > 0 ) { me->heal_stat("gin", gin); me->supplement_stat("gin", gin); }
     if( kee > 0 ) { me->heal_stat("kee", kee); me->supplement_stat("kee", kee); }
     me->start_busy(1);
+    gain_exp(me);
     return 1;
 }
 
@@ -118,6 +128,7 @@ private int do_charge(object me, object target)
     message_vision(HIC "$N低吼一聲﹐沉肩弓背如猛虎撲食般撞向$n。\n" NOR, me, victim, 1);
     message_vision(CYN "$n被這一撞震得氣血翻湧﹐腳步踉蹌著站不穩身形。\n" NOR, me, victim, 1);
     victim->start_busy(1);
+    gain_exp(me);
     return 1;
 }
 
