@@ -129,7 +129,7 @@ mapping make_action(mapping m, int pct)
 /* 上一次 special_hit() 因比試已結束而沒出手的對象（見 special_hit()、kee_ratio()）。 */
 static object blocked_victim;
 
-/* 特效用的一擊。flags：HIT_MUST 不能閃躲格擋、HIT_NO_ARMOR 不扣防具、
+/* 特效用的一擊。flags：HIT_MUST 不能閃躲格擋、HIT_NO_PARRY 可閃躲不能格擋、HIT_NO_ARMOR 不扣防具、
  * HIT_SILENT 不顯示敘述與體力狀態（由武功自己顯示）。
  * pct 是傷害百分比（以該招平常傷害為準），gin_pct 是耗精百分比（0 不耗精）。
  * 傳回 fight() 的結果。 */
@@ -156,6 +156,7 @@ varargs int special_hit(object me, object victim, object weapon, mapping m,
     if( flags & HIT_MUST ) act["must_hit"] = 1;
     if( flags & HIT_NO_ARMOR ) act["no_armor"] = 1;
     if( flags & HIT_SILENT ) act["silent"] = 1;
+    if( flags & HIT_NO_PARRY ) act["no_parry"] = 1;
     return COMBAT_D->fight(me, victim, art_id, act, weapon);
 }
 

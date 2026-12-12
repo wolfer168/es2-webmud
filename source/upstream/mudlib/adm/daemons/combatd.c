@@ -464,7 +464,8 @@ fight (object me, object victim, string skill, mapping action, object weapon)
 
         me->set_temp("absorb_message", 0);
         victim->delete_temp("parry_result");
-        if( !action["must_hit"] && !dummy )
+        /* 招式帶 no_parry（例如多羅葉掌）時可以閃躲，但不讓對方格擋（使用者同意，2026-12-12）。 */
+        if( !action["must_hit"] && !action["no_parry"] && !dummy )
             strength -= (int)victim->absorb(ability, strength,
                     weapon ? weapon : me);
         absorb_msg = me->query_temp("absorb_message");

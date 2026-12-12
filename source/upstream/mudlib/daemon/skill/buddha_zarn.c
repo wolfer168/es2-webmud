@@ -13,9 +13,9 @@ inherit "/std/martial_art";
 #define SMASH_CHANCE    10   // 每次出招 10%
 #define SMASH_PCT      150   // 傷害 150%
 #define LEAF_LEVEL     120   // 多羅葉掌
-#define LEAF_PCT_MIN    35   // 每一掌 35%～45%
-#define LEAF_PCT_MAX    45
-#define LEAF_MAX         8   // 多羅葉掌一次最多 8 掌（使用者定案，2026-12-11）
+#define LEAF_PCT_MIN    50   // 每一掌 50%～75%（使用者定案，2026-12-12）
+#define LEAF_PCT_MAX    75
+#define LEAF_MAX         6   // 多羅葉掌一次最多 6 掌（使用者定案，2026-12-12）
 
 private void create()
 {
@@ -90,15 +90,15 @@ mapping smash_move()
     ]);
 }
 
-/* 多羅葉掌：連出 2 ＋ random(慧根 ÷ 4 ＋ 1) 掌，最多 8 掌，每一掌不能閃躲、招架，不扣防具，
- * 傷害是平常一掌基礎傷害的 35%～45%；每一掌不耗精。
+/* 多羅葉掌：連出 1 ＋ random(慧根 ÷ 6 ＋ 1) 掌，最多 6 掌；每一掌可以閃躲、不能招架，防具照樣減傷，
+ * 傷害是平常一掌基礎傷害的 50%～75%；每一掌不耗精（使用者定案，2026-12-12）。
  * 敘述：先空一行，HIG 起手句一行；之後打幾掌就接幾行對手的體力狀態（使用者定案，2026-12-11）。 */
 void do_leaf_palms(object me, object opponent, object weapon)
 {
     int i, n;
     mapping m;
 
-    n = 2 + random(me->query_attr("wis") / 4 + 1);
+    n = 1 + random(me->query_attr("wis") / 6 + 1);
     if( n > LEAF_MAX ) n = LEAF_MAX;
     message_vision("\n" HIG "$N雙掌合十復又一分﹐使出慈顏除障手的絕學「多羅葉掌」！\n" NOR, me, opponent, 1);
     for( i = 0; i < n; i++ ) {
@@ -107,19 +107,16 @@ void do_leaf_palms(object me, object opponent, object weapon)
                "action": "" ]);
         special_hit(me, opponent, weapon, m,
             LEAF_PCT_MIN + random(LEAF_PCT_MAX - LEAF_PCT_MIN + 1), 0,
-            HIT_MUST | HIT_NO_ARMOR | HIT_SILENT);
+            HIT_NO_PARRY | HIT_SILENT);
         if( objectp(opponent) ) show_status(opponent, kee_ratio(opponent));
     }
 }
 
-/* 多羅葉掌的觸發：打中之後比雙方慧根，對手的 random(慧根) 小於自己慧根 ÷ 3 就觸發。 */
+/* 多羅葉掌的觸發：打中之後有（慧根 ÷ 2）% 的機會觸發（使用者定案，2026-12-12）。 */
 int leaf_triggered(object me, object opponent)
 {
-    int theirs;
-
     if( me->query_skill(art_id, 1) < LEAF_LEVEL ) return 0;
-    theirs = opponent->query_attr("wis");
-    return (theirs > 0 ? random(theirs) : 0) < me->query_attr("wis") / 3;
+    return random(100) < me->query_attr("wis") / 2;
 }
 
 void attack_using(object me, object opponent, object weapon)
