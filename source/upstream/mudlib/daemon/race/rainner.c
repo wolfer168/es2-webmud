@@ -5,7 +5,7 @@
 #include <race.h>
 inherit HUMANOID;
 
-// 一生最多五條小蛇，每次升級有 1/2 機會得到一條還沒有的。
+// 一生最多五條小蛇，每次升級有 1/2 機會得到一條還沒有的；升級不加屬性。
 private string *snake_colors = ({ "white", "black", "green", "red", "yellow" });
 
 private void create() {
@@ -72,7 +72,8 @@ void advance_level(object ob) {
     mapping snakes;
     object snake;
 
-    ::advance_level(ob);
+    // 雨師妾升級不加屬性，所以不呼叫 HUMANOID 的 advance_level()
+    // （那裡是隨機提高一項屬性）。
     if (!userp(ob) || random(2)) return;
 
     snakes = ob->query("rainner/snake");
