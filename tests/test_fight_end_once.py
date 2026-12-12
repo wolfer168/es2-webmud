@@ -34,3 +34,11 @@ def test_engine_skips_status_only_for_blocked_hits():
     assert "blocked_victim = victim;" in hit
     ratio = src[src.index("int kee_ratio(object ob)"):]
     assert "if( ob == blocked_victim ) return -1;" in ratio[:ratio.index("}")]
+
+
+def test_burn_goes_out_when_fight_ends():
+    src = _src("daemon/skill/taoism-spells.c")
+    tick = src[src.index("void burn_tick(object target)"):]
+    tick = tick[:tick.index("say_burn(target,")]
+    assert "!by->is_fighting(target) && !by->is_killing(target)" in tick
+    assert 'target->delete_temp("taoism/burn");' in tick
