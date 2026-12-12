@@ -27,12 +27,14 @@ def exits(name):
 def test_rooms_and_npcs():
     # 2026-10-30 加了兩間渡船（地圖區域「羿水」）與船夫共用檔 npc/ferryman.c。
     boats = {'ferry_boat_ro', 'ferry_boat_huang'}
+    carts = {'rickshaw_mouse', 'rickshaw_fire'}   # 2026-12-12 小鼠兒、老火的人力車（地圖區域「人力車」）
     rooms = sorted(p.stem for p in W.glob('*.c'))
-    assert len(rooms) == 58
-    assert len(list((W / 'npc').glob('*.c'))) == 31   # 2026-11-23 NPC 歸位（docs/NPC_ITEM_PLACEMENT.md）：冷梅莊二代弟子、梅影風搬到冷梅莊，護院武師搬到 /d/npc，小黃搬到紫煙鎮
+    assert len(rooms) == 60
+    assert len(list((W / 'npc').glob('*.c'))) == 32   # 2026-12-12 加了人力車伕共用檔 npc/rickshaw.c   # 2026-11-23 NPC 歸位（docs/NPC_ITEM_PLACEMENT.md）：冷梅莊二代弟子、梅影風搬到冷梅莊，護院武師搬到 /d/npc，小黃搬到紫煙鎮
     for r in rooms:
         s = read(W / (r + '.c'))
-        assert ('set("map/area", "羿水");' if r in boats else 'set("map/area", "五堂鎮");') in s, r
+        area = '羿水' if r in boats else '人力車' if r in carts else '五堂鎮'
+        assert 'set("map/area", "%s");' % area in s, r
         for npc in re.findall(r'__DIR__"npc/([a-z_]+)"', s):
             assert (W / 'npc' / (npc + '.c')).exists(), (r, npc)
 

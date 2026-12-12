@@ -2601,6 +2601,22 @@
       "layer": "小黃的船"
     },
     {
+      "id": "/d/wutang/rickshaw_mouse",
+      "label": "人力車上",
+      "area": "人力車",
+      "x": 0,
+      "y": 0,
+      "layer": "小鼠兒的車"
+    },
+    {
+      "id": "/d/wutang/rickshaw_fire",
+      "label": "人力車上",
+      "area": "人力車",
+      "x": 0,
+      "y": 0,
+      "layer": "老火的車"
+    },
+    {
       "id": "/d/graveyard/grave1",
       "label": "亂葬崗",
       "area": "亂葬崗",

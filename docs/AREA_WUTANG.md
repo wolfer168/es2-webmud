@@ -36,7 +36,7 @@
 | V8 | `yan_gate.c` | 前門 | 擴寫 |  |
 | T8 | `dark_alley_e.c` | 暗巷 | 原文 | 李山 |
 | R8 | `dark_alley_w.c` | 暗巷 | 擴寫 |  |
-| N8 | `entrance.c` | 五堂鎮口 | 擴寫 | 小鼠兒、老火 |
+| N8 | `entrance.c` | 五堂鎮口 | 擴寫 | 老火（小鼠兒由青邪廣場產生，見「人力車」） |
 | J10 | `school.c` | 鄉校 | 擴寫 |  |
 | L10 | `pawnshop.c` | 和豐當鋪 | 原文 | 陸四爺 |
 | N10 | `north_street.c` | 五堂鎮 | 擴寫 |  |
@@ -117,3 +117,16 @@
 | `npc/yang_zlin.c` | 冷梅莊一代弟子 楊子陵 | human | fighter | 45 | black_sword、black_iron_dagger、silk_cloth、wolf_boots、woof_hat |
 | `npc/apprentice.c` | 冷梅莊二代弟子 | human | fighter | 25 |  |
 | `npc/huyen_guan.c` | 綠竹居士 呼延光 | human | scholar | 35 | white_cloth |
+
+## 人力車：青邪廣場 ↔ 五堂鎮口（2026-12-12）
+
+使用者指示（2026-12-12）：小鼠兒、老火做成類似船夫的載人功能。
+
+1. 往返青邪廣場（`/d/chin/t44`）與五堂鎮口（`/d/wutang/entrance`）。
+2. 車錢：青邪出發五兩碎銀（500 文），五堂鎮出發十兩碎銀（1000 文）。總值要剛好，換成別的錢幣湊足同樣總值也收。
+3. 給不足或給太多都不收，車伕會說明從這裡往另一頭要多少錢。
+4. 收錢後車伕與付錢的那一位上「人力車上」（`rickshaw_mouse.c`、`rickshaw_fire.c`，各自一間、沒有出口、非戰區），5 tick 後一起到另一頭，車伕留在那一頭。
+5. 兩人不待在同一個地方：在同一站看到對方時，先到的那一位進入準備狀態（說一句交班的話），5 tick 後兩人都還在，就拉空車到另一頭（路上 5 tick）。同時到時由小鼠兒讓位。
+6. 出生地比照船夫：老火由五堂鎮口產生，小鼠兒由青邪廣場產生。
+7. 台詞是勤奮的市井小民口吻：小鼠兒自稱「小的」，老火自稱「老漢」。各自的台詞寫在 NPC 檔的 `set("rickshaw", ...)`，共用程式在 `npc/rickshaw.c`。
+

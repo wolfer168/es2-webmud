@@ -221,6 +221,7 @@ B40-----D40-----F40-----H40-----J40             N40
 | J14 後院 | saffron x2 | `d/chin/obj/saffron.c` |
 | L30 青邪宮哭笑門通道 | blade_man x1 | `d/chin/npc/blade_man.c` |
 | F42 草原入口 | yu_shao_me x1 | `d/chin/npc/yu_shao_me.c` |
+| T44 廣場 | young_man x1 | `d/wutang/npc/young_man.c` |
 
 - 狻猊、小金鼠只在草原（25 格）裡走動；青邪帶刀衛在青邪宮地面巡邏（不下地底、不進草原）。
 - 雪白巨猿會保護邯逸山：主人被攻擊時一起出手。
