@@ -169,6 +169,7 @@ B40-----D40-----F40-----H40-----J40             N40
 | 房間 | NPC（設計表） | 現有檔案 | 處理 |
 |---|---|---|---|
 | J12 枯井底 | 「傻姑」阿畋(Fool girl) | `d/chin/npc/fool_girl.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
+| F14 哭笑門傳武廳 | 陳韋(Chen wei) | `d/chin/npc/chen_wei.c` | 依舊站資料新做：強度 A、武者、布衣、長劍，戰場功勳 400（2026-12-12） |
 | H14 傳武廳旁的庭院 | 採藥童(Herb child) | `d/chin/npc/herb_child.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | V14 後院 | 太陽狼草 (Sunwolf herb) | `d/chin/obj/sunwolf_herb.c` | 房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，引水竹（Bamboo）容量 200 升 |
 | F16 雜物倉 | 小老鼠(Tiny mouse) x3 | `d/chin/npc/tiny_mouse.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
