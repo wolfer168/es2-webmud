@@ -361,9 +361,11 @@ fight (object me, object victim, string skill, mapping action, object weapon)
     if( ( userp(me) && !interactive(me) ) 
     || ( userp(victim) && !interactive(victim) ) ) return 0;
 
-    // 比試已分出勝負（雙方收招），也不是 kill，就不再出手；連擊剩下的招式一律停住，
-    // 不必每套武功各自檢查（使用者指示，2026-12-11）。
-    if( !me->is_fighting(victim) && !me->is_killing(victim) ) return 0;
+    // 比試已宣告勝負（雙方收招），也不是 kill，就不再出手，不必每套武功各自檢查。
+    // 對手剛落敗、勝負還沒宣告（同一回合）時，這一回合剩下的招式照打完
+    // （使用者指示，2026-12-11、2026-12-12）。
+    if( !me->is_fighting(victim) && !me->is_killing(victim)
+    &&  !victim->query_temp("fight_lose_pending") ) return 0;
 
     me->set_combat_message(action["action"]);
     me->set_temp("last_action", action);

@@ -138,11 +138,12 @@ varargs int special_hit(object me, object victim, object weapon, mapping m,
 {
     mapping act;
 
-    // 比試已分出勝負（雙方收招）、也不是 kill：這一擊不出手（COMBAT_D->fight() 也會擋），
+    // 比試已宣告勝負（雙方收招）、也不是 kill：這一擊不出手（COMBAT_D->fight() 也會擋），
     // 並記下對象，讓緊接著的 kee_ratio() 傳回 -1，不留下這一擊的體力狀態。
-    // 分出勝負的那一擊本身照常顯示（使用者指示，2026-12-11）。
+    // 對手剛落敗、還沒宣告的同一回合，剩下的招式照打照顯示（使用者指示，2026-12-12）。
     if( objectp(me) && objectp(victim)
-    &&  !me->is_fighting(victim) && !me->is_killing(victim) ) {
+    &&  !me->is_fighting(victim) && !me->is_killing(victim)
+    &&  !victim->query_temp("fight_lose_pending") ) {
         blocked_victim = victim;
         return 0;
     }
