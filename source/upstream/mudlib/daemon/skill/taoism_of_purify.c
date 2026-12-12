@@ -201,10 +201,13 @@ int is_attack_spell(string spell)
     return stringp(spell) && !undefinedp(SPELLS[spell]);
 }
 
-varargs int cast_spell(object me, string spell, object target)
+// 施咒前的條件檢查（使用者指示，2026-12-12）：cast 指令在視同下 kill、開打之前先問這裡，
+// 沒有正陽符、神不足、火候未到等施展不出來的情形，就不算對目標出手，不會進入戰鬥。
+// 通過才回傳 1；cast_spell() 也用同一套檢查。
+varargs int can_cast(object me, string spell, object target)
 {
-    object scroll, *enemies;
-    int sk, hit;
+    object *enemies;
+    int sk;
 
     if( me->skill_mapped("spells") != "taoism of purify" )
         return notify_fail("你沒有使用幽冥三箭。\n");
@@ -229,10 +232,24 @@ varargs int cast_spell(object me, string spell, object target)
     if( userp(target) )
         return notify_fail("幽冥三箭只能射向 NPC。\n");
 
-    if( !(scroll = find_scroll(me)) )
+    if( !find_scroll(me) )
         return notify_fail("你身上沒有正陽符﹐無從施展幽冥三箭。\n");
     if( me->query_stat("sen") < SPELLS[spell][1] )
         return notify_fail("你心神渙散﹐無法施展幽冥三箭。\n");
+    return 1;
+}
+
+varargs int cast_spell(object me, string spell, object target)
+{
+    object scroll, *enemies;
+    int hit;
+
+    if( !can_cast(me, spell, target) ) return 0;
+    if( !objectp(target) ) {
+        enemies = me->query_enemy();
+        if( sizeof(enemies) ) target = enemies[0];
+    }
+    scroll = find_scroll(me);
 
     me->consume_stat("sen", SPELLS[spell][1]);
     scroll->add_amount(-1);

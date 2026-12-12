@@ -220,10 +220,13 @@ int is_attack_spell(string spell)
     return stringp(spell) && !undefinedp(SPELLS[spell]) && spell != "smoke";
 }
 
-varargs int cast_spell(object me, string spell, object target)
+// 施咒前的條件檢查（使用者指示，2026-12-12）：cast 指令在視同下 kill、開打之前先問這裡，
+// 沒有少陰符、火候未到等施展不出來的情形，就不算對目標出手，不會進入戰鬥。
+// 通過才回傳 1；cast_spell() 也用同一套檢查。
+varargs int can_cast(object me, string spell, object target)
 {
-    object scroll, *enemies;
-    int sk, sen, wis, hit;
+    object *enemies;
+    int sk;
 
     if( me->skill_mapped("spells") != "taoism of darkness" )
         return notify_fail("你沒有使用茅山奇術。\n");
@@ -246,8 +249,22 @@ varargs int cast_spell(object me, string spell, object target)
             return notify_fail("這裡沒有可施咒的對象。\n");
     }
 
-    if( !(scroll = find_scroll(me)) )
+    if( !find_scroll(me) )
         return notify_fail("你身上沒有少陰符﹐無從施展奇術。\n");
+    return 1;
+}
+
+varargs int cast_spell(object me, string spell, object target)
+{
+    object scroll, *enemies;
+    int sen, wis, hit;
+
+    if( !can_cast(me, spell, target) ) return 0;
+    if( spell != "smoke" && !objectp(target) ) {
+        enemies = me->query_enemy();
+        if( sizeof(enemies) ) target = enemies[0];
+    }
+    scroll = find_scroll(me);
 
     sen = me->query_stat("sen");
     wis = me->query_attr("wis");

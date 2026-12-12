@@ -236,10 +236,13 @@ int is_attack_spell(string spell)
     return spell == "monkey" || spell == "hydra";
 }
 
-varargs int cast_spell(object me, string spell, object target)
+// 施咒前的條件檢查（使用者指示，2026-12-12）：cast 指令在視同下 kill、開打之前先問這裡，
+// 沒有先天符、神不足、火候未到等施展不出來的情形，就不算對目標出手，不會進入戰鬥。
+// 通過才回傳 1；cast_spell() 也用同一套檢查。
+varargs int can_cast(object me, string spell, object target)
 {
-    object scroll, *enemies;
-    int sk, hit;
+    object *enemies;
+    int sk;
 
     if( me->skill_mapped("spells") != "taoism of nature" )
         return notify_fail("你沒有使用茅山幻術。\n");
@@ -259,10 +262,11 @@ varargs int cast_spell(object me, string spell, object target)
         if( !objectp(target) || target == me || !living(target)
         ||  environment(target) != environment(me) )
             return notify_fail("這裡沒有可施咒的對象。\n");
+        // 「正在交手」留到 cast_spell() 才看：cast 指令要先確定施展得出來才開打。
         if( spell == "hydra" ) {
             if( target->query("training_dummy") )
                 return notify_fail("巨蟒對這木頭疙瘩毫無興趣。\n");
-            if( userp(target) || !me->is_fighting(target) )
+            if( userp(target) )
                 return notify_fail("喚蟒之術只能對付正在與你交手的對象。\n");
         }
     }
@@ -271,10 +275,27 @@ varargs int cast_spell(object me, string spell, object target)
     if( spell == "rain" && me->query_stat("fatigue") >= RAIN_FATIGUE_LIMIT )
         return notify_fail(gender_self(me) + "已經過於疲憊無法再聚精祈求。\n");
 
-    if( !(scroll = find_scroll(me)) )
+    if( !find_scroll(me) )
         return notify_fail("你身上沒有先天符﹐無從施展幻術。\n");
     if( me->query_stat("sen") < SPELLS[spell][1] )
         return notify_fail("你心神渙散﹐念不完這段咒文。\n");
+    return 1;
+}
+
+varargs int cast_spell(object me, string spell, object target)
+{
+    object scroll, *enemies;
+    int sk, hit;
+
+    if( !can_cast(me, spell, target) ) return 0;
+    sk = me->query_skill("taoism of nature", 1);
+    if( (spell == "monkey" || spell == "hydra") && !objectp(target) ) {
+        enemies = me->query_enemy();
+        if( sizeof(enemies) ) target = enemies[0];
+    }
+    if( spell == "hydra" && !me->is_fighting(target) )
+        return notify_fail("喚蟒之術只能對付正在與你交手的對象。\n");
+    scroll = find_scroll(me);
 
     pay_cost(me, scroll, spell);
     switch( spell ) {
