@@ -15,9 +15,9 @@
 　 　　　　　　　削減對手根骨，依雙方根骨傷害對手的氣。
 　 　●敗膂三針：acupuncture fail [to <對象>]
 　 　　　　　　　削減對手膂力，依雙方膂力傷害對手的氣。
-　 　●敗韌四針：acupuncture fling [to <對象>]
+　 　●敗甲四針：acupuncture fling [to <對象>]
 　 　　　　　　　削減對手定力，依雙方定力傷害對手的精、神。
-　 　●敗敏五針：acupuncture fumble [to <對象>]
+　 　●敗捷五針：acupuncture fumble [to <對象>]
 　 　　　　　　　削減對手機敏，依雙方機敏傷害對手的精、神。
 　 　●每針消耗神 5，施針後自己停頓一回合；必定扎中。
 　 　●對還沒交手的 NPC 下針，即與對方動手（同 fight），對方會下殺手；

@@ -26,7 +26,7 @@ int valid_learn(object me) { return check_wuto(me); }
 void skill_completed(object me, string skill)
 {
     tell_object(me, HIY + gender_self(me) + "終於練成了五敗針法，五枚銀針在指間流轉，"
-        "膽、骨、膂、韌、敏，針針都落在人身最軟的地方。\n" NOR);
+        "膽、骨、膂、甲、捷，針針都落在人身最軟的地方。\n" NOR);
 }
 
 /* W-01～W-05：屬性、傷害的精氣神、計算方式（avg 平均，sum 相加）。 */
@@ -38,9 +38,9 @@ mapping NEEDLES = ([
     "fail":   ([ "attr": "str", "stats": ({ "kee" }), "calc": "sum",
                  "name": "敗膂三針", "color": HIM ]),
     "fling":  ([ "attr": "cps", "stats": ({ "gin", "sen" }), "calc": "avg",
-                 "name": "敗韌四針", "color": HIY ]),
+                 "name": "敗甲四針", "color": HIY ]),
     "fumble": ([ "attr": "dex", "stats": ({ "gin", "sen" }), "calc": "avg",
-                 "name": "敗敏五針", "color": HIG ]),
+                 "name": "敗捷五針", "color": HIG ]),
 ]);
 
 // 下針敘述：$N 施針者、$n 目標、$T 招名（照使用者定的格式，2026-12-12）。
@@ -77,8 +77,8 @@ private string needle_key(string spl)
     case "fear": case "fear_first": case "敗膽一針": return "fear";
     case "foul": case "foul_second": case "敗骨二針": return "foul";
     case "fail": case "fail_third": case "敗膂三針": return "fail";
-    case "fling": case "fling_fourth": case "敗韌四針": return "fling";
-    case "fumble": case "fumble_fifth": case "敗敏五針": return "fumble";
+    case "fling": case "fling_fourth": case "敗甲四針": case "敗韌四針": return "fling";
+    case "fumble": case "fumble_fifth": case "敗捷五針": case "敗敏五針": return "fumble";
     }
     return 0;
 }
