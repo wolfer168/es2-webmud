@@ -46,6 +46,7 @@ def test_specials():
     assert '#define LEAF_MAX         8' in s and 'if( n > LEAF_MAX ) n = LEAF_MAX;' in s
     assert 'HIT_NO_ARMOR' not in s.split('void do_leaf_palms')[1].split('\n}\n')[0]
     assert 'return random(100) < me->query_attr("wis") / 3;' in s
+    assert 'HIT_NO_PARRY | HIT_SILENT' in s
     # 多羅葉掌在打中之後才判斷；沒有施展指令
     assert 'if( damage > 0 && can_follow(me, opponent) && leaf_triggered(me, opponent) )' in s
     assert 'perform_action' not in s

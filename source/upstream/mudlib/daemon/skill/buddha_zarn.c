@@ -90,7 +90,7 @@ mapping smash_move()
     ]);
 }
 
-/* 多羅葉掌：連出 1 ＋ random(慧根 ÷ 6 ＋ 1) 掌，最多 8 掌；每一掌不能招架，防具照樣減傷，
+/* 多羅葉掌：連出 1 ＋ random(慧根 ÷ 6 ＋ 1) 掌，最多 8 掌；每一掌可以閃躲、不能招架，防具照樣減傷，
  * 傷害是平常一掌基礎傷害的 20%～33%；每一掌不耗精（使用者定案，2026-12-12）。
  * 敘述：先空一行，HIG 起手句一行；之後打幾掌就接幾行對手的體力狀態（使用者定案，2026-12-11）。 */
 void do_leaf_palms(object me, object opponent, object weapon)
@@ -107,7 +107,7 @@ void do_leaf_palms(object me, object opponent, object weapon)
                "action": "" ]);
         special_hit(me, opponent, weapon, m,
             LEAF_PCT_MIN + random(LEAF_PCT_MAX - LEAF_PCT_MIN + 1), 0,
-            HIT_MUST | HIT_SILENT);
+            HIT_NO_PARRY | HIT_SILENT);
         if( objectp(opponent) ) show_status(opponent, kee_ratio(opponent));
     }
 }
