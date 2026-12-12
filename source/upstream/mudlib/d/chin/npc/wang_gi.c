@@ -15,6 +15,8 @@ void create()
     set_skill("ksanmando", 150);
     map_skill("blade", "ksanmando");
     map_skill("parry", "ksanmando");
+    // 擊殺者獲得戰場功勳。
+    set("bounty", ([ "military service": 3750 ]));
     set_power("A");
     setup();
     carry_object("/d/npc/obj/ghosts_blade")->wield();   // 百鬼刀
