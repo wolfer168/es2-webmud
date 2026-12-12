@@ -1,5 +1,6 @@
 // /d/chin/npc/liu_kai_zhi.c — 青邪宮 NPC：劉愾之（Liu kai-zhi），V44 驛馬車內。
 // 有人進車廂就喝一聲，把人推回車外（V46）；正在打鬥時不推。身上帶著寫給才丐的信。
+// 被推出去過的人（到離線為止）再闖進來，他就直接動手，不再推人（行雲舞天腳任務，使用者同意 2026-12-11）。
 // 設計：docs/AREA_CHIN.md、docs/maps/八穴鬼徑與NPC.xlsx（使用者，2026-12-10）。
 inherit "/custom/legacy_npc/legacy_npc";
 
@@ -16,6 +17,12 @@ void push_out(object ob)
 {
     if( !objectp(ob) || environment(ob) != environment() ) return;
     if( !living(this_object()) || is_fighting() ) return;
+    if( ob->query_temp("chin/kaizhi_pushed") ) {
+        command("say 又是你！");
+        kill_ob(ob);
+        return;
+    }
+    ob->set_temp("chin/kaizhi_pushed", 1);
     command("say 是誰！大膽！");
     message_vision("$N一掌推在$n胸口，硬生生把$n推出了車廂。\n", this_object(), ob);
     if( !ob->move("/d/chin/v46") ) return;
