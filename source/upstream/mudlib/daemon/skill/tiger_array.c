@@ -15,6 +15,9 @@ inherit "/std/martial_art";
 #define TEAM_MAX 3              // 同房隊友最多算 3 人
 #define MOVE(x) "『" x "』"
 
+/* 敘述顏色（使用者指示，2026-12-13）：陣式名稱一律白字（HIW）；人名（$N、$n）可能帶自己的顏色，
+ * 名字與陣名之後都要補回整句的顏色，句尾才收 NOR。 */
+
 private void create()
 {
     seteuid(getuid());
@@ -146,7 +149,7 @@ private int do_arrow(object me, object victim, object weapon, int team)
     mapping mv;
 
     p = power(me);
-    message_vision(HIC "$N低喝一聲﹐雙手端平長槍﹐槍尖直指$n結成" "『鋒矢陣』" NOR "\n", me, victim, 1);
+    message_vision(HIC "$N" HIC "低喝一聲﹐雙手端平長槍﹐槍尖直指$n" HIC "結成" HIW "『鋒矢陣』" NOR "\n", me, victim, 1);
     if( team > 0 )
         message_vision(CYN "同袍的槍尖也隨之並舉﹐陣勢頓時銳不可當。\n" NOR, me, victim, 1);
     n = 1 + team;
@@ -170,10 +173,10 @@ private int do_snake(object me, object victim, object weapon, int team)
     if( damage <= 0 || !can_follow(me, victim) ) return 1;
     resist = victim->query_attr("int") + victim->query_attr("spi");
     if( random(p + 1) < random(resist + 1) ) {
-        message_vision(CYN "$n看穿了這一槍的虛實﹐沉住氣穩住了身形。\n" NOR, me, victim, 1);
+        message_vision(CYN "$n" CYN "看穿了這一槍的虛實﹐沉住氣穩住了身形。\n" NOR, me, victim, 1);
         return 1;
     }
-    message_vision(CYN "$n被這一記橫掃的槍桿帶得腳步一亂﹐身形為之一滯。\n" NOR, me, victim, 1);
+    message_vision(CYN "$n" CYN "被這一記橫掃的槍桿帶得腳步一亂﹐身形為之一滯。\n" NOR, me, victim, 1);
     victim->start_busy(team > 0 ? 2 : 1);
     return 1;
 }
@@ -185,7 +188,7 @@ void circle_end(object me, int amount)
     me->add_temp("apply/defense", -amount);
     me->delete_temp("tiger_array/circle");
     if( objectp(environment(me)) && living(me) )
-        message_vision(CYN "$N收槍而立﹐陣勢漸漸散去。\n" NOR, me, 0, 1);
+        message_vision(CYN "$N" CYN "收槍而立﹐陣勢漸漸散去。\n" NOR, me, 0, 1);
 }
 
 private int do_circle(object me, object victim, object weapon, int team)
@@ -197,7 +200,7 @@ private int do_circle(object me, object victim, object weapon, int team)
     amount = 10 + power(me) / 5;
     if( amount > 60 ) amount = 60;
     ticks = 5 + 3 * team;
-    message_vision(HIC "$N雙手握槍橫在身前﹐槍桿緩緩一轉結成" "『方圓陣』" NOR "﹐槍影護住周身。\n", me, 0, 1);
+    message_vision(HIC "$N" HIC "雙手握槍橫在身前﹐槍桿緩緩一轉結成" HIW "『方圓陣』" HIC "﹐槍影護住周身。\n" NOR, me, 0, 1);
     if( team > 0 )
         message_vision(CYN "有同袍在側呼應﹐陣勢更顯穩固。\n" NOR, me, 0, 1);
     me->add_temp("apply/defense", amount);
