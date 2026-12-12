@@ -34,7 +34,7 @@ LONG
         "east" : __DIR__"tile_house",
     ]));
     set("objects", ([
-        __DIR__"npc/dou_foo" : 1,
+        __DIR__"npc/tu_foo" : 1,
     ]));
     set("outdoors", "baihua");
     set("map/area", "百花村");

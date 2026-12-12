@@ -15,8 +15,8 @@ LONG
         "down" : __DIR__"inn",
     ]));
     set("objects", ([
-        __DIR__"npc/zhang_ling" : 1,
-        __DIR__"npc/li_zai_yan" : 1,
+        __DIR__"npc/chang_ling" : 1,
+        __DIR__"npc/lee_zai_yan" : 1,
     ]));
     set("no_fight", 1);
     set("map/area", "水嵐縣");

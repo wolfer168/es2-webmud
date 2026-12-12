@@ -16,7 +16,7 @@ LONG
         "south" : __DIR__"n50",
     ]));
     set("objects", ([
-        "/d/chin/npc/lo_sen_chao" : 1,
+        "/d/chin/npc/ro_sen_chao" : 1,
     ]));
     set("map/area", "青邪宮");
     setup();

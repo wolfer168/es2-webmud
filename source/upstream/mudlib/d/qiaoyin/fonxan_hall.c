@@ -17,7 +17,7 @@ LONG
     ]));
     set("objects", ([
         "/d/qiaoyin/npc/liuh_don_lu" : 1,
-        __DIR__"npc/doo_yeng" : 1,
+        __DIR__"npc/tu_yeng" : 1,
     ]));
     set("map/area", "喬陰縣");
     setup();

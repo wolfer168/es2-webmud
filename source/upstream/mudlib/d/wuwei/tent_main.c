@@ -17,7 +17,7 @@ LONG
         "up" : __DIR__"tower",
     ]));
     set("objects", ([
-        "/d/wuwei/npc/zong_dingyuan" : 1,
+        "/d/wuwei/npc/tsung_dingyuan" : 1,
     ]));
     set("map/area", "武威軍營");
     setup();

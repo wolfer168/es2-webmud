@@ -610,7 +610,7 @@ NPC 敘述（新寫；三代弟子照設計表原文）：
 |---|---|---|
 | 寶蓮寺住持 無想禪師(Abbot) | 新 `temple/npc/abbot.c` | 女、65 歲、和尚、等級 65、強度 S；禪杖（現成 zenstaff）、大悲法衣（新）、念珠（新）。賣【法華經】【大悲咒】【往生經】【佛名經】各五兩銀子（現成經書，只有在寶蓮寺照這個價錢）；迷羅香等迷羅香法做好再上架 |
 | 小尼姑(Young nun) | 新 `temple/npc/young_nun.c` | 女、10 歲、和尚、等級 5、強度 C；念珠；會走動，但不離開寶蓮寺 |
-| 駱雲峰(Luo yun-feng) | 新 `buxuan/npc/luo_yun_feng.c` | 白色長衫（現成 white_scholar_dress）、判官筆兩支（主手、左手）；可求教雲峰筆招（見待確認 #4） |
+| 駱雲峰(Ro yun-feng) | 新 `buxuan/npc/ro_yun_feng.c` | 白色長衫（現成 white_scholar_dress）、判官筆兩支（主手、左手）；可求教雲峰筆招（見待確認 #4） |
 | 步玄派掌門 駱易 | 沿用 `d/swaylan/buxuan/npc/ro_yi.c` | 沐華居 |
 | 步玄派弟子(Apprentice) | 新 `buxuan/npc/apprentice.c` | 長劍、短劍、布衣；寫法參考冷梅莊弟子（見待確認 #6） |
 | 農夫(Farmer) | 新 `buxuan/npc/farmer.c` | 照李家村農夫，敘述改成步玄派的 |
@@ -918,7 +918,7 @@ NPC 敘述（新寫）：
 
 | NPC | 說明 |
 |---|---|
-| 縣令 趙弘春 | 沿用 `d/ziyan/npc/zhao_hong_chun.c` |
+| 縣令 趙弘春 | 沿用 `d/ziyan/npc/chao_hong_chun.c` |
 | 酉縣總捕頭 林育崙 | 沿用 `d/ziyan/npc/lin_yu_lun.c`（舊站敘述、鋼戰甲、烏蠶寶衣、鐵佛珠、偃月刀都已在檔案裡） |
 | 景隆錢莊鑣師 程槐 | 沿用 `d/ziyan/npc/cheng_huai.c`（驂龍翔斧） |
 | 野狗 | 沿用 `d/npc/wild_dog.c` |

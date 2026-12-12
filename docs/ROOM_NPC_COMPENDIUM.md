@@ -1071,14 +1071,14 @@
   店小二屬於人類族。他的外表看起來約二十多歲。
   ```
 
-- **李半仙(Li ban xian)** `/d/lee/npc/li_ban_xian`
+- **李半仙(Li ban xian)** `/d/lee/npc/lee_teller`
 
   ```text
   一位常在小旅店落腳的說書先生，鬍鬚微白，說起江湖舊聞時總是愛故意壓低聲音。目前階段只保留已經確認的角色與位置，完整的說書關鍵字和能力成長事件都待後續逐條復原。
   李半仙屬於人類族。他的外表看起來約五十多歲。
   ```
 
-- **幻霧觀觀主 杜風凌(Du feng ling)** `/d/lee/npc/du_feng_ling`
+- **幻霧觀觀主 杜風凌(Du feng ling)** `/d/lee/npc/tu_feng_ling`
 
   ```text
   杜風凌本是西方大漠的巫首族人﹐自幼拜林遠為師﹐修習茅山道法。也許是
@@ -1616,7 +1616,7 @@
   賣餅大叔屬於人類族。他的外表看起來約四十多歲。
   ```
 
-- **朱衣派道士 郭布(Guo boo)** `/d/wutang/npc/guo_boo`
+- **朱衣派道士 郭布(Guo boo)** `/d/wutang/npc/kuo_boo`
 
   ```text
   一個神色剽悍的禿頭老者﹐若不是穿著道袍﹐說不定你會以為他是個武林豪傑。
@@ -3443,7 +3443,7 @@ look bed 查看床；rest bed 或 上床開始休息；backhall 返回家園大�
 | 魍魎(Water goblin) | `/d/npc/ghost/water_goblin` | 溪邊（雪亭鎮） |
 | 枉死鬼(Wronged ghost) | `/d/npc/ghost/wronged_ghost` | 木橋（雪亭鎮） |
 | 家園管家(Home butler) | `/custom/home/npc/butler` | 家園大廳（玩家住宅） |
-| 幻霧觀觀主 杜風凌(Du feng ling) | `/d/lee/npc/du_feng_ling` | 小旅店（李家村） |
+| 幻霧觀觀主 杜風凌(Du feng ling) | `/d/lee/npc/tu_feng_ling` | 小旅店（李家村） |
 | 武陀灸堂堂主「鬼華陀」武道通(Wu dauton) | `/d/qiaoyin_east/npc/wu_dauton` | 武陀灸堂（喬陰城外東側） |
 | 朱衣派弟子(Red-taoist) | `/d/snow/npc/fire_taoist` | 溪邊（雪亭鎮） |
 | 素衣派弟子(White-taoist) | `/d/snow/npc/freeze_taoist` | 溪邊（雪亭鎮） |
@@ -3464,7 +3464,7 @@ look bed 查看床；rest bed 或 上床開始休息；backhall 返回家園大�
 | 李嘯天(Lee xiao tian) | `/d/lee/npc/lee_xiao_tian` | 李記當鋪（李家村） |
 | 李勇(Lee yong) | `/d/lee/npc/lee_yong` | 木屋（李家村） |
 | 李忠(Lee zhong) | `/d/lee/npc/lee_zhong` | 雜貨鋪（李家村） |
-| 李半仙(Li ban xian) | `/d/lee/npc/li_ban_xian` | 小旅店（李家村） |
+| 李半仙(Li ban xian) | `/d/lee/npc/lee_teller` | 小旅店（李家村） |
 | 聶晟(Nee cheng) | `/d/lee/npc/nee_cheng` | 醫館（李家村） |
 | 旅客(Traveller) | `/d/lee/npc/traveller` | 村口（李家村） |
 | 店小二(Waiter) | `/d/lee/npc/waiter` | 小旅店（李家村） |
@@ -3511,7 +3511,7 @@ look bed 查看床；rest bed 或 上床開始休息；backhall 返回家園大�
 | 野豬(Boar) | `/d/wutang/npc/boar` | 菜田（五堂鎮） |
 | 釣客(Fisher) | `/d/wutang/npc/fisher` | 鯉君渡口（五堂鎮） |
 | 護院武師(Guard) | `/d/npc/guard` | 景隆錢莊（五堂鎮） |
-| 朱衣派道士 郭布(Guo boo) | `/d/wutang/npc/guo_boo` | 交叉路口（五堂鎮） |
+| 朱衣派道士 郭布(Guo boo) | `/d/wutang/npc/kuo_boo` | 交叉路口（五堂鎮） |
 | 小黃(Shipman) | `/d/ziyan/npc/huang` | 河邊（五堂鎮） |
 | 綠竹居士 呼延光(Huyen guan) | `/d/wutang/npc/huyen_guan` | 主廳（五堂鎮） |
 | 珍寶商人(Jeweller) | `/d/wutang/npc/jeweller` | 醇雨樓客棧三樓（五堂鎮） |

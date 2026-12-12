@@ -17,7 +17,7 @@ LONG
         "southdown" : __DIR__"p46",
     ]));
     set("objects", ([
-        "/d/chin/obj/water_bamboo" : 1,
+        "/d/chin/obj/bamboo" : 1,
     ]));
     set("outdoors", "chin");
     set("map/area", "青邪宮");

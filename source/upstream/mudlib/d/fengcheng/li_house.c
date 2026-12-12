@@ -15,7 +15,7 @@ LONG
         "west" : __DIR__"stone_road1",
     ]));
     set("objects", ([
-        "/d/fengcheng/npc/li_ru" : 1,
+        "/d/fengcheng/npc/lee_ru" : 1,
     ]));
     set("map/area", "風城");
     setup();

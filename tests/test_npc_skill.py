@@ -116,7 +116,7 @@ def test_user_decisions_2026_10_14():
     assert '"devil force": 10,' in read('custom/weapon/blade/green_blade.c')
     for f, fac in (('d/snow/npc/fire_taoist.c', 'taoist.fire'), ('d/snow/npc/freeze_taoist.c', 'taoist.freeze'),
                    ('d/snow/npc/storm_taoist.c', 'taoist.storm'), ('d/snow/npc/thunder_taoist.c', 'taoist.thunder'),
-                   ('d/wutang/npc/guo_boo.c', 'taoist.fire'), ('d/wutang/npc/red_taoist.c', 'taoist.fire'),
+                   ('d/wutang/npc/kuo_boo.c', 'taoist.fire'), ('d/wutang/npc/red_taoist.c', 'taoist.fire'),
                    ('d/wutang/npc/white_taoist.c', 'taoist.freeze')):
         assert 'set("custom_faction", "%s");' % fac in read(f), f
 

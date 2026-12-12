@@ -33,13 +33,13 @@
 
 | NPC | 檔案 | 種族／職業 | 年齡 | 等級 | 強度 | 門派／武功 | 備註 |
 |---|---|---|---|---|---|---|---|
-| 歐陽芝 | `d/baobao/npc/o_yan_zhi.c` | 人類書生 | 30 | 30 | B | 步玄派 `scholar.myst` | 掉落【天朝異事錄】 |
+| 歐陽芝 | `d/baobao/npc/ou_yang_zhi.c` | 人類書生 | 30 | 30 | B | 步玄派 `scholar.myst` | 掉落【天朝異事錄】 |
 | 司馬雷 | `si_ma_lei.c` | 阿修羅軍人 | 55 | 60 | A | — | 主動攻擊 |
-| 崇白虎 | `chong_bai_hu.c` | 夜叉武者 | 55 | 50 | A | 虎刀門 `fighter.tiger` | 主動攻擊 |
+| 崇白虎 | `chung_bai_hu.c` | 夜叉武者 | 55 | 50 | A | 虎刀門 `fighter.tiger` | 主動攻擊 |
 | 馬鍾聖 | `ma_zhong_shen.c` | 黑齒武者 | 55 | 30 | B | 風嘯拳法 200 | 主動攻擊 |
 | 公孫微 | `gong_sun_wei.c` | 焦僥盜賊 | 55 | 45 | A | 瑯夷派 `thief.longye` | **不主動攻擊**；房間清單顯示「鬼鬼祟祟地躲在暗處」 |
 | 白魚 | `bai_yu.c` | 巫首道士 | 280 | 50 | A | 玄衣派 `taoist.storm` | 主動攻擊 |
-| 施鈺 | `d/baobao/npc/shi_yu.c`（新做） | 人類武者 | 65 | 30 | B | — | 帶百鬒寒鳩劍、軟襯甲（`armor/padded_armor`，軟櫬甲）、流雲靴；不主動攻擊 |
+| 施鈺 | `d/baobao/npc/shih_yu.c`（新做） | 人類武者 | 65 | 30 | B | — | 帶百鬒寒鳩劍、軟襯甲（`armor/padded_armor`，軟櫬甲）、流雲靴；不主動攻擊 |
 | 軒轅劍月 | `xun_yuan_jian_yue.c` | 人類武者 | 60 | 65 | S | 雪吟莊 `fighter.snow` | 原本記的封山派改為雪吟莊 |
 
 「主動攻擊」維持原本舊 NPC 清單的設定（`docs/LEGACY_NPC_LIST.md`）；設計表只寫公孫微不主動攻擊，其餘沒寫的不更動。

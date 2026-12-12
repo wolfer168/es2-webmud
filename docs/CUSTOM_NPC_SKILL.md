@@ -106,7 +106,7 @@ carry_object("/obj/area/obj/blade")->wield();   // 手上武器的技能也會�
 | 武官 | `d/snow/npc/lieutenant.c` | 軍人 | 24 | 劍術 72、狂擊亂鬥之法 72 |
 | 巡邏官兵 | `d/snow/npc/patrol.c` | 軍人 | 15 | 狂擊亂鬥之法 45、徒手搏鬥 30、縱躍閃躲之法 30 |
 | 王懷芝 | `d/snow/npc/teacher.c` | 書生 | 5 | 古文造詣 15、縱躍閃躲之法 15、徒手搏鬥 10、拆招卸力之法 10 |
-| 郭布 | `d/wutang/npc/guo_boo.c` | 道士 | 60 | 劍術 180、徒手搏鬥 120、拆招卸力之法 120、縱躍閃躲之法 120 |
+| 郭布 | `d/wutang/npc/kuo_boo.c` | 道士 | 60 | 劍術 180、徒手搏鬥 120、拆招卸力之法 120、縱躍閃躲之法 120 |
 | 呼延光 | `d/wutang/npc/huyen_guan.c` | 書生 | 35 | 古文造詣 105、讀書識字 105 |
 | 紅衣道士 | `d/wutang/npc/red_taoist.c` | 道士 | 15 | 劍術 45、徒手搏鬥 30、拆招卸力之法 30、縱躍閃躲之法 30 |
 | 趙欽差 | `d/wutang/npc/royalist.c` | 軍人 | 1 | 狂擊亂鬥之法 3 |
@@ -144,7 +144,7 @@ carry_object("/obj/area/obj/blade")->wield();   // 手上武器的技能也會�
 | 巡邏官兵 | `d/snow/npc/patrol.c` | 軍人 | 15 | 拆招卸力之法 60→30 |
 | 王懷芝 | `d/snow/npc/teacher.c` | 書生 | 5 | 讀書識字 60→15 |
 | 護院武師 | `d/npc/guard.c` | 武者 | 5 | 徒手搏鬥 40→10、刀法 40→15、縱躍閃躲之法 40→10、拆招卸力之法 40→10 |
-| 郭布（S 級，保留手寫） | `d/wutang/npc/guo_boo.c` | 道士 | 60 | 咒術 120→180 |
+| 郭布（S 級，保留手寫） | `d/wutang/npc/kuo_boo.c` | 道士 | 60 | 咒術 120→180 |
 | 呼延光 | `d/wutang/npc/huyen_guan.c` | 書生 | 35 | 徒手搏鬥 120→70 |
 | 梅影風（S 級，保留手寫） | `d/swaylan/lunmay/npc/may_yin_fong.c` | 武者 | 60 | 拆招卸力之法 160→120、縱躍閃躲之法 150→120、徒手搏鬥 140→120 |
 | 紅衣道士 | `d/wutang/npc/red_taoist.c` | 道士 | 15 | 咒術 120→45 |

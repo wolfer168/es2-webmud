@@ -1584,7 +1584,7 @@
         "inventory": []
       },
       {
-        "path": "/d/lee/npc/li_ban_xian",
+        "path": "/d/lee/npc/lee_teller",
         "count": 1,
         "display": "李半仙(Li ban xian)",
         "name": "李半仙",
@@ -1598,7 +1598,7 @@
         "inventory": []
       },
       {
-        "path": "/d/lee/npc/du_feng_ling",
+        "path": "/d/lee/npc/tu_feng_ling",
         "count": 1,
         "display": "幻霧觀觀主 杜風凌(Du feng ling)",
         "name": "杜風凌",
@@ -3516,7 +3516,7 @@
         "inventory": []
       },
       {
-        "path": "/d/wutang/npc/guo_boo",
+        "path": "/d/wutang/npc/kuo_boo",
         "count": 1,
         "display": "朱衣派道士 郭布(Guo boo)",
         "name": "郭布",

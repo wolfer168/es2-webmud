@@ -610,7 +610,7 @@ NPC 不鎖定任何人。獎勵是鐵壁身法（共通技能）。敘述不寫�
 | 房間 27 間 | `d/wuwei/*.c`（官道 `road1`～`road8`，軍營 19 間）；`d/swaylan/south_gate.c` 加 south 出口接 `road1` |
 | 共用 | `d/wuwei/wuwei.h`（門派記號、任務三記號）、`d/wuwei/rank.c`（軍階換算、發餉、稱號） |
 | 房間物件 | `d/wuwei/obj/`：`recruit_stone.c`（徵兵石）、`tea_jar.c`（茶缸）、`fire_stick.c`、`secret_letter.c`（任務三線索） |
-| NPC 14 種 | `d/wuwei/npc/`：`zong_dingyuan`（主將）、`fan_tieshan`（點兵官）、`jiang_changying`（槍術教頭）、`lu_zhaoyuan`（徵兵官）、`han_muzhi`（軍師）、`sun_jigu`（軍需官）、`hua_jisheng`（軍醫）、`lao_zhong`、`lao_wan`、`waiter`、`captain`、`soldier`、`gate_guard`、`spy`，另有 `stake`（木樁假人）、`war_horse`（戰馬） |
+| NPC 14 種 | `d/wuwei/npc/`：`tsung_dingyuan`（主將）、`fan_tieshan`（點兵官）、`jiang_changying`（槍術教頭）、`lu_zhaoyuan`（徵兵官）、`han_muzhi`（軍師）、`sun_jigu`（軍需官）、`hua_jisheng`（軍醫）、`lao_chung`、`lao_wan`、`waiter`、`captain`、`soldier`、`gate_guard`、`spy`，另有 `stake`（木樁假人）、`war_horse`（戰馬） |
 | NPC 經手的物品 | `d/wuwei/npc/obj/`：軍械 28 件（`wuwei_`、`elite_`、`tiger_`、`zhenyue_` ＋ `helm`、`armor`、`bracers`、`leggings`、`boots`、`belt`、`pike`）、`army_pike`（軍槍）、`suihen_pike`、`bailian_pike`、`tiger_tally`（虎符腰牌）、`braised_beef`、`noodle`、`nailed_boots` |
 | 技能 | `daemon/skill/wuwei_pike.c`、`wuwei_grapple.c`、`tiger_array.c`、`iron_wall_steps.c` |
 | 指令 | `cmds/std/tactic.c`（戰術兵法 `strategy` 的施展指令，比照 `cast.c`） |

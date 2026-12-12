@@ -189,7 +189,7 @@
 | 上山小路 | `d/lee/wroad5.c`；`gate_w` 新增西邊出口 |
 | 探子 | `d/lee/npc/bandit_scout.c` |
 | 入侵者共用程式 | `d/lee/npc/raider.c` |
-| 入侵者 | `bandit_chief`（大當家）、`bandit_second`、`bandit_third`、`bandit_fourth`、`rough_bandit`（捍匪）、`fierce_bandit`（山賊）、`bandit_thug`（毛賊） |
+| 入侵者 | `hsi_men_chih`（大當家）、`ou_yang_chien`、`gong_sun_gui`、`si_ma_chiang`、`rough_bandit`（捍匪）、`fierce_bandit`（山賊）、`bandit_thug`（毛賊） |
 | 李嘯天 | `d/lee/npc/lee_xiao_tian.c`（ask 孝敬、說「幫」字） |
 | 新裝備 | `d/lee/npc/obj/`：羊皮脂環、暖玉束腰、羊骨護手、羊皮罩衫、羊皮綁腿、黑石斧、羊骨刀、羊角刀、羊頭刀；另複製 steel_armor、iron_cloth、cowhide_vest、iron_rosary、heart_plate、straw_boots |
 | 新武功 | `daemon/skill/rough-blade.c`、`rough-fist.c`；中文名稱已加入 `data/chinese.o` |

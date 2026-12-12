@@ -23,7 +23,7 @@
 #define BQ_SCARF    5                       // 拿到小紅巾，要交給廟祝
 #define BQ_BLADE    6                       // 拿到飲血，要交給葉翔
 
-#define BQ_PLAQUE_FILE "/d/wutang/obj/golden_plaque"
+#define BQ_PLAQUE_FILE "/d/wutang/obj/golden_plate"
 #define BQ_SCARF_FILE  "/d/wutang/npc/obj/red_scarf"
 #define BQ_BLADE_FILE  "/d/wutang/npc/obj/drinkblood"
 

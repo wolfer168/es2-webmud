@@ -34,7 +34,7 @@
 | 25 | 李家村 | 李岩 | `d/lee/npc/lee_yen.c` | 平民 | 4 | C |
 | 26 | 李家村 | 李勇 | `d/lee/npc/lee_yong.c` | 武者 | 15 | B |
 | 27 | 李家村 | 李忠 | `d/lee/npc/lee_zhong.c` | 平民 | 5 | C |
-| 28 | 李家村 | 李半仙 | `d/lee/npc/li_ban_xian.c` | 平民 | 5 | C |
+| 28 | 李家村 | 李半仙 | `d/lee/npc/lee_teller.c` | 平民 | 5 | C |
 | 29 | 李家村 | 聶晟 | `d/lee/npc/nee_cheng.c` | 方士 | 40 | A |
 | 30 | 李家村 | 私塾先生 | `d/lee/npc/teacher.c` | 平民 | 5 | C |
 | 31 | 李家村 | 旅客 | `d/lee/npc/traveller.c` | 平民 | 5 | C |
@@ -85,7 +85,7 @@
 | 76 | 五堂鎮 | 野豬 | `d/wutang/npc/boar.c` | 野獸 | — | 野獸強度 4 |
 | 77 | 五堂鎮 | 釣客 | `d/wutang/npc/fisher.c` | 平民 | 1 | C |
 | 78 | 五堂鎮 | 護院武師 | `d/npc/guard.c` | 武者 | 5 | B |
-| 79 | 五堂鎮 | 郭布 | `d/wutang/npc/guo_boo.c` | 道士 | 60 | S |
+| 79 | 五堂鎮 | 郭布 | `d/wutang/npc/kuo_boo.c` | 道士 | 60 | S |
 | 80 | 五堂鎮 | 小黃 | `d/ziyan/npc/huang.c` | 平民 | 1 | C |
 | 81 | 五堂鎮 | 呼延光 | `d/wutang/npc/huyen_guan.c` | 書生 | 35 | A |
 | 82 | 五堂鎮 | 珍寶商人 | `d/wutang/npc/jeweller.c` | 平民 | 10 | C |

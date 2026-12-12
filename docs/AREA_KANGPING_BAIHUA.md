@@ -77,12 +77,12 @@
 |---|---|---|---|
 | 「穿雲槍」高玉 | `baihua/npc/kao_yeu` | 武者 35 B | 受重傷寫在敘述裡；穹槍訣任務終點（交血靈芝粉傳武功，見 `docs/martial_arts/穹槍訣.md`）；金羽神盔、龍骨槍、鎖子甲、封神靴 |
 | 「花中菩提」王燕 | `baihua/npc/wang_yean` | 方士 20 B | 龍圖丹派（`custom_faction` 記號，不顯示稱號）；翠綠短杉、神農匕、神羊帽；敘述錯字修正 |
-| 杜福 | `baihua/npc/dou_foo` | 武者 20 B | 雙手杖法；辛木杖 |
+| 杜福 | `baihua/npc/tu_foo` | 武者 20 B | 雙手杖法；辛木杖 |
 | 小學童 ×3 | `baihua/npc/student` | 平民 3 C | 沿用敘述 |
 | 老王 | `baihua/npc/old_wang` | 平民 1 C | 沿用敘述 |
 | 牧童 | `baihua/npc/shepherd` | 平民 1 C | 牧羊杖 |
 | 阿三哥 | `baihua/npc/san` | 平民 1 C | 壯碩青年；年齡表上寫 8，依「青年」改為 18 |
-| 小姑娘 | `baihua/npc/girl` | 平民 1 C | 做羹湯照顧村民、喜歡阿三哥；年齡表上寫 4，改為 14；腰間繫著虹緞帶（`d/baihua/npc/obj/rainbow_ribbon`，靈性 +1、防禦力 +3，使用者指定 2026-11-06） |
+| 小姑娘 | `baihua/npc/girl` | 平民 1 C | 做羹湯照顧村民、喜歡阿三哥；年齡表上寫 4，改為 14；腰間繫著虹緞帶（`d/baihua/npc/obj/rainbow_belt`，靈性 +1、防禦力 +3，使用者指定 2026-11-06） |
 | 「落山風」南宮恨 | `baihua/npc/nan_kong_hen` | 道士 40 A | 玄衣派（`taoist.storm`） |
 | 掌櫃 | `baihua/npc/innkeeper` | 平民 1 C | 紅燈客棧，櫃台打算盤 |
 | 過路客 | `baihua/npc/traveller` | — | 複製 `d/oldpine/npc/traveller.c`，改拿路人的短劍（產生時擲隨機附加屬性） |
