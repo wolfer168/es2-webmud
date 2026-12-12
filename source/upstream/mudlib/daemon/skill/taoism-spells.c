@@ -457,6 +457,13 @@ void burn_tick(object target)
     }
 
     by = b["by"];
+    // 比試分出勝負（雙方收招）後，餘火跟著悄悄熄掉，不在勝負之後再冒出燒灼敘述；
+    // kill 照燒（使用者指示，2026-12-12）。練武假人照舊。
+    if( objectp(by) && !is_dummy(target)
+    &&  !by->is_fighting(target) && !by->is_killing(target) ) {
+        target->delete_temp("taoism/burn");
+        return;
+    }
     say_burn(target, is_dummy(target) ? "餘火仍在$N身上悶燒，燻出一片焦黑。"
         : "餘火仍在$N身上燒灼，$N痛得直皺眉頭。");
     target->receive_damage(b["dmg"], objectp(by) ? by : 0, objectp(by) ? by : 0);

@@ -412,6 +412,10 @@ receive_damage (int damage, object from, object attacker)
     kill_mode = objectp(attacker) ? attacker->is_killing(this_object()) : 0;
     from_type = objectp(from) ? from->query("material") : "unknown";
 
+    // 比試剛落敗、勝負還沒宣告（同一回合）：對手剩下的招式照打照顯示，但氣精神已在底線，
+    // 不再往下扣，免得被打成負值而昏倒（使用者指示，2026-12-12）。
+    if( !kill_mode && query_temp("fight_lose_pending") ) return damage;
+
     // Damage this character according the life form it is in.
     // Currently the default form is living, which is, damage kee.
     switch( query("life_form") ) {
@@ -473,8 +477,12 @@ receive_damage (int damage, object from, object attacker)
     //    code to check, so let give it a chance in next turn.)
     // 3. This character is exhausting in next turn.
     //
+    // 4. 雙方還在交手中。比試一判落敗就收招（remove_all_enemy），之後不在交手中，
+    //    連擊剩下的招式再打中也不會重複判定落敗（使用者指示，2026-12-11）。
+    //    沒有出手者（非戰鬥來源的傷害）照舊判定。
     if(	!kill_mode 
     &&	!is_killing()
+    &&	(!objectp(attacker) || is_fighting(attacker))
     &&	mapp(flag = query_exhausted())
     &&	(flag["gin"] || flag["kee"] || flag["sen"] || flag["HP"]) )
     {
@@ -494,10 +502,28 @@ receive_damage (int damage, object from, object attacker)
         // ask all enemy to stop, they've done enough.
         remove_all_enemy();
 
-        call_out("lose_fight", 0, attacker);
+        // 勝負等這一回合的招式打完才宣告（settle_lose_fight）。宣告前，對手這一回合
+        // 剩下的招式照打（見 COMBAT_D->fight()）；宣告後一律停手（使用者指示，2026-12-12）。
+        set_temp("fight_lose_pending", 1);
+        call_out("settle_lose_fight", 0, attacker);
         return damage;
     }
 
     return damage;
+}
+
+// settle_lose_fight()
+//
+// 宣告比試落敗。同一回合剩下的招式可能又把氣、精、神打成負值，這裡再補正一次
+// （形體留 1），然後才宣告勝負；之後不在交手中，任何招式都不再出手。
+void
+settle_lose_fight (object attacker)
+{
+    foreach(string st in ({ "gin", "kee", "sen" }))
+        if( query_stat_maximum(st) && query_stat(st) < 0 ) set_stat_current(st, 0);
+    if( query_stat_maximum("HP") && query_stat("HP") < 1 ) set_stat_current("HP", 1);
+    clear_statistic_flags();
+    delete_temp("fight_lose_pending");
+    this_object()->lose_fight(attacker);
 }
 
