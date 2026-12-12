@@ -4,7 +4,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("褰邵衣", ({ "chen saou yi", "chen", "saou yi" }));
+    set_name("褰邵衣", ({ "chen saou yi", "chen", "saou yi", "yi" }));
     set_race("human");
     set_class("fighter");
     set_level(40);

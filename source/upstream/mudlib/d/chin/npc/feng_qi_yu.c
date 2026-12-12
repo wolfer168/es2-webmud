@@ -4,7 +4,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("封七慾", ({ "feng qi yu", "feng", "qi yu" }));
+    set_name("封七慾", ({ "feng qi yu", "feng", "qi yu", "yu" }));
     set("title", "「少陰門」門主");
     set_race("human");
     set_class("fighter");

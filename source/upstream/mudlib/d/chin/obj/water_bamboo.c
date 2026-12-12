@@ -10,7 +10,7 @@ void create()
     object water;
 
     seteuid(getuid());   // 產生時要放清水，需要有效 UID 才能 new()
-    set_name("引水竹", ({ "bamboo", "water bamboo" }));
+    set_name("引水竹", ({ "bamboo" }));
     set_max_encumbrance(300000);
     set("long", "一截剖開的長竹從山壁間斜斜架過來，把山泉水順著竹槽引到路旁，底下接著一口半人高的大缸，水聲潺潺，缸裡的水清涼見底。上山的人口渴了，都可以舀水來喝 (drink)。
 ");

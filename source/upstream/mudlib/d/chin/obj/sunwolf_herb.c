@@ -6,7 +6,7 @@ inherit F_FOOD;
 
 void create()
 {
-    set_name("太陽狼草", ({ "sunwolf herb", "herb", "grass" }));
+    set_name("太陽狼草", ({ "sunwolf herb", "herb" }));
     set_weight(100);
     if( !clonep() ) {
         set("unit", "株");
