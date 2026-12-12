@@ -1,10 +1,10 @@
-// /d/chin/npc/lo_sen_chao.c — 青邪宮 NPC：駱聲秋（Lo sen chao），N48 山洞出口。設計：docs/AREA_CHIN.md、docs/maps/八穴鬼徑與NPC.xlsx（使用者，2026-12-10）。
+// /d/chin/npc/lo_sen_chao.c — 青邪宮 NPC：駱聲秋（Ro sen chao），N48 山洞出口。設計：docs/AREA_CHIN.md、docs/maps/八穴鬼徑與NPC.xlsx（使用者，2026-12-10）。
 inherit "/custom/legacy_npc/legacy_npc";
 
 void create()
 {
     seteuid(getuid());
-    set_name("駱聲秋", ({ "lo sen chao", "lo", "sen chao" }));
+    set_name("駱聲秋", ({ "ro sen chao", "ro", "sen chao", "chao" }));
     set("title", "哭笑門二代弟子");
     set("nickname", "一劍秋落");
     set_race("yenhold");
