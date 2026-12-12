@@ -26,6 +26,8 @@ void create()
         "彥保下的一支大鏢, 黃彥一怒之下於是下戰書約定太湖生死相鬥! 白徐夫\n"
         "婦與黃彥相鬥一天一夜, 雙方疲狽不堪, 勝負難分, 但最後黃彥竟出人意\n"
         "料的太皇弓起, 鳳頭箭搭, 一箭帶走白常惡一命,\n");
+    // 擊殺者獲得戰場功勳。
+    set("bounty", ([ "military service": 500 ]));
     set_power("B");
     setup();
     carry_object("/custom/weapon/blade/black_kris")->wield();   // 黑風刀

@@ -95,6 +95,8 @@ void create()
     set("long", "一個衣衫襤褸的老叫化，頭髮亂得像一蓬枯草，指間卻還沾著墨漬，桌上那本字帖正是他閒來臨摹的。別看他一副落魄模樣，兩條腿往地上一站，穩得像生了根一般。\n");
     set_skill("drunkleg", 150);
     map_skill("unarmed", "drunkleg");
+    // 擊殺者獲得戰場功勳。
+    set("bounty", ([ "military service": 600 ]));
     set_power("S");
     setup();
     carry_object("/custom/armor/feet/iron_boots")->wear();   // 鐵丐靴
