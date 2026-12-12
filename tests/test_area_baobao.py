@@ -71,8 +71,8 @@ def test_top_floor_jump():
 
 def test_npcs():
     L = MUD / 'd' / 'baobao' / 'npc'   # 舊站 NPC 放進八寶樓後搬到區域 npc 資料夾（2026-11-23）
-    want = {'o_yan_zhi': ('30', '"B"', 'scholar.myst'), 'si_ma_lei': ('60', '"A"', None),
-            'chong_bai_hu': ('50', '"A"', 'fighter.tiger'), 'ma_zhong_shen': ('30', '"B"', None),
+    want = {'ou_yang_zhi': ('30', '"B"', 'scholar.myst'), 'si_ma_lei': ('60', '"A"', None),
+            'chung_bai_hu': ('50', '"A"', 'fighter.tiger'), 'ma_zhong_shen': ('30', '"B"', None),
             'gong_sun_wei': ('45', '"A"', 'thief.longye'), 'bai_yu': ('50', '"A"', 'taoist.storm'),
             'xun_yuan_jian_yue': ('65', '"S"', 'fighter.snow')}
     for f, (lv, pw, fac) in want.items():
@@ -80,12 +80,12 @@ def test_npcs():
         assert f'set_level({lv});' in s and f'set_power({pw});' in s, f
         if fac:
             assert f'"custom_faction", "{fac}"' in s, f
-    assert 'set("age", 30);' in read(L / 'o_yan_zhi.c') and 'set("age", 280);' in read(L / 'bai_yu.c')
+    assert 'set("age", 30);' in read(L / 'ou_yang_zhi.c') and 'set("age", 280);' in read(L / 'bai_yu.c')
     assert 'set("age", 60);' in read(L / 'xun_yuan_jian_yue.c') and 'set_class("taoist");' in read(L / 'bai_yu.c')
     assert 'legacy_aggressive' not in read(L / 'gong_sun_wei.c').replace('legacy_aggressive", 1', '')
     assert 'set_skill("fonxiaoken", 200);' in read(L / 'ma_zhong_shen.c')
     assert '鬼鬼祟祟地躲在暗處' in read(L / 'gong_sun_wei.c')
-    shi = read(B / 'npc' / 'shi_yu.c')
+    shi = read(B / 'npc' / 'shih_yu.c')
     assert 'set("age", 65);' in shi and 'set_level(30);' in shi and 'set_power("B");' in shi
     for p in ('hundreds_poison_sword', 'padded_armor', 'cloud_boots'):
         assert p in shi

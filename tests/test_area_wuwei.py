@@ -183,7 +183,7 @@ def test_suihen_pike_strongest_and_replacement():
     assert '"parry": 20' in s and '"attack": 20' in s and '"cor": 2' in s
     b = read(OBJ / 'bailian_pike.c')
     assert 'init_damage(5, 14, 100, 9, "twohanded pike");' in b and '"parry": 15' in b and '"attack": 10' in b
-    z = read(NPC / 'zong_dingyuan.c')
+    z = read(NPC / 'tsung_dingyuan.c')
     assert 'carry_object("/d/wuwei/npc/obj/suihen_pike")' in z and 'bailian_pike' in z   # 照蔚楓的寫法
     # 歲痕槍的平均傷害比現有最強的槍（4、20、150、10 → 52）高
     assert 5 * (1 + 17) / 2 + 12 > 4 * (1 + 20) / 2 + 10
@@ -215,9 +215,9 @@ def test_recruit_conditions():
 
 
 def test_npc_roster_and_power():
-    expect = {'zong_dingyuan': (50, 'A'), 'fan_tieshan': (45, 'A'), 'jiang_changying': (40, 'A'),
+    expect = {'tsung_dingyuan': (50, 'A'), 'fan_tieshan': (45, 'A'), 'jiang_changying': (40, 'A'),
               'lu_zhaoyuan': (30, 'B'), 'han_muzhi': (35, 'B'), 'sun_jigu': (25, 'B'), 'captain': (40, 'B'),
-              'soldier': (35, 'C'), 'gate_guard': (35, 'C'), 'hua_jisheng': (25, 'C'), 'lao_zhong': (20, 'C'),
+              'soldier': (35, 'C'), 'gate_guard': (35, 'C'), 'hua_jisheng': (25, 'C'), 'lao_chung': (20, 'C'),
               'lao_wan': (15, 'C'), 'waiter': (10, 'C'), 'spy': (30, 'B')}
     for n, (lv, pw) in expect.items():
         s = read(NPC / (n + '.c'))

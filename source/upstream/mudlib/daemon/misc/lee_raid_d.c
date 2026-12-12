@@ -26,8 +26,8 @@ inherit F_SAVE;
 #define SPARE_STEP   15        // 村裡每多一位玩家，村民被放過的機率增加多少 %
 #define SPARE_MAX    90
 
-#define BOSSES  ({ "/d/lee/npc/bandit_chief", "/d/lee/npc/bandit_second", \
-                   "/d/lee/npc/bandit_third", "/d/lee/npc/bandit_fourth" })
+#define BOSSES  ({ "/d/lee/npc/hsi_men_chih", "/d/lee/npc/ou_yang_chien", \
+                   "/d/lee/npc/gong_sun_gui", "/d/lee/npc/si_ma_chiang" })
 
 // 李家村裡入侵者能去的房間（不含客棧、南邊入口、聶家密室與上山小路）。
 #define VILLAGE_ROOMS ({ "creek", "eroad1", "eroad2", "farm_w1", "farm_w2", "gate_e", "gate_n", \

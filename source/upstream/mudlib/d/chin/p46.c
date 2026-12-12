@@ -18,7 +18,7 @@ LONG
     ]));
     set("objects", ([
         "/d/chin/npc/jia_qiu_yu" : 1,
-        "/d/chin/npc/xu_xiao_e" : 1,
+        "/d/chin/npc/hsu_xiao_er" : 1,
     ]));
     set("outdoors", "chin");
     set("map/area", "青邪宮");

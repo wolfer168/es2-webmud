@@ -21,7 +21,7 @@ void create()
         "/obj/alchemist/heat_reactor" : 10,
         "/obj/alchemist/heat_furnace" : 5,
         "/d/lee/npc/obj/medicine_bottle" : 20,
-        "/d/lee/npc/obj/heaven_dew" : 10,
+        "/d/lee/npc/obj/poison_bottle" : 10,
         "/obj/alchemist/aquapill" : 50,                  // 金液丹
         // 以上丹藥數量依使用者指示 #5（2026-10-23）
     ]));

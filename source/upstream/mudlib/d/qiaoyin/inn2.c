@@ -15,7 +15,7 @@ LONG
         "down" : __DIR__"inn",
     ]));
     set("objects", ([
-        __DIR__"npc/cao_xuanzhi" : 1,
+        __DIR__"npc/tsao_xuanzhi" : 1,
         "/d/qiaoyin/npc/yin_euyen" : 1,
     ]));
     set("map/layer", "二樓");

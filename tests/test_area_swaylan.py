@@ -181,7 +181,7 @@ def test_temple_and_buxuan():
     assert 'arg != "大廳"' in read(BUXUAN / 'steps2.c')
     assert '"enter" : __DIR__"residence",' in read(BUXUAN / 'steps2.c')
     # 駱雲峰傳授雲峰筆招。
-    s = read(BUXUAN / 'npc/luo_yun_feng.c')
+    s = read(BUXUAN / 'npc/ro_yun_feng.c')
     assert 'set_skill("uenfon", 80);' in s and 'SKILL_D("uenfon")->valid_learn(me)' in s
     assert (MUD / 'daemon/skill/uenfon.c').exists()
     assert '"/d/swaylan/buxuan/npc/ro_yi" : 1,' in read(BUXUAN / 'residence.c')

@@ -15,7 +15,7 @@ LONG
         "south" : __DIR__"cliff_top",
     ]));
     set("objects", ([
-        __DIR__"npc/luo_yun_feng" : 1,
+        __DIR__"npc/ro_yun_feng" : 1,
     ]));
     set("map/area", "水嵐縣");
     setup();

@@ -55,11 +55,11 @@ def test_user_decisions():
     assert {int(r[0]) for r in ROWS if '巡邏' in r[7]} == {15, 16, 17, 19, 39}   # 21 劉乙忘玄 2026-12-09 搬到青邪宮坐鎮，不再巡邏；80 武道通 2026-11-16 搬回武陀灸堂，不再巡邏；39 雷同放白雲觀巡邏
     assert '"si-ma lei"' in read(npc('si_ma_lei'))
     assert '"madam han"' in read(npc('madam_han'))
-    assert 'set_class("commoner");' in read(npc('yan_she'))
+    assert 'set_class("commoner");' in read(npc('yen_she'))
     s = read(npc('guard_of_hell'))
     assert 'set_race("headless");' in s and 'set_class("fighter");' in s and 'set_level(30);' in s
     assert '/obj/area/obj/bastardsword' in read(npc('lieutenant'))
-    assert '/obj/books/strange_tales_of_the_celestial_court' in read(npc('o_yan_zhi'))
+    assert '/obj/books/strange_tales_of_the_celestial_court' in read(npc('ou_yang_zhi'))
 
 
 def test_new_items():

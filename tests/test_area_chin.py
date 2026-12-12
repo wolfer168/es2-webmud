@@ -118,7 +118,7 @@ def test_special_rooms():
 def test_npc_placement():
     placed = {
         'J24': {'yen_hong', 'senkun_tez'}, 'L28': {'yu_wen'}, 'T26': {'taoist_master', 'sonchin_taoist'}, 'T28': {'island_master', 'huge_monkey'},
-        'P42': {'lieutenant', 'jen_commando'}, 'P46': {'jia_qiu_yu', 'xu_xiao_e'}, 'V46': {'chin_chao_tian', 'liu_shang_min'},
+        'P42': {'lieutenant', 'jen_commando'}, 'P46': {'jia_qiu_yu', 'hsu_xiao_er'}, 'V46': {'chin_chao_tian', 'liu_shang_min'},
     }
     for room, names in placed.items():
         found = set(re.findall(r'"/d/chin/npc/([a-z_]+)" : \d+', room_src(room)))
@@ -131,10 +131,10 @@ def test_npc_placement():
     assert '"/d/chin/npc/taoist_leader" : 1' in room_src('F24')
     assert 'patrol' not in read(C / 'npc' / 'liuye_the_master_of_grimace.c').lower().replace('legacy_npc', '')
     assert not (MUD / 'd/graveyard/npc/liuye_the_master_of_grimace.c').exists() and not (MUD / 'd/taiyi/npc/taoist_leader.c').exists()
-    assert '"/d/chin/obj/sunwolf_herb" : 1' in room_src('V14') and '"/d/chin/obj/water_bamboo" : 1' in room_src('P44')
+    assert '"/d/chin/obj/sunwolf_herb" : 1' in room_src('V14') and '"/d/chin/obj/bamboo" : 1' in room_src('P44')
     herb = read(C / 'obj' / 'sunwolf_herb.c')
     assert 'consume_stat("food", 200)' in herb and 'consume_stat("water", me->query_stat("water"))' in herb
-    assert '#define BAMBOO_VOLUME 200000' in read(C / 'obj' / 'water_bamboo.c')
+    assert '#define BAMBOO_VOLUME 200000' in read(C / 'obj' / 'bamboo.c')
     moved = read(MUD / 'adm' / 'etc' / 'moved_paths')
     for n in ('yen_hong', 'lieutenant', 'liu_shang_min'):
         assert f'/custom/legacy_npc/{n} /d/chin/npc/{n}' in moved
@@ -166,7 +166,7 @@ def test_maze():
 def test_new_npcs_2026_12_10():
     want = {'J12': 'fool_girl', 'H14': 'herb_child', 'F16': 'tiny_mouse', 'T22': 'mowen_cook', 'F24': 'taiyi_taoist',
             'T24': 'blindman', 'T26': 'sonchin_taoist', 'T28': 'huge_monkey', 'N32': 'pan_chao', 'N36': 'black_guard',
-            'N40': 'red_guard', 'L44': 'old_woman', 'V44': 'liu_kai_zhi', 'N48': 'lo_sen_chao', 'F42': 'yu_shao_me',
+            'N40': 'red_guard', 'L44': 'old_woman', 'V44': 'liu_kai_zhi', 'N48': 'ro_sen_chao', 'F42': 'yu_shao_me',
             'F34': 'nightmare_tiger', 'H32': 'wild_horse', 'D38': 'marmot', 'J40': 'golden_rat'}
     for room, n in want.items():
         assert f'"/d/chin/npc/{n}" :' in room_src(room), (room, n)

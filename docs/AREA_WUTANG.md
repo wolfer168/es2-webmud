@@ -101,7 +101,7 @@
 | `npc/tao.c` | 小桃 | human | commoner | 5 |  |
 | `npc/young_gentleman.c` | 青年公子 | human | commoner | 10 |  |
 | `npc/seller.c` | 賣餅大叔 | human | commoner | 1 |  |
-| `npc/guo_boo.c` | 朱衣派道士 郭布 | human | taoist | 60 | red_robe、red_hat、sword_of_redrune |
+| `npc/kuo_boo.c` | 朱衣派道士 郭布 | human | taoist | 60 | red_robe、red_hat、sword_of_redrune |
 | `npc/ro.c` | 老駱 | human | commoner | 1 |  |
 | `npc/huang.c` | 小黃 | human | commoner | 1 |  |
 | `npc/sheep.c` | 綿羊 | beast | — | 1 |  |

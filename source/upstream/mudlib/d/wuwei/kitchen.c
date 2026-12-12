@@ -17,7 +17,7 @@ LONG
     ]));
     set("no_fight", 1);   // 安全區（使用者指示，2026-11-27）
     set("objects", ([
-        "/d/wuwei/npc/lao_zhong" : 1,
+        "/d/wuwei/npc/lao_chung" : 1,
     ]));
     set("map/area", "武威軍營");
     setup();

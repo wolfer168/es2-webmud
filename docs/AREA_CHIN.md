@@ -193,13 +193,13 @@ B40-----D40-----F40-----H40-----J40             N40
 | P42 上山小路 | 武官(Lieutenant) x2 | `d/chin/npc/lieutenant.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | P42 上山小路 | 振武軍營校尉 任常恩(Jen commando) | `d/chin/npc/jen_commando.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | L44 舊貨商 | 老婆婆(Old woman) | `d/chin/npc/old_woman.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
-| P44 上山小路 | 引水竹(Water bamboo) | `d/chin/obj/water_bamboo.c` | 房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，引水竹（Bamboo）容量 200 升 |
+| P44 上山小路 | 引水竹(Water bamboo) | `d/chin/obj/bamboo.c` | 房間裡的物件（d/chin/obj/）：太陽狼草是生吞傷身的草藥，引水竹（Bamboo）容量 200 升 |
 | V44 驛馬車內 | 劉愾之(Liu kai-zhi) | `d/chin/npc/liu_kai_zhi.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 | P46 山洞前廣場 | 賈秋雨(Gia chiu-wu) | `d/chin/npc/jia_qiu_yu.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
-| P46 山洞前廣場 | 太湖雙惡 徐小惡(Shu shao ea) | `d/chin/npc/xu_xiao_e.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
+| P46 山洞前廣場 | 太湖雙惡 徐小惡(Shu shao ea) | `d/chin/npc/hsu_xiao_er.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | V46 驛馬車 | 秦朝天 (Chin chaotian) | `d/chin/npc/chin_chao_tian.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
 | V46 驛馬車 | 劉尚民 | `d/chin/npc/liu_shang_min.c` | 已從 custom/legacy_npc/ 搬到 d/chin/npc/，並寫入 moved_paths |
-| N48 山洞出口 | 哭笑門二代弟子「一劍秋落」駱聲秋(Lo sen chao) | `d/chin/npc/lo_sen_chao.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
+| N48 山洞出口 | 哭笑門二代弟子「一劍秋落」駱聲秋(Lo sen chao) | `d/chin/npc/ro_sen_chao.c` | 依 docs/maps/八穴鬼徑與NPC.xlsx 新做（2026-12-10） |
 
 ### 還沒做的（先不放，等您補強度、裝備）
 

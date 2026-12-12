@@ -19,7 +19,7 @@ LONG
     ]));
     set("objects", ([
         __DIR__"npc/seller" : 1,
-        __DIR__"npc/guo_boo" : 1,
+        __DIR__"npc/kuo_boo" : 1,
     ]));
     set("map/area", "五堂鎮");
     setup();

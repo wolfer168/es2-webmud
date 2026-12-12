@@ -15,7 +15,7 @@ LONG
         "up" : __DIR__"top_floor",
     ]));
     set("objects", ([
-        __DIR__"npc/shi_yu" : 1,
+        __DIR__"npc/shih_yu" : 1,
     ]));
     set("map/area", "八寶樓");
     set("map/mode", "maze");
