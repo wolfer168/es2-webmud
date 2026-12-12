@@ -43,13 +43,13 @@ mapping NEEDLES = ([
                  "name": "敗敏五針", "color": HIG ]),
 ]);
 
-// 下針敘述：$N 施針者、$n 目標、$W 手上的針、$T 招名（各針起手各不相同）。
+// 下針敘述：$N 施針者、$n 目標、$T 招名（照使用者定的格式，2026-12-12）。
 mapping STRIKE_MSG = ([
-    "fear":   "$N欺近$n身前，一招$T將$W扎進$n心口巨闕穴。",
-    "foul":   "$N身形一側，反手以$W斜刺$n背後腎俞穴，正是$T。",
-    "fail":   "$N左手虛按$n肩頭，右手$W順勢使出$T，扎進$n臂彎曲池穴。",
-    "fling":  "$N搶到$n身後，$W點進$n腦後風池穴，這記$T快得無聲無息。",
-    "fumble": "$N矮身一探，$W貼著$n腕底刺入內關穴，好一記$T。",
+    "fear":   "$N使出五敗針法中的$T往$n的督脈「長強」穴刺去 ...",
+    "foul":   "$N使出五敗針法中的$T往$n的督脈「命門」「腰陽關」二穴雙針齊下 ...",
+    "fail":   "$N使出五敗針法中的$T往$n的手陽明經「曲池」「手三里」「合谷」三穴連刺三針 ...",
+    "fling":  "$N使出五敗針法中的$T往$n任脈「承漿」「神厥」「關元」「會陰」四穴四針刺出 ...",
+    "fumble": "$N使出五敗針法中的$T往$n的任脈「璇璣」「華蓋」「紫宮」「鳩尾」「中極」五穴連珠發出五針 ...",
 ]);
 
 // 中招敘述。
@@ -114,8 +114,8 @@ int do_wuto(object me, string key, object target)
     if( damage < 1 ) damage = 1;
 
     // 兩句：下針 → 中招；只有招名上色（高亮色換回青色前先 NOR）。
-    needle_line(me, target, replace_string(replace_string(STRIKE_MSG[key],
-        "$W", needle_name(me)), "$T", "「" + n["color"] + n["name"] + NOR CYN "」"));
+    needle_line(me, target, replace_string(STRIKE_MSG[key],
+        "$T", "【" + n["color"] + n["name"] + NOR CYN "】"));
     needle_blank(me);
     needle_line(me, target, target->query("training_dummy") ? DUMMY_HIT_MSG[key] : HIT_MSG[key]);
 
