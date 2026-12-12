@@ -14,6 +14,9 @@ LONG
     set("exits", ([
         "west" : __DIR__"r44",
     ]));
+    set("objects", ([
+        "/d/wutang/npc/young_man" : 1,
+    ]));
     set("outdoors", "chin");
     set("map/area", "青邪宮");
     setup();
