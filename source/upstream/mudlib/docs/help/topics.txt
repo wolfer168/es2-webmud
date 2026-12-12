@@ -11,6 +11,10 @@
   commands     常用指令總覽      items        物品操作
   communication 溝通聊天         combat_cmds  戰鬥指令
 
+【 遊戲資訊 】
+  rules        遊戲基本規則      world        世界與探索
+  web          網頁版用戶端      zmud         zMUD／Telnet 直連
+
 【 角色成長 】
   character    角色資訊          skill_help   技能與學習
   master       拜師與師父        books        書籍與讀書
@@ -22,6 +26,7 @@
 
 【 門派：軍人 】
   soldier.ber      振武軍營       soldier.wuwei    武威軍營
+  strategy         戰術兵法
 
 【 門派：道士 】
   taoist.fire      朱衣派         taoist.storm     玄衣派
@@ -31,6 +36,7 @@
 
 【 門派：方士 】
   alchemist.dragon 龍圖丹派       alchemist.wu     武陀灸堂
+  alchemist.pill   龍圖丹藥煉製
 
 【 門派：盜賊 】
   thief.longye     瑯夷派
@@ -50,7 +56,9 @@
   sky_pike           穹槍訣        kee_anatomy        經脈穴道之學
   enhance            強化之術      ice-fire_axe       玄冰烈焰斧
   taiyie             太乙劍法      chivi_sutra        天師道法【紫薇心經】
-  butterfly-steps    蝶影幻步
+  butterfly-steps    蝶影幻步      quake_hammer       撼山鎚法
+  virtual_sword      幻劍術        buddha_zarn        慈顏除障手
+  sevencook          廚燒七訣
 
 【 種族 】
   human        人類／人類族      blackteeth   黑齒
