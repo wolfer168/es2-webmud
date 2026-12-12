@@ -58,6 +58,8 @@ void create()
     carry_object("/d/graveyard/npc/obj/god_cane")->wield();   // 九曲十彎
     carry_object("/d/graveyard/npc/obj/soft_cloth")->wear();   // 軟麻青絲衣
     carry_object("/d/graveyard/npc/obj/copper_rosary")->wear();   // 黃銅佛珠
+    // 烏木神龍令是唯一的一面；還在世上被別人拿著時，重生就不帶（沒有替代品）。
+    carry_object("/d/chin/npc/obj/dragon_wood");   // 烏木神龍令
 }
 
 // ------------------------------------------------------------------
