@@ -13,9 +13,9 @@ inherit "/std/martial_art";
 #define SMASH_CHANCE    10   // 每次出招 10%
 #define SMASH_PCT      150   // 傷害 150%
 #define LEAF_LEVEL     120   // 多羅葉掌
-#define LEAF_PCT_MIN    20   // 每一掌 20%～33%（使用者定案，2026-12-12）
-#define LEAF_PCT_MAX    33
-#define LEAF_MAX         8   // 多羅葉掌一次最多 8 掌（使用者定案，2026-12-11）
+#define LEAF_PCT_MIN    50   // 每一掌 50%～75%（使用者定案，2026-12-12）
+#define LEAF_PCT_MAX    75
+#define LEAF_MAX         6   // 多羅葉掌一次最多 6 掌（使用者定案，2026-12-12）
 
 private void create()
 {
@@ -90,8 +90,8 @@ mapping smash_move()
     ]);
 }
 
-/* 多羅葉掌：連出 1 ＋ random(慧根 ÷ 6 ＋ 1) 掌，最多 8 掌；每一掌可以閃躲、不能招架，防具照樣減傷，
- * 傷害是平常一掌基礎傷害的 20%～33%；每一掌不耗精（使用者定案，2026-12-12）。
+/* 多羅葉掌：連出 1 ＋ random(慧根 ÷ 6 ＋ 1) 掌，最多 6 掌；每一掌可以閃躲、不能招架，防具照樣減傷，
+ * 傷害是平常一掌基礎傷害的 50%～75%；每一掌不耗精（使用者定案，2026-12-12）。
  * 敘述：先空一行，HIG 起手句一行；之後打幾掌就接幾行對手的體力狀態（使用者定案，2026-12-11）。 */
 void do_leaf_palms(object me, object opponent, object weapon)
 {
@@ -112,11 +112,11 @@ void do_leaf_palms(object me, object opponent, object weapon)
     }
 }
 
-/* 多羅葉掌的觸發：打中之後有（慧根 ÷ 3）% 的機會觸發（使用者定案，2026-12-12）。 */
+/* 多羅葉掌的觸發：打中之後有（慧根 ÷ 2）% 的機會觸發（使用者定案，2026-12-12）。 */
 int leaf_triggered(object me, object opponent)
 {
     if( me->query_skill(art_id, 1) < LEAF_LEVEL ) return 0;
-    return random(100) < me->query_attr("wis") / 3;
+    return random(100) < me->query_attr("wis") / 2;
 }
 
 void attack_using(object me, object opponent, object weapon)
