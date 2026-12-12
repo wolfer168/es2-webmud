@@ -190,10 +190,13 @@ int is_attack_spell(string spell)
     return stringp(spell) && !undefinedp(SPELLS[spell]);
 }
 
-varargs int cast_spell(object me, string spell, object target)
+// 施咒前的條件檢查（使用者指示，2026-12-12）：cast 指令在視同下 kill、開打之前先問這裡，
+// 神不足、火候未到等施展不出來的情形，就不算對目標出手，不會進入戰鬥。
+// 通過才回傳 1；cast_spell() 也用同一套檢查。
+varargs int can_cast(object me, string spell, object target)
 {
     object *enemies;
-    int sk, power, cost, hit;
+    int sk, power, cost;
 
     if( me->skill_mapped("spells") != "virtual sword" )
         return notify_fail("你沒有使用幻劍術。\n");
@@ -222,6 +225,24 @@ varargs int cast_spell(object me, string spell, object target)
     if( cost < 1 ) cost = 1;
     if( me->query_stat("sen") < cost )
         return notify_fail("你心神不足﹐無法催動這道幻劍。\n");
+    return 1;
+}
+
+varargs int cast_spell(object me, string spell, object target)
+{
+    object *enemies;
+    int power, cost, hit;
+
+    if( !can_cast(me, spell, target) ) return 0;
+    spell = replace_string(spell, "_", "-");
+    if( !objectp(target) ) {
+        enemies = me->query_enemy();
+        if( sizeof(enemies) ) target = enemies[0];
+    }
+    power = me->query_temp("apply/damage") + SPELLS[spell][1];
+    if( power < 1 ) power = 1;
+    cost = power / 2;
+    if( cost < 1 ) cost = 1;
 
     me->consume_stat("sen", cost);
     me->fight_ob(target);

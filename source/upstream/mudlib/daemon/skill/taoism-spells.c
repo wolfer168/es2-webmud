@@ -517,11 +517,14 @@ int is_attack_spell(string spell)
     return spell_rank(kind, spell) > 0;
 }
 
-varargs int cast_spell(object me, string spell, object target)
+// 施咒前的條件檢查（使用者指示，2026-12-12）：cast 指令在視同下 kill、開打之前先問這裡，
+// 神不足、火候未到等施展不出來的情形，就不算對目標出手，不會進入戰鬥。
+// 通過才回傳 1；cast_spell() 也用同一套檢查。
+varargs int can_cast(object me, string spell, object target)
 {
     string kind;
     object *enemies;
-    int rank, skill, cost, delay, sen, wis, D, power, dealt, stages, i, n, ignore, landed;
+    int rank, skill, cost;
 
     kind = school();
     if( kind != "fire" && kind != "freeze"
@@ -549,6 +552,24 @@ varargs int cast_spell(object me, string spell, object target)
     cost = spell_cost(kind, rank);
     if( me->query_stat("sen") < cost )
         return notify_fail("你的神不足以施咒。\n");
+    return 1;
+}
+
+varargs int cast_spell(object me, string spell, object target)
+{
+    string kind;
+    object *enemies;
+    int rank, skill, cost, delay, sen, wis, D, power, dealt, stages, i, n, ignore, landed;
+
+    if( !can_cast(me, spell, target) ) return 0;
+    kind = school();
+    rank = spell_rank(kind, spell);
+    skill = me->query_skill("taoism-" + kind, 1);
+    if( !objectp(target) ) {
+        enemies = me->query_enemy();
+        if( sizeof(enemies) ) target = enemies[0];
+    }
+    cost = spell_cost(kind, rank);
 
     sen = me->query_stat("sen");
     wis = me->query_attr("wis");

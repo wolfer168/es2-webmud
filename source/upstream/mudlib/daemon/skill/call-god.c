@@ -108,11 +108,13 @@ string hit_stat(object target, int rank)
 // 施咒
 // ------------------------------------------------------------------
 
-varargs int cast_spell(object me, string spell, object target)
+// 施咒前的條件檢查（使用者指示，2026-12-12）：cast 指令在視同下 kill、開打之前先問這裡，
+// 精氣神不足、修為不足等施展不出來的情形，就不算對目標出手，不會進入戰鬥。
+// 通過才回傳 1；cast_spell() 也用同一套檢查。
+varargs int can_cast(object me, string spell, object target)
 {
     object *enemies;
-    int rank, skill, sen, D, dmg;
-    string st;
+    int rank, skill;
 
     if( me->skill_mapped("spells") != "call-god" )
         return notify_fail("你沒有使用引神篇。\n");
@@ -137,6 +139,21 @@ varargs int cast_spell(object me, string spell, object target)
     ||  me->query_stat("kee") < COST_KEE[rank-1]
     ||  me->query_stat("sen") < COST_SEN[rank-1] )
         return notify_fail("你的精神氣力不足以施展這一篇。\n");
+    return 1;
+}
+
+varargs int cast_spell(object me, string spell, object target)
+{
+    object *enemies;
+    int rank, sen, D, dmg;
+    string st;
+
+    if( !can_cast(me, spell, target) ) return 0;
+    rank = spell_rank(spell);
+    if( !objectp(target) ) {
+        enemies = me->query_enemy();
+        if( sizeof(enemies) ) target = enemies[0];
+    }
 
     sen = me->query_stat("sen");
     if( COST_GIN[rank-1] ) me->consume_stat("gin", COST_GIN[rank-1]);

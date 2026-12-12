@@ -93,6 +93,11 @@ int main(object me, string arg)
                     return notify_fail("不行。\n");
                 if( userp(target) && !interactive(target) )
                     return notify_fail("這人現在不在線上。\n");
+                // 先確定咒法施展得出來（符紙、神、火候等），才算對目標出手；
+                // 施展不出來就不開打（使用者指示，2026-12-12）。
+                if( function_exists("can_cast", art)
+                &&  !art->can_cast(me, spl, target) )
+                    return 0;
                 me->set_temp("pending/hidden", 0);
                 start_kill(me, target);
                 started = 1;
