@@ -10,7 +10,18 @@ def read(p):
 
 
 def wealth_rate(level):
-    # 與 daemon/skill/alchemy-wealth.c 的 wealth_rate() 相同（百分比，整數）
+    # 與 daemon/skill/alchemy-wealth.c 的 wealth_rate() 相同：一般物品（2026-12-14）
+    if level < 20:
+        return 50
+    if level < 100:
+        return 60 + (min(level, 80) - 20) // 5
+    if level < 200:
+        return 80 + (level - 100) // 5
+    return 100
+
+
+def pill_rate(level):
+    # 與 pill_rate() 相同：丹藥維持 2026-11-14 的比例
     if level < 20:
         return 60
     if level < 100:
@@ -19,12 +30,19 @@ def wealth_rate(level):
 
 
 def test_rate_table():
-    assert [wealth_rate(x) for x in (0, 20, 25, 50, 80, 95, 100, 150, 200)] == \
+    # 一般物品：100 級＝當鋪賣價 80%，200 級＝物品價值 100%（2026-12-14）
+    assert [wealth_rate(x) for x in (0, 20, 25, 50, 80, 95, 100, 150, 200, 250)] == \
+        [50, 60, 61, 66, 72, 72, 80, 90, 100, 100]
+    assert [pill_rate(x) for x in (0, 20, 25, 50, 80, 95, 100, 150, 200)] == \
         [60, 70, 71, 76, 82, 82, 100, 150, 200]
     s = read('daemon/skill/alchemy-wealth.c')
+    assert 'if( level < 20 ) return 50;' in s
+    assert 'if( level < 100 ) return 60 + ((level > 80 ? 80 : level) - 20) / 5;' in s
+    assert 'if( level < 200 ) return 80 + (level - 100) / 5;' in s
     assert 'if( level < 20 ) return 60;' in s
     assert 'if( level < 100 ) return 70 + ((level > 80 ? 80 : level) - 20) / 5;' in s
-    assert 'money = total * wealth_rate(level) * pill_bonus(target) / 100;' in s
+    assert 'money = total * pill_rate(level) * pill_bonus(target) / 100;' in s
+    assert 'money = total * wealth_rate(level) / 100;' in s
 
 
 def test_pill_bonus_and_grades():
