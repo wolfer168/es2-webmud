@@ -1291,6 +1291,13 @@ static void destruct2 (object_t * ob) {
    * by other objects, it will not be freed until the last reference is gone. If the
    * object is not referenced by any other objects, it will be freed immediately.
    */
+  /* 物件真正釋放前，清掉還指著它的全域指標；否則之後（例如關機時的 crash
+   * 處理）會讀到已釋放的記憶體（AddressSanitizer 查到，2026-12-07）。 */
+  if (command_giver == ob)
+    command_giver = 0;
+  if (current_object == ob)
+    current_object = 0;
+
   free_object (ob, "destruct2");
 }
 
