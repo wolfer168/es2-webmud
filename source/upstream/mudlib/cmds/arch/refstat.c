@@ -18,14 +18,14 @@ int main(object me, string arg)
     string out, name;
     int i, n;
 
+    // 物件很多（上萬個），只收引用次數偏高的，避免指令跑太久被中止。
     foreach(object ob in obs) {
         if( !objectp(ob) ) continue;
-        top += ({ ({ refs(ob), file_name(ob) }) });
-        name = base_name(ob);
-        clones[name]++;
+        if( (n = refs(ob)) >= 30 ) top += ({ ({ n, file_name(ob) }) });
+        if( clonep(ob) ) clones[base_name(ob)]++;
     }
     top = sort_array(top, (: $2[0] - $1[0] :));
-    foreach(name, n in clones) ctop += ({ ({ n, name }) });
+    foreach(name, n in clones) if( n >= 30 ) ctop += ({ ({ n, name }) });
     ctop = sort_array(ctop, (: $2[0] - $1[0] :));
 
     out = sprintf("目前共有 %d 個物件。\n\n被引用最多次的物件（上限 65535）：\n", sizeof(obs));
