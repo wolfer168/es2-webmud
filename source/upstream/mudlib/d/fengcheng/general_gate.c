@@ -29,6 +29,8 @@ int valid_leave(object me, string dir)
 {
     object guard;
 
+    // 舊版的永久字謎記錄已經不用，玩家走過將軍府時順手清掉（使用者決定，2026-12-17）。
+    if( me->query("quest/fengcheng_riddle") ) me->delete("quest/fengcheng_riddle");
     if( dir == "north" && !me->query_temp("fengcheng_pass") ) {
         foreach(guard in all_inventory(this_object()))
             if( guard->query("gate_guard") && living(guard) && me->visible(guard) ) {

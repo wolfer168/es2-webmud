@@ -56,6 +56,9 @@ void init()
     object who = this_player();
 
     ::init();
+    // 舊版的永久字謎記錄已經不用，見到小孩時順手清掉（使用者決定，2026-12-17）。
+    if( objectp(who) && userp(who) && who->query("quest/fengcheng_riddle") )
+        who->delete("quest/fengcheng_riddle");
     if( !objectp(who) || !userp(who) || who->query_temp("fengcheng_pass") ) return;
     who->delete_temp("fengcheng_riddle");
     who->set_temp("fengcheng_riddle/stage", "offer");
