@@ -24,11 +24,12 @@ LONG
 }
 
 // 沒猜對小孩的字謎，門衛不讓人往北進內院廣場。
+// 標記 fengcheng_pass 是暫時的：下線消失，從八寶樓頂樓跳窗出來也消失。
 int valid_leave(object me, string dir)
 {
     object guard;
 
-    if( dir == "north" && !me->query("quest/fengcheng_riddle") ) {
+    if( dir == "north" && !me->query_temp("fengcheng_pass") ) {
         foreach(guard in all_inventory(this_object()))
             if( guard->query("gate_guard") && living(guard) && me->visible(guard) ) {
                 guard->warn(me);
