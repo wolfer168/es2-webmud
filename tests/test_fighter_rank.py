@@ -33,3 +33,12 @@ def test_dagger_has_no_fighter_line():
     src = FIGHTER.read_text(encoding="utf-8")
     usages = src[src.index("static mapping line_usages"):src.index("// 第一段、第二段")]
     assert "dagger" not in usages
+
+
+def test_taoist_rank_titles():
+    src = (ROOT / "source/upstream/mudlib/daemon/class/taoist.c").read_text(encoding="utf-8")
+    for title in ("道長", "道姑", "劍修", "仙師", "仙姑", "嫡仙", "劍君", "道君",
+                  "天師", "九天玄女", "混世魔王", "魔女"):
+        assert f'"{title}"' in src
+        assert title in DOC.read_text(encoding="utf-8")
+    assert "#include <class_rank.h>" in src
