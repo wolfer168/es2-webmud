@@ -47,14 +47,14 @@ mixed *judge_rank(object ob)
     if( lv >= 50 && magic >= 1500000 && spell >= 250000 && fame >= 100000
     &&  kills < 5000 )
         return ({ by_gender(ob, "天師", "九天玄女"), ([ "int": 6 ]) });
-    if( lv >= 50 && magic >= 300000 && fame >= 100000 && kills >= 500 )
+    if( lv >= 50 && magic >= 300000 && fame >= 100000 && kills < 500 )
         return ({ "道君", ([ "spi": 6 ]) });
 
     // 第二段
     if( lv >= 30 && magic >= 100000 && spell >= 100000 && sword_both(ob, 160) )
         return ({ "劍君", ([ "cor": 3, "wis": 1 ]) });
     if( lv >= 30 && magic >= 100000 && spell >= 50000 && fame >= 50000 )
-        return ({ "嫡仙", ([ "wis": 2 ]) });
+        return ({ "謫仙", ([ "wis": 2 ]) });
     // 茅山專屬（使用者定案，2026-12-18）
     if( is_maoshan(ob) && lv >= 30 && magic >= 100000 && spell >= 50000 && mastery >= 50000 )
         return ({ "符籙師", ([ "spi": 2 ]) });

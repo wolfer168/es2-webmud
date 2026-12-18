@@ -37,7 +37,7 @@ def test_dagger_has_no_fighter_line():
 
 def test_taoist_rank_titles():
     src = (ROOT / "source/upstream/mudlib/daemon/class/taoist.c").read_text(encoding="utf-8")
-    for title in ("道長", "道姑", "劍修", "仙師", "仙姑", "嫡仙", "劍君", "道君",
+    for title in ("道長", "道姑", "劍修", "仙師", "仙姑", "謫仙", "劍君", "道君",
                   "天師", "九天玄女", "混世魔王", "魔女", "符師", "符籙師"):
         assert f'"{title}"' in src
         assert title in DOC.read_text(encoding="utf-8")
