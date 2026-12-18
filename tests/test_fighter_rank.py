@@ -19,10 +19,12 @@ def test_fighter_rank_thresholds():
     assert "#define RANK_STAGE1         10000" in src
     assert "#define RANK_STAGE2         300000" in src
     assert "#define RANK_STAGE3         500000" in src
+    assert "#define RANK_STAGE2_LEVEL   30" in src
+    assert "#define RANK_STAGE3_LEVEL   50" in src
     assert "#define TALENT_CAP          180" in src
     assert "#define TALENT_COUNT        8" in src
     # 第三段不看重大惡行
-    stage3 = src[src.index("if( art >= RANK_STAGE3 )"):]
+    stage3 = src[src.index("if( art >= RANK_STAGE3 &&"):]
     stage3 = stage3[:stage3.index("return ({ line_titles[line][1]")]
     assert "mortal sin" not in stage3
 

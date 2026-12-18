@@ -15,6 +15,8 @@ static void create() { seteuid(getuid()); }
 #define RANK_STAGE1         10000       // 武術造詣：第一段
 #define RANK_STAGE2         300000      // 武術造詣：第二段
 #define RANK_STAGE3         500000      // 武術造詣：第三段
+#define RANK_STAGE2_LEVEL   30          // 第二段要的人物等級（使用者指示，2026-12-18）
+#define RANK_STAGE3_LEVEL   50          // 第三段要的人物等級
 #define RANK_REFRESH        30          // 重新判定的間隔（秒）
 #define TALENT_CAP          180         // 天賦值門檻
 #define TALENT_COUNT        8           // 天賦值達門檻的技能數
@@ -146,8 +148,9 @@ mixed *judge_rank(object ob)
     }
 
     if( !line ) return ({ "武者", ([]) });
-    if( art < RANK_STAGE2 ) return ({ line_titles[line][0], ([]) });
-    if( art >= RANK_STAGE3 ) {
+    if( art < RANK_STAGE2 || ob->query_level() < RANK_STAGE2_LEVEL )
+        return ({ line_titles[line][0], ([]) });
+    if( art >= RANK_STAGE3 && ob->query_level() >= RANK_STAGE3_LEVEL ) {
         // 殺業 3000 起走狂道；未滿 3000 再依序看俠道、武道。
         // 不看重大惡行：練背刺太容易累積（使用者指示，2026-12-18）。
         if( ob->query_score("kills") >= 3000 )
