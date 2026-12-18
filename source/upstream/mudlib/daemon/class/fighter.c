@@ -59,7 +59,7 @@ static mapping title_apply = ([
 
 static mapping path_apply = ([
     "hero":     ([ "defense": 15 ]),
-    "mad":      ([ "attack": 15 ]),
+    "mad":      ([ "damage": 15 ]),
     "martial":  ([ "intimidate": 30 ]),
 ]);
 
