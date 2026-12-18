@@ -46,39 +46,51 @@ def center(k, c=None):
     return (B[k]['l'] + B[k]['r']) // 2
 
 
+def mid(k):
+    return B[k]['t'] + 1
+
+
+# 連線只用橫線、直線與轉角：先記下每一格往哪些方向接，最後再換成框線字。
+LINK = {}
+GLYPH = {
+    frozenset('LR'): '─', frozenset('UD'): '│',
+    frozenset('DR'): '┌', frozenset('DL'): '┐', frozenset('UR'): '└', frozenset('UL'): '┘',
+    frozenset('UDR'): '├', frozenset('UDL'): '┤', frozenset('DLR'): '┬', frozenset('ULR'): '┴',
+    frozenset('UDLR'): '┼', frozenset('L'): '─', frozenset('R'): '─', frozenset('U'): '│', frozenset('D'): '│',
+}
+
+
+def path(*pts):
+    """依序經過各點（只能水平或垂直走），首尾兩點是緊貼方塊邊的那一格。"""
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        dx = (x2 > x1) - (x2 < x1)
+        dy = (y2 > y1) - (y2 < y1)
+        assert dx == 0 or dy == 0
+        x, y = x1, y1
+        while (x, y) != (x2, y2):
+            a = 'R' if dx > 0 else 'L' if dx < 0 else 'D' if dy > 0 else 'U'
+            b = {'R': 'L', 'L': 'R', 'D': 'U', 'U': 'D'}[a]
+            LINK.setdefault((x, y), set()).add(a)
+            x, y = x + dx, y + dy
+            LINK.setdefault((x, y), set()).add(b)
+    # 首尾接到方塊：補上朝方塊那一側的方向
+    for (x, y) in (pts[0], pts[-1]):
+        for d, (ax, ay) in {'L': (-1, 0), 'R': (1, 0), 'U': (0, -1), 'D': (0, 1)}.items():
+            if cv[y + ay][x + ax] in ('│', '─', '╭', '╮', '╰', '╯') or cv[y + ay][x + ax] == '' or \
+               (cv[y + ay][x + ax] not in ('  ',) and (x + ax, y + ay) not in LINK and len(cv[y + ay][x + ax]) > 1):
+                LINK.setdefault((x, y), set()).add(d)
+
+
 def v(a, b, x=None):
     """a 在上、b 在下，直線（可拉長）。"""
     x = center(a) if x is None else x
-    for y in range(B[a]['b'] + 1, B[b]['t']):
-        put(x, y, '│')
+    path((x, B[a]['b'] + 1), (x, B[b]['t'] - 1))
 
 
 def h(a, b):
     """a 在左、b 在右，橫線接在方塊中間那一行。"""
-    y = B[a]['t'] + 1
-    for x in range(B[a]['r'] + 1, B[b]['l']):
-        put(x, y, '─')
-
-
-def se(a, b):
-    """a 在左上、b 在右下：從 b 的左上角往左上畫到 a 底下。"""
-    x, y = B[b]['l'] - 1, B[b]['t'] - 1
-    while y > B[a]['b']:
-        put(x, y, '╲'); x -= 1; y -= 1
-
-
-def ne(a, b):
-    """a 在左下、b 在右上：從 a 的右上角往右上畫到 b 底下。"""
-    x, y = B[a]['r'] + 1, B[a]['t'] - 1
-    while y > B[b]['b']:
-        put(x, y, '╱'); x += 1; y -= 1
-
-
-def sw(a, b):
-    """a 在右上、b 在左下：從 b 的右上角往右上畫到 a 底下。"""
-    x, y = B[b]['r'] + 1, B[b]['t'] - 1
-    while y > B[a]['b']:
-        put(x, y, '╱'); x += 1; y -= 1
+    y = mid(a)
+    path((B[a]['r'] + 1, y), (B[b]['l'] - 1, y))
 
 
 def text(x, y, s):
@@ -111,22 +123,41 @@ box('喬陰縣', 1, 4, '喬陰縣')
 v('孟家莊', '風城')
 h('風城', '天山')
 v('風城', '水月村')
-ne('太乙觀', '青邪宮')
-se('太乙觀', '亂葬崗')
-se('亂葬崗', '雪亭鎮')
 v('野羊山', '雪亭鎮')
 v('水月村', '雪亭鎮')
-ne('雪亭鎮', '李家村')
 h('雪亭鎮', '雪吟莊')
-sw('雪亭鎮', '振武軍營')
-se('雪亭鎮', '老松林')
 h('老松林', '康平村')
-se('老松林', '百花村')
 v('振武軍營', '五堂鎮', x=center('五堂鎮'))
 v('老松林', '喬陰縣')
-se('五堂鎮', '喬陰縣')
-ne('喬陰縣', '喬陰東郊')
-ne('喬陰東郊', '黑風山寨')
+
+# 太乙觀往東北是青邪宮：往上再往右
+x = center('太乙觀')
+path((x, B['太乙觀']['t'] - 1), (x, mid('青邪宮')), (B['青邪宮']['l'] - 1, mid('青邪宮')))
+# 太乙觀往東南是亂葬崗：往右再往下
+x = center('亂葬崗')
+path((B['太乙觀']['r'] + 1, mid('太乙觀')), (x, mid('太乙觀')), (x, B['亂葬崗']['t'] - 1))
+# 亂葬崗往東南是雪亭鎮：往下再往右
+x = center('亂葬崗')
+path((x, B['亂葬崗']['b'] + 1), (x, mid('雪亭鎮')), (B['雪亭鎮']['l'] - 1, mid('雪亭鎮')))
+# 雪亭鎮往東北是李家村：從往雪吟莊的線分岔往上
+x = B['雪吟莊']['l'] - 1
+path((x, mid('雪亭鎮')), (x, mid('李家村')), (B['李家村']['l'] - 1, mid('李家村')))
+# 雪亭鎮往西南是振武軍營：往下再往左
+x = B['雪亭鎮']['l'] + 1
+path((x, B['雪亭鎮']['b'] + 1), (x, mid('振武軍營')), (B['振武軍營']['r'] + 1, mid('振武軍營')))
+# 雪亭鎮往東南是老松林
+path((center('老松林'), B['雪亭鎮']['b'] + 1), (center('老松林'), B['老松林']['t'] - 1))
+# 老松林往東南是百花村：從往康平村的線分岔往下
+x = B['康平村']['l'] - 1
+path((x, mid('老松林')), (x, mid('百花村')), (B['百花村']['l'] - 1, mid('百花村')))
+# 五堂鎮往東南是喬陰縣：往右、往下、再往右
+x = B['五堂鎮']['r'] + 3
+path((B['五堂鎮']['r'] + 1, mid('五堂鎮')), (x, mid('五堂鎮')), (x, mid('喬陰縣')), (B['喬陰縣']['l'] - 1, mid('喬陰縣')))
+# 喬陰縣往東北是喬陰東郊、再往東北是黑風山寨：往右再往上
+x = center(None, 2)
+path((B['喬陰縣']['r'] + 1, mid('喬陰縣')), (x, mid('喬陰縣')), (x, B['喬陰東郊']['b'] + 1))
+x = center(None, 3)
+path((B['喬陰東郊']['r'] + 1, mid('喬陰東郊')), (x, mid('喬陰東郊')), (x, B['黑風山寨']['b'] + 1))
 
 # ---------- 羿水與渡船 ----------
 RIV = ry(5) + 2
@@ -146,9 +177,11 @@ box('步玄派', 3, 8, '步玄派')
 v('冷梅莊', '水嵐縣', x=center('冷梅莊'))
 v('寶蓮寺', '水嵐縣', x=center('寶蓮寺'))
 h('紫煙鎮', '水嵐縣')
-ne('水嵐縣', '密林')
-se('水嵐縣', '步玄派')
 v('水嵐縣', '武威軍營', x=center(None, 1))
+# 水嵐縣往東北是密林、往東南是步玄派：往右再分上下
+x = center('密林')
+path((B['水嵐縣']['r'] + 1, mid('水嵐縣')), (x, mid('水嵐縣')), (x, B['密林']['b'] + 1))
+path((x, mid('水嵐縣')), (x, B['步玄派']['t'] - 1))
 
 # 渡船：五堂鎮 ～ 紫煙鎮（虛線）
 fx = center('五堂鎮')
@@ -156,6 +189,10 @@ for y in range(B['五堂鎮']['b'] + 1, B['紫煙鎮']['t']):
     if y != RIV:
         put(fx, y, '：')
 text(fx + 1, RIV - 1, '渡船')
+
+for (x, y), ds in LINK.items():
+    if cv[y][x] in ('  ',):
+        cv[y][x] = GLYPH[frozenset(ds)]
 
 MAP = [''.join(row).rstrip() for row in cv[:B['步玄派']['b'] + 1]]
 
@@ -167,7 +204,7 @@ HEAD = """【區域相對位置圖】
 """
 
 TAIL = """
-  ─ │ ╱ ╲  走路可以到的相鄰區域
+  ─ │        走路可以到的相鄰區域
   ：           搭船往來
 
 ◎ 交通
