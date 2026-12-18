@@ -22,15 +22,23 @@ private int sword_both(object ob, int lv)
         && ob->query_skill("virtual sword", 1) >= lv;
 }
 
+// 茅山三觀（幻霧、隱風、靈雲）弟子。
+private int is_maoshan(object ob)
+{
+    string f = ob->query("custom_faction");
+    return stringp(f) && strsrch(f, "mao-shan.") == 0;
+}
+
 mixed *judge_rank(object ob)
 {
-    int lv, magic, spell, fame, kills;
+    int lv, magic, spell, fame, kills, mastery;
 
     lv    = ob->query_level();
     magic = ob->query_score("magic");           // 法術修為
     spell = ob->query_score("spell mastery");   // 咒術道行
     fame  = ob->query_score("reputation");      // 聲望
     kills = ob->query_score("kills");           // 殺業
+    mastery = ob->query_score("magic mastery"); // 法術道行
 
     // 頂級稱號（照舊站條件）
     if( lv >= 50 && magic >= 1500000 && ob->query_score("combat") >= 700000
@@ -47,6 +55,9 @@ mixed *judge_rank(object ob)
         return ({ "劍君", ([ "cor": 3, "wis": 1 ]) });
     if( lv >= 30 && magic >= 100000 && spell >= 50000 && fame >= 50000 )
         return ({ "嫡仙", ([ "wis": 2 ]) });
+    // 茅山專屬（使用者定案，2026-12-18）
+    if( is_maoshan(ob) && lv >= 30 && magic >= 100000 && spell >= 50000 && mastery >= 50000 )
+        return ({ "符籙師", ([ "spi": 2 ]) });
     if( lv >= 30 && magic >= 100000 && spell >= 50000 )
         return ({ by_gender(ob, "仙師", "仙姑"), ([ "wis": 1 ]) });
 
@@ -54,6 +65,8 @@ mixed *judge_rank(object ob)
     if( magic >= 50000 && spell >= 50000 && ob->query_score("weapon mastery") >= 50000
     &&  ob->query_skill("sword", 1) > 150 )
         return ({ "劍修", ([]) });
+    if( is_maoshan(ob) && magic >= 50000 && spell >= 50000 && mastery >= 50000 )
+        return ({ "符師", ([]) });
     if( magic >= 50000 && spell >= 10000 )
         return ({ by_gender(ob, "道長", "道姑"), ([]) });
 
