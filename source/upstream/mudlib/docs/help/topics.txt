@@ -15,6 +15,7 @@
 【 遊戲資訊 】
   rules         遊戲基本規則      world         世界與探索
   web           網頁版用戶端      zmud          zMUD／Telnet 直連
+  map           區域地圖
 
 【 角色成長 】
   character     角色資訊          skill_help    技能與學習
