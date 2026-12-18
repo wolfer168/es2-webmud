@@ -528,7 +528,7 @@ def replica_of(iid, items_by_id):
     if not it:
         return None
     code = bc.strip_comments(bc.read(ROOT / it['file']))
-    m = re.search(r'set\(\s*"replica_ob"\s*,\s*((?:__DIR__\s*)?"[^"]*")\s*\)', code)
+    m = re.search(r'set\(\s*"replica_ob"\s*,\s*(.+?)\s*\)\s*;', code)
     return bc.resolve(m.group(1), iid) if m else None
 
 
