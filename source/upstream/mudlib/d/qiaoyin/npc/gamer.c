@@ -308,10 +308,10 @@ void player_throw(object who, int amount, int n, int *bank, string *winners)
         command("say " + who->name(1) + "三把都不成局，這把算莊家的。");
     } else if( !bank[0] ) {
         win = 1;
-        command("say " + who->name(1) + score_name(s) + "，莊家沒成局，閒家贏！");
+        command("say " + who->name(1) + score_name(s) + "，莊家沒成局，" + who->name(1) + "贏！");
     } else if( beats(s, bank) ) {
         win = 1;
-        command("say " + who->name(1) + score_name(s) + "，閒家贏！");
+        command("say " + who->name(1) + score_name(s) + "，" + who->name(1) + "贏！");
     } else {
         win = 0;
         command("say " + who->name(1) + score_name(s)
