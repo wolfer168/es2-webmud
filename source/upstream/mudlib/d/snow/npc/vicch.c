@@ -6,7 +6,7 @@
 // - 每 1 tick 往隨機出口走一步；禁止打鬥的房間直接走過。
 // - 走到有玩家的房間：hmm、smirk、pk 各隔 1 tick，再隨機挑一位玩家下殺手；
 //   打死了接著挑下一位，房間清空才繼續走。
-// - 世上只有一個；死後滿一小時在飲風客棧大堂（/d/snow/inn_hall）重生，由客棧大堂負責。
+// - 世上只有一個；死後滿三十分鐘，輪流在雪亭鎮廣場西邊、五堂鎮客棧重生，由客棧大堂（/d/snow/inn_hall）負責。
 #include <npc.h>
 
 inherit F_FIGHTER;
@@ -169,7 +169,7 @@ void prowl()
     if( step < 3 ) set_temp(T_STEP, step + 1);
 }
 
-// 被殺時由人物系統呼叫：通知客棧大堂一小時後再讓他出現。
+// 被殺時由人物系統呼叫：通知客棧大堂三十分鐘後再讓他出現。
 void killed_by(object killer, object corpse)
 {
     catch(INN->vicch_died());

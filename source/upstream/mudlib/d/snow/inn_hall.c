@@ -7,10 +7,12 @@ author: Annihilator <taedlar@gmail.com>
 
 inherit INN;
 
-// 恨無敵（/d/snow/npc/vicch.c）從這裡登場；死後滿一小時再出現，世上只有一個。
+// 恨無敵（/d/snow/npc/vicch.c）的重生由這裡管（客棧大堂是玩家登入的房間，開機後一定會載入）：
+// 輪流在雪亭鎮廣場西邊、五堂鎮客棧登場；死後滿三十分鐘再出現，世上只有一個。
 // 設計見 docs/NPC_VICCH.md（使用者指定，2026-12-19）。
 #define VICCH          "/d/snow/npc/vicch"
-#define VICCH_RESPAWN  3600
+#define VICCH_RESPAWN  1800
+#define VICCH_SPAWNS   ({ "/d/snow/square_w", "/d/wutang/inn" })
 
 void spawn_vicch();
 
@@ -59,7 +61,7 @@ void reset()
     spawn_vicch();
 }
 
-// 恨無敵被殺時呼叫：一小時後再讓他出現（房間重整時也會再檢查一次）。
+// 恨無敵被殺時呼叫：三十分鐘後再讓他出現（房間重整時也會再檢查一次）。
 void vicch_died()
 {
     set_temp("vicch/next", time() + VICCH_RESPAWN);
@@ -70,10 +72,15 @@ void vicch_died()
 void spawn_vicch()
 {
     object ob;
+    int i;
 
     if( time() < query_temp("vicch/next") ) return;
     foreach( ob in children(VICCH) )
         if( clonep(ob) && environment(ob) ) return;   // 還在世上
     ob = new(VICCH);
-    if( objectp(ob) ) ob->move(this_object());
+    if( !objectp(ob) ) return;
+    // 輪流：這次在哪裡登場，下次就換另一個地方。
+    i = query_temp("vicch/spawn");
+    ob->move(VICCH_SPAWNS[i % sizeof(VICCH_SPAWNS)]);
+    set_temp("vicch/spawn", i + 1);
 }

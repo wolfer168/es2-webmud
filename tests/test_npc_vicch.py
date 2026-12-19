@@ -1,4 +1,4 @@
-# 恨無敵（Vicch）：扮成玩家、遊走、見人就打；死後一小時在客棧大堂重生（使用者指定，2026-12-19）。
+# 恨無敵（Vicch）：扮成玩家、遊走、見人就打；死後三十分鐘輪流在兩處重生（使用者指定，2026-12-19）。
 # 設計見 docs/NPC_VICCH.md。
 from pathlib import Path
 
@@ -17,7 +17,8 @@ def test_vicch_looks_like_player_and_hunts():
     assert (ROOT / 'docs/NPC_VICCH.md').exists()
 
 
-def test_inn_respawns_one_vicch_after_an_hour():
+def test_inn_respawns_one_vicch_after_half_an_hour():
     s = (MUD / 'd/snow/inn_hall.c').read_text(encoding='utf-8')
-    assert '#define VICCH_RESPAWN  3600' in s and 'children(VICCH)' in s
+    assert '#define VICCH_RESPAWN  1800' in s and 'children(VICCH)' in s
+    assert "/d/snow/square_w" in s and "/d/wutang/inn" in s
     assert 'replace_program' not in s   # 有自己的函式就不能 replace_program
