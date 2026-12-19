@@ -28,12 +28,12 @@ int main(object me, string arg)
     string *ids;
 
     seteuid(getuid());
-    if( !arg ) {
+    if( !arg || arg == "list" ) {
         show_list(me);
         return 1;
     }
     if( sscanf(arg, "%s %s", id, flag) != 2 || (flag != "on" && flag != "off") )
-        return notify_fail("指令格式﹕pker [<代號>|all on|off]\n");
+        return notify_fail("指令格式﹕pker list 或 pker <代號>|all on|off\n");
 
     ids = (id == "all") ? PKER_D->query_pkers() : ({ id });
     foreach( id in ids ) {
@@ -49,13 +49,14 @@ int main(object me, string arg)
 int help(object me)
 {
     write(@HELP
-指令格式﹕pker
+指令格式﹕pker list
           pker <代號> on|off
           pker all on|off
 
 開啟或關閉扮成玩家、見人就打的 PK NPC（例如恨無敵 vicch）。
 
-pker            列出所有玩家型 PK NPC、開關狀態與目前位置。
+pker list       列出有哪些玩家型 PK NPC、開關狀態與目前位置
+                （只打 pker 也一樣）。
 pker vicch off  關閉：他像玩家斷線一樣消失，之後也不再重生。
 pker vicch on   開啟：馬上讓他登場，不等重生時間，之後照常重生。
 pker all off    全部關閉（all on 全部開啟）。
