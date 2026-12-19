@@ -35,6 +35,8 @@ private int rolling = 0;                // 開擲中
 private int in_business = 0;            // 營業中（已廣播開業）
 
 void end_round(string *winners);
+void bank_throw(int n);
+void player_throw(object who, int amount, int n, int *bank, string *winners);
 
 void create()
 {
@@ -132,7 +134,7 @@ private int beats(int *a, int *b)
     return a[1] > b[1];
 }
 
-// 擲到成局為止，最多 MAX_THROWS 次；每一擲都告訴房間。who 是 0 代表莊家。
+// 擲骰的畫面：who 是 0 代表莊家。
 // 閒家的骰子敘述上是閒家自己擲，點數一樣由系統決定（使用者指示，2026-12-19）。
 private void show_throw(object who, string msg)
 {
@@ -144,21 +146,18 @@ private void show_throw(object who, string msg)
     else tell_room(room, who->name(1) + msg + "\n");
 }
 
-private int *throw_dice(object who)
+// 擲一次：成局（或已擲滿三次）傳回分數，否則傳回 0，由呼叫的人隔 1 tick 再擲。
+// 不成局時莊家不說話，直接隔 1 tick 再擲（使用者指示，2026-12-19）。
+private int *throw_once(object who, int n)
 {
-    int *d, *s, n;
+    int *d = ({ random(6)+1, random(6)+1, random(6)+1, random(6)+1 }), *s = score(d);
 
-    for(n = 1; n <= MAX_THROWS; n++) {
-        d = ({ random(6)+1, random(6)+1, random(6)+1, random(6)+1 });
-        s = score(d);
-        if( n == 1 )
-            show_throw(who, "抓起四顆骰子往碗裡一撒，骰子叮噹亂轉，停下來是" + dice_string(d) + "。");
-        else
-            show_throw(who, "撿起骰子再擲，骰子又在碗裡滾了一陣，停下來是" + dice_string(d) + "。");
-        if( s[0] ) return s;
-        if( n < MAX_THROWS ) command("say 不成局，再來！");
-    }
-    return s;
+    if( n == 1 )
+        show_throw(who, "抓起四顆骰子往碗裡一撒，骰子叮噹亂轉，停下來是" + dice_string(d) + "。");
+    else
+        show_throw(who, "撿起骰子再擲，骰子又在碗裡滾了一陣，停下來是" + dice_string(d) + "。");
+    if( s[0] || n >= MAX_THROWS ) return s;
+    return 0;
 }
 
 // ───────────── 下注 ─────────────
@@ -224,8 +223,6 @@ void last_call()
 
 void start_round()
 {
-    int *bank;
-
     order = filter_array(order, (: objectp :));
     if( !sizeof(order) ) {
         bets = ([]);
@@ -234,7 +231,18 @@ void start_round()
     }
     rolling = 1;
     command("say 買定離手！");
-    bank = throw_dice(0);
+    bank_throw(1);
+}
+
+// 莊家擲骰：不成局隔 1 tick 再擲，成局或擲滿三次就輪到閒家。
+void bank_throw(int n)
+{
+    int *bank = throw_once(0, n);
+
+    if( !bank ) {
+        call_out("bank_throw", TICK, n + 1);
+        return;
+    }
     if( bank[0] ) command("say 莊家" + score_name(bank) + "！");
     else command("say 三把都不成局，莊家認栽！");
     call_out("next_player", TICK, bank, ({}));
@@ -250,11 +258,11 @@ private void pay(object who, int amount)
     gold->move(environment(who));
 }
 
-// 一次處理一位閒家：開擲時才收錢，接著擲骰、結算；每位之間停 1 tick。
+// 輪到下一位閒家：開擲時才收錢；斷線、下線、錢不夠的人跳過。每位之間停 1 tick。
 void next_player(int *bank, string *winners)
 {
     object who;
-    int amount, *s, win, mult;
+    int amount;
 
     while( sizeof(order) ) {
         who = order[0];
@@ -268,34 +276,49 @@ void next_player(int *bank, string *winners)
             command("say " + who->name(1) + "身上的錢不夠，這把就算了。");
             continue;
         }
-        s = throw_dice(who);
-        if( !s[0] ) {
-            win = 0;
-            command("say " + who->name(1) + "三把都不成局，這把算莊家的。");
-        } else if( !bank[0] ) {
-            win = 1;
-            command("say " + who->name(1) + score_name(s) + "，莊家沒成局，閒家贏！");
-        } else if( beats(s, bank) ) {
-            win = 1;
-            command("say " + who->name(1) + score_name(s) + "，閒家贏！");
-        } else {
-            win = 0;
-            command("say " + who->name(1) + score_name(s)
-                + (s[0] == bank[0] && s[1] == bank[1] ? "，同點莊家贏。" : "，莊家贏。"));
-        }
-        if( win ) {
-            mult = (s[0] == 2 && bank[0] == 2) ? 2 : 1;
-            pay(who, amount * (mult + 1));
-            tell_object(who, "你贏了" + chinese_number(amount * mult) + "兩黃金。\n");
-            winners += ({ who->name(1) + "(" + capitalize(who->query("id")) + ")" });
-        } else
-            tell_object(who, "你輸了" + chinese_number(amount) + "兩黃金。\n");
-        if( sizeof(order) ) {
-            call_out("next_player", TICK, bank, winners);
-            return;
-        }
+        player_throw(who, amount, 1, bank, winners);
+        return;
     }
     end_round(winners);
+}
+
+// 閒家擲骰：不成局隔 1 tick 再擲；成局或擲滿三次就結算。
+void player_throw(object who, int amount, int n, int *bank, string *winners)
+{
+    int *s, win, mult;
+
+    if( !objectp(who) ) {           // 擲到一半下線：錢已收，這把算莊家的
+        call_out("next_player", TICK, bank, winners);
+        return;
+    }
+    s = throw_once(who, n);
+    if( !s ) {
+        call_out("player_throw", TICK, who, amount, n + 1, bank, winners);
+        return;
+    }
+    if( !s[0] ) {
+        win = 0;
+        command("say " + who->name(1) + "三把都不成局，這把算莊家的。");
+    } else if( !bank[0] ) {
+        win = 1;
+        command("say " + who->name(1) + score_name(s) + "，莊家沒成局，閒家贏！");
+    } else if( beats(s, bank) ) {
+        win = 1;
+        command("say " + who->name(1) + score_name(s) + "，閒家贏！");
+    } else {
+        win = 0;
+        command("say " + who->name(1) + score_name(s)
+            + (s[0] == bank[0] && s[1] == bank[1] ? "，同點莊家贏。" : "，莊家贏。"));
+    }
+    if( win ) {
+        mult = (s[0] == 2 && bank[0] == 2) ? 2 : 1;
+        pay(who, amount * (mult + 1));
+        tell_object(who, "你贏了" + chinese_number(amount * mult) + "兩黃金。\n");
+        winners += ({ who->name(1) + "(" + capitalize(who->query("id")) + ")" });
+    } else
+        tell_object(who, "你輸了" + chinese_number(amount) + "兩黃金。\n");
+    if( sizeof(order) ) call_out("next_player", TICK, bank, winners);
+    else end_round(winners);
 }
 
 void end_round(string *winners)
