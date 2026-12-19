@@ -587,14 +587,10 @@ int side_bet(object me, string arg)
     }
     side_bets[me] = ({ side, amount });
     side_order += ({ me });
-    // 加賭只讓當事人看到：下注的人與對賭的兩人（使用者指示，2026-12-19）。
+    // 加賭只有下注的人自己看到；對賭雙方不知道誰押了誰（使用者指示，2026-12-19）。
     ob = side ? duelist_b : duelist_a;
-    tell_object(me, "你押了" + chinese_number(amount) + "兩黃金在" + (side ? "閒家" : "莊家")
-        + (objectp(ob) ? ob->name(1) : "") + "身上。\n");
-    if( objectp(ob) )
-        tell_object(ob, me->name(1) + "押了" + chinese_number(amount) + "兩黃金在你身上。\n");
-    if( objectp(ob = side ? duelist_a : duelist_b) )
-        tell_object(ob, me->name(1) + "押了" + chinese_number(amount) + "兩黃金賭你輸。\n");
+    tell_object(me, "你押了" + chinese_number(amount) + "兩黃金在"
+        + (objectp(ob) ? ob->name(1) : "對賭的人") + "身上。\n");
     return 1;
 }
 
@@ -689,29 +685,26 @@ void duel_settle(int *a, int *b)
     foreach(ob in side_order) {
         if( !objectp(ob) ) continue;
         bet = side_bets[ob];
-        // 場外加賭的輸贏只告訴當事人：下注的人，以及付錢或收錢的那位賭客（使用者指示，2026-12-19）。
+        // 場外加賭的輸贏只有下注的人自己看到；對賭雙方只看到總數，看不到是誰（使用者指示，2026-12-19）。
         if( bet[0] == win_side ) {
             give_gold(ob, bet[1] * 2);
             net -= bet[1];
             tell_object(ob, "你押中了，從" + wname + "的獎金分得" + chinese_number(bet[1]) + "兩黃金。\n");
-            if( objectp(winner) )
-                tell_object(winner, ob->name(1) + "押中了，從你的獎金分走" + chinese_number(bet[1]) + "兩黃金。\n");
         } else {
             give_gold(loser, bet[1]);
             lost_side += bet[1];
             tell_object(ob, "你押錯了，" + chinese_number(bet[1]) + "兩黃金輸給了" + lname + "。\n");
-            if( objectp(loser) )
-                tell_object(loser, ob->name(1) + "押錯了，" + chinese_number(bet[1]) + "兩黃金歸你。\n");
         }
     }
     give_gold(winner, duel_stake + net);
     if( objectp(winner) )
         tell_object(winner, "你贏了" + chinese_number(duel_stake) + "兩黃金"
-            + (net < duel_stake ? "，分給押中的看官" + chinese_number(duel_stake - net) + "兩，淨得"
-                + chinese_number(net) + "兩" : "") + "。\n");
+            + (net < duel_stake ? "，場外押中的看官從你的獎金分走" + chinese_number(duel_stake - net)
+                + "兩，淨得" + chinese_number(net) + "兩" : "") + "。\n");
     if( objectp(loser) )
         tell_object(loser, "你輸了" + chinese_number(duel_stake) + "兩黃金"
-            + (lost_side ? "，收下押錯的看官" + chinese_number(lost_side) + "兩" : "") + "。\n");
+            + (lost_side ? "，場外押錯的看官有" + chinese_number(lost_side) + "兩歸你，實際少了"
+                + chinese_number(duel_stake - lost_side) + "兩" : "") + "。\n");
     broadcast(duel_names[0] + "與" + duel_names[1] + "對賭"
         + chinese_number(duel_stake) + "兩黃金，由" + duel_names[win_side] + "贏。");
     duel_banned = ([]);
