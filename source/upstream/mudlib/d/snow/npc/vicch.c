@@ -54,7 +54,7 @@ void create()
     set_attr("cps", 50);
     set_attr("dex", 44);
     set_attr("con", 48);
-    set_attr("wis", 20);
+    set_attr("wis", 50);   // 慧根 50（使用者指定，2026-12-19）
 
     set_skill("unarmed", 190);
     set_skill("buddha_zarn", 180);
