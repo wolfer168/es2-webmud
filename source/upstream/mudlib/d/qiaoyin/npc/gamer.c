@@ -23,7 +23,7 @@ inherit F_VILLAGER;
 #define MIN_BET         1               // 押注下限（兩黃金）
 #define MAX_BET         50              // 押注上限（兩黃金）
 #define MAX_PLAYERS     10              // 一把最多幾位閒家
-#define JOIN_SECONDS    30              // 第一人下注後，幾秒內可以加入
+#define JOIN_SECONDS    (ROAD_OPEN ? 30 : 5)    // 第一人下注後，幾秒內可以加入（測試期 5 秒）
 #define MAX_THROWS      3               // 最多擲幾次
 #define TICK            2               // 1 tick 約 2 秒
 #define IDLE_SECONDS    (ROAD_OPEN ? 600 : 60)
@@ -133,21 +133,28 @@ private int beats(int *a, int *b)
 }
 
 // 擲到成局為止，最多 MAX_THROWS 次；每一擲都告訴房間。who 是 0 代表莊家。
-private int *throw_dice(object who)
+// 閒家的骰子敘述上是閒家自己擲，點數一樣由系統決定（使用者指示，2026-12-19）。
+private void show_throw(object who, string msg)
 {
     object room = environment();
+
+    if( !who ) who = this_object();
+    // 擲骰的人在賭桌邊：自己看到「你」，旁人看到名字；不在桌邊就只告訴房間。
+    if( environment(who) == room ) message_vision("$N" + msg + "\n", who);
+    else tell_room(room, who->name(1) + msg + "\n");
+}
+
+private int *throw_dice(object who)
+{
     int *d, *s, n;
-    string thrower = who ? who->name(1) : name();
 
     for(n = 1; n <= MAX_THROWS; n++) {
         d = ({ random(6)+1, random(6)+1, random(6)+1, random(6)+1 });
         s = score(d);
         if( n == 1 )
-            tell_room(room, (who ? "輪到" + thrower + "，冷面鬼手將四顆骰子撒進碗裡" :
-                "冷面鬼手抓起四顆骰子往碗裡一撒") + "，骰子叮噹亂轉，停下來是"
-                + dice_string(d) + "。\n");
+            show_throw(who, "抓起四顆骰子往碗裡一撒，骰子叮噹亂轉，停下來是" + dice_string(d) + "。");
         else
-            tell_room(room, "骰子又在碗裡滾了一陣，停下來是" + dice_string(d) + "。\n");
+            show_throw(who, "撿起骰子再擲，骰子又在碗裡滾了一陣，停下來是" + dice_string(d) + "。");
         if( s[0] ) return s;
         if( n < MAX_THROWS ) command("say 不成局，再來！");
     }
@@ -200,7 +207,7 @@ int do_bet(string arg)
         }
         remove_call_out("close_business");
         command("say 好！這位客官押" + chinese_number(amount) + "兩黃金，還有哪位要下注，趕緊來！");
-        call_out("last_call", JOIN_SECONDS - 10);
+        if( JOIN_SECONDS > 10 ) call_out("last_call", JOIN_SECONDS - 10);
         call_out("start_round", JOIN_SECONDS);
     } else
         command("say 這位客官也押" + chinese_number(amount) + "兩黃金！");
