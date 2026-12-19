@@ -50,6 +50,7 @@ private object duelist_a, duelist_b;    // 莊（發起人）、閒（受邀者�
 private int duel_stake;                 // 賭金（兩黃金）
 private mapping side_bets = ([]);       // 旁觀者 -> ({ 押哪邊 0 莊 / 1 閒, 兩數 })
 private object *side_order = ({});
+private mapping duel_banned = ([]);    // 被拒絕或沒回應的發起人：下一局賭局結束前不能再發起
 private string *duel_names = ({});     // 開擲前記下的「稱號名字(Id)」，人中途離線也報得出來
 
 void end_round(string *winners);
@@ -357,6 +358,7 @@ void player_throw(object who, int amount, int n, int *bank, string *winners)
 void end_round(string *winners)
 {
     rolling = 0;
+    duel_banned = ([]);
     bets = ([]);
     order = ({});
     if( sizeof(winners) ) broadcast("本回合由" + implode(winners, "、") + "贏。");
@@ -403,8 +405,8 @@ int do_gamble(string arg)
         command("say 本坊的對賭，最少五十兩黃金，最多五百兩。");
         return 1;
     }
-    if( (int)target->query_temp("gamble/refused_by/" + me->query("id")) > time() ) {
-        command("say " + target->name(1) + "方才已經回絕過了，客官晚些再問吧。");
+    if( duel_banned[me->query("id")] ) {
+        command("say 客官方才的邀約沒談成，等下一局了結再說吧。");
         return 1;
     }
 
@@ -420,11 +422,10 @@ int do_gamble(string arg)
     return 1;
 }
 
-// 回絕或逾時：一分鐘內同一人不能再邀。
+// 回絕或逾時：發起人在下一局賭局結束前不能再發起（使用者指示，2026-12-19）。
 private void duel_refused(string msg)
 {
-    if( objectp(duelist_b) && objectp(duelist_a) )
-        duelist_b->set_temp("gamble/refused_by/" + duelist_a->query("id"), time() + 60);
+    if( objectp(duelist_a) ) duel_banned[duelist_a->query("id")] = 1;
     command("say " + msg);
     reset_duel();
 }
@@ -442,11 +443,11 @@ int do_accept(string arg)
     return 1;
 }
 
-// nod（不帶 ID 也算）：只在被邀請的那段時間有效；表情照常做出來。
+// nod：不帶 ID、或對著發起人才算（對別人點頭不算）；只在被邀請的那段時間有效；表情照常做出來。
 int do_nod(string arg)
 {
     if( duel_state == 1 && this_player() == duelist_b
-    &&  (!arg || arg == "" || duelist_a->id(arg) || id(arg)) )
+    &&  (!arg || arg == "" || duelist_a->id(arg)) )
         call_out("duel_agree", 0, this_player());
     return 0;
 }
@@ -643,7 +644,8 @@ private void give_gold(object who, int amount)
 void duel_settle(int *a, int *b)
 {
     object ob, winner, loser;
-    int win_side, net, *bet;
+    int win_side, net, lost_side, *bet;
+    string wname, lname;
 
     if( !a[0] && !b[0] || a[0] && b[0] && same(a, b) ) {
         // 和局：全部退回。
@@ -653,12 +655,15 @@ void duel_settle(int *a, int *b)
         foreach(ob in side_order) if( objectp(ob) ) give_gold(ob, side_bets[ob][1]);
         broadcast(duel_names[0] + "與" + duel_names[1] + "對賭"
             + chinese_number(duel_stake) + "兩黃金，和局。");
+        duel_banned = ([]);
         reset_duel();
         return;
     }
     win_side = (!a[0] || b[0] && beats(b, a)) ? 1 : 0;
     winner = win_side ? duelist_b : duelist_a;
     loser = win_side ? duelist_a : duelist_b;
+    wname = objectp(winner) ? winner->name(1) : "贏家";
+    lname = objectp(loser) ? loser->name(1) : "輸家";
     command("say " + (objectp(winner) ? winner->name(1) : "對手") + "贏！");
 
     // 贏家拿回自己的賭金加上輸家的；押中的旁觀者由贏家從獎金一賠一賠付；
@@ -667,26 +672,27 @@ void duel_settle(int *a, int *b)
     foreach(ob in side_order) {
         if( !objectp(ob) ) continue;
         bet = side_bets[ob];
+        // 場外加賭的輸贏公開告訴在場的人，賭客知道誰押了自己、誰分走了獎金（使用者指示，2026-12-19）。
         if( bet[0] == win_side ) {
             give_gold(ob, bet[1] * 2);
             net -= bet[1];
-            tell_object(ob, "你押中了，贏得" + chinese_number(bet[1]) + "兩黃金。\n");
+            tell_room(environment(), ob->name(1) + "押中了，從" + wname + "的獎金分得"
+                + chinese_number(bet[1]) + "兩黃金。\n");
         } else {
             give_gold(loser, bet[1]);
-            tell_object(ob, "你押錯了，" + chinese_number(bet[1]) + "兩黃金輸給了"
-                + (objectp(loser) ? loser->name(1) : "對方") + "。\n");
-            if( objectp(loser) )
-                tell_object(loser, ob->name(1) + "押你的" + chinese_number(bet[1]) + "兩黃金歸你了。\n");
+            lost_side += bet[1];
+            tell_room(environment(), ob->name(1) + "押錯了，" + chinese_number(bet[1]) + "兩黃金輸給了"
+                + lname + "。\n");
         }
     }
     give_gold(winner, duel_stake + net);
-    if( objectp(winner) )
-        tell_object(winner, "你贏了" + chinese_number(duel_stake) + "兩黃金"
-            + (net < duel_stake ? "，賠給押你的看官" + chinese_number(duel_stake - net) + "兩，淨得"
-                + chinese_number(net) + "兩" : "") + "。\n");
-    if( objectp(loser) )
-        tell_object(loser, "你輸了" + chinese_number(duel_stake) + "兩黃金。\n");
+    tell_room(environment(), wname + "贏了" + chinese_number(duel_stake) + "兩黃金"
+        + (net < duel_stake ? "，分給押中的看官" + chinese_number(duel_stake - net) + "兩，淨得"
+            + chinese_number(net) + "兩" : "") + "。\n");
+    tell_room(environment(), lname + "輸了" + chinese_number(duel_stake) + "兩黃金"
+        + (lost_side ? "，收下押錯的看官" + chinese_number(lost_side) + "兩" : "") + "。\n");
     broadcast(duel_names[0] + "與" + duel_names[1] + "對賭"
         + chinese_number(duel_stake) + "兩黃金，由" + duel_names[win_side] + "贏。");
+    duel_banned = ([]);
     reset_duel();
 }
