@@ -169,6 +169,25 @@ private int same(int *a, int *b) { return a[0] == b[0] && a[1] == b[1] && a[2] =
 
 // 擲骰的畫面：who 是 0 代表莊家。
 // 閒家的骰子敘述上是閒家自己擲，點數一樣由系統決定（使用者指示，2026-12-19）。
+// 對賭中、人不在賭坊的賭客（還在線上的）。
+private object *away_duelists()
+{
+    object *list = ({});
+
+    if( duel_state < 2 ) return list;
+    foreach(object d in ({ duelist_a, duelist_b }))
+        if( objectp(d) && environment(d) != environment() ) list += ({ d });
+    return list;
+}
+
+// 對賭時老闆說話：賭坊裡的人照常聽到，離開賭坊的賭客也另外看到同一句。
+private void duel_say(string msg)
+{
+    command("say " + msg);
+    foreach(object d in away_duelists())
+        tell_object(d, name() + "說道﹕" + msg + "\n");
+}
+
 private void show_throw(object who, string msg)
 {
     object room = environment();
@@ -177,6 +196,9 @@ private void show_throw(object who, string msg)
     // 擲骰的人在賭桌邊：自己看到「你」，旁人看到名字；不在桌邊就只告訴房間。
     if( environment(who) == room ) message_vision("$N" + msg + "\n", who);
     else tell_room(room, who->name(1) + msg + "\n");
+    // 對賭中離開賭坊的人照樣看得到擲骰；輪到自己時看到的是老闆代擲（使用者指示，2026-12-19）。
+    foreach(object d in away_duelists())
+        tell_object(d, d == who ? name() + "替你" + msg + "\n" : who->name(1) + msg + "\n");
 }
 
 // 擲一次：成局（或已擲滿三次）傳回分數，否則傳回 0，由呼叫的人隔 1 tick 再擲。
@@ -514,7 +536,7 @@ void duel_agree(object who)
         in_business = 1;
         broadcast("金錢賭坊開業囉！歡迎舊雨新知蒞臨金錢賭坊。");
     }
-    command("say 莊家" + duel_name(duelist_a) + "發起對閒家" + duel_name(duelist_b) + "的"
+    duel_say("莊家" + duel_name(duelist_a) + "發起對閒家" + duel_name(duelist_b) + "的"
         + chinese_number(duel_stake) + "兩黃金對賭，現在開始！");
     call_out("duel_open_side", TICK);
     call_out("duel_last_call", DUEL_SECONDS - 10);
@@ -524,16 +546,17 @@ void duel_agree(object who)
 void duel_open_side()
 {
     if( duel_state != 2 ) return;
-    command("say 各位看官，場外加賭開始了！看好哪一邊就押哪一邊，押莊押閒，片刻之後開骰！");
+    duel_say("各位看官，場外加賭開始了！看好哪一邊就押哪一邊，押莊押閒，片刻之後開骰！");
 }
 
 void duel_last_call()
 {
     if( duel_state != 2 ) return;
-    command("say 就要開骰了，場外還有誰要加賭？");
+    duel_say("就要開骰了，場外還有誰要加賭？");
 }
 
 // 場外加賭：bet <1-10> for 莊/閒。
+// 場外加賭的回覆只有下注的人聽得到，旁人不知道誰押了（使用者指示，2026-12-19）。
 int side_bet(object me, string arg)
 {
     int amount, side, *total = ({ 0, 0 });
@@ -541,48 +564,48 @@ int side_bet(object me, string arg)
     object ob;
 
     if( !duel_state ) {
-        command("say 現在桌上沒有對賭，要押就直接押莊家。");
+        tell_object(me, name() + "低聲對你說﹕現在桌上沒有對賭，要押就直接押莊家。\n");
         return 1;
     }
     if( duel_state == 1 ) {
-        command("say 對賭還沒談成，客官稍等。");
+        tell_object(me, name() + "低聲對你說﹕對賭還沒談成，客官稍等。\n");
         return 1;
     }
     if( duel_state == 3 ) {
-        command("say 骰子已經落碗了，客官等下一把吧。");
+        tell_object(me, name() + "低聲對你說﹕骰子已經落碗了，客官等下一把吧。\n");
         return 1;
     }
     if( sscanf(arg, "%d for %s", amount, which) != 2 ) {
-        command("say 兩位客官正在對賭，要湊熱鬧就押莊或押閒。");
+        tell_object(me, name() + "低聲對你說﹕兩位客官正在對賭，要湊熱鬧就押莊或押閒。\n");
         return 1;
     }
     if( me == duelist_a || me == duelist_b ) {
-        command("say 客官自己就在桌上，場外加賭就免了。");
+        tell_object(me, name() + "低聲對你說﹕客官自己就在桌上，場外加賭就免了。\n");
         return 1;
     }
     if( which == "莊" || which == "banker" ) side = 0;
     else if( which == "閒" || which == "player" ) side = 1;
     else {
-        command("say 客官要押莊還是押閒？");
+        tell_object(me, name() + "低聲對你說﹕客官要押莊還是押閒？\n");
         return 1;
     }
     if( !undefinedp(side_bets[me]) ) {
-        command("say 客官這把已經押過了，買定離手。");
+        tell_object(me, name() + "低聲對你說﹕客官這把已經押過了，買定離手。\n");
         return 1;
     }
     if( amount < SIDE_MIN || amount > SIDE_MAX ) {
-        command("say 場外加賭最少一兩黃金，最多十兩。");
+        tell_object(me, name() + "低聲對你說﹕場外加賭最少一兩黃金，最多十兩。\n");
         return 1;
     }
     foreach(ob in keys(side_bets))
         if( objectp(ob) ) total[side_bets[ob][0]] += side_bets[ob][1];
     // 押莊、押閒各自的總額不超過賭金一半；超過的那一注不收，之後較小的仍可受理。
     if( (total[side] + amount) * 2 > duel_stake ) {
-        command("say 押" + (side ? "閒" : "莊") + "的場外加賭已經夠多了，這注本坊不收。");
+        tell_object(me, name() + "低聲對你說﹕押" + (side ? "閒" : "莊") + "的場外加賭已經夠多了，這注本坊不收。\n");
         return 1;
     }
     if( !afford(me, amount) ) {
-        command("say 客官身上的錢不夠這個數。");
+        tell_object(me, name() + "低聲對你說﹕客官身上的錢不夠這個數。\n");
         return 1;
     }
     side_bets[me] = ({ side, amount });
@@ -602,12 +625,12 @@ void duel_start()
     if( duel_state != 2 ) return;
     foreach(ob in ({ duelist_a, duelist_b })) {
         if( !objectp(ob) || !interactive(ob) ) {
-            command("say 對賭的客官人不在了，這場對賭作罷。");
+            duel_say("對賭的客官人不在了，這場對賭作罷。");
             reset_duel();
             return;
         }
         if( !ob->pay_money(duel_stake * GOLD_VALUE, 1) ) {
-            command("say " + ob->name(1) + "攜帶銀兩不足，賭局不成立。");
+            duel_say(ob->name(1) + "攜帶銀兩不足，賭局不成立。");
             reset_duel();
             return;
         }
@@ -618,7 +641,7 @@ void duel_start()
         if( !objectp(ob) || undefinedp(side_bets[ob]) ) continue;
         if( !interactive(ob) ) { map_delete(side_bets, ob); continue; }
         if( !ob->pay_money(side_bets[ob][1] * GOLD_VALUE) ) {
-            command("say " + ob->name(1) + "身上的錢不夠，場外這注就算了。");
+            tell_object(ob, name() + "低聲對你說﹕客官身上的錢不夠，場外這注就算了。\n");
             map_delete(side_bets, ob);
             continue;
         }
@@ -626,7 +649,7 @@ void duel_start()
     }
     side_order = paid;
     duel_state = 3;
-    command("say 買定離手！");
+    duel_say("買定離手！");
     duel_throw(0, 1, 0);
 }
 
@@ -643,7 +666,7 @@ void duel_throw(int which, int n, int *first)
         return;
     }
     if( objectp(who) )
-        command("say " + (which ? "閒家" : "莊家") + who->name(1)
+        duel_say((which ? "閒家" : "莊家") + who->name(1)
             + (s[0] ? score_name(s) + "！" : "三把都不成局！"));
     if( !which ) call_out("duel_throw", TICK, 1, 1, s);
     else call_out("duel_settle", TICK, first, s);
@@ -662,7 +685,7 @@ void duel_settle(int *a, int *b)
 
     if( !a[0] && !b[0] || a[0] && b[0] && same(a, b) ) {
         // 和局：全部退回。
-        command("say 和局！賭金與場外加賭各自退回。");
+        duel_say("和局！賭金與場外加賭各自退回。");
         give_gold(duelist_a, duel_stake);
         give_gold(duelist_b, duel_stake);
         foreach(ob in side_order) if( objectp(ob) ) give_gold(ob, side_bets[ob][1]);
@@ -677,7 +700,7 @@ void duel_settle(int *a, int *b)
     loser = win_side ? duelist_a : duelist_b;
     wname = objectp(winner) ? winner->name(1) : "贏家";
     lname = objectp(loser) ? loser->name(1) : "輸家";
-    command("say " + (objectp(winner) ? winner->name(1) : "對手") + "贏！");
+    duel_say((objectp(winner) ? winner->name(1) : "對手") + "贏！");
 
     // 贏家拿回自己的賭金加上輸家的；押中的旁觀者由贏家從獎金一賠一賠付；
     // 押錯的旁觀者，錢輸給所押的那一方（輸家）。

@@ -67,6 +67,7 @@ def test_duel():
     assert '攜帶銀兩不足，賭局不成立。' in s
     assert '(total[side] + amount) * 2 > duel_stake' in s
     assert 'duel_banned' in s
+    assert 'away_duelists()' in s and '"替你"' in s
     # 付款滿一百兩付金元寶
     assert '#define SYCEE_OB        "/obj/money/sycee"' in s
     h = read(MUD / 'docs/help/gamble.txt')
