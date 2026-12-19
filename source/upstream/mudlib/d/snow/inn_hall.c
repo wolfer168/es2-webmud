@@ -7,6 +7,13 @@ author: Annihilator <taedlar@gmail.com>
 
 inherit INN;
 
+// 恨無敵（/d/snow/npc/vicch.c）從這裡登場；死後滿一小時再出現，世上只有一個。
+// 設計見 docs/NPC_VICCH.md（使用者指定，2026-12-19）。
+#define VICCH          "/d/snow/npc/vicch"
+#define VICCH_RESPAWN  3600
+
+void spawn_vicch();
+
 void create() {
     set ("short", "客棧大堂");
     set ("long", @LONG
@@ -43,6 +50,30 @@ LONG
     setup();
     //load_object("/daemon/board/wizard_board");
     load_object("/daemon/board/celestial_board");   // 天朝公告
-    replace_program (INN);
     set("map/area", "雪亭鎮");
+}
+
+void reset()
+{
+    ::reset();
+    spawn_vicch();
+}
+
+// 恨無敵被殺時呼叫：一小時後再讓他出現（房間重整時也會再檢查一次）。
+void vicch_died()
+{
+    set_temp("vicch/next", time() + VICCH_RESPAWN);
+    remove_call_out("spawn_vicch");
+    call_out("spawn_vicch", VICCH_RESPAWN);
+}
+
+void spawn_vicch()
+{
+    object ob;
+
+    if( time() < query_temp("vicch/next") ) return;
+    foreach( ob in children(VICCH) )
+        if( clonep(ob) && environment(ob) ) return;   // 還在世上
+    ob = new(VICCH);
+    if( objectp(ob) ) ob->move(this_object());
 }
