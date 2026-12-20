@@ -52,6 +52,8 @@ private object duelist_a, duelist_b;    // 莊（發起人）、閒（受邀者�
 private int duel_stake;                 // 賭金（兩黃金）
 private mapping side_bets = ([]);       // 旁觀者 -> ({ 押哪邊 0 莊 / 1 閒, 兩數 })
 private object *side_order = ({});
+private mixed *results = ({});          // 這一把每位閒家的輸贏：({ 人, 贏(正)或輸(負)的兩數 })
+private string *win_names = ({});       // 這一把贏的閒家名字，最後一起宣布
 private mapping duel_banned = ([]);    // 被拒絕或沒回應的發起人：下一局賭局結束前不能再發起
 private string *duel_names = ({});     // 開擲前記下的「稱號名字(Id)」，人中途離線也報得出來
 
@@ -121,9 +123,12 @@ private void restart_idle_timer()
 
 private string face(int n) { return chinese_number(n); }
 
+// 骰面上色：點數亮紫色，一點、四點亮紅色（使用者指示，2026-12-20）。
+private string color_face(int n) { return ((n == 1 || n == 4) ? HIR : HIM) + face(n) + NOR; }
+
 private string dice_string(int *d)
 {
-    return implode(map_array(sort_array(d, 1), (: face :)), "、");
+    return implode(map_array(sort_array(d, 1), (: color_face :)), "、");
 }
 
 // 傳回 ({ 等級, 點數, 雙對 })：
@@ -194,7 +199,8 @@ private void show_throw(object who, string msg)
 
     if( !who ) who = this_object();
     // 擲骰的人在賭桌邊：自己看到「你」，旁人看到名字；不在桌邊就只告訴房間。
-    if( environment(who) == room ) message_vision("$N" + msg + "\n", who);
+    // 擲骰一句一行，不在 70 格處折行（第四個參數 1 = 不折行）。
+    if( environment(who) == room ) message_vision("$N" + msg + "\n", who, 0, 1);
     else tell_room(room, who->name(1) + msg + "\n");
     // 對賭中離開賭坊的人照樣看得到擲骰；輪到自己時看到的是老闆代擲（使用者指示，2026-12-19）。
     foreach(object d in away_duelists())
@@ -207,10 +213,14 @@ private int *throw_once(object who, int n)
 {
     int *d = ({ random(6)+1, random(6)+1, random(6)+1, random(6)+1 }), *s = score(d);
 
+    // 每次擲完在句尾標出點數，總點數用亮綠色（使用者指示，2026-12-20）。
+    // 句子縮短一點，加上點數後也不會太長。
+    string pts = HIG + (s[0] ? score_name(s) : "不成局") + NOR;
+
     if( n == 1 )
-        show_throw(who, "抓起四顆骰子往碗裡一撒，骰子叮噹亂轉，停下來是" + dice_string(d) + "。");
+        show_throw(who, "抓起四顆骰子往碗裡一撒，叮噹亂轉，停下來是" + dice_string(d) + "，" + pts + "。");
     else
-        show_throw(who, "撿起骰子再擲，骰子又在碗裡滾了一陣，停下來是" + dice_string(d) + "。");
+        show_throw(who, "撿起骰子再擲，又在碗裡滾了一陣，停下來是" + dice_string(d) + "，" + pts + "。");
     if( s[0] || n >= MAX_THROWS ) return s;
     return 0;
 }
@@ -363,33 +373,33 @@ void player_throw(object who, int amount, int n, int *bank, string *winners)
         call_out("player_throw", TICK, who, amount, n + 1, bank, winners);
         return;
     }
-    if( !s[0] ) {
-        win = 0;
-        command("say " + who->name(1) + "三把都不成局，這把算莊家的。");
-    } else if( !bank[0] ) {
-        win = 1;
-        command("say " + who->name(1) + score_name(s) + "，莊家沒成局，" + who->name(1) + "贏！");
-    } else if( beats(s, bank) ) {
-        win = 1;
-        command("say " + who->name(1) + score_name(s) + "，" + who->name(1) + "贏！");
-    } else {
-        win = 0;
-        command("say " + who->name(1) + score_name(s)
-            + (same(s, bank) ? "，同點莊家贏。" : "，莊家贏。"));
-    }
+    // 每位閒家擲完不宣布輸贏，等全部擲完才一起宣布（使用者指示，2026-12-20）。
+    // 錢當下就付，免得擲完就離線的人拿不到；輸贏的訊息留到最後才告訴本人。
+    win = s[0] && (!bank[0] || beats(s, bank));
     if( win ) {
         mult = (s[0] == 3 && bank[0] == 3) ? 2 : 1;
         pay(who, amount * (mult + 1));
-        tell_object(who, "你贏了" + chinese_number(amount * mult) + "兩黃金。\n");
+        results += ({ ({ who, amount * mult }) });
         winners += ({ who->name(1) + "(" + capitalize(who->query("id")) + ")" });
+        win_names += ({ who->name(1) });
     } else
-        tell_object(who, "你輸了" + chinese_number(amount) + "兩黃金。\n");
+        results += ({ ({ who, -amount }) });
     if( sizeof(order) ) call_out("next_player", TICK, bank, winners);
     else end_round(winners);
 }
 
 void end_round(string *winners)
 {
+    mixed *r;
+
+    if( sizeof(win_names) ) command("say 本次" + implode(win_names, "、") + "贏。");
+    else command("say 本次莊家贏。");
+    foreach(r in results)
+        if( objectp(r[0]) )
+            tell_object(r[0], r[1] > 0 ? "你贏了" + chinese_number(r[1]) + "兩黃金。\n"
+                : "你輸了" + chinese_number(-r[1]) + "兩黃金。\n");
+    results = ({});
+    win_names = ({});
     rolling = 0;
     duel_banned = ([]);
     bets = ([]);

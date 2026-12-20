@@ -72,3 +72,11 @@ def test_duel():
     assert '#define SYCEE_OB        "/obj/money/sycee"' in s
     h = read(MUD / 'docs/help/gamble.txt')
     assert 'gamble <兩數> with <對象>' in h and 'for 莊' in h and '金元寶' in h
+
+
+def test_throw_display():
+    # 2026-12-20：每擲標點數、骰面上色，全部擲完才宣布贏家。
+    s = read(NPC)
+    assert '(n == 1 || n == 4) ? HIR : HIM' in s
+    assert 'HIG + (s[0] ? score_name(s) : "不成局") + NOR' in s
+    assert 'command("say 本次莊家贏。")' in s and '"say 本次" + implode(win_names, "、") + "贏。"' in s
