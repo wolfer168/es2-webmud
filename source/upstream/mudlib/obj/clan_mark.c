@@ -267,6 +267,10 @@ varargs int clan_line(string msg,int emote)
 	me->delete_temp("pending/hidden");
     }
 
+    // 表情系統產生的句子已經帶著換行，這裡統一去掉，送出時只加一次，
+    // 才不會多出一行空行。
+    while( strlen(msg) && msg[<1] == '\n' ) msg = msg[0..<2];
+
     usr = filter_array(users(), "filter_clan", this_object());
     if(sizeof(usr))
 	for(i=0; i<sizeof(usr); i++)
