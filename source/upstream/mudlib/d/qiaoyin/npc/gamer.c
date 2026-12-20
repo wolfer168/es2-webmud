@@ -53,7 +53,8 @@ private int duel_stake;                 // 賭金（兩黃金）
 private mapping side_bets = ([]);       // 旁觀者 -> ({ 押哪邊 0 莊 / 1 閒, 兩數 })
 private object *side_order = ({});
 private mixed *results = ({});          // 這一把每位閒家的輸贏：({ 人, 贏(正)或輸(負)的兩數 })
-private string *win_names = ({});       // 這一把贏的閒家名字，最後一起宣布
+private string *win_names = ({});
+private int *round_bank;                // 這一把莊家的點數，最後莊家贏時報出來       // 這一把贏的閒家名字，最後一起宣布
 private mapping duel_banned = ([]);    // 被拒絕或沒回應的發起人：下一局賭局結束前不能再發起
 private string *duel_names = ({});     // 開擲前記下的「稱號名字(Id)」，人中途離線也報得出來
 
@@ -311,8 +312,8 @@ void bank_throw(int n)
         call_out("bank_throw", TICK, n + 1);
         return;
     }
-    if( bank[0] ) command("say 莊家" + score_name(bank) + "！");
-    else command("say 三把都不成局，莊家認栽！");
+    // 擲骰那句已經標了點數，莊家不再另外報點；最後莊家贏才報莊家幾點（使用者指示，2026-12-20）。
+    round_bank = bank;
     call_out("next_player", TICK, bank, ({}));
 }
 
@@ -393,7 +394,9 @@ void end_round(string *winners)
     mixed *r;
 
     if( sizeof(win_names) ) command("say 本次" + implode(win_names, "、") + "贏。");
+    else if( sizeof(round_bank) && round_bank[0] ) command("say 本次莊家" + score_name(round_bank) + "，莊家贏。");
     else command("say 本次莊家贏。");
+    round_bank = 0;
     foreach(r in results)
         if( objectp(r[0]) )
             tell_object(r[0], r[1] > 0 ? "你贏了" + chinese_number(r[1]) + "兩黃金。\n"
@@ -675,9 +678,7 @@ void duel_throw(int which, int n, int *first)
         call_out("duel_throw", TICK, which, n + 1, first);
         return;
     }
-    if( objectp(who) )
-        duel_say((which ? "閒家" : "莊家") + who->name(1)
-            + (s[0] ? score_name(s) + "！" : "三把都不成局！"));
+    // 擲骰那句已經標了點數，不再另外報點（使用者指示，2026-12-20）。
     if( !which ) call_out("duel_throw", TICK, 1, 1, s);
     else call_out("duel_settle", TICK, first, s);
 }

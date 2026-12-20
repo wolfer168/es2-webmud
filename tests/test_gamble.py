@@ -79,4 +79,4 @@ def test_throw_display():
     s = read(NPC)
     assert '(n == 1 || n == 4) ? HIR : HIM' in s
     assert 'HIG + (s[0] ? score_name(s) : "不成局") + NOR' in s
-    assert 'command("say 本次莊家贏。")' in s and '"say 本次" + implode(win_names, "、") + "贏。"' in s
+    assert 'command("say 本次莊家贏。")' in s and '"say 本次莊家" + score_name(round_bank) + "，莊家贏。"' in s and '"say 本次" + implode(win_names, "、") + "贏。"' in s
