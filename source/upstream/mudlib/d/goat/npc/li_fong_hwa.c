@@ -57,6 +57,9 @@ void create()
     map_skill("force", "shadow shift");
     map_skill("dodge", "shadow shift");
     map_skill("unarmed", "eagle claw");
+    // 門派師父：不可被通靈之術附身（使用者指示，2026-12-21）。
+    set("no_slave", 1);
+
     set_power("A");
     setup();
     carry_object("/d/npc/obj/silk_cloth")->wear();   // 天蠶寶衣
@@ -154,7 +157,13 @@ void approve(object who)
 int accept_object(object who, object ob)
 {
     if( !ob->query("thief_token") ) return 0;
+    // 不是親手從瞎眼老太婆那裡拿到的古錢不收（使用者定案，2026-12-21）。
+    if( !who->query_temp("gammercoin") ) {
+        message_vision(CYN "$N笑吟吟地望著$n﹐一句話也沒說。\n" NOR, this_object(), who, 1);
+        return notify_fail("");
+    }
     if( query_temp(ASKING) ) return 0;   // 別人正在交古錢：不收，古錢留在玩家身上
+    who->delete_temp("gammercoin");      // 古錢交出去就清掉標記
     set_temp(ASKING, 1);                 // 問話之前也算忙著，避免兩人同時交古錢
     call_out("take_coin", 1, who);       // 等「你拿出古錢交給利丰華」那行先出現
     call_out("drop_token", 1, ob);

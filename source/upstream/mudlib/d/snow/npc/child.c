@@ -36,6 +36,9 @@ void create()
 	    1900: (: timeto_eat :),
 	]));
 
+	// 任務 NPC：不可被通靈之術附身（使用者指示，2026-12-21）。
+	set("no_slave", 1);
+
 	set_power("C");
 	setup();
 	carry_money("coin", 30);
@@ -43,7 +46,9 @@ void create()
 	carry_object("/obj/area/obj/dagger")->wield();
 }
 
-int hungry = 1;
+// 拿到梳子的人身上的暫時標記（離線就沒了）：有它阿寶就不再討吃的，
+// 瞎眼老太婆也要看到它才收梳子（使用者定案，2026-12-21）。
+#define COMB_MARK "arbaomanto"
 
 void timeto_eat()
 {
@@ -66,16 +71,14 @@ void init()
 	if( this_player()->query_temp("try/fon") )
 		return;
 
-	if( hungry )
+	// 沒有標記的人一律討吃的；拿過梳子的人才聽到這兩句（使用者定案，2026-12-21）。
+	if( !this_player()->query_temp(COMB_MARK) )
 		do_chat((: command, "say 喂 ... 我肚子好餓﹐有沒有吃的﹖" :));
-	else if( this_player()->query_class() == "thief" ) {
+	else
 		do_chat(({
 			"阿寶望著你，忽然說道：咦？你不是上次給我東西吃的那位 ...\n",
-			"阿寶微笑說道：又在這裡遇到你，真巧。\n"
+			(: command, "say 噓 ... 別讓婆婆知道我在這裡 ..." :),
 		}));
-	}
-	else
-		do_chat((: command, "say 噓 ... 別讓婆婆知道我在這裡 ..." :));
 }
 
 private void give_comb(object player)
@@ -89,6 +92,13 @@ private void give_comb(object player)
 	comb = new(__DIR__"obj/comb");
 	comb->move(this_object());
 	command("give comb to " + player->query("id"));
+	// 確定梳子到了玩家手上才給標記；沒給出去（玩家身上放不下）就收回，玩家可以再餵一次。
+	if( objectp(comb) && environment(comb) == player )
+		player->set_temp(COMB_MARK, 1);
+	else if( objectp(comb) ) {
+		destruct(comb);
+		command("say 咦 ... 你身上都塞滿啦﹖那就算了。");
+	}
 }
 
 private void exchange(string food_name, object player)
@@ -111,12 +121,11 @@ private void do_follow(object me,object ob)
 int accept_object(object me, object ob)
 {
 	if(me->query_temp("try/fon")!=40){
-		if( !hungry || !inherits(F_FOOD, ob) ) {
+		if( me->query_temp(COMB_MARK) || !inherits(F_FOOD, ob) ) {
 			do_chat((: command, "say 給我這個幹嘛﹖" :));
 			return 0;
 		}
 
-		hungry = 0;
 		command("smile");
 		command("say 啊 .. 太好了﹗真謝謝你﹗ ...");
 		do_chat(({ (: exchange, ob->query("id"), me :), (: give_comb, me :) }));
@@ -130,7 +139,6 @@ int accept_object(object me, object ob)
 			"阿寶哭了好一陣子, 才又對你說道: 謝謝你, 我們這就去見奶奶吧.\n",
 			(: do_follow,me,ob :),
 		}));
-		hungry=0;		// stop talking about another quest by init
 		return 1;
 	}
 }
