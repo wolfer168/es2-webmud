@@ -43,3 +43,11 @@ def test_quest_npcs_cannot_be_slaved():
     s = read('daemon/skill/mao-shan_mysticism.c')
     body = s[s.index('int check_slave('):s.index('void vanish_puppet')]
     assert 'target->query("no_slave")' in body
+
+
+def test_gammer_comb_given_mark():
+    # 交過梳子的人有 gammercomb，同一次上線再交只說「人老了」（使用者定案，2026-12-21）。
+    s = read('d/snow/npc/gammer.c')
+    assert '#define GAVE_MARK "gammercomb"' in s
+    acc = s[s.index('int accept_object('):]
+    assert acc.index('query_temp(GAVE_MARK)') < acc.index('set_temp(GAVE_MARK, 1)') < acc.index('ask_join')

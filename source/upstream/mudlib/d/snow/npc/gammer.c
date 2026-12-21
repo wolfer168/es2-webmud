@@ -11,6 +11,8 @@ inherit F_VILLAGER;
 // gammercoin：從老太婆手上拿到古錢；有它吳長貴、利丰華、老乞婆才收古錢。
 #define COMB_MARK "arbaomanto"
 #define COIN_MARK "gammercoin"
+// gammercomb：梳子已經交給老太婆；同一次上線再交梳子，她只說「人老了」（使用者定案，2026-12-21）。
+#define GAVE_MARK "gammercomb"
 
 // 走到這些地方時只准往指定方向走，避免走出雪亭鎮（使用者定案，2026-11-08）。
 // 平時隨機走動、戰鬥中逃跑、氣不足時逃跑都照這張表；表上沒有的房間照原本隨機走。
@@ -275,8 +277,13 @@ int accept_object(object player, object ob)
 			return notify_fail("");
 		}
 		command("say 咦﹖這 ... 這是 ... 我的梳子﹗");
-		do_chat((: ask_join, player :));
 		call_out("drop_item", 1, ob);
+		if( player->query_temp(GAVE_MARK) ) {
+			do_chat((: command, "say 唉 ... 人老了﹐連隨身的梳子都常常丟掉。" :));
+			return 1;
+		}
+		player->set_temp(GAVE_MARK, 1);
+		do_chat((: ask_join, player :));
 		return 1;
 	}
 	if( ob->id("__ID_CHALLIE__") )	{

@@ -76,7 +76,8 @@ void init()
 		do_chat((: command, "say 喂 ... 我肚子好餓﹐有沒有吃的﹖" :));
 	else
 		do_chat(({
-			"阿寶望著你，忽然說道：咦？你不是上次給我東西吃的那位 ...\n",
+			(: message_vision, "$N望著$n，忽然說道：咦？你不是上次給我東西吃的那位 ...\n",
+				this_object(), this_player() :),
 			(: command, "say 噓 ... 別讓婆婆知道我在這裡 ..." :),
 		}));
 }
