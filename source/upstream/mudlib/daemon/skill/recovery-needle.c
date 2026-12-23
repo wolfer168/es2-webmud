@@ -31,8 +31,7 @@ int valid_learn(object me)
 
 void skill_completed(object me, string skill)
 {
-    tell_object(me, HIC + gender_self(me) + "終於練成了三自回針法，三針分走精、氣、神三路，"
-        "自身氣血已能收放由心。\n" NOR);
+    tell_object(me, HIC + gender_self(me) + "終於練成了三自回針法。\n" NOR);
 }
 
 // 回精針扎百會、回氣針扎氣海、回神針扎神庭，各一句；$W 換成手上的針。

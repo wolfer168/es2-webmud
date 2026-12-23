@@ -44,7 +44,7 @@ void attack_using(object me, object opponent, object weapon) { }
 /* 學成：累積到 25 級門檻，gain 時直接練成 25 級。 */
 void skill_completed(object me, string skill)
 {
-    tell_object(me, HIY "你氣沉丹田﹐一縷清氣沿著經脈緩緩流轉﹐明道心法總算有了小成。\n" NOR);
+    tell_object(me, HIY "你的明道心法已有小成了。\n" NOR);
 }
 
 /* 每級獎勵（引擎）；練成之後每升一級精、氣、神上限 +1／+1／+3。

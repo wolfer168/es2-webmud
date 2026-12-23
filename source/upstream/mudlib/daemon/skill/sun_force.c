@@ -46,7 +46,7 @@ void attack_using(object me, object opponent, object weapon) { }
 /* 學成：累積到 10 級門檻，gain 時直接練成 10 級；練成時慧根 +2。 */
 void skill_completed(object me, string skill)
 {
-    tell_object(me, HIY "一股暖意自丹田升起﹐如旭日初昇般流遍周身﹐你的丹陽神功已有小成﹐靈台也隨之清明了幾分。\n" NOR);
+    tell_object(me, HIY "你的丹陽神功已有小成了。\n" NOR);
     if( userp(me) ) me->set_attr("wis", me->query_attr("wis", 1) + 2);
 }
 

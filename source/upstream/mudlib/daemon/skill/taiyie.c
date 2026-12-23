@@ -34,7 +34,7 @@ private void create()
     /* 學成：累積到 20 級門檻時 gain，直接練成 20 級；學成那一級起每級給獎勵。 */
     art_entry        = 20;
     art_entry_reward = 1;
-    art_entry_msg    = "你將太乙劍法的五招融會貫通﹐劍意中隱隱透出一股清靜自然之氣。\n";
+    art_entry_msg    = "你練成了太乙劍法。\n";
 
     /* 每級給武術造詣 等級 × 10；41 級起武學之道 (等級 - 40) × 10。 */
     ma_coef  = 10;

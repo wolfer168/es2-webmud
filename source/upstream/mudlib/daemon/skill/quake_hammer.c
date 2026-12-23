@@ -69,7 +69,7 @@ private void create()
     /* 練成 20 級（同迅雷斧法：累積到門檻時 gain，學成那一級起給獎勵）。 */
     art_entry        = 20;
     art_entry_reward = 1;
-    art_entry_msg    = "你終於練成了撼山鎚法﹐無論雙鎚分持還是重鎚合握﹐揮動之間都隱隱有開山裂石之勢。\n";
+    art_entry_msg    = "你終於練成了撼山鎚法。\n";
     level_msgs = ([
         POINT_LEVEL: "你漸漸摸清了左鎚點、右鎚落的訣竅﹐單掄重鎚時也懂得蓄勁待發了。\n",
         QUAKE_LEVEL: "你終於悟出撼山鎚法中的【雙鎚撼山】與【千鈞震地】﹗\n",

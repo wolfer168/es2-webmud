@@ -61,7 +61,7 @@ void attack_using(object me, object opponent, object weapon) { }
 
 void skill_completed(object me, string skill)
 {
-    tell_object(me, HIW "你終於練成了小孚遊功﹐吐納之間身子輕得像要隨風而起。\n" NOR);
+    tell_object(me, HIW "你已經練成小孚遊功的入門功夫了！\n" NOR);
 }
 
 /* 每級獎勵（引擎）；練成之後每升一級精上限 +2、神上限 +1（舊站數值）。 */

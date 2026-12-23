@@ -46,7 +46,7 @@ void attack_using(object me, object opponent, object weapon) { }
 /* 學成（練成 5 級）。 */
 void skill_completed(object me, string skill)
 {
-    tell_object(me, HIY "你體內九道真氣如龍遊走﹐周天運轉自成一體﹐九龍神功已有小成。\n" NOR);
+    tell_object(me, HIY "你的九龍神功已有小成了。\n" NOR);
 }
 
 /* 每級獎勵：超過學成等級後每升一級，精上限 +1～2、氣上限 +2、神上限 +1～3；

@@ -32,8 +32,7 @@ int valid_learn(object me)
 
 void skill_completed(object me, string skill)
 {
-    tell_object(me, CYN + gender_self(me) + "終於練成了引源針法，循經取穴之間，"
-        "已能引動人身潛藏的本源之力。\n" NOR);
+    tell_object(me, CYN + gender_self(me) + "終於練成了引源針法。\n" NOR);
 }
 
 /* P-02～P-04：主項 sk/2，另外兩項 sk/5；元素傷害四種元素都加（P-07）。 */

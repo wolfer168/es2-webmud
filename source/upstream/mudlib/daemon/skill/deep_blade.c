@@ -34,7 +34,7 @@ private void create()
            "action": "$N的$w左右手一換﹐「" HIG "奇招八十一" NOR "」刀光一分為二斫向$n的$l" ]),
     });
 
-    art_entry_msg = "你練成了深空刀法﹐刀招之中隱隱已有一番算計。\n";
+    art_entry_msg = "你終於練成了深空刀法。\n";
 
     ma_coef  = 10;
     mm_start = 30;

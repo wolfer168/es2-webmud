@@ -50,7 +50,7 @@ void attack_using(object me, object opponent, object weapon) { }
 /* 學成：累積到 10 級門檻，gain 時直接練成 10 級。 */
 void skill_completed(object me, string skill)
 {
-    tell_object(me, HIW "你只覺一股陰柔的真氣潛入四肢百骸﹐瑯夷派內功總算有了小成。\n" NOR);
+    tell_object(me, HIW "你的瑯夷派內功已有小成了。\n" NOR);
 }
 
 /* 每級獎勵（引擎）；練成之後每升一級精、氣、神上限 +3／+1／+1。

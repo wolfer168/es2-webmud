@@ -31,7 +31,7 @@ int query_entry_threshold() { return 100; }
 
 void skill_completed(object me, string skill)
 {
-    tell_object(me, HIM "你將紫薇心經默誦再三﹐隱隱覺得周身有一層無形的光暈流轉。\n" NOR);
+    tell_object(me, HIM "你終於練成了紫薇心經。\n" NOR);
 }
 
 /* 回合計時：一個 tick 是兩秒。每次施展給一個編號，到期時編號對得上才解除（被 dispel 或重新施展過就不動）。 */

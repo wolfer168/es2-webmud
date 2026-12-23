@@ -55,7 +55,7 @@ void attack_using(object me, object opponent, object weapon) { }
 /* 學成：累積到 5 級門檻，gain 時直接練成 5 級。 */
 void skill_completed(object me, string skill)
 {
-    tell_object(me, HIW "你的步玄心法已有小成﹐一股清和的真氣在丹田緩緩流轉。\n" NOR);
+    tell_object(me, HIW "你的步玄心法已有小成了。\n" NOR);
 }
 
 /* 大成：屬性提昇（只給一次）並全服公告。

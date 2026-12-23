@@ -39,7 +39,7 @@ int query_entry_level() { return 20; }
 
 void skill_completed(object me, string skill)
 {
-    tell_object(me, HIG "你將遁甲書從頭到尾參詳了一遍﹐胸中隱隱已有天地運轉之數。\n" NOR);
+    tell_object(me, HIG "你終於練成了遁甲書。\n" NOR);
 }
 
 /* 施法點數（照茅山法術）：

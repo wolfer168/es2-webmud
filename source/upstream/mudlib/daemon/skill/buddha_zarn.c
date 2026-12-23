@@ -47,7 +47,7 @@ private void create()
     /* 學成：從二念老僧那裡得到入門（0 級），累積到 25 級門檻時練成（舊站紀錄）。 */
     art_entry        = 25;
     art_entry_reward = 1;
-    art_entry_msg    = "你終於練成了慈顏除障手﹐掌下慈悲與霹靂只在一念之間。\n";
+    art_entry_msg    = "你的「慈顏除障手」已經練成了。\n";
     level_msgs = ([
         SMASH_LEVEL: "你領悟了慈顏除障手的金剛手段【碎骨痛心打】﹗\n",
         LEAF_LEVEL:  "你領悟了慈顏除障手的精義【多羅葉掌】﹗\n",

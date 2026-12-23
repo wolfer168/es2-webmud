@@ -45,7 +45,7 @@ void attack_using(object me, object opponent, object weapon) { }
 /* 學成：累積到 5 級門檻，gain 時直接練成 5 級。 */
 void skill_completed(object me, string skill)
 {
-    tell_object(me, HIG "你練成了凌潮心法﹐丹田真氣一起一落﹐如潮汐般綿綿不絕。\n" NOR);
+    tell_object(me, HIG "你對凌潮心法的修練已經熟稔於心了。\n" NOR);
 }
 
 /* 每級獎勵（引擎）；練成之後每升一級：精上限 +2、氣上限 +0～1。 */

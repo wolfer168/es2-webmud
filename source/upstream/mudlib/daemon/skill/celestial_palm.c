@@ -35,7 +35,7 @@ private void create()
            "action": "$N仰首一聲長嘯﹐掌風隨嘯聲而至﹐「天邪嘯月」推向$n的$l" ]),
     });
 
-    art_entry_msg = "你練成了天邪神掌﹐掌勢起落之間﹐隱隱已有猛虎下山的威勢。\n";
+    art_entry_msg = "你終於練成了天邪神掌。\n";
 
     ma_coef  = 10;
     mm_start = 30;

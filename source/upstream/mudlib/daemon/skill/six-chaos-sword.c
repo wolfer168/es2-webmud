@@ -35,7 +35,7 @@ private void create()
            "action": "$N手腕連抖﹐劍光圈成六道陰氣﹐「六陰鎖魂」絞向$n的$l" ]),
     });
 
-    art_entry_msg = "你練成了六陰追魂劍法﹐劍光過處﹐隱隱帶著一股森森陰氣。\n";
+    art_entry_msg = "你終於練成了六陰追魂劍法。\n";
 
     ma_coef  = 10;
     mm_start = 30;

@@ -79,8 +79,8 @@ int query_entry_threshold() { return 10000; }
 
 void skill_completed(object me, string sk)
 {
-    tell_object(me, HIY "你依法運轉數周天後豁然貫通，終於練成了瘋虎功！\n"
-        "你的根骨也隨之增長了一點。\n" NOR);
+    tell_object(me, HIY "你練成瘋虎功第一層功力了！\n"
+        "你的根骨提高了。\n" NOR);
     if( !me->query("tiger_force/initial_con_bonus") ) {
         me->set_attr("con", me->query_attr("con", 1) + 1);
         me->set("tiger_force/initial_con_bonus", 1);

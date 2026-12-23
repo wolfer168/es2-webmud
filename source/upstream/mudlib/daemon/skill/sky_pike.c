@@ -40,7 +40,7 @@ private void create()
     /* 學成：累積到 20 級門檻時 gain，直接練成 20 級；學成那一級起每級給獎勵。 */
     art_entry        = 20;
     art_entry_reward = 1;
-    art_entry_msg    = "你終於練成了穹槍訣﹐槍尖一抖﹐眼前彷彿也綻開了點點星光。\n";
+    art_entry_msg    = "你終於練成了穹槍訣。\n";
 
     /* 每級武術造詣 等級 × 10；41 級起武學之道 (等級 - 40) × 10。 */
     ma_coef  = 10;
