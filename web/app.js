@@ -6,6 +6,7 @@ import {setupTextColor} from './text_color.js';
 import {setupBoard} from './board.js';
 import {setupPostEditor} from './post_editor.js';
 import {bgTimeout,clearBg,keepPageAlive} from './bg_timer.js';
+import './area_overview.js';
 
 // 畫面紀錄器已關閉（使用者指示 #33，2026-11-04）：原本把最近 200 筆指令與回應整份寫進
 // 分頁暫存，熱鬧時約每秒重寫一次，長時間掛機很吃資源。只有開發用的 Session 匯出頁會讀它。
@@ -1219,6 +1220,10 @@ function twoCharMapLabel(raw){
 function mapNodeClass(raw){return safeMapLabel(raw)?'map-node-special':'map-node-known';}
 let mapZoom=1;
 function setMapZoom(next){
+  if(mapMode==='world'){
+    worldZoom=Math.round(Math.max(.45,Math.min(1.2,next))*100)/100;renderLocalMap();
+    const lab=document.querySelector('#mapZoomLabel');if(lab)lab.textContent=`${Math.round(worldZoom*100)}%`;return;
+  }
   mapZoom=Math.max(.72,Math.min(1.45,next));
   renderLocalMap();
   const lab=document.querySelector('#mapZoomLabel');if(lab)lab.textContent=`${Math.round(mapZoom*100)}%`;
@@ -1233,7 +1238,48 @@ function loadFixedWorldPositions(){
   if(stableWorldPos.size!==nodeById.size)throw new Error('Map DB coordinates incomplete');
 }
 
+// 地圖視窗「周邊／全區」：全區是各區域的相對位置圖（web/world_area_map.json，畫圖程式 web/area_overview.js，
+// 與天朝圖鑑共用；使用者指示，2026-12-24）。你所在的區域用金框標出，點方格在圖鑑打開那個區域的地圖。
+let mapMode='local',areaOverview=null,areaOverviewLoading=false,worldZoom=.75,worldDrawn='';
+try{if(localStorage.getItem('es2-map-mode')==='world')mapMode='world';}catch{}
+async function loadAreaOverview(){
+  if(areaOverview||areaOverviewLoading)return;areaOverviewLoading=true;
+  try{const r=await fetch('/world_area_map.json',{cache:'no-store'});if(r.ok)areaOverview=await r.json();}catch{}
+  areaOverviewLoading=false;if(mapMode==='world')renderLocalMap();
+}
+function applyMapMode(){
+  const world=mapMode==='world';
+  const local=document.querySelector('#localMap'),wm=document.querySelector('#worldMap'),trans=document.querySelector('#mapTransitions');
+  if(local)local.hidden=world;if(wm)wm.hidden=!world;if(trans&&world)trans.hidden=true;
+  document.querySelectorAll('[data-map-legend]').forEach(x=>x.hidden=(x.dataset.mapLegend==='world')!==world);
+  document.querySelectorAll('[data-map-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mapMode===mapMode)));
+  const tt=document.querySelector('#mapTitleText');if(tt)tt.textContent=world?'全區地圖':'周邊地圖';
+  const lab=document.querySelector('#mapZoomLabel');if(lab)lab.textContent=`${Math.round((world?worldZoom:mapZoom)*100)}%`;
+}
+function setMapMode(mode){
+  mapMode=mode==='world'?'world':'local';try{localStorage.setItem('es2-map-mode',mapMode);}catch{}
+  worldDrawn='';applyMapMode();renderLocalMap();
+}
+function centerWorldMap(){
+  const wm=document.querySelector('#worldMap'),A=globalThis.ES2AreaOverview;if(!wm||!A||!areaOverview)return;
+  const name=worldDrawn.split('|')[0]||'雪亭鎮',p=A.position(areaOverview,name);
+  if(p){wm.scrollLeft=p.x*worldZoom-wm.clientWidth/2;wm.scrollTop=p.y*worldZoom-wm.clientHeight/2;}
+}
+function renderWorldMap(){
+  const wm=document.querySelector('#worldMap'),A=globalThis.ES2AreaOverview;if(!wm)return;
+  if(!areaOverview||!A){wm.innerHTML='<div class="map-empty">正在載入全區地圖…</div>';loadAreaOverview();return;}
+  const meta=currentRoomId?mapMeta(currentRoomId):{};
+  const cur=(meta.area&&A.nodeOfArea(areaOverview,meta.area))||'';
+  const areaTitle=document.querySelector('#mapAreaTitle');if(areaTitle)areaTitle.textContent=cur?` - 你在${cur}`:'';
+  const key=`${cur}|${worldZoom}`;if(key===worldDrawn&&wm.firstChild)return;
+  const first=!worldDrawn||worldDrawn.split('|')[0]!==cur;worldDrawn=key;
+  wm.innerHTML=A.svg(areaOverview,{current:cur});
+  const svg=wm.querySelector('svg');
+  if(svg){svg.setAttribute('width',String(Number(svg.getAttribute('width'))*worldZoom));svg.setAttribute('height',String(Number(svg.getAttribute('height'))*worldZoom));}
+  if(first)requestAnimationFrame(centerWorldMap);
+}
 function renderLocalMap(){
+  if(mapMode==='world'){renderWorldMap();return;}
   const el=document.querySelector('#localMap');if(!el)return;
   const layerHud=document.querySelector('#mapLayerHud'),trans=document.querySelector('#mapTransitions');
   if(!currentRoomId||!nodeById.has(currentRoomId)){
@@ -1579,7 +1625,9 @@ setupFloatWindow({
   }).observe(mapEl);
 }
 document.querySelectorAll('[data-map-action]').forEach(b=>b.addEventListener('click',()=>{
-  const a=b.dataset.mapAction;if(a==='in')setMapZoom(mapZoom+.12);else if(a==='out')setMapZoom(mapZoom-.12);else setMapZoom(1);
+  const a=b.dataset.mapAction;
+  if(mapMode==='world'){if(a==='in')setMapZoom(worldZoom+.1);else if(a==='out')setMapZoom(worldZoom-.1);else{setMapZoom(.75);centerWorldMap();}return;}
+  if(a==='in')setMapZoom(mapZoom+.12);else if(a==='out')setMapZoom(mapZoom-.12);else setMapZoom(1);
 }));
 setupTextColor(document.getElementById('textColorSettings'));
 const fontRange=document.querySelector('#terminalFontSize'),fontValue=document.querySelector('#terminalFontValue');
@@ -1743,3 +1791,11 @@ window.addEventListener('keydown',e=>{
   if(t&&t!==input&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
   e.preventDefault();followLatest();input?.focus();
 },true);
+// 地圖視窗「周邊／全區」切換；全區點方格在新分頁的圖鑑打開那個區域的地圖。
+document.querySelectorAll('[data-map-mode]').forEach(b=>b.addEventListener('click',()=>setMapMode(b.dataset.mapMode)));
+document.querySelector('#worldMap')?.addEventListener('click',e=>{
+  const g=e.target.closest&&e.target.closest('[data-overview-area]');const k=g?.dataset.overviewArea;
+  if(k)window.open('/codex.html#areas:'+encodeURIComponent(k),'_blank','noopener');
+});
+applyMapMode();
+if(mapMode==='world')loadAreaOverview();

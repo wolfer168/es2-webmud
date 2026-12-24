@@ -72,8 +72,9 @@
 
     <section id="mapWindow" class="float-window map-window" aria-label="地圖視窗" hidden>
       <div class="float-head map-title-row" data-float-drag title="拖曳這裡移動視窗">
-        <div><span>周邊地圖<span id="mapAreaTitle"></span></span><small id="mapLayerHud">MAP V7 唯讀全圖｜等待定位</small></div>
+        <div><span><span id="mapTitleText">周邊地圖</span><span id="mapAreaTitle"></span></span><small id="mapLayerHud">MAP V7 唯讀全圖｜等待定位</small></div>
         <div class="float-head-actions">
+          <div class="map-mode" role="group" aria-label="地圖範圍"><button type="button" data-map-mode="local" aria-pressed="true">周邊</button><button type="button" data-map-mode="world" aria-pressed="false">全區</button></div>
           <div class="map-compass" aria-label="方向"><b>北</b><span>西 ┼ 東</span><em>南</em></div>
           <button type="button" data-float-close class="float-close" aria-label="關閉">×</button>
         </div>
@@ -82,13 +83,19 @@
         <div id="localMap" class="local-map topology-map" aria-label="周邊房間地圖">
           <div class="map-empty">等待辨識所在房間</div>
         </div>
+        <div id="worldMap" class="world-map" aria-label="各區域相對位置圖" hidden></div>
         <div class="map-toolbar" aria-label="地圖控制">
           <button type="button" data-map-action="out" title="縮小">−</button>
           <span id="mapZoomLabel">100%</span>
           <button type="button" data-map-action="in" title="放大">＋</button>
           <button type="button" data-map-action="center">置中</button>
         </div>
-        <div class="map-legend">
+        <div class="map-legend" data-map-legend="world" hidden>
+          <span><i class="legend-current"></i>你所在的區域</span>
+          <span>‧‧‧ 渡船、人力車</span>
+          <span>點方格：在圖鑑看該區域地圖</span>
+        </div>
+        <div class="map-legend" data-map-legend="local">
           <span><i class="legend-current"></i>你的位置</span>
           <span><i class="legend-known"></i>已探索</span>
           <span><i class="legend-special"></i>重要地點</span>
@@ -321,6 +328,6 @@
     </section>
   </div>
 
-  <script type="module" src="/app.js?v=post-1220"></script>
+  <script type="module" src="/app.js?v=post-1224"></script>
 </body>
 </html>

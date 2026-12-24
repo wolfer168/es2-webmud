@@ -609,3 +609,31 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 .art-w2{display:inline-block;width:1em;text-align:center;overflow:hidden;vertical-align:bottom}.art-sp{display:inline-block;width:.5em;overflow:hidden}.art-x{display:inline-block;transform:scaleX(2)}.art-fill{display:inline-block;width:.84em;height:.84em;background:currentColor;vertical-align:-.12em}.art-tri-r{clip-path:polygon(100% 0,100% 100%,0 100%)}.art-tri-l{clip-path:polygon(0 0,0 100%,100% 100%)}
 .art-line{display:block;line-height:1.12}
+/* 地圖視窗「周邊／全區」切換與全區域相對位置圖（web/area_overview.js；使用者指示，2026-12-24） */
+.map-mode{display:flex;border:1px solid #365448;border-radius:6px;overflow:hidden;align-self:center}
+.map-mode button{border:0;background:transparent;color:#aebdb4;font:12px/1.2 system-ui,"Noto Sans TC",sans-serif;padding:4px 9px;cursor:pointer}
+.map-mode button[aria-pressed="true"]{background:#1f4a3b;color:#ffd95f}
+.world-map{flex:1 1 auto;min-height:220px;overflow:auto;border:1px solid #1e372d;border-radius:7px;background:#07110d}
+.world-map[hidden],.map-legend[hidden]{display:none}
+.world-map svg.aov{display:block;transform-origin:0 0}
+.aov text{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.aov .aov-bg{fill:#07110d}
+.aov .aov-river{fill:none;stroke:#10303a;stroke-width:22;stroke-linecap:round}
+.aov .aov-rivt{fill:#5f9bb0;font-size:12px;letter-spacing:8px;font-style:italic}
+.aov .aov-e{fill:none;stroke:#5f7a6e;stroke-width:2.2;stroke-linecap:round}
+.aov .aov-d{fill:none;stroke:#65c9a7;stroke-width:1.8;stroke-dasharray:2 5;stroke-linecap:round}
+.aov .aov-dl,.aov .aov-jl{fill:#65c9a7;font-size:11px;text-anchor:start}
+.aov .aov-j{fill:#5f7a6e}
+.aov .aov-area{cursor:pointer}
+.aov .aov-area rect{fill:#0b1813;stroke:#8fa79b;stroke-width:1.3}
+.aov .aov-area text{fill:#d5dfd9;font-size:13px;font-weight:700}
+.aov .aov-town rect{fill:#14231c;stroke:#c9d6cf;stroke-width:1.6}
+.aov .aov-town text{fill:#f1f5f2;font-size:14px;font-weight:800}
+.aov .aov-sect rect{stroke:#65c9a7}
+.aov .aov-sect text{fill:#8ce1c1}
+.aov .aov-wild rect{stroke:#6f7f77;stroke-dasharray:4 3}
+.aov .aov-area:hover rect,.aov .aov-area:focus-visible rect{stroke:#65c9a7;stroke-width:2.4}
+.aov .aov-cur rect{stroke:#f4c642;stroke-width:3;fill:#2a220b;filter:drop-shadow(0 0 6px rgba(244,198,66,.55))}
+.aov .aov-cur text{fill:#ffd95f}
+.aov .aov-here{fill:#f4c642;font-size:11px}
+.local-map[hidden]{display:none!important}

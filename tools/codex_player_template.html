@@ -24,6 +24,10 @@
   --gold: #7d6310;
   --room: #ffffff;
   --room-line: #9fb3a9;
+  --aov-bg: #f6f1e4; --aov-river: #bcd8e6; --aov-rivt: #5b8aa3; --aov-e: #a9b8a8; --aov-d: #3f8a72;
+  --aov-fill: #fffdf7; --aov-line: #b9b29c; --aov-text: #3b3528;
+  --aov-town: #fbecc7; --aov-town-line: #b8902f; --aov-town-text: #5a3f06;
+  --aov-sect: #e3efe9; --aov-sect-line: #6f9e8c; --aov-sect-text: #24513f; --aov-wild: #eee9dc; --aov-wild-line: #a69f8b;
   --c-black: #6b7470; --c-red: #b3261e; --c-green: #1f7a3d; --c-yellow: #8a6a00;
   --c-blue: #1f4fb3; --c-magenta: #8e2f8e; --c-cyan: #0b7385; --c-white: #4f5b66;
   --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
@@ -35,6 +39,10 @@
     --bg: #111614; --panel: #171e1b; --sunk: #0d1210; --fg: #e1e8e4; --muted: #92a39a; --line: #2a3530;
     --accent: #72c2a6; --accent-soft: #1d3530; --seal: #e57866; --seal-soft: #3a1f1b; --gold: #d8b64f;
     --room: #1d2622; --room-line: #3d4f47;
+    --aov-bg: #0d1411; --aov-river: #12313b; --aov-rivt: #6fa7bd; --aov-e: #5f7a6e; --aov-d: #65c9a7;
+    --aov-fill: #17201c; --aov-line: #6d8379; --aov-text: #d5dfd9;
+    --aov-town: #2b2512; --aov-town-line: #c9a64a; --aov-town-text: #f1d78a;
+    --aov-sect: #13261f; --aov-sect-line: #5fb293; --aov-sect-text: #8ce1c1; --aov-wild: #151b18; --aov-wild-line: #6f7f77;
     --c-black: #8d9894; --c-red: #ff7b72; --c-green: #6fd08c; --c-yellow: #e8c547;
     --c-blue: #7aa7ff; --c-magenta: #e08ae0; --c-cyan: #5fd3e0; --c-white: #f2f5f4;
     color-scheme: dark;
@@ -44,6 +52,10 @@
   --bg: #111614; --panel: #171e1b; --sunk: #0d1210; --fg: #e1e8e4; --muted: #92a39a; --line: #2a3530;
   --accent: #72c2a6; --accent-soft: #1d3530; --seal: #e57866; --seal-soft: #3a1f1b; --gold: #d8b64f;
   --room: #1d2622; --room-line: #3d4f47;
+  --aov-bg: #0d1411; --aov-river: #12313b; --aov-rivt: #6fa7bd; --aov-e: #5f7a6e; --aov-d: #65c9a7;
+  --aov-fill: #17201c; --aov-line: #6d8379; --aov-text: #d5dfd9;
+  --aov-town: #2b2512; --aov-town-line: #c9a64a; --aov-town-text: #f1d78a;
+  --aov-sect: #13261f; --aov-sect-line: #5fb293; --aov-sect-text: #8ce1c1; --aov-wild: #151b18; --aov-wild-line: #6f7f77;
   --c-black: #8d9894; --c-red: #ff7b72; --c-green: #6fd08c; --c-yellow: #e8c547;
   --c-blue: #7aa7ff; --c-magenta: #e08ae0; --c-cyan: #5fd3e0; --c-white: #f2f5f4;
   color-scheme: dark;
@@ -126,6 +138,27 @@ svg.map .dot { fill: var(--accent); }
 svg.map .ud { font-size: 10px; fill: var(--muted); }
 svg.map tspan { dominant-baseline: central; }
 svg.map .nm-long { font-size: 10px; }
+/* 全區域相對位置圖（web/area_overview.js 畫；使用者指示，2026-12-24） */
+.aov-wrap { overflow: auto; max-height: calc(78vh - 76px); }
+svg.aov { display: block; max-width: none; }
+svg.aov text { font-family: var(--sans); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+svg.aov .aov-bg { fill: var(--aov-bg); }
+svg.aov .aov-river { fill: none; stroke: var(--aov-river); stroke-width: 22; stroke-linecap: round; }
+svg.aov .aov-rivt { fill: var(--aov-rivt); font-size: 12px; letter-spacing: 8px; font-style: italic; }
+svg.aov .aov-e { fill: none; stroke: var(--aov-e); stroke-width: 2; stroke-linecap: round; }
+svg.aov .aov-d { fill: none; stroke: var(--aov-d); stroke-width: 1.8; stroke-dasharray: 2 5; stroke-linecap: round; }
+svg.aov .aov-dl, svg.aov .aov-jl { fill: var(--aov-d); font-size: 11px; text-anchor: start; }
+svg.aov .aov-j { fill: var(--aov-e); }
+svg.aov .aov-area { cursor: pointer; }
+svg.aov .aov-area rect { fill: var(--aov-fill); stroke: var(--aov-line); stroke-width: 1.2; }
+svg.aov .aov-area text { fill: var(--aov-text); font-size: 13px; font-weight: 600; }
+svg.aov .aov-town rect { fill: var(--aov-town); stroke: var(--aov-town-line); stroke-width: 1.6; }
+svg.aov .aov-town text { fill: var(--aov-town-text); font-size: 14px; font-weight: 800; }
+svg.aov .aov-sect rect { fill: var(--aov-sect); stroke: var(--aov-sect-line); }
+svg.aov .aov-sect text { fill: var(--aov-sect-text); }
+svg.aov .aov-wild rect { fill: var(--aov-wild); stroke: var(--aov-wild-line); stroke-dasharray: 4 3; }
+svg.aov .aov-area:hover rect, svg.aov .aov-area:focus-visible rect { stroke: var(--seal); stroke-width: 2.4; }
+.aov-legend i { display: inline-block; width: 16px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; border: 1.4px solid; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-width: 0; }
 .panel h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 1.1rem; }
 .npc-list { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -260,6 +293,7 @@ html.embed .tools { padding-top: 10px; }
 <div class="overlay" id="overlay" hidden></div>
 
 <script id="codex-data" type="application/json">/*__CODEX_DATA__*/null</script>
+<script>/*__AREA_OVERVIEW_JS__*/</script>
 <script>
 (function () {
   const D = JSON.parse(document.getElementById('codex-data').textContent);
@@ -312,11 +346,19 @@ html.embed .tools { padding-top: 10px; }
     { key: 'story', label: '故事' },
     { key: 'calc', label: '計算機' },
   ];
-  const state = { tab: 'areas', q: '', sub: {}, open: null, area: D.areas[0] && D.areas[0].key, room: null };
+  // 地圖分頁預設先看「全區域」相對位置圖（OVERVIEW），再點區域進各自的地圖。
+  const OVERVIEW = '__overview__';
+  const hasOverview = !!(D.overview && window.ES2AreaOverview);
+  const state = { tab: 'areas', q: '', sub: {}, open: null, area: hasOverview ? OVERVIEW : D.areas[0] && D.areas[0].key, room: null };
   try { const t = localStorage.getItem('es2codex-tab'); if (t && TABS.some(x => x.key === t)) state.tab = t; } catch (e) {}
   if (EMBED) state.tab = 'calc';
   const hash = location.hash.replace('#', '');
   if (TABS.some(x => x.key === hash)) state.tab = hash;
+  // #areas:<區域> 直接開某個區域的地圖（遊戲地圖視窗的「全區」點方格會開這裡）
+  if (hash.startsWith('areas:')) {
+    const k = decodeURIComponent(hash.slice(6));
+    if (D.areas.some(a => a.key === k)) { state.tab = 'areas'; state.area = k; }
+  }
 
   const c = D.counts;
   $('#tally').textContent = `區域 ${c.areas}・人物 ${c.npcs}・門派 ${c.factions}・技能 ${c.skills}・武器 ${c.weapons}・防具 ${c.armors}・物品 ${c.items}`;
@@ -598,11 +640,27 @@ html.embed .tools { padding-top: 10px; }
     return `<text class="${long ? 'nm-long' : ''}" x="${x}" text-anchor="middle">` +
       lines.map((l, i) => `<tspan x="${x}" y="${y + (i - (lines.length - 1) / 2) * lh}">${esc(l)}</tspan>`).join('') + '</text>';
   }
+  function renderOverview(chips) {
+    const known = new Set(D.areas.map(a => a.key));
+    let svg = window.ES2AreaOverview.svg(D.overview);
+    // 沒有收進圖鑑的區域（例如還沒開放的），方格照畫但點了不跳
+    svg = svg.replace(/data-overview-area="([^"]*)"/g, (m, k) => known.has(k.replace(/&amp;/g, '&')) ? `data-area="${k}"` : '');
+    const legend = `<div class="map-legend aov-legend">` +
+      `<span><i style="background:var(--aov-town);border-color:var(--aov-town-line)"></i>城鎮</span>` +
+      `<span><i style="background:var(--aov-sect);border-color:var(--aov-sect-line)"></i>門派</span>` +
+      `<span><i style="background:var(--aov-fill);border-color:var(--aov-line)"></i>村落、地點</span>` +
+      `<span><i style="background:var(--aov-wild);border-color:var(--aov-wild-line);border-style:dashed"></i>野外</span>` +
+      `<span>‧‧‧ 渡船、人力車</span><span>線條長短不代表實際距離</span><span>點方格：看該區域地圖</span></div>`;
+    return `<div class="tools">${chips}</div><div class="area-grid" style="margin-top:12px"><div class="map-box"><div class="aov-wrap">${svg}</div>${legend}</div></div>`;
+  }
   function renderAreas() {
-    const area = D.areas.find(a => a.key === state.area) || D.areas[0];
-    if (!area) return '<p class="empty">沒有區域資料。</p>';
-    const chips = `<div class="chips" role="group" aria-label="區域">` + D.areas.map(a =>
-      `<button class="chip" data-area="${esc(a.key)}" aria-pressed="${a.key === area.key}">${esc(a.name)}<span class="n">${a.rooms.length}</span></button>`).join('') + '</div>';
+    const isOverview = hasOverview && state.area === OVERVIEW;
+    const area = isOverview ? null : D.areas.find(a => a.key === state.area) || D.areas[0];
+    if (!area && !isOverview) return '<p class="empty">沒有區域資料。</p>';
+    const chips = `<div class="chips" role="group" aria-label="區域">` +
+      (hasOverview ? `<button class="chip" data-area="${OVERVIEW}" aria-pressed="${isOverview}">全區域</button>` : '') + D.areas.map(a =>
+      `<button class="chip" data-area="${esc(a.key)}" aria-pressed="${!isOverview && a.key === area.key}">${esc(a.name)}<span class="n">${a.rooms.length}</span></button>`).join('') + '</div>';
+    if (isOverview) return renderOverview(chips);
     const rooms = area.rooms.map(id => Object.assign({ id }, D.rooms[id]));
     const layers = {};
     rooms.forEach(r => { const z = r.pos ? r.pos[2] : 0; (layers[z] = layers[z] || []).push(r); });
@@ -1049,7 +1107,7 @@ html.embed .tools { padding-top: 10px; }
     }
   });
   document.addEventListener('keydown', e => {
-    const g = e.target.closest && e.target.closest('g[data-room]');
+    const g = e.target.closest && e.target.closest('g[data-room], g[data-area]');
     if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
   });
 

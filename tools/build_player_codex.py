@@ -807,6 +807,7 @@ def main(out):
     pdata = {
         'areas': areas, 'rooms': out_rooms, 'npcs': out_npcs, 'factions': out_factions, 'skills': out_skills,
         'weapons': out_items['weapons'], 'armors': out_items['armors'], 'items': out_items['items'],
+        'overview': json.loads((ROOT / 'web' / 'world_area_map.json').read_text(encoding='utf-8')),
         'attrCalc': attr_calc_data(skill_by_code), 'levelCalc': level_calc_data(), 'weaponKinds': bc.WEAPON_KIND, 'slots': bc.SLOT, 'affixes': load_affixes(), 'story': load_story(),
         'counts': {'rooms': len(out_rooms), 'areas': len(areas), 'npcs': len(out_npcs), 'factions': len(out_factions),
                    'skills': len(out_skills), 'weapons': len(out_items['weapons']), 'armors': len(out_items['armors']),
@@ -814,6 +815,9 @@ def main(out):
     }
     blob = json.dumps(pdata, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     html = bc.read(TEMPLATE).replace('/*__CODEX_DATA__*/null', blob, 1)
+    # 全區域相對位置圖的畫圖程式（與網頁版地圖視窗共用 web/area_overview.js）
+    aov = (ROOT / 'web' / 'area_overview.js').read_text(encoding='utf-8').replace('</', '<\\/')
+    html = html.replace('/*__AREA_OVERVIEW_JS__*/', aov, 1)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding='utf-8')
     print(json.dumps(pdata['counts'], ensure_ascii=False), '->', out)
