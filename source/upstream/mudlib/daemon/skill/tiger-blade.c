@@ -80,14 +80,15 @@ int valid_learn(object me)
     return 1;
 }
 
-/* 鬼才開了 overpower（瘋虎功十五成功力）時，瘋虎刀法每一刀的傷害多五成
- * （使用者指示，2026-12-24：系統的內力上限不解開，只在瘋虎刀法這裡加）。 */
+/* 鬼才開了 overpower（瘋虎功十五成功力）時，瘋虎刀法每一刀的內功力道不受「氣 × 500」的上限
+ * （使用者指示，2026-12-24：雙手、單手、左手刀都一樣；不是瘋虎刀法的招式照樣受上限）。
+ * 由 COMBAT_D->fight() 讀 action 的 no_force_cap。 */
 private int strike(object me, object opponent, object weapon)
 {
-    int pct = 100;
+    mapping act = make_action(pick_move(me), 100);
 
-    if( me->query(GHOST_MARK) && me->query("force_ratio") > 100 ) pct = 150;
-    return COMBAT_D->fight(me, opponent, art_id, make_action(pick_move(me), pct), weapon);
+    if( me->query(GHOST_MARK) && me->query("force_ratio") > 100 ) act["no_force_cap"] = 1;
+    return COMBAT_D->fight(me, opponent, art_id, act, weapon);
 }
 
 /* 追擊：瘋虎刀法 90 級以上、出手功力十成，第一追必出；
