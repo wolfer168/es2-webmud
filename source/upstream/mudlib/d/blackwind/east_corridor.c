@@ -16,12 +16,12 @@ int do_push(string arg)
     object me = this_player();
 
     if( arg == "麒麟油燈" ) {
-        message_vision("$N一個翻身單手輕輕推動了麒麟油燈﹐結果東邊廂門慢慢移開了﹐$N慢慢走了進去。\n", me);
+        message_vision("$N一個翻身單手輕輕推動了麒麟油燈﹐結果東邊廂門慢慢移開了﹐$N慢慢走了進去。\n", me, 0, 1);
         me->move(__DIR__"east_chamber");
         return 1;
     }
     if( arg == "青龍油燈" ) {
-        message_vision("$N雙手輕輕推了推青龍油燈﹐結果西邊廂門慢慢移開了﹐$N慢慢走了進去。\n", me);
+        message_vision("$N雙手輕輕推了推青龍油燈﹐結果西邊廂門慢慢移開了﹐$N慢慢走了進去。\n", me, 0, 1);
         me->move(__DIR__"west_chamber");
         return 1;
     }

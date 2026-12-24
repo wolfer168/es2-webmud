@@ -6,6 +6,8 @@
 
 inherit F_VILLAGER;
 inherit F_SOLDIER;   // 官兵：被殺時求援、同伴互助、官府記仇標記（2026-12-17）
+#include "/d/pingyang/war_npc.h"   // 「平陽密函」事件：分身提升、NPC 之間只打暈（docs/AREA_PINGYANG.md）
+#include "/d/wuwei/wuwei_pike.h"   // 平時就配武威槍法
 
 void create()
 {
@@ -19,8 +21,10 @@ void create()
     set_level(50);
     set("gender", "male");
     set("age", 52);
-    set("long", "宗定遠是武威軍營的主將，鎮守京畿南路十餘年，鬢邊已見霜色，一雙眼睛卻依舊沉靜銳利，不怒而威。\n");
+    set("long", "宗定遠是武威軍營的主將，鎮守京畿南路十餘年，鬢邊已見霜色，一雙眼睛卻依舊沉靜銳利，不怒而威。他出身寒微，憑著一場大仗的軍功步步高升，在司馬一系把持的軍中，是少見不出自司馬門下的將軍，與司馬家走得也不近。\n");
     set_power("A");
+    PINGYANG_WAR_BOOST;
+    WUWEI_PIKE;
     setup();
     carry_object("/d/qiaoyin/npc/obj/battle_helm")->wear();
     carry_object("/d/qiaoyin/npc/obj/battle_armor")->wear();
@@ -71,4 +75,10 @@ void greet_top(object who)
 {
     if( !objectp(who) || environment(who) != environment() ) return;
     command("say 到了這一階，營裡再沒有人比你功勞大了，好自為之。");
+}
+
+// 「平陽密函」：密函交給宗定遠走丙線（掃蕩平陽山），過時的密函另有一句（docs/AREA_PINGYANG.md）。
+int accept_object(object who, object ob)
+{
+    return PINGYANG_WAR_D->letter_given(this_object(), who, ob);
 }

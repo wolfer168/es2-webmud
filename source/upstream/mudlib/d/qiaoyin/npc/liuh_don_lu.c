@@ -13,6 +13,8 @@ inherit "/custom/legacy_npc/legacy_npc";
 
 #define FACTION "fighter.fonxan"
 
+int check_essence();
+
 
 void create()
 {
@@ -24,6 +26,7 @@ void create()
     set_level(70);
     set("gender", "male");
     set("age", 55);
+    set("no_slave", 1);   // 門派師父，通靈之術附不上（mao-shan_mysticism.c 的 check_slave()）
     set("long",
         "柳東蘆是赫赫有名的封山劍派掌門人，封山劍派原本只以劍法見長，但是柳東\n"
         "蘆近幾年以家傳拳法融合封山劍法劍意，彌補了封山劍法中的許多缺點，四年\n"
@@ -67,6 +70,7 @@ static void heart_beat()
     ::heart_beat();
     if( !this_object() || !living(this_object()) || !is_fighting() ) return;
 
+    if( check_essence() ) return;
     if( !query_temp("fonxan/focus") && !is_busy() )
         exert_function("focus");
 }
@@ -138,17 +142,34 @@ int acquire_skill(object me, string skill)
 }
 
 // ------------------------------------------------------------------
-// 水雲劍法精義（使用者定案，2026-10-20）：水雲劍法 17 級以上、劍術 enable 水雲劍法，
-// 找柳東蘆比武並輸給他，他會演示自己整理過的精義，玩家直接學會（只發生一次）。
+// 水雲劍法精義（使用者定案，2026-10-20；2026-12-21 改為戰鬥中判定）：
+// 跟柳東蘆交手時，不論切磋或下死手，只要玩家水雲劍法 17 級以上、劍術使用水雲劍法、
+// 尚未習得精義，他就收劍停手（雙方都停止戰鬥），演示精義，玩家直接學會（只發生一次）。
+// 下死手的玩家之後再出手，就照常開打。
 // ------------------------------------------------------------------
 
-void win_fight(object ob)
+private int can_learn_essence(object ob)
 {
-    if( !objectp(ob) || !userp(ob) ) return;
-    if( ob->query("sayuensword/essence") ) return;
-    if( ob->query_skill("sayuensword", 1) < 17 ) return;
-    if( ob->skill_mapped("sword") != "sayuensword" ) return;
-    call_out("teach_essence", 1, ob, 0);
+    return objectp(ob) && userp(ob)
+        && environment(ob) == environment()
+        && !ob->query("sayuensword/essence")
+        && !ob->query_temp("sayuensword/essence_teaching")
+        && ob->query_skill("sayuensword", 1) >= 17
+        && ob->skill_mapped("sword") == "sayuensword";
+}
+
+// 在戰鬥中找符合條件的玩家；找到就停手、開始演示，回傳 1。
+int check_essence()
+{
+    foreach(object ob in query_enemy()) {
+        if( !can_learn_essence(ob) ) continue;
+        ob->set_temp("sayuensword/essence_teaching", 1);
+        ob->remove_killer(this_object());
+        remove_killer(ob);
+        call_out("teach_essence", 1, ob, 0);
+        return 1;
+    }
+    return 0;
 }
 
 // 每行控制在一行內（約 36 字），依語氣斷句，整句顯示不自動換行。
@@ -162,7 +183,11 @@ void teach_essence(object ob, int step)
 {
     string who;
 
-    if( !objectp(ob) || environment(ob) != environment() ) return;
+    if( !objectp(ob) ) return;
+    if( environment(ob) != environment() ) {
+        ob->delete_temp("sayuensword/essence_teaching");
+        return;
+    }
     who = "這位" + ob->rank("respectful");
     switch( step ) {
     case 0:
@@ -183,6 +208,7 @@ void teach_essence(object ob, int step)
             "$N長劍出鞘﹐將水雲劍法從頭到尾演示了一遍﹐\n" CYN "招式與小女孩所使一般無二﹐劍意卻已截然不同。",
         }));
         ob->set("sayuensword/essence", 1);
+        ob->delete_temp("sayuensword/essence_teaching");
         ob->improve_skill_exact("sayuensword essence",
             ob->skill_threshold("sayuensword essence", 1) - ob->query_learn("sayuensword essence"));
         tell_object(ob, CYN + "你掌握了水雲劍法的精義。\n" NOR);

@@ -8,7 +8,7 @@ inherit "/std/martial_art";
 
 #define FACTION         "fighter.snow"
 #define SPECIAL_LEVEL   60      // 絕招從幾級起出現
-#define SPECIAL_CHANCE  66      // 絕招觸發機率（%）
+#define SPECIAL_CHANCE  30      // 絕招觸發機率（%）（使用者定案，2026-12-22：66 → 30）
 
 private void create()
 {
@@ -19,7 +19,7 @@ private void create()
     art_usage = "blade";
     art_desc  = "雪吟莊的刀法，招名都是一個「招」字配上一個數目，刀路看似雜亂卻暗藏算計；"
                 + "練到深處，刀招忽變，歪歪斜斜的一刀竟教人避無可避。";
-    art_bonus = 0;
+    art_bonus = 10;     // 整套傷害 +10%（使用者定案，2026-12-22，與口訣調降同時）
 
     moves = ({
         ([ "name": "快招二十五", "attack": 9, "defense": 3, "force": 1, "bonus": 0, "damage_type": "割傷",
@@ -83,8 +83,8 @@ string rhyme(int a, int b)
     return chinese_number(a) + chinese_number(b) + chinese_number(n);
 }
 
-/* 絕招：深空刀法 60 級起，出刀造成傷害後 66% 觸發。
- * 兩個數字各從二到九（小的在前），追加一刀 這一刀傷害 × (100 + 乘積)% 的傷害，
+/* 絕招：深空刀法 60 級起，出刀造成傷害後 30% 觸發。
+ * 兩個數字各從二到九（小的在前），追加一刀 這一刀傷害 × (50 + 乘積)% 的傷害，
  * 不能閃躲、格擋，也不再扣防具（以已經扣過防具的這一刀為準）。 */
 void after_strike(object me, object opponent, object weapon, mapping m, int damage)
 {
@@ -98,7 +98,9 @@ void after_strike(object me, object opponent, object weapon, mapping m, int dama
     a = 2 + random(8);
     b = 2 + random(8);
     if( a > b ) { n = a; a = b; b = n; }
-    n = damage * (100 + a * b) / 100;
+    // 倍率原為 100 + 乘積，口訣這一刀太重、太常出，kill 時容易一刀打爆形體；
+    // 改為 50 + 乘積（使用者定案，2026-12-22）。
+    n = damage * (50 + a * b) / 100;
 
     // 整句青色、一行不自動斷行；口訣維持亮白（使用者指示，2026-11-06）。
     message_vision(CYN "$N刀招忽變﹐使出深空刀法絕招「" HIW + rhyme(a, b) + NOR CYN "」﹐"

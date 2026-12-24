@@ -8,7 +8,7 @@
 //     沒有成對或三顆一樣是「不成局」，重擲；最多擲三次，三次都不成局就判輸（莊家也一樣）。
 //   ● 一色（之間比點數）> 十八（12 點）> … > 逼機（3 點）；平點時雙對 > 單對；同點莊家贏。
 //   ● 贏了一賠一；莊閒都是一色而閒家贏時一賠二。
-//   ● gamble 廣播頻道：停業中有人下注就廣播開業，閒置太久就廣播停業，每把結束報贏家。
+//   ● gamble 廣播頻道：只公告開業、停業；每把與對賭的輸贏不上頻道（使用者指示，2026-12-22）。
 //   ● 玩家對賭（使用者決定，2026-12-19）：老闆閒置時 gamble <兩數> with <ID> 發起（50～500 兩），
 //     發起人當莊、受邀者當閒；受邀者 30 秒內 accept、nod 或 say 可以之類的話才成立。成立時檢查雙方的錢，
 //     之後 30 秒場外加賭：旁觀者 bet <1-10> for 莊/閒，押莊、押閒各自總額不超過賭金一半，超過的那注不收。
@@ -56,11 +56,10 @@ private mixed *results = ({});          // 這一把每位閒家的輸贏：({ �
 private string *win_names = ({});
 private int *round_bank;                // 這一把莊家的點數，最後莊家贏時報出來       // 這一把贏的閒家名字，最後一起宣布
 private mapping duel_banned = ([]);    // 被拒絕或沒回應的發起人：下一局賭局結束前不能再發起
-private string *duel_names = ({});     // 開擲前記下的「稱號名字(Id)」，人中途離線也報得出來
 
-void end_round(string *winners);
+void end_round();
 void bank_throw(int n);
-void player_throw(object who, int amount, int n, int *bank, string *winners);
+void player_throw(object who, int amount, int n, int *bank);
 void duel_agree(object who);
 void duel_throw(int which, int n, int *first);
 
@@ -314,7 +313,7 @@ void bank_throw(int n)
     }
     // 擲骰那句已經標了點數，莊家不再另外報點；最後莊家贏才報莊家幾點（使用者指示，2026-12-20）。
     round_bank = bank;
-    call_out("next_player", TICK, bank, ({}));
+    call_out("next_player", TICK, bank);
 }
 
 // 付錢：滿一百兩的部分付金元寶，零頭付黃金（使用者決定，2026-12-19）。
@@ -337,7 +336,7 @@ private void pay(object who, int amount)
 }
 
 // 輪到下一位閒家：開擲時才收錢；斷線、下線、錢不夠的人跳過。每位之間停 1 tick。
-void next_player(int *bank, string *winners)
+void next_player(int *bank)
 {
     object who;
     int amount;
@@ -354,24 +353,24 @@ void next_player(int *bank, string *winners)
             command("say " + who->name(1) + "身上的錢不夠，這把就算了。");
             continue;
         }
-        player_throw(who, amount, 1, bank, winners);
+        player_throw(who, amount, 1, bank);
         return;
     }
-    end_round(winners);
+    end_round();
 }
 
 // 閒家擲骰：不成局隔 1 tick 再擲；成局或擲滿三次就結算。
-void player_throw(object who, int amount, int n, int *bank, string *winners)
+void player_throw(object who, int amount, int n, int *bank)
 {
     int *s, win, mult;
 
     if( !objectp(who) ) {           // 擲到一半下線：錢已收，這把算莊家的
-        call_out("next_player", TICK, bank, winners);
+        call_out("next_player", TICK, bank);
         return;
     }
     s = throw_once(who, n);
     if( !s ) {
-        call_out("player_throw", TICK, who, amount, n + 1, bank, winners);
+        call_out("player_throw", TICK, who, amount, n + 1, bank);
         return;
     }
     // 每位閒家擲完不宣布輸贏，等全部擲完才一起宣布（使用者指示，2026-12-20）。
@@ -381,15 +380,14 @@ void player_throw(object who, int amount, int n, int *bank, string *winners)
         mult = (s[0] == 3 && bank[0] == 3) ? 2 : 1;
         pay(who, amount * (mult + 1));
         results += ({ ({ who, amount * mult }) });
-        winners += ({ who->name(1) + "(" + capitalize(who->query("id")) + ")" });
         win_names += ({ who->name(1) });
     } else
         results += ({ ({ who, -amount }) });
-    if( sizeof(order) ) call_out("next_player", TICK, bank, winners);
-    else end_round(winners);
+    if( sizeof(order) ) call_out("next_player", TICK, bank);
+    else end_round();
 }
 
-void end_round(string *winners)
+void end_round()
 {
     mixed *r;
 
@@ -407,15 +405,12 @@ void end_round(string *winners)
     duel_banned = ([]);
     bets = ([]);
     order = ({});
-    if( sizeof(winners) ) broadcast("本回合由" + implode(winners, "、") + "贏。");
-    else broadcast("本回合由莊家贏。");
     restart_idle_timer();
 }
 
 // ───────────── 玩家對賭 ─────────────
 
 private string duel_name(object who) { return who->rank() + who->name(1); }
-private string duel_id(object who) { return duel_name(who) + "(" + capitalize(who->query("id")) + ")"; }
 
 private void reset_duel()
 {
@@ -425,7 +420,6 @@ private void reset_duel()
     duel_state = 0;
     duelist_a = duelist_b = 0;
     duel_stake = 0;
-    duel_names = ({});
     side_bets = ([]);
     side_order = ({});
     restart_idle_timer();
@@ -544,7 +538,6 @@ void duel_agree(object who)
         return;
     }
     duel_state = 2;
-    duel_names = ({ duel_id(duelist_a), duel_id(duelist_b) });
     if( !in_business ) {
         in_business = 1;
         broadcast("金錢賭坊開業囉！歡迎舊雨新知蒞臨金錢賭坊。");
@@ -700,8 +693,6 @@ void duel_settle(int *a, int *b)
         give_gold(duelist_a, duel_stake);
         give_gold(duelist_b, duel_stake);
         foreach(ob in side_order) if( objectp(ob) ) give_gold(ob, side_bets[ob][1]);
-        broadcast(duel_names[0] + "與" + duel_names[1] + "對賭"
-            + chinese_number(duel_stake) + "兩黃金，和局。");
         duel_banned = ([]);
         reset_duel();
         return;
@@ -739,8 +730,6 @@ void duel_settle(int *a, int *b)
         tell_object(loser, "你輸了" + chinese_number(duel_stake) + "兩黃金"
             + (lost_side ? "，場外押錯的看官有" + chinese_number(lost_side) + "兩歸你，實際少了"
                 + chinese_number(duel_stake - lost_side) + "兩" : "") + "。\n");
-    broadcast(duel_names[0] + "與" + duel_names[1] + "對賭"
-        + chinese_number(duel_stake) + "兩黃金，由" + duel_names[win_side] + "贏。");
     duel_banned = ([]);
     reset_duel();
 }

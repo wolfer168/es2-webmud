@@ -54,8 +54,8 @@ def test_rooms():
 def test_route_from_fork():
     assert exits(MUD / 'd/qiaoyin_east/fork.c')['east'] == '/d/arena/path'
     assert exits(A / 'path.c') == {'west': '/d/qiaoyin_east/fork', 'east': 'slope'}
-    assert exits(A / 'slope.c') == {'west': 'path', 'southup': 'stand'}
-    assert exits(A / 'stand.c') == {'northdown': 'slope'}
+    assert exits(A / 'slope.c') == {'west': 'path', 'camp': 'stand'}
+    assert exits(A / 'stand.c') == {'out': 'slope'}
 
 
 def test_ring_is_closed_4x4():
@@ -179,3 +179,14 @@ def test_broadcast_no_wuwei():
         assert '武威' not in m, m
     k = d[d.index('#define KO_MSG'):d.index('private string knockout_msg')]
     assert '武威' not in k
+
+
+def test_mutual_kill_on_ring():
+    # 台上交手的雙方互下殺手，打昏對手後會接著打到形體歸零（使用者回報，2026-12-22）
+    d = read(MUD / 'daemon/misc/arena_d.c')
+    assert 'private void make_mutual_kill()' in d and 'f->kill_ob(e);' in d
+    assert 'check_fighters();\n        make_mutual_kill();' in d
+    # 被打昏不出場：昏倒判定不接擂台掛鉤
+    h = read(MUD / 'std/race/humanoid.c')
+    i = h.index('// Unconcious')
+    assert 'arena_defeat' not in h[i:h.index('ob->unconcious();', i)]

@@ -33,7 +33,8 @@ def test_dealer_rules():
     assert 'message("channel:gamble"' in s
     assert '金錢賭坊開業囉！歡迎舊雨新知蒞臨金錢賭坊。' in s
     assert '金錢賭坊由於目前沒有顧客，暫時停業。' in s
-    assert '"本回合由莊家贏。"' in s and '"本回合由" + implode(winners, "、") + "贏。"' in s
+    # 2026-12-22：頻道只公告開業、停業，輸贏不上頻道
+    assert s.count('broadcast("') == 3 and '本回合' not in s
     # 下注時只檢查，開擲時才收錢；斷線的人跳過
     assert 'pay_money(amount * GOLD_VALUE, 1)' in s and 'if( !interactive(who) ) continue;' in s
 
@@ -53,7 +54,7 @@ def test_gamble_channel():
 
 
 def test_help():
-    h = read(MUD / 'docs/help/gamble.txt')
+    h = read(MUD / 'docs/help/gamble1.txt')
     assert 'bet <兩數>' in h and 'tune gamble' in h
 
 
@@ -70,7 +71,7 @@ def test_duel():
     assert 'away_duelists()' in s and '"替你"' in s
     # 付款滿一百兩付金元寶
     assert '#define SYCEE_OB        "/obj/money/sycee"' in s
-    h = read(MUD / 'docs/help/gamble.txt')
+    h = read(MUD / 'docs/help/gamble1.txt')
     assert 'gamble <兩數> with <對象>' in h and 'for 莊' in h and '金元寶' in h
 
 

@@ -272,9 +272,10 @@ int check_slave(object me, object target)
         return notify_fail("對方魂魄自主﹐陰魂附不上去。\n");
     if( target->query("training_dummy") )
         return notify_fail("這木頭疙瘩沒有魂魄可供陰魂棲身。\n");
-    // 商人、師父、別人召喚出來的東西不能控制。
+    // 商人、師父、任務 NPC（設了 no_slave）、別人召喚出來的東西不能控制。
     if( function_exists("deliver_merchandise", target)
     ||  function_exists("accept_apprentice", target)
+    ||  target->query("no_slave")
     ||  target->query("maoshan_owner") )
         return notify_fail("對方身上似有護持﹐陰魂附不上去。\n");
     if( puppet_owner(target) == me->query("id") )

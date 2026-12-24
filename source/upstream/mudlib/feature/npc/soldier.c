@@ -59,7 +59,7 @@ soldier_assist(object alert, object ob)
 }
 
 // 盜賊殺死官兵得黑道聲望（使用者指示，2026-12-17）：所有盜賊玩家都算，不限門派。
-// 聲望 = 官兵等級 × 倍數；倍數：25 以下 1、26～30 為 2、31～35 為 3……61～65 為 9、66 以上 10。
+// 聲望 = 官兵等級 × 倍數（使用者指示，2026-12-20）：30 以下 ×5、31～50 ×10、51 以上 ×30。
 // 由 adm/daemons/chard.c 在人物被殺時呼叫。
 void
 killed_by(object killer, object corpse)
@@ -71,9 +71,9 @@ killed_by(object killer, object corpse)
 
     lv = query_level();
     if( lv < 1 ) return;
-    if( lv <= 25 ) rate = 1;
-    else rate = (lv - 26) / 5 + 2;
-    if( rate > 10 ) rate = 10;
+    if( lv <= 30 ) rate = 5;
+    else if( lv <= 50 ) rate = 10;
+    else rate = 30;
 
     killer->gain_score("negative fame", lv * rate);
 }

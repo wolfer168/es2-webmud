@@ -3,6 +3,8 @@
 #include <ansi.h>
 
 inherit F_SOLDIER;
+#include "/d/pingyang/war_npc.h"   // 「平陽密函」事件：分身提升、NPC 之間只打暈（docs/AREA_PINGYANG.md）
+#include "/d/wuwei/wuwei_pike.h"   // 平時就配武威槍法
 
 void create()
 {
@@ -20,6 +22,8 @@ void create()
         (: command, "emote 警覺地四下張望。" :),
     }));
     set_power("C");
+    PINGYANG_WAR_BOOST;
+    WUWEI_PIKE;
     setup();
     carry_object("/d/npc/obj/helmet")->wear();
     carry_object("/d/npc/obj/leather_armor")->wear();

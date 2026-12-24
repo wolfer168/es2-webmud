@@ -17,7 +17,7 @@ void create()
 LONG
     );
     set("exits", ([
-        "northdown" : __DIR__"slope",
+        "out" : __DIR__"slope",      // 出營寨回坡下（使用者指示，2026-12-22，原本 northdown）
     ]));
     set("objects", ([
         __DIR__"npc/chang" : 1,
