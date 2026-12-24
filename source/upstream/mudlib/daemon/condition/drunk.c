@@ -8,6 +8,14 @@ private void create()
     DAEMON_D->register_condition_daemon("drunk");
 }
 
+// 白象寺弟子：醉意過半（第三階段）。在判定各階段之前先記下醉意。
+private int wele_level;
+
+private int wele_poisoned(object me, int drunk_cap)
+{
+    return me->query("custom_faction") == "bonze.wele" && wele_level >= drunk_cap / 2;
+}
+
 void condition_update(object me, string cnd, mixed cnd_data)
 {
     object *inv, ob, target;
@@ -20,6 +28,7 @@ void condition_update(object me, string cnd, mixed cnd_data)
 
     drunk_cap = me->query_attr("spi", 1) * me->query_stat_maximum("water") / 100;
     drunk_cap += me->query_skill("force");
+    wele_level = cnd_data;
 
     if( cnd_data >= drunk_cap ) {
         me->unconcious(" <爛醉如泥>");
@@ -98,6 +107,15 @@ void condition_update(object me, string cnd, mixed cnd_data)
     }
     else cnd_data -=1;
 
+    // 白象寺弟子喝酒等於喝毒：醉到第三階段（醉意過半）起，每次發作另扣氣 10、形體 1
+    // （使用者定案，2026-12-24，docs/martial_arts/白象寺_門派設計.md 第二節）。
+    if( objectp(me) && wele_poisoned(me, drunk_cap) ) {
+        tell_object(me, "酒氣在你經脈裡亂竄﹐五臟六腑像被火燎過一般。\n");
+        me->consume_stat("kee", 10);
+        if( objectp(me) ) me->consume_stat("HP", 1);
+    }
+    if( !objectp(me) ) return;
+
     me->set_condition(cnd, cnd_data);
 }
 
@@ -106,6 +124,10 @@ void apply_drunk(object me, int drunkness)
     int drunk, drunk_cap;
 
     drunk = me->query_condition("drunk") + drunkness;
+
+    // 白象寺弟子：每喝一口含酒的東西，重大惡行 +100（使用者定案，2026-12-24）。
+    if( drunkness > 0 && me->query("custom_faction") == "bonze.wele" )
+        me->gain_score("mortal sin", 100);
 
     drunk_cap = me->query_attr("spi", 1) * me->query_stat_maximum("water") / 100;
     drunk_cap += me->query_skill("force");

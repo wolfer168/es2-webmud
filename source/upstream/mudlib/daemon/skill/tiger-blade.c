@@ -52,6 +52,26 @@ private void create()
     setup();
 }
 
+#define GHOST_MARK  "tiger_blade/ghost"   // 虎刀門鬼才（白象寺藏經塔底讀懂瘋虎功第三層，d/wele/tower.c）
+
+/* 雙手刀；虎刀門鬼才另外可以裝在左手刀上（使用者指示，2026-12-24，docs/martial_arts/白象寺_門派設計.md）。
+ * enable 指令由玩家自己下，所以用 this_player() 判斷是不是鬼才。 */
+int valid_enable(string usage)
+{
+    if( usage == "twohanded blade" ) return 1;
+    return usage == "secondhand blade" && objectp(this_player()) && this_player()->query(GHOST_MARK);
+}
+
+/* 鬼才：追擊打中時抽刀再補一刀，不可迴避、傷害相同（使用者定案，2026-12-24）。 */
+private void ghost_extra(object me, object opponent, int damage)
+{
+    if( damage <= 0 || !me->query(GHOST_MARK) ) return;
+    if( !objectp(opponent) || !living(opponent) || environment(me) != environment(opponent) ) return;
+    message_vision(HIR "$N刀勢未盡﹐抽刀回手又補上一刀﹐$n竟是避無可避！\n" NOR, me, opponent, 1);
+    opponent->receive_damage(damage, me, me);
+    if( objectp(opponent) ) show_status(opponent, kee_ratio(opponent));
+}
+
 /* 學習條件：瘋虎功 30 級。 */
 int valid_learn(object me)
 {
@@ -69,7 +89,7 @@ private int strike(object me, object opponent, object weapon)
  * 第一追打中並造成傷害，再出第二追。功力沒有設定時以遊戲預設的七成半計算（不會追擊）。 */
 void attack_using(object me, object opponent, object weapon)
 {
-    int ratio, first_follow;
+    int ratio, first_follow, second_follow;
 
     if( !opponent ) return;
     strike(me, opponent, weapon);
@@ -80,9 +100,16 @@ void attack_using(object me, object opponent, object weapon)
 
     message_vision(HIR "$N一聲怒吼﹐勢如瘋虎般揮刀進擊！\n" NOR, me, opponent, 1);
     first_follow = strike(me, opponent, weapon);
+    ghost_extra(me, opponent, first_follow);
 
     if( first_follow <= 0 || !objectp(opponent) || !living(opponent)
     ||  environment(me) != environment(opponent) ) return;
     message_vision(HIR "$N一擊得手威勢更不可當﹐雙眼血紅﹐瘋狂追擊！\n" NOR, me, opponent, 1);
-    strike(me, opponent, weapon);
+    second_follow = strike(me, opponent, weapon);
+    // 鬼才：第二次追擊打中時，回復精 125、氣 75（使用者定案，2026-12-24）。
+    if( second_follow > 0 && me->query(GHOST_MARK) ) {
+        me->supplement_stat("gin", 125);
+        me->supplement_stat("kee", 75);
+    }
+    ghost_extra(me, opponent, second_follow);
 }
