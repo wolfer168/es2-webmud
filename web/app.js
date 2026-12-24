@@ -1315,7 +1315,9 @@ function renderLocalMap(){
       boundarySet.add(id);boundarySet.add(e.to);
     }
   }
-  const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('class','topology-svg');svg.style.transform=`scale(${mapZoom})`;
+  const svg=document.createElementNS(NS,'svg');// 縮放改用 viewBox 以視窗中心為準放大縮小，畫面永遠填滿整個地圖框（以前用 CSS scale 縮小時四周會空一圈、邊緣的格子被切掉）。
+  const vw=W/mapZoom,vh=H/mapZoom;
+  svg.setAttribute('viewBox',`${cx-vw/2} ${cy-vh/2} ${vw} ${vh}`);svg.setAttribute('class','topology-svg');
   const xy=(id)=>{const p=visible.get(id);return p?[cx+p[0]*sx,cy+p[1]*sy]:null;};
   const edgeSeen=new Map();
   for(const [from] of visible)for(const e of adjacency.get(from)||[]){
