@@ -17,7 +17,7 @@ LONG
         "southwest" : __DIR__"zroad",
     ]));
     set("detail/界碑", "青石界碑半埋在土裡，碑面「兆隱縣界」四個字刻得極深，碑腳生了一圈青苔。");
-    set("map/area", "兆隱縣");
+    set("map/area", "水嵐縣");
     setup();
     replace_program(ROOM);
 }

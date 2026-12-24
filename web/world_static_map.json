@@ -5396,21 +5396,21 @@
     {
       "id": "/d/wele/road_s3",
       "label": "兆隱界碑",
-      "area": "兆隱縣",
+      "area": "水嵐縣",
       "x": -9,
       "y": 15
     },
     {
       "id": "/d/wele/zroad",
       "label": "兆隱官道",
-      "area": "兆隱縣",
+      "area": "水嵐縣",
       "x": -10,
       "y": 16
     },
     {
       "id": "/d/wele/path",
       "label": "青石小徑",
-      "area": "兆隱縣",
+      "area": "水嵐縣",
       "x": -11,
       "y": 17
     },

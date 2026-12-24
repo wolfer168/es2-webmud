@@ -21,7 +21,7 @@ LONG
         __DIR__"npc/pilgrim" : 1,
     ]));
     set("detail/巨岩", "一塊灰白色的大石，頂上渾圓，前端長長地垂到地面，活像一頭低頭飲水的白象。附近的人都說，白象寺就是因這塊石頭得名的。");
-    set("map/area", "兆隱縣");
+    set("map/area", "水嵐縣");
     setup();
     replace_program(ROOM);
 }

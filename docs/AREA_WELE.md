@@ -11,7 +11,7 @@
 | 區域 | 房間（檔名） | 說明 |
 |---|---|---|
 | 水嵐縣 | 南行官道 road_s1、十里長亭 road_s2 | 長亭有行腳商人 |
-| 兆隱縣 | 兆隱界碑 road_s3、兆隱官道 zroad、青石小徑 path | 青石小徑往南是山門；香客往來 |
+| 兆隱縣（地圖區域併入水嵐縣，網頁地圖不把官道標成邊界格；使用者指示，2026-12-24） | 兆隱界碑 road_s3、兆隱官道 zroad、青石小徑 path | 青石小徑往南是山門；香客往來 |
 | 白象寺・前院 | 山門 gate、天王殿 tianwang、練武坪 yard、小鐘樓 bell、懸鐘閣 bell2、碑廊 stele | 非本寺弟子要捐香火錢（給老和尚 100 silver）才能過山門 |
 | 白象寺・殿堂 | 大雄寶殿 hall、羅漢堂 luohan、庭院角落 corner、寺後院 backyard | 大雄寶殿、天王殿不能打鬥 |
 | 白象寺・後山 | 塔林小徑 stupa、藏經閣 library、小涼亭 pavilion、方丈室 abbot、雲水寮 guest、觀景台 guest2、香積廚 kitchen | 小涼亭 enter 竹林到方丈室，方丈室 out 回涼亭 |

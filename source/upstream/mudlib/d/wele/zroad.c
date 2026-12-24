@@ -20,7 +20,7 @@ LONG
     set("objects", ([
         __DIR__"npc/pilgrim" : 1,
     ]));
-    set("map/area", "兆隱縣");
+    set("map/area", "水嵐縣");
     setup();
     replace_program(ROOM);
 }
