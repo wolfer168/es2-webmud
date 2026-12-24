@@ -2,7 +2,7 @@
 description: 羅漢降魔功（luohan force）。白象寺的內功。
              設計見 docs/martial_arts/白象寺_門派設計.md 第四節（使用者定案，2026-12-23、2026-12-24）。
 ---*/
-// 練成 15 級（累積 10000 點時練成，比照瘋虎功）。
+// 練成 5 級（累積 10000 點時練成；使用者指示，2026-12-25，原 15 級）。
 // 每升一級：精、氣、神上限 +3／+3／+1；武術造詣 等級 × 10，31 級起武學之道 (等級 - 30) × 10。
 // 里程碑（各只給一次）：100 級膂力 +1、根骨 +1、精氣神上限各 +20；140 級膂力 +2、根骨 +2、各 +30；
 //                       180 級膂力 +2、根骨 +2、各 +50。
@@ -49,7 +49,7 @@ int valid_learn(object me)
     return 1;
 }
 
-int query_entry_level() { return 15; }
+int query_entry_level() { return 5; }
 int query_entry_threshold() { return 10000; }
 
 void skill_completed(object me, string sk)
@@ -100,7 +100,8 @@ void skill_advanced(object me, string sk)
     if( !userp(me) ) return;
     lv = me->query_skill("luohan force", 1);
     from = me->query("luohan_force/growth_level");
-    if( from < 15 ) from = 15;   // 練成那一級（15）本身不給
+    // 練成（5 級）當下給一次的量，精氣神 +2/+4/+2；之後每升一級再給（使用者指示，2026-12-25）。
+    if( from < 4 ) from = 4;
     for( i = from + 1; i <= lv; i++ ) level_reward(me, i);
 }
 
