@@ -31,6 +31,7 @@ LONG
     set("no_fight", 1);
     set("map/area", "白象寺");
     set("map/layer", "羅漢陣");
+    set("map/mode", "single");   // 網頁地圖只顯示這一格（使用者指示，2026-12-25）
     setup();
 }
 

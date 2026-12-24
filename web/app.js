@@ -1293,10 +1293,12 @@ function renderLocalMap(){
   // 縮放按鈕縮小時同樣多看幾格。
   const NS='http://www.w3.org/2000/svg',W=Math.max(120,el.clientWidth||360),H=Math.max(100,el.clientHeight||314),cx=W/2,cy=H/2,sx=62,sy=62;
   const meta=mapMeta(currentRoomId),center=stableWorldPos.get(currentRoomId)||[0,0];
-  // 房間設 map/mode "near"（例如白象寺羅漢陣的銅人巷）時只顯示以自己為中心的 3x3。
-  const near=meta.mode==='near';
+  // 房間設 map/mode "near"（例如白象寺羅漢陣的銅人巷）時只顯示以自己為中心的 3x3；
+  // 設 "single"（例如藏經塔底）時只顯示自己這一格。
+  const near=meta.mode==='near',single=meta.mode==='single';
   let radiusX=Math.ceil(W/2/mapZoom/sx),radiusY=Math.ceil(H/2/mapZoom/sy);
   if(near){radiusX=1;radiusY=1;}
+  if(single){radiusX=0;radiusY=0;}
   if(layerHud)layerHud.textContent=`MAP V8 唯讀全圖 ｜ ${meta.area?meta.area+' ｜ ':''}${meta.layer||'地面'}`;
   const areaTitle=document.querySelector('#mapAreaTitle');
   if(areaTitle)areaTitle.textContent=meta.area?` - ${meta.area}`:'';
