@@ -5,7 +5,8 @@
 // - 不能施法（no_magic）、不能吃喝；每間有一尊銅羅漢擋住往深處的出口，打敗後變回銅像。
 // - 成對的兩尊銅羅漢都被白象寺弟子擊退，就領悟羅漢降魔功的一式。
 // - 主人離開這套石室（走到塔底、回寺後院、死亡、離線）後，整套石室清掉；
-//   在石室裡離線（quit）的人，下次上線回到靜坐室，重開一套新的石室。
+//   在石室裡離線（quit）的人，下次上線照平常從自己的重生點進來，不回羅漢陣（使用者指示，2026-12-24）；
+//   只是斷線（人物還在）的人留在原石室，連回來時照舊在那裡。
 #include <ansi.h>
 #include <room.h>
 
@@ -59,28 +60,12 @@ void spawn_arhat()
 void init()
 {
     add_action("do_no_food", ({ "eat", "drink" }));
-    add_action("do_quit", "quit");
 }
 
 int do_no_food(string arg)
 {
     write("石室裡陰氣森森﹐你喉頭發緊﹐甚麼也嚥不下去。\n");
     return 1;
-}
-
-// 在石室裡離線：下次上線改從入陣房進來（回到靜坐室、重開一套石室），原本的上線地點先記著。
-// 傳回 0 讓 quit 指令照常處理。
-int do_quit(string arg)
-{
-    object me = this_player();
-
-    if( !userp(me) || me != query_owner() ) return 0;
-    if( !me->query("wele/maze_quit") ) {
-        me->set("wele/maze_startroom", me->query("startroom") ? me->query("startroom") : "");
-        me->set("wele/maze_quit", 1);
-    }
-    me->set("startroom", MAZE_DIR "entry");
-    return 0;
 }
 
 // 銅羅漢擋路：往深處走（不是回頭的方向）要先打敗這間的銅羅漢。

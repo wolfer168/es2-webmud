@@ -70,7 +70,9 @@ void create()
     setup();
     // 六合玲瓏靴是唯一物品、沒有替代裝備：拿得到才穿（docs/NPC_ITEM_PLACEMENT 與 CLAUDE.md 唯一裝備規則）。
     boots = carry_object("/custom/armor/feet/wonder_boots");   // 六合玲瓏靴
+    // 照蔚楓的寫法：拿得到六合玲瓏靴就穿它；它還在世上別人手裡，才穿羅漢鞋（使用者指示，2026-12-24）。
     if( objectp(boots) && environment(boots) == this_object() ) boots->wear();
+    else carry_object("/d/wele/npc/obj/luohan_shoes")->wear();   // 羅漢鞋
     carry_object("/d/npc/obj/black_doli")->wear();   // 黑斗笠
     carry_object("/d/npc/obj/psakaml")->wear();   // 金剛念珠
     carry_object("/custom/weapon/staff/flower_cane")->wield();   // 蓮花禪杖
