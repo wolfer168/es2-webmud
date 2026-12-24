@@ -25,6 +25,7 @@ void maze_setup()
     set("no_magic", 1);
     set("map/area", "白象寺");
     set("map/layer", "羅漢陣");
+    set("map/mode", "near");   // 網頁地圖只顯示以自己為中心的 3x3（使用者指示，2026-12-24）
     setup();
 }
 

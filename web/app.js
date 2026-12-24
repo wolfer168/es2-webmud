@@ -1098,7 +1098,7 @@ function mapMeta(id){
   return {
     area:(live&&live.area)||(node&&node.area)||'',
     layer:(live&&live.layer)||(node&&node.layer)||'地面',
-    mode:(live&&live.mode)||''
+    mode:(live&&live.mode)||(node&&node.mode)||''
   };
 }
 function sameMapLayer(a,b){const ma=mapMeta(a),mb=mapMeta(b);return !ma.layer||!mb.layer||ma.layer===mb.layer;}
@@ -1292,8 +1292,11 @@ function renderLocalMap(){
   // 房間格子的大小固定（格子中心相距 62 像素）；地圖視窗拉大就看到更多格，不會把整張圖放大。
   // 縮放按鈕縮小時同樣多看幾格。
   const NS='http://www.w3.org/2000/svg',W=Math.max(120,el.clientWidth||360),H=Math.max(100,el.clientHeight||314),cx=W/2,cy=H/2,sx=62,sy=62;
-  const radiusX=Math.ceil(W/2/mapZoom/sx),radiusY=Math.ceil(H/2/mapZoom/sy);
   const meta=mapMeta(currentRoomId),center=stableWorldPos.get(currentRoomId)||[0,0];
+  // 房間設 map/mode "near"（例如白象寺羅漢陣的銅人巷）時只顯示以自己為中心的 3x3。
+  const near=meta.mode==='near';
+  let radiusX=Math.ceil(W/2/mapZoom/sx),radiusY=Math.ceil(H/2/mapZoom/sy);
+  if(near){radiusX=1;radiusY=1;}
   if(layerHud)layerHud.textContent=`MAP V8 唯讀全圖 ｜ ${meta.area?meta.area+' ｜ ':''}${meta.layer||'地面'}`;
   const areaTitle=document.querySelector('#mapAreaTitle');
   if(areaTitle)areaTitle.textContent=meta.area?` - ${meta.area}`:'';
