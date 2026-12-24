@@ -24,7 +24,8 @@ inherit "/custom/legacy_npc/legacy_npc";
 #define PATH_ROOM   "/d/wele/path"
 #define ROAD_ROOM   "/d/wele/zroad"
 
-string *SKILLS = ({ "luohan force", "buddha hands", "chi-yung blaze blade", "anima staff", "chi-yung steps", "absorption",
+// 善想禪要不必傳授：和尚打坐（zazen）自然領會（使用者指示，2026-12-25）。
+string *SKILLS = ({ "luohan force", "buddha hands", "chi-yung blaze blade", "anima staff", "chi-yung steps",
     "force", "unarmed", "parry", "dodge", "twohanded blade", "twohanded staff" });
 string *ARTS = ({ "luohan force", "buddha hands", "chi-yung blaze blade", "anima staff", "chi-yung steps" });
 

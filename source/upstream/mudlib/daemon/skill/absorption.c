@@ -115,8 +115,8 @@ int do_zazen(object me)
 
     if( tick % 2 == 0 ) {
         if( (n = (random(w) + 1) / 6) > 0 ) me->gain_score("cultivation", n);
-        // 心經只有打坐的人自己看到（使用者定案，2026-10-19）。
-        tell_object(me, CYN + SUTRA[(tick / 2 - 1) % sizeof(SUTRA)] + "\n" NOR);
+        // 心經只有打坐的人自己看到（使用者定案，2026-10-19），綠字（使用者指示，2026-12-25）。
+        tell_object(me, GRN + SUTRA[(tick / 2 - 1) % sizeof(SUTRA)] + "\n" NOR);
     }
 
     if( me->query_stat("sen") < 10 ) {
@@ -136,8 +136,7 @@ int start_zazen(object me)
 {
     if( me->query_class() != "monk" )
         return notify_fail("你並非佛門弟子﹐無從參習善想禪要。\n");
-    if( !me->query_skill("absorption", 1) && !me->query_learn("absorption") )
-        return notify_fail("你尚未得授善想禪要的法門。\n");
+    // 成為和尚就能打坐，從零開始參習，不必向師父學（使用者指示，2026-12-25）。
     if( me->is_fighting() )
         return notify_fail("刀光劍影之中﹐如何靜得下心來打坐？\n");
     if( me->is_busy() )
