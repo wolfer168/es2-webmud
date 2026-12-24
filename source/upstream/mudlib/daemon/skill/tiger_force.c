@@ -173,7 +173,8 @@ int do_refresh(object me)
 
 /* overpower（虎刀門鬼才才有，使用者指示 2026-12-24；舊站「消耗 250 氣，作戰時將使出十五成的功力」）：
  * 消耗 250 氣，把出手功力設成十五成，一直維持到玩家自己用 exert <數字> 改回。
- * 共用的 exert 指令只能設一到十成，這裡直接設 force_ratio，不動系統指令。 */
+ * 共用的 exert 指令只能設一到十成，這裡直接設 force_ratio，不動系統指令。
+ * 系統的內力上限（氣 × 500）不解開；十五成的效果是瘋虎刀法每一刀傷害多五成（寫在 tiger-blade.c）。 */
 int do_overpower(object me)
 {
     if( !me->query("tiger_blade/ghost") )
