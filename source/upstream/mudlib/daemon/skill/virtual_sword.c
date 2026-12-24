@@ -42,7 +42,7 @@ int query_entry_level() { return 10; }
 
 void skill_completed(object me, string skill)
 {
-    tell_object(me, HIY "你默運真氣﹐劍訣一領﹐眼前竟隱隱浮出一口虛實難辨的幻劍﹐幻劍術總算入了門。\n" NOR);
+    tell_object(me, HIY "你終於練成了幻劍術。\n" NOR);
 }
 
 // ------------------------------------------------------------------

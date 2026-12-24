@@ -69,7 +69,7 @@ void attack_using(object me, object opponent, object weapon) { }
 
 void skill_completed(object me, string skill)
 {
-    tell_object(me, HIW "你終於練成了移形換影﹐真氣流轉之際身影已能虛實相生。\n" NOR);
+    tell_object(me, HIW "你終於練成了移形換影。\n" NOR);
 }
 
 /* 練成之後每升一級精、氣、神上限 +2／+2／+1；

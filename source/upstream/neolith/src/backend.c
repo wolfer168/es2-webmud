@@ -189,7 +189,10 @@ void init_console_user (bool reconnect) {
   if (!ob)
     {
       if (master_ob->interactive)
-        remove_interactive (master_ob, false);
+        {
+          add_ref (master_ob, "rejected console"); /* 見 comm.c 被拒絕連線的說明 */
+          remove_interactive (master_ob, false);
+        }
       return;
     }
 #ifdef HAVE_TERMIOS_H

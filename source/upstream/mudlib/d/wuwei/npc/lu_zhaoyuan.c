@@ -6,6 +6,8 @@
 
 inherit F_VILLAGER;
 inherit F_SOLDIER;   // 官兵：被殺時求援、同伴互助、官府記仇標記（2026-12-17）
+#include "/d/pingyang/war_npc.h"   // 「平陽密函」事件：分身提升、NPC 之間只打暈（docs/AREA_PINGYANG.md）
+#include "/d/wuwei/wuwei_pike.h"   // 平時就配武威槍法
 
 // 入伍後可以教的基本功：單手槍、雙手槍。
 private string *taught_skills = ({ "pike", "twohanded pike" });
@@ -22,6 +24,8 @@ void create()
     set("age", 38);
     set("long", "呂招遠是武威軍營負責招募新兵的徵兵官，身形壯實，一雙眼睛上下打量人時像在挑兵器。想從軍的人，請向他辦理入伍 (enlist) 手續。\n");
     set_power("B");
+    PINGYANG_WAR_BOOST;
+    WUWEI_PIKE;
     setup();
     foreach(string sk in taught_skills)
         set_skill(sk, 70);
@@ -32,6 +36,9 @@ void create()
 }
 
 int accept_fight() { return 0; }
+
+// 村民檔與官兵檔都有 accept_kill()，明確指定用官兵版本（被殺時求援、同伴互助），避免編譯警告。
+void accept_kill(object ob) { soldier::accept_kill(ob); }
 
 int accept_info(object ob, string type)
 {

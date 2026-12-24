@@ -60,8 +60,7 @@ int query_entry_level() { return 10; }
 
 void skill_completed(object me, string sk)
 {
-    tell_object(me, HIG + gender_self(me) + "覺得一股清涼之氣自丹田緩緩升起，直透靈台，看來"
-        + gender_self(me) + "的竹上經心法已經練成了！\n" NOR);
+    tell_object(me, HIG + gender_self(me) + "的竹上經心法已經練成了！\n" NOR);
 }
 
 // U-01：每升一級精 +1、氣 +1、神 +2，不再受「等級 × 10」上限限制

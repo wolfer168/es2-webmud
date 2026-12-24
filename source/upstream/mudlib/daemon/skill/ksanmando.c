@@ -35,8 +35,8 @@ private void create()
     mm_start = 30;
     mm_minus = 29;
     mm_coef  = 10;
-    /* 練成訊息（使用者指示，2026-11-20）；原本首次獲得武學之道的訊息拿掉了。 */
-    level_msgs = ([ 1: HIW "你對三門刀法已經有所領悟。" NOR "\n" ]);
+    /* 練成訊息（使用者指示，2026-11-20；2026-12-23 改照舊站原文）；原本首次獲得武學之道的訊息拿掉了。 */
+    level_msgs = ([ 1: "你終於練成了三門刀法。\n" ]);
 
     DAEMON_D->register_skill_daemon("ksanmando");
     setup();

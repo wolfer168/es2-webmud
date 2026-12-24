@@ -46,7 +46,7 @@ int query_entry_level() { return 10; }
 
 void skill_completed(object me, string sk)
 {
-    tell_object(me, HIC "你已經掌握了倒亂七星步法。\n" NOR);
+    tell_object(me, HIW "你的倒亂七星步法已是爐火純青。\n" NOR);
 }
 
 /* 每級獎勵（超過學成等級才給）：武術造詣 等級 × 10；

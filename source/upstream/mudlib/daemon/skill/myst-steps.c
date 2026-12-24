@@ -50,7 +50,7 @@ int query_entry_level() { return 10; }
 
 void skill_completed(object me, string sk)
 {
-    tell_object(me, HIY "你終於參透了步玄七絕的步法﹐進退之間﹐自有一股從容瀟灑的氣度。\n" NOR);
+    tell_object(me, HIY "你終於練成了步玄七絕。\n" NOR);
 }
 
 /* 每級獎勵（超過學成等級才給，使用者定案，2026-11-01）：武術造詣 等級 × 10；

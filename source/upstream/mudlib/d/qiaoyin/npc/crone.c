@@ -19,6 +19,8 @@ void create()
 一位老態龍鍾的婆婆，正蜷縮著身子窩在一旁，但你不知為何總覺得她的注意力全在你身上。
 LONG
     );
+    // 任務 NPC：不可被通靈之術附身（使用者指示，2026-12-21）。
+    set("no_slave", 1);
     set_power("C");
     setup();
     carry_object("/obj/cloth")->wear();
@@ -34,9 +36,15 @@ LONG
 int accept_object(object who, object ob)
 {
     if( !ob->query("thief_token") ) return 0;
-    if( query_temp(BUSY) ) return 0;
     if( who->query_class() != "thief" ) return 0;
     if( who->query_skill("killerhood", 1) || who->query_learn("killerhood") ) return 0;
+    // 不是親手從瞎眼老太婆那裡拿到的古錢不收（使用者定案，2026-12-21）。
+    if( !who->query_temp("gammercoin") ) {
+        message_vision(CYN "$N瞇著眼把古錢翻來覆去看了兩回﹐又塞回$n手裡。\n" NOR, this_object(), who, 1);
+        return notify_fail("");
+    }
+    if( query_temp(BUSY) ) return 0;
+    who->delete_temp("gammercoin");      // 古錢交出去就清掉標記
 
     set_temp(BUSY, 1);
     call_out("pocket", 1, who);   // 等「你拿出古錢交給老乞婆」那行先出現

@@ -20,6 +20,7 @@ LONG
         "snow": "/d/snow/inn_hall",
         "50": "/d/swaylan/inn",
         "chin": "/d/chin/l44",
+        "arena": "/d/arena/stand",     // 武威營擂台小看台（使用者指示，2026-12-20）
     ]));
 
     setup();

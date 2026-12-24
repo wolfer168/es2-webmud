@@ -406,7 +406,9 @@ fight (object me, object victim, string skill, mapping action, object weapon)
                 * (ratio + action["force"]) / 25;
         kee_required = force_bonus / 500;
 
-        if( userp(me) && kee_required > 0 ) {
+        /* 招式帶 no_force_cap 時不受上限（虎刀門鬼才開 overpower 用瘋虎刀法，
+         * 見 daemon/skill/tiger-blade.c；使用者同意，2026-12-24）。 */
+        if( userp(me) && kee_required > 0 && !action["no_force_cap"] ) {
             kee = me->query_stat("kee");
             if( kee < kee_required )
                 force_bonus = force_bonus * kee / kee_required;

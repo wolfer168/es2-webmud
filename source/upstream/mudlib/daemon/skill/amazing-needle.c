@@ -26,8 +26,7 @@ int valid_learn(object me) { return check_wuto(me); }
 
 void skill_completed(object me, string skill)
 {
-    tell_object(me, HIY + gender_self(me) + "終於練成了驚異二針，針尖輕顫之間，"
-        "已能將一身氣血催得或堅凝、或霸道。\n" NOR);
+    tell_object(me, HIY + gender_self(me) + "終於練成了驚異二針。\n" NOR);
 }
 
 /* A-01、A-02：對他人的加成；A-03 對自己乘四。 */

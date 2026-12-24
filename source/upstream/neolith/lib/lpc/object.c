@@ -1847,10 +1847,22 @@ void free_sentence (sentence_t * p) {
 void dealloc_object (object_t * ob, const char *from) {
   sentence_t *s;
 
-  if (!(ob->flags & O_DESTRUCTED))
+  /*
+   * 引用次數歸零卻不該釋放的兩種情況：都代表某處把這個物件的引用次數多扣了一次
+   * （正式主機 2026-12 的 "ref count 0" 當機與 apply_low 讀到 prog 為空都屬此類）。
+   * 以前前者直接 fatal 當機、後者默默釋放、之後讀到已釋放的記憶體而當機。
+   * 現在把當時正在執行的 LPC 呼叫堆疊寫進 debug.log 方便找出多扣的地方，
+   * 並把引用次數補回 1、不釋放（寧可漏一點記憶體也不要整台當機）。
+   */
+  if (!(ob->flags & O_DESTRUCTED) || (ob->flags & O_DESTRUCT_PENDING))
     {
-      /* This is fatal, and should never happen. */
-      fatal ("FATAL: Object %s ref count 0, but not destructed (from %s).\n", ob->name, from);
+      debug_message ("{}\t***** REFCOUNT BUG: object /%s ref count reached 0 (from %s) but it is %s; "
+                     "keeping it alive. LPC call stack follows:\n",
+                     ob->name, from,
+                     (ob->flags & O_DESTRUCTED) ? "waiting for destruct2()" : "not destructed");
+      dump_trace (0);
+      ob->ref = 1;
+      return;
     }
   DEBUG_CHECK (ob->interactive, "Tried to free an interactive object.\n");
 

@@ -54,7 +54,7 @@ void attack_using(object me, object opponent, object weapon) { }
 /* 學成：累積到 10 級門檻，gain 時直接練成 10 級。 */
 void skill_completed(object me, string skill)
 {
-    tell_object(me, HIW "你的玄天心法已有小成﹐一縷沉靜的真氣在丹田緩緩流轉。\n" NOR);
+    tell_object(me, HIW "你練成了初級玄天心法﹗\n" NOR);
 }
 
 private void give_milestones(object me, int lv)

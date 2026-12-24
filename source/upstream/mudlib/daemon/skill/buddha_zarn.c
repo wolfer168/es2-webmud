@@ -47,7 +47,7 @@ private void create()
     /* 學成：從二念老僧那裡得到入門（0 級），累積到 25 級門檻時練成（舊站紀錄）。 */
     art_entry        = 25;
     art_entry_reward = 1;
-    art_entry_msg    = "你終於練成了慈顏除障手﹐掌下慈悲與霹靂只在一念之間。\n";
+    art_entry_msg    = "你的「慈顏除障手」已經練成了。\n";
     level_msgs = ([
         SMASH_LEVEL: "你領悟了慈顏除障手的金剛手段【碎骨痛心打】﹗\n",
         LEAF_LEVEL:  "你領悟了慈顏除障手的精義【多羅葉掌】﹗\n",
@@ -126,6 +126,27 @@ void attack_using(object me, object opponent, object weapon)
 
     if( !opponent ) return;
     if( !objectp(weapon) ) weapon = 0;
+
+    /* 特別調整（目前只有恨無敵 /d/snow/npc/vicch.c，使用者指定，2026-12-19）：
+     * 人物設了 buddha_zarn/leaf_chance 與 buddha_zarn/smash_chance 時，兩種特攻各自獨立擲骰，
+     * 多羅葉掌不必先打中；同一次出招兩個都中，多羅葉掌優先（這一招就不出碎骨痛心打）。
+     * 玩家與其他人物不設這兩個值，照下面原本的規則。 */
+    if( me->query("buddha_zarn/leaf_chance") || me->query("buddha_zarn/smash_chance") ) {
+        int leaf = me->query_skill(art_id, 1) >= LEAF_LEVEL
+                   && random(100) < me->query("buddha_zarn/leaf_chance");
+        int smash = me->query_skill(art_id, 1) >= SMASH_LEVEL
+                    && random(100) < me->query("buddha_zarn/smash_chance");
+
+        if( smash && !leaf ) {
+            special_hit(me, opponent, weapon, smash_move(), SMASH_PCT);
+            return;
+        }
+        m = pick_move(me);
+        COMBAT_D->fight(me, opponent, art_id, make_action(m, 100), weapon);
+        if( leaf && can_follow(me, opponent) )
+            do_leaf_palms(me, opponent, weapon);
+        return;
+    }
 
     /* 碎骨痛心打：100 級起，每次出招 15%，觸發與否和打不打得中無關；照常可閃躲、招架。 */
     if( me->query_skill(art_id, 1) >= SMASH_LEVEL && random(100) < SMASH_CHANCE ) {

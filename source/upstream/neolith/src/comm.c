@@ -1527,7 +1527,12 @@ static void setup_accepted_connection (port_def_t *port, socket_fd_t new_socket_
     {
       /* Connection rejected by mudlib */
       if (master_ob->interactive)
-        remove_interactive (master_ob, false);
+        {
+          /* 掛在 master 身上的連線從沒替 master 加過引用，remove_interactive()
+           * 最後卻會扣一次；先補上，免得每被拒絕一次就多扣 master 一次。 */
+          add_ref (master_ob, "rejected connection");
+          remove_interactive (master_ob, false);
+        }
       return;
     }
 
@@ -1877,6 +1882,18 @@ void remove_interactive (object_t * ob, bool dested) {
        * auto-notification of net death
        */
       APPLY_SAFE_CALL (APPLY_NET_DEAD, ob, 0, ORIGIN_DRIVER);
+
+      /* net_dead() 裡的 LPC 可能用 exec() 把這條連線轉給別的物件。這時連線
+       * （ip）與它佔的那一份引用次數都已經跟著換到新物件身上；若還照原本的 ob
+       * 收尾，會把新物件的 interactive 留成指向已釋放的記憶體，並把舊物件的
+       * 引用次數多扣一次（物件被提早釋放，之後讀到 prog 為空而當機）。
+       * 改成對「現在擁有這條連線的物件」收尾。（AddressSanitizer 重現，2026-12-20） */
+      if (ip->ob && ip->ob != ob && ip->ob->interactive == ip)
+        {
+          debug_message ("remove_interactive: connection of /%s moved to /%s during net_dead()\n",
+                         ob->name, ip->ob->name);
+          ob = ip->ob;
+        }
     }
 
   if (ip->snoop_by)

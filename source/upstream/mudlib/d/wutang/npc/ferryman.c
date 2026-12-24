@@ -4,6 +4,8 @@ rule: 使用者指示（2026-10-30），設計見 docs/AREA_SWAYLAN.md「船夫�
       - 給船夫總值 50 文以上的錢（多給不找），一趟只載付錢的那一位；
       - 玩家與船夫上這位船夫自己的「渡船上」，5 tick 後一起靠到對岸，船夫留在對岸；
       - 老駱、小黃同在一岸時，3 tick 後小黃自己撐船到對岸（見 huang.c）。
+      使用者指示（2026-12-24）：在船上斷線的乘客，靠岸時人不在船上，
+      重新連線後回到上船的那一岸（user.c 的 reconnect() 會搬到 last_location）。
 note: 不可 #include <npc.h>：該檔會再繼承一次 /std/char/npc.c，與 NPC 本身重複。
 ---*/
 
@@ -52,20 +54,22 @@ int accept_object(object who, object ob)
 void depart(object who, string dest)
 {
     object boat;
+    string from;     // 上船的那一岸
 
     if( !objectp(who) || environment(who) != environment() ) {
         crossing = 0;
         return;
     }
+    from = base_name(environment());
     boat = load_object(boat_room());
     message_vision("$N收下錢，笑道：「客倌請上船，坐穩嘍！」\n", this_object());
     message_vision("$N領著$n跳上小船，竹篙一點，小船便離了岸。\n", this_object(), who);
     this_object()->move(boat);
     who->move(boat);
-    call_out("arrive", CROSS_TICKS * TICK, who, dest);
+    call_out("arrive", CROSS_TICKS * TICK, who, dest, from);
 }
 
-void arrive(object who, string dest)
+varargs void arrive(object who, string dest, string from)
 {
     object bank = load_object(dest);
 
@@ -75,6 +79,10 @@ void arrive(object who, string dest)
         this_object()->move(bank);
         who->move(bank);
     } else {
+        // 乘客在船上斷線（人被移到 /obj/void）：重新連線時回到上船的那一岸，
+        // 不回到沒有出口的船上。
+        if( objectp(who) && userp(who) && !interactive(who) && stringp(from) )
+            who->set_temp("last_location", from);
         this_object()->move(bank);
         message_vision("一條小船靠了岸，$N把纜繩繫在木樁上，跳上岸來。\n", this_object());
     }

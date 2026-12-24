@@ -99,7 +99,7 @@ def test_store_goods():
                  ('/custom/item/scroll/yang', 1000), ('/custom/item/scroll/nature', 1000),
                  ('/obj/alchemist/heat_furnace', 20), ('/obj/food/manto', 50),
                  ('/obj/alchemist/heat_reactor', 100), ('/custom/item/ancient_bag_plus', 5),
-                 ('/d/npc/obj/waterskin', 5)):
+                 ('/d/npc/obj/waterskin', 5), ('/d/npc/obj/bait', 5000)):
         assert '"%s",' % f in s and ' %d }' % n in s, f
         assert (MUD / (f.lstrip('/') + '.c')).exists(), f
     assert 'add_action("do_list", "list");' in s and 'add_action("do_buy", "buy");' in s
@@ -119,6 +119,7 @@ def test_layout_and_npcs():
     l = read('d/clan/npc/guest_leader.c')
     assert 'set_class("soldier");' in l and 'carry_object' not in l
     assert 'set("chat_chance_combat", 50);' in l
+    assert 'set_level(20);' in l and 'set_skill("berserk", 200);' in l and '(: command, "berserk" :)' in l
     assert 'inherit "/feature/npc/dummy";' in read('d/clan/npc/combat_stake.c')
     b = read('d/clan/obj/storage_box.c')
     assert 'set_max_encumbrance(4500000);' in b and 'water' not in b
@@ -232,3 +233,16 @@ def test_clan_mark_is_plain_item():
               'cmds/std/cestablish.c', 'd/snow/post_office.c'):
         t = read(p)
         assert 'clan symbol' not in t and '"/obj/clan_symbol"' not in t, p
+
+
+def test_clan_nick_width_matches_web():
+    # 暱稱照網頁版字型的寬度計算，網頁上寬窄不一的符號不收，窄的波浪號換成全形「～」（2026-12-19）。
+    d = read('daemon/misc/clan_d.c')
+    for fn in ('int nick_char_width(string ch)', 'string clean_nick(string nick)', 'int nick_width(string nick)'):
+        assert fn in d
+    assert 'ch = "～"' in d
+    mark = read('obj/clan_mark.c')
+    assert 'CLAN_D->clean_nick(ob->query("clan/nick"))' in mark
+    assert 'CLAN_D->nick_width(nick)' in mark
+    ccmd = read('cmds/std/ccmd.c')
+    assert 'CLAN_D->clean_nick(target)' in ccmd

@@ -43,8 +43,8 @@ def test_rooms_exist_and_area():
 def test_exits_are_two_way():
     for r in ROOMS:
         for d, t in exits(r).items():
-            if t.startswith('/d/swaylan/'):
-                continue
+            if t.startswith(('/d/swaylan/', '/d/pingyang/', '/d/wele/')):
+                continue   # 別區的接點另有測試（平陽山見 tests/test_area_pingyang.py，白象寺見 tests/test_area_wele.py）
             assert exits(t.rsplit('/', 1)[1]).get(OPP[d]) == '/d/wuwei/' + r, (r, d, t)
 
 

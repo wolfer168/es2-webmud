@@ -35,7 +35,7 @@ private void create()
     });
 
     art_entry     = 20;
-    art_entry_msg = "你終於練成了六陰絕識劍﹐劍意空靈﹐竟隱隱有了萬念皆絕之感。\n";
+    art_entry_msg = "你終於練成了六陰絕識劍。\n";
     level_msgs    = ([
         90: "你終於悟出六陰絕識劍中的【天譴劍式】與【血噬劍式】！\n",
     ]);

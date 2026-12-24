@@ -41,7 +41,7 @@ private void create()
 
     // 孟家兄弟專用，沒有學成門檻與升級獎勵。
     art_entry     = 1;
-    art_entry_msg = "你終於練成了五虎斷門刀﹐刀勢兇悍霸道﹐隱隱有五道虎影隨刀而生。\n";
+    art_entry_msg = "你終於練成了五虎斷門刀。\n";
 
     DAEMON_D->register_skill_daemon(SKILL_ID);
     setup();

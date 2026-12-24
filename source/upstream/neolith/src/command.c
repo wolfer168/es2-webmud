@@ -93,7 +93,9 @@ static void print_prompt (interactive_t * ip) {
         copy_and_push_string (function_name (sent->function.f->hdr.owner->prog,
                                              sent->function.f->f.local.index));
       else
-        push_refed_funp (sent->function.f);
+        /* 函式指標仍屬於 sentence；推上堆疊要另加一份引用，呼叫結束時堆疊才不會
+         * 把 sentence 的那一份扣掉（否則之後會重複釋放）。 */
+        push_funp (sent->function.f);
       push_number (ip->iflags & 0x3); /* pass the I_NOECHO and I_NOESC flags as arguments */
       if (sent->args)
         {

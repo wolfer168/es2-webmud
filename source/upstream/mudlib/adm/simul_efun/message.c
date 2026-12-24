@@ -4,9 +4,9 @@ author: Annihilator <taedlar@gmail.com>
 ---*/
 
 // Write vision message to first-person, second-person and third-person.
-// nowrap: pass 1 to send the message as one unbroken line (no cjk_wrap at
-// 70 columns) -- combat narration uses this so a long hit description
-// doesn't get split across lines the way room text does.
+// 動作訊息一律整行送出，由玩家的視窗自己換行（使用者決定，2026-12-21）：
+// 原本在 70 格處用 cjk_wrap 硬切，常把一個詞拆成兩行（例如「走／了進去」）。
+// nowrap 參數保留只是為了相容舊的呼叫（傳 1 的地方不必改），已不影響結果。
 varargs void message_vision (string msg, object me, object you, int nowrap) {
     string my_gender, your_gender, my_name, your_name;
     string str1, str2, str3;
@@ -14,7 +14,7 @@ varargs void message_vision (string msg, object me, object you, int nowrap) {
 
     if (! me)
         return;
-    width = nowrap ? 0 : 70;
+    width = 0; // 不自動切行，見上方說明
     my_name= me->name();
     my_gender = me->query("gender");
     str1 = replace_string (msg,  "$P", gender_self(my_gender));

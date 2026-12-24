@@ -55,8 +55,9 @@ def test_deep_blade():
     for name, color in (('快招二十五', 'HIY'), ('狠招三十六', 'HIR'), ('怪招四十九', 'HIM'),
                         ('險招六十四', 'HIC'), ('奇招八十一', 'HIG')):
         assert '「" %s "%s" NOR "」' % (color, name) in s, name
-    assert '#define SPECIAL_LEVEL   60' in s and '#define SPECIAL_CHANCE  66' in s
-    assert 'n = damage * (100 + a * b) / 100;' in s
+    assert '#define SPECIAL_LEVEL   60' in s and '#define SPECIAL_CHANCE  30' in s
+    assert 'n = damage * (50 + a * b) / 100;' in s
+    assert 'art_bonus = 10;' in s   # 整套傷害 +10%（2026-12-22）
     assert 'return move > 0 ? move / 10 * 2 : 0;' in s
     assert 'make_action(m, 100 + move_bonus(me))' in s
     assert '忽然歪歪斜斜地砍出一刀﹐竟逼得$n避無可避！' in s

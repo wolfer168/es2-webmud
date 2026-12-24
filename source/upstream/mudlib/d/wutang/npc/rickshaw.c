@@ -6,6 +6,8 @@ rule: 使用者指示（2026-12-12）：
       - 收了錢就拉著付錢的那一位上車，5 tick 後一起到另一頭，車伕留在那一頭；
       - 兩位車伕不待在同一個地方：看到對方就先準備，5 tick 後兩人都還在，
         先到的那一位拉空車到另一頭（同時到時由設了 rickshaw_yields 的小鼠兒讓位）。
+      使用者指示（2026-12-24）：在車上斷線的乘客，到站時人不在車上，
+      重新連線後回到上車的那一站（user.c 的 reconnect() 會搬到 last_location）。
 note: 不可 #include <npc.h>：該檔會再繼承一次 /std/char/npc.c，與 NPC 本身重複。
       各車伕的台詞放在自己的檔案 set("rickshaw/...")，$DEST 換成目的地、$PRICE 換成車錢。
 ---*/
@@ -124,6 +126,10 @@ void arrive(object who, int to)
         vision_line("arrive", who);
         say_line("farewell");
     } else {
+        // 乘客在車上斷線（人被移到 /obj/void）：重新連線時回到上車的那一站，
+        // 不回到沒有出口的車上。
+        if( objectp(who) && userp(who) && !interactive(who) )
+            who->set_temp("last_location", STOPS[1 - to]);
         this_object()->move(dest);
         vision_line("arrive_alone", 0);
     }

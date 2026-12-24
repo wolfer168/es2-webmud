@@ -37,7 +37,7 @@ int query_entry_level() { return 20; }
 
 void skill_completed(object me, string sk)
 {
-    tell_object(me, HIY "你依法運轉數周天﹐只覺真氣霸道奔騰﹐終於練成了大邪心法。\n" NOR);
+    tell_object(me, HIY "你練成大邪心法第一層功力了﹗\n" NOR);
     if( !me->query("huge_force/initial_con_bonus") ) {
         me->set_attr("con", me->query_attr("con", 1) + 1);
         me->set("huge_force/initial_con_bonus", 1);

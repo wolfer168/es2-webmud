@@ -25,8 +25,7 @@ int valid_learn(object me) { return check_wuto(me); }
 
 void skill_completed(object me, string skill)
 {
-    tell_object(me, HIY + gender_self(me) + "終於練成了五敗針法，五枚銀針在指間流轉，"
-        "膽、骨、膂、甲、捷，針針都落在人身最軟的地方。\n" NOR);
+    tell_object(me, HIY + gender_self(me) + "終於練成了五敗針法。\n" NOR);
 }
 
 /* W-01～W-05：屬性、傷害的精氣神、計算方式（avg 平均，sum 相加）。 */

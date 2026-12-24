@@ -7,6 +7,8 @@
 
 inherit F_VILLAGER;
 inherit F_SOLDIER;   // 官兵：被殺時求援、同伴互助、官府記仇標記（2026-12-17）
+#include "/d/pingyang/war_npc.h"   // 「平陽密函」事件：分身提升、NPC 之間只打暈（docs/AREA_PINGYANG.md）
+#include "/d/wuwei/wuwei_pike.h"   // 平時就配武威槍法
 
 #define TALLY_COUNT 10
 
@@ -32,6 +34,8 @@ void create()
     set("age", 40);
     set("long", "樊鐵山是武威軍營的點兵官，站在點兵臺上居高臨下，嗓門一開，整個校場都聽得見。營中軍功差事的派遣與記功，都由他經手。\n");
     set_power("A");
+    PINGYANG_WAR_BOOST;
+    WUWEI_PIKE;
     setup();
     carry_object("/d/npc/obj/iron_helmet")->wear();
     carry_object("/d/npc/obj/ring_armor")->wear();
@@ -41,6 +45,9 @@ void create()
 }
 
 int accept_fight() { return 0; }
+
+// 村民檔與官兵檔都有 accept_kill()，明確指定用官兵版本（被殺時求援、同伴互助），避免編譯警告。
+void accept_kill(object ob) { soldier::accept_kill(ob); }
 
 // 這位玩家這件差事現在能不能接（軍階夠、不在冷卻中：一歲，即上線 12 小時）。
 private int available(object who, int i)

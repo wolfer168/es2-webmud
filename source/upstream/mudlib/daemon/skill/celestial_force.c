@@ -50,7 +50,7 @@ void attack_using(object me, object opponent, object weapon) { }
 /* 學成：累積到 20 級門檻，gain 時直接練成 20 級。 */
 void skill_completed(object me, string skill)
 {
-    tell_object(me, HIY "你練成了天邪神功﹐一股霸道的真氣在丹田中盤旋﹐隱隱有虎嘯之聲。\n" NOR);
+    tell_object(me, HIY "你的天邪神功已有小成了。\n" NOR);
 }
 
 /* 每級獎勵（引擎）；練成之後每升一級：精上限 +1～3、氣上限 +3、神上限 +0～2。 */

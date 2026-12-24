@@ -25,6 +25,14 @@ def test_ferryman_rules():
     assert 'present("ferry' + 'man ro", env)' in s and '++together < 3' in s
 
 
+def test_linkdead_passenger_returns_to_boarding_bank():
+    # 在船上斷線、靠岸時人不在船上：重新連線回到上船的那一岸（使用者指示 2026-12-24）。
+    s = read('d/wutang/npc/ferryman.c')
+    assert 'from = base_name(environment());' in s
+    assert 'call_out("arrive", CROSS_TICKS * TICK, who, dest, from);' in s
+    assert 'who->set_temp("last_location", from);' in s
+
+
 def test_no_fight():
     for r in ('d/wutang/riverside', 'd/wutang/ferry', 'd/wutang/ferry_dock', 'd/ziyan/ferry',
               'd/swaylan/ferry', 'd/swaylan/old_ferry', 'd/wutang/ferry_boat_ro', 'd/wutang/ferry_boat_huang'):

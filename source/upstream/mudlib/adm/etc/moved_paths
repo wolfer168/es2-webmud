@@ -410,3 +410,5 @@
 /d/snow/npc/garrison /d/npc/garrison
 # 2026-12-18：人力車伕小鼠兒搬到青邪（與老火一邊一隻，比照老駱、小黃）。
 /d/wutang/npc/young_man /d/chin/npc/young_man
+# 2026-12-24：無念大師放進白象寺方丈室（d/wele/abbot）。
+/custom/legacy_npc/abbot_wu_nian /d/wele/npc/abbot_wu_nian

@@ -30,6 +30,9 @@ void create()
         "漢子就是這一帶著名的飛賊「無常鬼」吳長貴。\n");
     set("custom_faction", "thief.longye");   // 瑯夷派（docs/martial_arts/門派武功對照表.md）
     set_skill("stealing", 45);   // 傳授偷竊用；門派自動技能沒有偷竊（2026-11-06）
+    // 門派師父：不可被通靈之術附身（使用者指示，2026-12-21）。
+    set("no_slave", 1);
+
     set_power("B");
     setup();
     carry_object("/obj/area/obj/dagger")->wield();   // 匕首
@@ -97,7 +100,13 @@ void approve(object who)
 int accept_object(object who, object ob)
 {
     if( !ob->query("thief_token") ) return 0;
+    // 不是親手從瞎眼老太婆那裡拿到的古錢不收（使用者定案，2026-12-21）。
+    if( !who->query_temp("gammercoin") ) {
+        message_vision(CYN "$N撇了$n一眼﹐又不理$n了。\n" NOR, this_object(), who);
+        return notify_fail("");
+    }
     if( query_temp(ASKING) ) return 0;   // 別人正在交古錢：直接不收（使用者定案，2026-11-04）
+    who->delete_temp("gammercoin");      // 古錢交出去就清掉標記
     set_temp(ASKING, 1);   // 問話之前也算忙著，避免兩人同時交古錢
     call_out("start_hmm", 1, who);   // 等「你拿出古錢交給吳長貴」那行先出現
     call_out("drop_token", 1, ob);   // give 指令會直接銷毀有價物品；萬一還在就收走

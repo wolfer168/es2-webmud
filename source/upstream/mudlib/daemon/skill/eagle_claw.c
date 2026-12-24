@@ -43,7 +43,7 @@ private void create()
     });
 
     art_entry     = 20;
-    art_entry_msg = "你終於練成了鷹爪功﹐十指屈伸之間隱隱已有搏擊長空之勢。\n";
+    art_entry_msg = "你終於練成了鷹爪功。\n";
     level_msgs = ([
         SOAR_LEVEL: "你領悟了鷹爪功的精要【搏空之勢】﹗\n",
     ]);

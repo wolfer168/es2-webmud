@@ -28,6 +28,12 @@ def test_rickshaw_rules():
             assert '$DEST' in s and '$PRICE' in s
 
 
+def test_linkdead_passenger_returns_to_boarding_stop():
+    # 在車上斷線、到站時人不在車上：重新連線回到上車的那一站（使用者指示 2026-12-24）。
+    s = read('d/wutang/npc/rickshaw.c')
+    assert 'who->set_temp("last_location", STOPS[1 - to]);' in s
+
+
 def test_carts():
     for r in ('rickshaw_mouse', 'rickshaw_fire'):
         s = read('d/wutang/%s.c' % r)

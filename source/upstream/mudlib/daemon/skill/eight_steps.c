@@ -43,7 +43,7 @@ int query_entry_level() { return 10; }
 
 void skill_completed(object me, string sk)
 {
-    tell_object(me, HIY "你踏遍奇門八門﹐火雲奇門步法已然小成。\n" NOR);
+    tell_object(me, HIY "你終於練成了火雲奇門步法。\n" NOR);
 }
 
 /* 每級獎勵（學成那一級起）：武術造詣 等級 × 10；41 級起武學之道 (等級 - 40) × 10。 */

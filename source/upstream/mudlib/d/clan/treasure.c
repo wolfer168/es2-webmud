@@ -32,6 +32,7 @@ LONG
     ({ "/obj/alchemist/heat_reactor",       100 }), \
     ({ "/custom/item/ancient_bag_plus",       5 }), \
     ({ "/d/npc/obj/waterskin",                5 }), \
+    ({ "/d/npc/obj/bait",                  5000 }), \
 })
 
 int *stock;

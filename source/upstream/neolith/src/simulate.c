@@ -1231,6 +1231,7 @@ void destruct_object (object_t * ob) {
   ob->contains = 0;
   ob->next_all = obj_list_destruct;
   obj_list_destruct = ob;
+  ob->flags |= O_DESTRUCT_PENDING; /* 在 destruct2() 之前不該被釋放，見 dealloc_object() */
 
   set_heart_beat (ob, 0);
   /* Mark after detaching to keep traversal code from treating it as live. */
@@ -1291,6 +1292,14 @@ static void destruct2 (object_t * ob) {
    * by other objects, it will not be freed until the last reference is gone. If the
    * object is not referenced by any other objects, it will be freed immediately.
    */
+  /* 物件真正釋放前，清掉還指著它的全域指標；否則之後（例如關機時的 crash
+   * 處理）會讀到已釋放的記憶體（AddressSanitizer 查到，2026-12-07）。 */
+  if (command_giver == ob)
+    command_giver = 0;
+  if (current_object == ob)
+    current_object = 0;
+
+  ob->flags &= ~O_DESTRUCT_PENDING;
   free_object (ob, "destruct2");
 }
 
@@ -1574,16 +1583,10 @@ int input_to (svalue_t * fun, int flag, int num_arg, svalue_t * args) {
   if (!command_giver || command_giver->flags & O_DESTRUCTED)
     return 0;
 
-  s = alloc_sentence ();
-  if (!set_call (command_giver, s, flag & ~I_SINGLE_CHAR))
-    {
-      /* LPC spec. says if input_to() is called more than once, only the first call succeeds.
-       * No error is raised for subsequent calls, but the sentence created for the subsequent
-       * call should be freed to avoid memory leaks.
-       */
-      free_sentence (s);
-      return 0;
-    }
+  /* 先確認能設定，再建立回呼；建立回呼時若出錯（找不到函式等）會跳出，
+   * 不能留下做到一半、還掛在連線上的 sentence（之後輸入會讀到空的函式指標）。 */
+  if (!command_giver->interactive || command_giver->interactive->input_to)
+    return 0; /* 只有第一次呼叫有效，之後的呼叫不報錯 */
 
   /* Convert string to function pointer or use existing funptr */
   if (fun->type == T_STRING)
@@ -1606,11 +1609,18 @@ int input_to (svalue_t * fun, int flag, int num_arg, svalue_t * args) {
     }
   else
     {
-      free_sentence (s);
       error ("input_to: fun must be string or function");
     }
 
   /* Store function pointer (always use V_FUNCTION now) */
+  s = alloc_sentence ();
+  if (!set_call (command_giver, s, flag & ~I_SINGLE_CHAR))
+    {
+      free_sentence (s);
+      free_funp (callback_funp);
+      return 0;
+    }
+
   s->function.f = callback_funp;
   s->flags = V_FUNCTION;
   s->ob = 0; /* if callback is T_STRING, callback_funp already holds reference to the current_object */
@@ -1642,16 +1652,10 @@ int get_char (svalue_t * fun, int flag, int num_arg, svalue_t * args) {
   if (!command_giver || command_giver->flags & O_DESTRUCTED)
     return 0;
 
-  s = alloc_sentence ();
-  if (!set_call (command_giver, s, flag | I_SINGLE_CHAR))
-    {
-      /* LPC spec. says if get_char() is called more than once, only the first call succeeds.
-       * No error is raised for subsequent calls, but the sentence created for the subsequent
-       * call should be freed to avoid memory leaks.
-       */
-      free_sentence (s);
-      return 0;
-    }
+  /* 先確認能設定，再建立回呼；建立回呼時若出錯（找不到函式等）會跳出，
+   * 不能留下做到一半、還掛在連線上的 sentence（之後輸入會讀到空的函式指標）。 */
+  if (!command_giver->interactive || command_giver->interactive->input_to)
+    return 0; /* 只有第一次呼叫有效，之後的呼叫不報錯 */
 
   /* Convert string to function pointer or use existing funptr */
   if (fun->type == T_STRING)
@@ -1674,7 +1678,6 @@ int get_char (svalue_t * fun, int flag, int num_arg, svalue_t * args) {
     }
   else
     {
-      free_sentence (s);
       error ("get_char: callback must be specified as name of function or function closure");
     }
 
@@ -1691,6 +1694,14 @@ int get_char (svalue_t * fun, int flag, int num_arg, svalue_t * args) {
    *    behavior of input_to/get_char, which still accepts either a string or a function as the
    *    callback specification.
    */
+  s = alloc_sentence ();
+  if (!set_call (command_giver, s, flag | I_SINGLE_CHAR))
+    {
+      free_sentence (s);
+      free_funp (callback_funp);
+      return 0;
+    }
+
   s->function.f = callback_funp;
   s->flags = V_FUNCTION;
   s->ob = 0; /* if callback is T_STRING, callback_funp already holds reference to the current_object */

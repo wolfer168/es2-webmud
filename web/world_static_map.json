@@ -1572,6 +1572,13 @@
       "y": -1
     },
     {
+      "id": "/d/qiaoyin/gamble",
+      "label": "金錢賭坊",
+      "area": "喬陰縣",
+      "x": -1,
+      "y": -1
+    },
+    {
       "id": "/d/qiaoyin/north_street3",
       "label": "北大街",
       "area": "喬陰縣",
@@ -1945,7 +1952,7 @@
     },
     {
       "id": "/d/swaylan/gambling_house",
-      "label": "賭場",
+      "label": "如意賭坊",
       "area": "水嵐縣",
       "x": -2,
       "y": -1
@@ -4988,6 +4995,698 @@
       "x": -3,
       "y": -11,
       "layer": "峭壁上"
+    },
+    {
+      "id": "/d/arena/path",
+      "label": "林間小路",
+      "area": "喬陰東郊",
+      "x": 8,
+      "y": 1
+    },
+    {
+      "id": "/d/arena/slope",
+      "label": "看台坡下",
+      "area": "喬陰東郊",
+      "x": 9,
+      "y": 1
+    },
+    {
+      "id": "/d/arena/stand",
+      "label": "小看台",
+      "area": "武威擂台",
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": "/d/arena/ring11",
+      "label": "擂台西北角",
+      "area": "武威擂台",
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": "/d/arena/ring12",
+      "label": "擂台北緣",
+      "area": "武威擂台",
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": "/d/arena/ring13",
+      "label": "擂台北緣",
+      "area": "武威擂台",
+      "x": 2,
+      "y": 1
+    },
+    {
+      "id": "/d/arena/ring14",
+      "label": "擂台東北角",
+      "area": "武威擂台",
+      "x": 3,
+      "y": 1
+    },
+    {
+      "id": "/d/arena/ring21",
+      "label": "擂台西緣",
+      "area": "武威擂台",
+      "x": 0,
+      "y": 2
+    },
+    {
+      "id": "/d/arena/ring22",
+      "label": "擂台中央",
+      "area": "武威擂台",
+      "x": 1,
+      "y": 2
+    },
+    {
+      "id": "/d/arena/ring23",
+      "label": "擂台中央",
+      "area": "武威擂台",
+      "x": 2,
+      "y": 2
+    },
+    {
+      "id": "/d/arena/ring24",
+      "label": "擂台東緣",
+      "area": "武威擂台",
+      "x": 3,
+      "y": 2
+    },
+    {
+      "id": "/d/arena/ring31",
+      "label": "擂台西緣",
+      "area": "武威擂台",
+      "x": 0,
+      "y": 3
+    },
+    {
+      "id": "/d/arena/ring32",
+      "label": "擂台中央",
+      "area": "武威擂台",
+      "x": 1,
+      "y": 3
+    },
+    {
+      "id": "/d/arena/ring33",
+      "label": "擂台中央",
+      "area": "武威擂台",
+      "x": 2,
+      "y": 3
+    },
+    {
+      "id": "/d/arena/ring34",
+      "label": "擂台東緣",
+      "area": "武威擂台",
+      "x": 3,
+      "y": 3
+    },
+    {
+      "id": "/d/arena/ring41",
+      "label": "擂台西南角",
+      "area": "武威擂台",
+      "x": 0,
+      "y": 4
+    },
+    {
+      "id": "/d/arena/ring42",
+      "label": "擂台南緣",
+      "area": "武威擂台",
+      "x": 1,
+      "y": 4
+    },
+    {
+      "id": "/d/arena/ring43",
+      "label": "擂台南緣",
+      "area": "武威擂台",
+      "x": 2,
+      "y": 4
+    },
+    {
+      "id": "/d/arena/ring44",
+      "label": "擂台東南角",
+      "area": "武威擂台",
+      "x": 3,
+      "y": 4
+    },
+    {
+      "id": "/d/pingyang/wild_path",
+      "label": "荒草徑",
+      "area": "平陽山麓",
+      "x": -5,
+      "y": 13
+    },
+    {
+      "id": "/d/pingyang/rock_ridge",
+      "label": "亂石崗",
+      "area": "平陽山麓",
+      "x": -4,
+      "y": 13
+    },
+    {
+      "id": "/d/pingyang/gully1",
+      "label": "乾河溝",
+      "area": "平陽山麓",
+      "x": -4,
+      "y": 14
+    },
+    {
+      "id": "/d/pingyang/gully2",
+      "label": "乾河溝",
+      "area": "平陽山麓",
+      "x": -4,
+      "y": 15
+    },
+    {
+      "id": "/d/pingyang/gully_bend",
+      "label": "河溝彎處",
+      "area": "平陽山麓",
+      "x": -3,
+      "y": 16
+    },
+    {
+      "id": "/d/pingyang/woods",
+      "label": "雜樹林",
+      "area": "平陽山麓",
+      "x": -3,
+      "y": 17
+    },
+    {
+      "id": "/d/pingyang/forest_path",
+      "label": "林間小徑",
+      "area": "平陽山麓",
+      "x": -4,
+      "y": 18
+    },
+    {
+      "id": "/d/pingyang/forest_edge",
+      "label": "林緣",
+      "area": "平陽山麓",
+      "x": -5,
+      "y": 18
+    },
+    {
+      "id": "/d/pingyang/s_road",
+      "label": "s路",
+      "area": "平陽山",
+      "x": -6,
+      "y": 18
+    },
+    {
+      "id": "/d/pingyang/shop",
+      "label": "小店",
+      "area": "平陽山",
+      "x": -6,
+      "y": 19
+    },
+    {
+      "id": "/d/pingyang/guest_room",
+      "label": "客房",
+      "area": "平陽山",
+      "x": -5,
+      "y": 19,
+      "layer": "室內"
+    },
+    {
+      "id": "/d/pingyang/mountain_path",
+      "label": "山道",
+      "area": "平陽山",
+      "x": -6,
+      "y": 17
+    },
+    {
+      "id": "/d/pingyang/scree",
+      "label": "碎石坡",
+      "area": "平陽山",
+      "x": -7,
+      "y": 16
+    },
+    {
+      "id": "/d/pingyang/lookout",
+      "label": "暗哨",
+      "area": "平陽山",
+      "x": -7,
+      "y": 15
+    },
+    {
+      "id": "/d/pingyang/gate",
+      "label": "寨門",
+      "area": "平陽寨",
+      "x": -6,
+      "y": 15
+    },
+    {
+      "id": "/d/pingyang/front_camp",
+      "label": "前寨",
+      "area": "平陽寨",
+      "x": -6,
+      "y": 14,
+      "layer": "前寨"
+    },
+    {
+      "id": "/d/pingyang/drill_ground",
+      "label": "演武場",
+      "area": "平陽寨",
+      "x": -7,
+      "y": 14,
+      "layer": "前寨"
+    },
+    {
+      "id": "/d/pingyang/barracks",
+      "label": "營房",
+      "area": "平陽寨",
+      "x": -5,
+      "y": 14,
+      "layer": "前寨"
+    },
+    {
+      "id": "/d/pingyang/stone_steps",
+      "label": "石階",
+      "area": "平陽寨",
+      "x": -7,
+      "y": 13,
+      "layer": "前寨"
+    },
+    {
+      "id": "/d/pingyang/mid_camp",
+      "label": "中寨",
+      "area": "平陽寨",
+      "x": -6,
+      "y": 13,
+      "layer": "中寨"
+    },
+    {
+      "id": "/d/pingyang/granary",
+      "label": "糧倉",
+      "area": "平陽寨",
+      "x": -5,
+      "y": 13,
+      "layer": "中寨"
+    },
+    {
+      "id": "/d/pingyang/armory",
+      "label": "軍械庫",
+      "area": "平陽寨",
+      "x": -7,
+      "y": 13,
+      "layer": "中寨"
+    },
+    {
+      "id": "/d/pingyang/plank_road",
+      "label": "棧道",
+      "area": "平陽寨",
+      "x": -6,
+      "y": 12,
+      "layer": "中寨"
+    },
+    {
+      "id": "/d/pingyang/upper_camp",
+      "label": "上寨",
+      "area": "平陽寨",
+      "x": -7,
+      "y": 12,
+      "layer": "上寨"
+    },
+    {
+      "id": "/d/pingyang/hall",
+      "label": "聚義廳",
+      "area": "平陽寨",
+      "x": -7,
+      "y": 11,
+      "layer": "上寨"
+    },
+    {
+      "id": "/d/pingyang/war_room",
+      "label": "軍議堂",
+      "area": "平陽寨",
+      "x": -6,
+      "y": 11,
+      "layer": "上寨"
+    },
+    {
+      "id": "/d/pingyang/watchtower",
+      "label": "望樓",
+      "area": "平陽寨",
+      "x": -8,
+      "y": 12,
+      "layer": "上寨"
+    },
+    {
+      "id": "/d/pingyang/cliff_foot",
+      "label": "斷崖下",
+      "area": "平陽寨",
+      "x": -7,
+      "y": 10,
+      "layer": "上寨"
+    },
+    {
+      "id": "/d/pingyang/cliff_top",
+      "label": "崖頂",
+      "area": "平陽寨",
+      "x": -7,
+      "y": 10,
+      "layer": "崖頂"
+    },
+    {
+      "id": "/d/pingyang/cave1",
+      "label": "石洞",
+      "area": "平陽寨",
+      "x": -7,
+      "y": 10,
+      "layer": "石洞"
+    },
+    {
+      "id": "/d/pingyang/cave2",
+      "label": "石洞",
+      "area": "平陽寨",
+      "x": -8,
+      "y": 10,
+      "layer": "石洞"
+    },
+    {
+      "id": "/d/pingyang/stone_hall",
+      "label": "石廳",
+      "area": "平陽寨",
+      "x": -9,
+      "y": 10,
+      "layer": "石洞"
+    },
+    {
+      "id": "/d/pingyang/inner_chamber",
+      "label": "內府",
+      "area": "平陽寨",
+      "x": -10,
+      "y": 10,
+      "layer": "內府"
+    },
+    {
+      "id": "/d/wele/road_s1",
+      "label": "南行官道",
+      "area": "水嵐縣",
+      "x": -7,
+      "y": 13
+    },
+    {
+      "id": "/d/wele/road_s2",
+      "label": "十里長亭",
+      "area": "水嵐縣",
+      "x": -8,
+      "y": 14
+    },
+    {
+      "id": "/d/wele/road_s3",
+      "label": "兆隱界碑",
+      "area": "兆隱縣",
+      "x": -9,
+      "y": 15
+    },
+    {
+      "id": "/d/wele/zroad",
+      "label": "兆隱官道",
+      "area": "兆隱縣",
+      "x": -10,
+      "y": 16
+    },
+    {
+      "id": "/d/wele/path",
+      "label": "青石小徑",
+      "area": "兆隱縣",
+      "x": -11,
+      "y": 17
+    },
+    {
+      "id": "/d/wele/gate",
+      "label": "山門",
+      "area": "白象寺",
+      "x": -11,
+      "y": 18
+    },
+    {
+      "id": "/d/wele/tianwang",
+      "label": "天王殿",
+      "area": "白象寺",
+      "x": -11,
+      "y": 19
+    },
+    {
+      "id": "/d/wele/yard",
+      "label": "練武坪",
+      "area": "白象寺",
+      "x": -11,
+      "y": 20
+    },
+    {
+      "id": "/d/wele/hall",
+      "label": "大雄寶殿",
+      "area": "白象寺",
+      "x": -11,
+      "y": 21
+    },
+    {
+      "id": "/d/wele/bell",
+      "label": "小鐘樓",
+      "area": "白象寺",
+      "x": -12,
+      "y": 20
+    },
+    {
+      "id": "/d/wele/stele",
+      "label": "碑廊",
+      "area": "白象寺",
+      "x": -9,
+      "y": 20
+    },
+    {
+      "id": "/d/wele/backyard",
+      "label": "寺後院",
+      "area": "白象寺",
+      "x": -11,
+      "y": 22
+    },
+    {
+      "id": "/d/wele/luohan",
+      "label": "羅漢堂",
+      "area": "白象寺",
+      "x": -12,
+      "y": 21
+    },
+    {
+      "id": "/d/wele/bell2",
+      "label": "懸鐘閣",
+      "area": "白象寺",
+      "x": -12,
+      "y": 20,
+      "layer": "樓上"
+    },
+    {
+      "id": "/d/wele/stupa",
+      "label": "塔林小徑",
+      "area": "白象寺",
+      "x": -9,
+      "y": 21
+    },
+    {
+      "id": "/d/wele/pavilion",
+      "label": "小涼亭",
+      "area": "白象寺",
+      "x": -10,
+      "y": 22
+    },
+    {
+      "id": "/d/wele/kitchen",
+      "label": "香積廚",
+      "area": "白象寺",
+      "x": -12,
+      "y": 23
+    },
+    {
+      "id": "/d/wele/maze/entry",
+      "label": "石階",
+      "area": "白象寺",
+      "x": -11,
+      "y": 22,
+      "layer": "石階"
+    },
+    {
+      "id": "/d/wele/corner",
+      "label": "庭院角落",
+      "area": "白象寺",
+      "x": -12,
+      "y": 22
+    },
+    {
+      "id": "/d/wele/library",
+      "label": "藏經閣",
+      "area": "白象寺",
+      "x": -9,
+      "y": 22
+    },
+    {
+      "id": "/d/wele/guest",
+      "label": "雲水寮",
+      "area": "白象寺",
+      "x": -13,
+      "y": 23
+    },
+    {
+      "id": "/d/wele/guest2",
+      "label": "觀景台",
+      "area": "白象寺",
+      "x": -13,
+      "y": 23,
+      "layer": "樓上"
+    },
+    {
+      "id": "/d/wele/maze/jingzuo",
+      "label": "靜坐室",
+      "area": "白象寺",
+      "x": -11,
+      "y": 22,
+      "layer": "羅漢陣"
+    },
+    {
+      "id": "/d/wele/maze/bajiao",
+      "label": "芭蕉室",
+      "area": "白象寺",
+      "x": -11,
+      "y": 23,
+      "layer": "羅漢陣"
+    },
+    {
+      "id": "/d/wele/maze/kaixin",
+      "label": "開心室",
+      "area": "白象寺",
+      "x": -12,
+      "y": 23,
+      "layer": "羅漢陣"
+    },
+    {
+      "id": "/d/wele/maze/jubo",
+      "label": "舉缽室",
+      "area": "白象寺",
+      "x": -11,
+      "y": 24,
+      "layer": "羅漢陣"
+    },
+    {
+      "id": "/d/wele/maze/fuhu",
+      "label": "伏虎室",
+      "area": "白象寺",
+      "x": -11,
+      "y": 25,
+      "layer": "羅漢陣"
+    },
+    {
+      "id": "/d/wele/maze/xiaoshi",
+      "label": "笑獅室",
+      "area": "白象寺",
+      "x": -10,
+      "y": 25,
+      "layer": "羅漢陣"
+    },
+    {
+      "id": "/d/wele/maze/zuolu",
+      "label": "坐鹿室",
+      "area": "白象寺",
+      "x": -9,
+      "y": 25,
+      "layer": "羅漢陣"
+    },
+    {
+      "id": "/d/wele/maze/budai",
+      "label": "布袋室",
+      "area": "白象寺",
+      "x": -10,
+      "y": 24,
+      "layer": "羅漢陣"
+    },
+    {
+      "id": "/d/wele/maze/qixiang",
+      "label": "騎象室",
+      "area": "白象寺",
+      "x": -8,
+      "y": 24,
+      "layer": "羅漢陣"
+    },
+    {
+      "id": "/d/wele/maze/xianglong",
+      "label": "降龍室",
+      "area": "白象寺",
+      "x": -10,
+      "y": 23,
+      "layer": "羅漢陣"
+    },
+    {
+      "id": "/d/wele/maze/tuota",
+      "label": "托塔室",
+      "area": "白象寺",
+      "x": -7,
+      "y": 24,
+      "layer": "羅漢陣"
+    },
+    {
+      "id": "/d/wele/maze/kanmen",
+      "label": "看門室",
+      "area": "白象寺",
+      "x": -10,
+      "y": 22,
+      "layer": "羅漢陣"
+    },
+    {
+      "id": "/d/wele/maze/tanshou",
+      "label": "探手室",
+      "area": "白象寺",
+      "x": -7,
+      "y": 25,
+      "layer": "羅漢陣"
+    },
+    {
+      "id": "/d/wele/maze/waer",
+      "label": "挖耳室",
+      "area": "白象寺",
+      "x": -10,
+      "y": 21,
+      "layer": "羅漢陣"
+    },
+    {
+      "id": "/d/wele/maze/guojiang",
+      "label": "過江室",
+      "area": "白象寺",
+      "x": -9,
+      "y": 22,
+      "layer": "羅漢陣"
+    },
+    {
+      "id": "/d/wele/maze/huanxi",
+      "label": "歡喜室",
+      "area": "白象寺",
+      "x": -6,
+      "y": 25,
+      "layer": "羅漢陣"
+    },
+    {
+      "id": "/d/wele/maze/changmei",
+      "label": "長眉室",
+      "area": "白象寺",
+      "x": -9,
+      "y": 23,
+      "layer": "羅漢陣"
+    },
+    {
+      "id": "/d/wele/maze/chensi",
+      "label": "沉思室",
+      "area": "白象寺",
+      "x": -8,
+      "y": 22,
+      "layer": "羅漢陣"
+    },
+    {
+      "id": "/d/wele/tower",
+      "label": "藏經塔底",
+      "area": "白象寺",
+      "x": -7,
+      "y": 22,
+      "layer": "羅漢陣"
     }
   ],
   "edges": [
@@ -7797,6 +8496,18 @@
       "from": "/d/qiaoyin/mid_lane2",
       "to": "/d/qiaoyin/west_street3",
       "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/qiaoyin/gamble",
+      "to": "/d/qiaoyin/north_street3",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/qiaoyin/north_street3",
+      "to": "/d/qiaoyin/gamble",
+      "direction": "west",
       "resolved": true
     },
     {
@@ -13989,6 +14700,1212 @@
       "from": "/d/snow/ngate",
       "to": "/d/goat/sroad1",
       "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/path",
+      "to": "/d/qiaoyin_east/fork",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/path",
+      "to": "/d/arena/slope",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/slope",
+      "to": "/d/arena/path",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/slope",
+      "to": "/d/arena/stand",
+      "direction": "camp",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/stand",
+      "to": "/d/arena/slope",
+      "direction": "out",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring11",
+      "to": "/d/arena/ring21",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring11",
+      "to": "/d/arena/ring12",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring12",
+      "to": "/d/arena/ring22",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring12",
+      "to": "/d/arena/ring13",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring12",
+      "to": "/d/arena/ring11",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring13",
+      "to": "/d/arena/ring23",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring13",
+      "to": "/d/arena/ring14",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring13",
+      "to": "/d/arena/ring12",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring14",
+      "to": "/d/arena/ring24",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring14",
+      "to": "/d/arena/ring13",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring21",
+      "to": "/d/arena/ring11",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring21",
+      "to": "/d/arena/ring31",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring21",
+      "to": "/d/arena/ring22",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring22",
+      "to": "/d/arena/ring12",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring22",
+      "to": "/d/arena/ring32",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring22",
+      "to": "/d/arena/ring23",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring22",
+      "to": "/d/arena/ring21",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring23",
+      "to": "/d/arena/ring13",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring23",
+      "to": "/d/arena/ring33",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring23",
+      "to": "/d/arena/ring24",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring23",
+      "to": "/d/arena/ring22",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring24",
+      "to": "/d/arena/ring14",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring24",
+      "to": "/d/arena/ring34",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring24",
+      "to": "/d/arena/ring23",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring31",
+      "to": "/d/arena/ring21",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring31",
+      "to": "/d/arena/ring41",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring31",
+      "to": "/d/arena/ring32",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring32",
+      "to": "/d/arena/ring22",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring32",
+      "to": "/d/arena/ring42",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring32",
+      "to": "/d/arena/ring33",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring32",
+      "to": "/d/arena/ring31",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring33",
+      "to": "/d/arena/ring23",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring33",
+      "to": "/d/arena/ring43",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring33",
+      "to": "/d/arena/ring34",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring33",
+      "to": "/d/arena/ring32",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring34",
+      "to": "/d/arena/ring24",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring34",
+      "to": "/d/arena/ring44",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring34",
+      "to": "/d/arena/ring33",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring41",
+      "to": "/d/arena/ring31",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring41",
+      "to": "/d/arena/ring42",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring42",
+      "to": "/d/arena/ring32",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring42",
+      "to": "/d/arena/ring43",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring42",
+      "to": "/d/arena/ring41",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring43",
+      "to": "/d/arena/ring33",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring43",
+      "to": "/d/arena/ring44",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring43",
+      "to": "/d/arena/ring42",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring44",
+      "to": "/d/arena/ring34",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/arena/ring44",
+      "to": "/d/arena/ring43",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/qiaoyin_east/fork",
+      "to": "/d/arena/path",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/wild_path",
+      "to": "/d/pingyang/rock_ridge",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/wild_path",
+      "to": "/d/wuwei/road8",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/rock_ridge",
+      "to": "/d/pingyang/wild_path",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/rock_ridge",
+      "to": "/d/pingyang/gully1",
+      "direction": "southdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/gully1",
+      "to": "/d/pingyang/rock_ridge",
+      "direction": "northup",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/gully1",
+      "to": "/d/pingyang/gully2",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/gully2",
+      "to": "/d/pingyang/gully1",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/gully2",
+      "to": "/d/pingyang/gully_bend",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/gully_bend",
+      "to": "/d/pingyang/gully2",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/gully_bend",
+      "to": "/d/pingyang/woods",
+      "direction": "southup",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/woods",
+      "to": "/d/pingyang/gully_bend",
+      "direction": "northdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/woods",
+      "to": "/d/pingyang/forest_path",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/forest_path",
+      "to": "/d/pingyang/woods",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/forest_path",
+      "to": "/d/pingyang/forest_edge",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/forest_edge",
+      "to": "/d/pingyang/forest_path",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/forest_edge",
+      "to": "/d/pingyang/s_road",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/s_road",
+      "to": "/d/pingyang/forest_edge",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/s_road",
+      "to": "/d/pingyang/shop",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/s_road",
+      "to": "/d/pingyang/mountain_path",
+      "direction": "northup",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/shop",
+      "to": "/d/pingyang/s_road",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/shop",
+      "to": "/d/pingyang/guest_room",
+      "direction": "enter",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/guest_room",
+      "to": "/d/pingyang/shop",
+      "direction": "out",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/mountain_path",
+      "to": "/d/pingyang/s_road",
+      "direction": "southdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/mountain_path",
+      "to": "/d/pingyang/scree",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/scree",
+      "to": "/d/pingyang/mountain_path",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/scree",
+      "to": "/d/pingyang/lookout",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/lookout",
+      "to": "/d/pingyang/scree",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/lookout",
+      "to": "/d/pingyang/gate",
+      "direction": "eastup",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/gate",
+      "to": "/d/pingyang/lookout",
+      "direction": "westdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/gate",
+      "to": "/d/pingyang/front_camp",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/front_camp",
+      "to": "/d/pingyang/gate",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/front_camp",
+      "to": "/d/pingyang/drill_ground",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/front_camp",
+      "to": "/d/pingyang/barracks",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/drill_ground",
+      "to": "/d/pingyang/front_camp",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/drill_ground",
+      "to": "/d/pingyang/stone_steps",
+      "direction": "northup",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/barracks",
+      "to": "/d/pingyang/front_camp",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/stone_steps",
+      "to": "/d/pingyang/drill_ground",
+      "direction": "southdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/stone_steps",
+      "to": "/d/pingyang/mid_camp",
+      "direction": "eastup",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/mid_camp",
+      "to": "/d/pingyang/stone_steps",
+      "direction": "westdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/mid_camp",
+      "to": "/d/pingyang/granary",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/mid_camp",
+      "to": "/d/pingyang/armory",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/mid_camp",
+      "to": "/d/pingyang/plank_road",
+      "direction": "northup",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/granary",
+      "to": "/d/pingyang/mid_camp",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/armory",
+      "to": "/d/pingyang/mid_camp",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/plank_road",
+      "to": "/d/pingyang/mid_camp",
+      "direction": "southdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/plank_road",
+      "to": "/d/pingyang/upper_camp",
+      "direction": "westup",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/upper_camp",
+      "to": "/d/pingyang/plank_road",
+      "direction": "eastdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/upper_camp",
+      "to": "/d/pingyang/hall",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/upper_camp",
+      "to": "/d/pingyang/watchtower",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/hall",
+      "to": "/d/pingyang/upper_camp",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/hall",
+      "to": "/d/pingyang/war_room",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/hall",
+      "to": "/d/pingyang/cliff_foot",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/war_room",
+      "to": "/d/pingyang/hall",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/watchtower",
+      "to": "/d/pingyang/upper_camp",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/cliff_foot",
+      "to": "/d/pingyang/hall",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/cliff_top",
+      "to": "/d/pingyang/cave1",
+      "direction": "enter",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/cave1",
+      "to": "/d/pingyang/cliff_top",
+      "direction": "out",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/cave1",
+      "to": "/d/pingyang/cave2",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/cave2",
+      "to": "/d/pingyang/cave1",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/cave2",
+      "to": "/d/pingyang/stone_hall",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/stone_hall",
+      "to": "/d/pingyang/cave2",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/stone_hall",
+      "to": "/d/pingyang/inner_chamber",
+      "direction": "enter",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/inner_chamber",
+      "to": "/d/pingyang/stone_hall",
+      "direction": "out",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/cliff_foot",
+      "to": "/d/pingyang/cliff_top",
+      "direction": "climb",
+      "resolved": true
+    },
+    {
+      "from": "/d/pingyang/cliff_top",
+      "to": "/d/pingyang/cliff_foot",
+      "direction": "climb",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road8",
+      "to": "/d/pingyang/wild_path",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/road_s1",
+      "to": "/d/wuwei/road8",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/road_s1",
+      "to": "/d/wele/road_s2",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/road_s2",
+      "to": "/d/wele/road_s1",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/road_s2",
+      "to": "/d/wele/road_s3",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/road_s3",
+      "to": "/d/wele/road_s2",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/road_s3",
+      "to": "/d/wele/zroad",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/zroad",
+      "to": "/d/wele/road_s3",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/zroad",
+      "to": "/d/wele/path",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/path",
+      "to": "/d/wele/zroad",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/path",
+      "to": "/d/wele/gate",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/gate",
+      "to": "/d/wele/path",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/gate",
+      "to": "/d/wele/tianwang",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/tianwang",
+      "to": "/d/wele/gate",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/tianwang",
+      "to": "/d/wele/yard",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/yard",
+      "to": "/d/wele/tianwang",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/yard",
+      "to": "/d/wele/hall",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/yard",
+      "to": "/d/wele/bell",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/yard",
+      "to": "/d/wele/stele",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/hall",
+      "to": "/d/wele/yard",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/hall",
+      "to": "/d/wele/backyard",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/hall",
+      "to": "/d/wele/luohan",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/bell",
+      "to": "/d/wele/yard",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/bell",
+      "to": "/d/wele/bell2",
+      "direction": "up",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/stele",
+      "to": "/d/wele/yard",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/stele",
+      "to": "/d/wele/stupa",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/backyard",
+      "to": "/d/wele/hall",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/backyard",
+      "to": "/d/wele/pavilion",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/backyard",
+      "to": "/d/wele/kitchen",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/backyard",
+      "to": "/d/wele/maze/entry",
+      "direction": "down",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/luohan",
+      "to": "/d/wele/hall",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/luohan",
+      "to": "/d/wele/corner",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/bell2",
+      "to": "/d/wele/bell",
+      "direction": "down",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/stupa",
+      "to": "/d/wele/stele",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/stupa",
+      "to": "/d/wele/library",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/pavilion",
+      "to": "/d/wele/backyard",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/kitchen",
+      "to": "/d/wele/guest",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/kitchen",
+      "to": "/d/wele/backyard",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/entry",
+      "to": "/d/wele/backyard",
+      "direction": "up",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/corner",
+      "to": "/d/wele/luohan",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/library",
+      "to": "/d/wele/stupa",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/guest",
+      "to": "/d/wele/kitchen",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/guest",
+      "to": "/d/wele/guest2",
+      "direction": "up",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/guest2",
+      "to": "/d/wele/guest",
+      "direction": "down",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/jingzuo",
+      "to": "/d/wele/backyard",
+      "direction": "up",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/jingzuo",
+      "to": "/d/wele/maze/bajiao",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/bajiao",
+      "to": "/d/wele/maze/jingzuo",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/bajiao",
+      "to": "/d/wele/maze/kaixin",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/bajiao",
+      "to": "/d/wele/maze/jubo",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/kaixin",
+      "to": "/d/wele/maze/bajiao",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/jubo",
+      "to": "/d/wele/maze/bajiao",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/jubo",
+      "to": "/d/wele/maze/fuhu",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/fuhu",
+      "to": "/d/wele/maze/jubo",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/fuhu",
+      "to": "/d/wele/maze/xiaoshi",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/xiaoshi",
+      "to": "/d/wele/maze/fuhu",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/xiaoshi",
+      "to": "/d/wele/maze/zuolu",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/zuolu",
+      "to": "/d/wele/maze/xiaoshi",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/zuolu",
+      "to": "/d/wele/maze/budai",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/zuolu",
+      "to": "/d/wele/maze/qixiang",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/budai",
+      "to": "/d/wele/maze/zuolu",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/budai",
+      "to": "/d/wele/maze/xianglong",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/qixiang",
+      "to": "/d/wele/maze/zuolu",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/qixiang",
+      "to": "/d/wele/maze/tuota",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/xianglong",
+      "to": "/d/wele/maze/budai",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/xianglong",
+      "to": "/d/wele/maze/kanmen",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/tuota",
+      "to": "/d/wele/maze/qixiang",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/tuota",
+      "to": "/d/wele/maze/tanshou",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/kanmen",
+      "to": "/d/wele/maze/xianglong",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/kanmen",
+      "to": "/d/wele/maze/waer",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/kanmen",
+      "to": "/d/wele/maze/guojiang",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/tanshou",
+      "to": "/d/wele/maze/tuota",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/tanshou",
+      "to": "/d/wele/maze/huanxi",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/waer",
+      "to": "/d/wele/maze/kanmen",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/guojiang",
+      "to": "/d/wele/maze/kanmen",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/guojiang",
+      "to": "/d/wele/maze/changmei",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/guojiang",
+      "to": "/d/wele/maze/chensi",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/huanxi",
+      "to": "/d/wele/maze/tanshou",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/changmei",
+      "to": "/d/wele/maze/guojiang",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/chensi",
+      "to": "/d/wele/maze/guojiang",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/maze/chensi",
+      "to": "/d/wele/tower",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/wele/tower",
+      "to": "/d/wele/hall",
+      "direction": "leave",
+      "resolved": true
+    },
+    {
+      "from": "/d/wuwei/road8",
+      "to": "/d/wele/road_s1",
+      "direction": "southwest",
       "resolved": true
     }
   ],

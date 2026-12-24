@@ -6,8 +6,13 @@
 
 inherit F_VILLAGER;
 
-// 拿過古錢的角色（物件本身；重新上線就是新物件，老太婆重生清單也會清空）。
-static object *coin_given = ({});
+// 暫時標記（離線就沒了，使用者定案，2026-12-21）：
+// arbaomanto：從阿寶手上拿到梳子；有它老太婆才收梳子。
+// gammercoin：從老太婆手上拿到古錢；有它吳長貴、利丰華、老乞婆才收古錢。
+#define COMB_MARK "arbaomanto"
+#define COIN_MARK "gammercoin"
+// gammercomb：梳子已經交給老太婆；同一次上線再交梳子，她只說「人老了」（使用者定案，2026-12-21）。
+#define GAVE_MARK "gammercomb"
 
 // 走到這些地方時只准往指定方向走，避免走出雪亭鎮（使用者定案，2026-11-08）。
 // 平時隨機走動、戰鬥中逃跑、氣不足時逃跑都照這張表；表上沒有的房間照原本隨機走。
@@ -53,6 +58,9 @@ void create()
 		(: random_move :),
 	}) );
 	set_stat_notify("kee", 40);
+
+	// 任務 NPC：不可被通靈之術附身（使用者指示，2026-12-21）。
+	set("no_slave", 1);
 
 	set_power("A");
 	setup();
@@ -102,6 +110,7 @@ private void give_coin(object who)
 
 	if( environment(who) != environment() ) return;
 	ob = new(__DIR__"obj/coin");
+	who->set_temp(COIN_MARK, 1);
 	// 給古錢時要有敘述（使用者指示 #39，2026-11-08）。
 	if( ob->move(who) )
 		message_vision("瞎眼老太婆從懷裡摸出一枚黑黝黝的古錢，塞進$N的手裡。\n", who);
@@ -140,11 +149,9 @@ void relay_say(object ob, string arg)
 			command("giggle");
 			command("pat " + ob->query("id"));
 			ob->delete_temp("thief_qualified");
-			// 已經是盜賊的人重解梳子任務：再給一枚古錢（瑯夷派拜師與老乞婆的信物）。
-			// 同一個角色、同一個老太婆只給一次；角色重新上線或老太婆重生後可再拿（使用者定案，2026-11-06）。
+			// 已經是盜賊的人重解梳子任務：再給一枚古錢（拜師與老乞婆的信物）。
+			// 次數由阿寶的梳子標記管著，不另外限制（使用者定案，2026-12-21）。
 			if( (string)ob->query_class() == "thief" ) {
-				if( member_array(ob, coin_given) != -1 ) return;
-				coin_given += ({ ob });
 				do_chat(({
 					"瞎眼老太婆說道：乖孩子，這個再給你。\n",
 					(: give_coin, ob :),
@@ -152,7 +159,6 @@ void relay_say(object ob, string arg)
 				return;
 			}
 			if( (string)ob->query_class() != "commoner" ) return;
-			coin_given += ({ ob });
 			ob->set_class("thief");
 			tell_object(ob, CYN + "你正式成為一名盜賊了。\n" NOR);
 			ob->improve_skill("sneak", 20);
@@ -234,12 +240,20 @@ void init()
 	}
 }
 
+private int thief_done(object player)
+{
+	string faction = player->query("custom_faction");
+
+	return stringp(faction) && faction != ""
+		&& (player->query_skill("killerhood", 1) || player->query_learn("killerhood"));
+}
+
 private void ask_join(object player)
 {
 	if( !player || environment(player)!=environment() ) return;
 
-	coin_given -= ({ 0 });
-	if( player->query_class() == "thief" && member_array(player, coin_given) == -1 ) {
+	// 有門派又學過殺手本能的盜賊，古錢對他已經沒用（使用者定案，2026-12-21）。
+	if( player->query_class() == "thief" && !thief_done(player) ) {
 		command("whisper " + player->query("id") +
 			" 好傢伙﹐又是你這小賊﹖手腳倒是越來越俐落了。再叫聲「祖奶奶」來聽聽 ...");
 		player->set_temp("thief_qualified", 1);
@@ -257,9 +271,19 @@ int accept_object(object player, object ob)
 {
 	if( player->query_temp("try/fon")!=43 ){
 		if( !ob->id("annatto comb") ) return 0;
+		// 不是親手從阿寶那裡拿到的梳子不收（使用者定案，2026-12-21）。
+		if( !player->query_temp(COMB_MARK) ) {
+			command("say 這梳子哪來的﹖婆婆可不收來路不明的東西。");
+			return notify_fail("");
+		}
 		command("say 咦﹖這 ... 這是 ... 我的梳子﹗");
-		do_chat((: ask_join, player :));
 		call_out("drop_item", 1, ob);
+		if( player->query_temp(GAVE_MARK) ) {
+			do_chat((: command, "say 唉 ... 人老了﹐連隨身的梳子都常常丟掉。" :));
+			return 1;
+		}
+		player->set_temp(GAVE_MARK, 1);
+		do_chat((: ask_join, player :));
 		return 1;
 	}
 	if( ob->id("__ID_CHALLIE__") )	{

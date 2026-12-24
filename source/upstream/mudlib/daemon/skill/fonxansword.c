@@ -51,7 +51,7 @@ private void create()
     });
 
     art_entry     = 20;
-    art_entry_msg = "你終於練成了封山劍法。\n";
+    art_entry_msg = "你已經熟悉了封山劍法的招式。\n";
 
     ma_coef  = 10;
     mm_start = 30;

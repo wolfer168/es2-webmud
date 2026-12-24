@@ -33,6 +33,7 @@ extern "C" {
 #define O_HIDDEN                0x0400	/* We're hidden from nonprived objs  */
 #define O_EFUN_SOCKET           0x0800	/* efun socket references object     */
 #define O_WILL_RESET            0x1000	/* reset will be called next time    */
+#define O_DESTRUCT_PENDING      0x2000	/* destructed, waiting for destruct2() */
 #define O_UNUSED                0x8000
 
 /*

@@ -135,12 +135,14 @@ private string member_title(object ob)
 
 private string member_nick(object ob)
 {
-    string nick = ob->query("clan/nick");
+    // 用 CLAN_D 整理過、照網頁版的寬度計算，夾了網頁版寬度不一的符號就當沒有暱稱（2026-12-19）。
+    string nick = CLAN_D->clean_nick(ob->query("clan/nick"));
+    int w;
 
-    if( !stringp(nick) || nick == "" || nick == "無"
-    || dwidth(nick) > NICK_WIDTH )
+    if( !nick || nick == "" || nick == "無"
+    || (w = CLAN_D->nick_width(nick)) > NICK_WIDTH )
 	return "　無　" + fill(NICK_WIDTH - 2);
-    return "「" + nick + "」" + fill(NICK_WIDTH - dwidth(nick));
+    return "「" + nick + "」" + fill(NICK_WIDTH - w);
 }
 
 int do_members()
@@ -264,6 +266,10 @@ varargs int clan_line(string msg,int emote)
 	tmp = me->query_temp("pending/hidden");
 	me->delete_temp("pending/hidden");
     }
+
+    // 表情系統產生的句子已經帶著換行，這裡統一去掉，送出時只加一次，
+    // 才不會多出一行空行。
+    while( strlen(msg) && msg[<1] == '\n' ) msg = msg[0..<2];
 
     usr = filter_array(users(), "filter_clan", this_object());
     if(sizeof(usr))

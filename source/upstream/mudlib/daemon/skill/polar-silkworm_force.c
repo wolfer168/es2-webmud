@@ -49,7 +49,7 @@ void attack_using(object me, object opponent, object weapon) { }
 /* 學成：累積到 20 級門檻，gain 時直接練成 20 級。 */
 void skill_completed(object me, string skill)
 {
-    tell_object(me, HIW "一縷寒意自丹田升起﹐沿著經脈緩緩流轉﹐你的冰蠶奇功總算有了小成。\n" NOR);
+    tell_object(me, HIW "你的冰蠶奇功已有小成了。\n" NOR);
 }
 
 /* 每級獎勵（引擎）；練成之後每升一級精、氣、神上限 +1／+1／+2。

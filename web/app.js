@@ -503,8 +503,14 @@ function compactGameOutput(s){
       if(kept.length&&kept[kept.length-1]==='')kept.pop();
       continue;
     }
+    const hadCarry=!!carry;
     let line=carry+raw.replace(/^[ \t]*>[ \t]+(?=\S)/,'');carry='';
-    if(!cleanText(line)&&/\x1b\[/.test(line)){carry=line;continue;}
+    // 上一行只剩色碼（例如訊息結尾換行後才收 NOR）時，接下來原本就是空行的那一行要保留成空行，
+    // 不能跟著被併掉；否則下一則訊息刻意留的前後空行會消失（擂台廣播，2026-12-20）。
+    if(!cleanText(line)&&/\x1b\[/.test(line)){
+      if(hadCarry&&!cleanText(raw).trim()&&!/\x1b\[/.test(raw)){kept.push(line);continue;}
+      carry=line;continue;
+    }
     kept.push(line);
   }
   if(isPromptOnly(partial)){
