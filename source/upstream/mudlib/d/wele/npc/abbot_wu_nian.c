@@ -18,6 +18,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 
 #define FACTION     "bonze.wele"
 #define TICK        2
+#define STYLE_CHANCE 30                     // 打鬥中每個心跳施展羅漢四式的機率（%）
 #define Q           "wele/nuhmu/"           // 玩家身上的任務記號
 #define COOLDOWN    1800                    // 失敗後要隔 30 分鐘才能再試
 #define PATH_ROOM   "/d/wele/path"
@@ -46,7 +47,7 @@ void create()
     set("title", "白象寺方丈");
     set_race("human");
     set_class("monk");
-    set_level(65);
+    set_level(70);
     set("gender", "male");
     set("age", 85);
     set("long",
@@ -66,8 +67,25 @@ void create()
     map_skill("parry", "anima staff");
     map_skill("unarmed", "buddha hands");
     map_skill("dodge", "chi-yung steps");
-    set_power("A");
+    // 強度、精氣神與根骨（使用者指示，2026-12-24）：70 S；精 2000、氣 2500、神 1000、根骨 60，
+    // 不隨強度自動計算（作法同劉乙忘玄）。
+    set_attr("con", 60);
+    set_stat_maximum("gin", 2000);
+    set_stat_maximum("kee", 2500);
+    set_stat_maximum("sen", 1000);
+    // 羅漢降魔功四式不必領悟、不耗羅漢真氣（使用者指示，2026-12-24）。
+    set("luohan_force/free_style", 1);
+    set_power("S");
     setup();
+    // 五次恢復（共用機制，見 std/char/npc.c）：以佛法與內力回復（使用者指示，2026-12-24）。
+    set_recovery(5);
+    set("recovery_msg",
+        HIY "\n$N低宣一聲佛號﹐雙掌合十垂目入定。\n"
+        "一股精純的內力自丹田湧遍周身﹐轉眼間$N神完氣足﹐寶相莊嚴更勝先前。\n\n" NOR);
+    foreach( string st, int v in ([ "gin": 2000, "kee": 2500, "sen": 1000 ]) ) {
+        set_stat_effective(st, v);
+        set_stat_current(st, v);
+    }
     // 六合玲瓏靴是唯一物品、沒有替代裝備：拿得到才穿（docs/NPC_ITEM_PLACEMENT 與 CLAUDE.md 唯一裝備規則）。
     boots = carry_object("/custom/armor/feet/wonder_boots");   // 六合玲瓏靴
     // 照蔚楓的寫法：拿得到六合玲瓏靴就穿它；它還在世上別人手裡，才穿羅漢鞋（使用者指示，2026-12-24）。
@@ -171,6 +189,27 @@ int acquire_skill(object me, string skill)
 // ------------------------------------------------------------------
 // 弟子進方丈室：醉酒告誡、提點任務「怒目低眉」
 // ------------------------------------------------------------------
+
+// ------------------------------------------------------------------
+// 戰鬥行為（使用者指示，2026-12-24）：打鬥中每個心跳有 30% 機會施展羅漢降魔功四式，
+// 不耗羅漢真氣：舉缽伏虎式、托塔過江式各 35%，騎象笑獅式 20%（正蓄著時改用舉缽），歡喜看門式 10%。
+// ------------------------------------------------------------------
+
+static void heart_beat()
+{
+    string style;
+    int r;
+
+    ::heart_beat();
+    if( !this_object() || !living(this_object()) || !is_fighting() || is_busy() ) return;
+    if( random(100) >= STYLE_CHANCE ) return;
+    r = random(100);
+    if( r < 35 ) style = "bowl";
+    else if( r < 70 ) style = "pagoda";
+    else if( r < 90 ) style = query_temp("luohan_force/elephant") ? "bowl" : "elephant";
+    else style = "gate";
+    SKILL_D("luohan force")->exert_function(this_object(), style);
+}
 
 void init()
 {

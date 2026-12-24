@@ -111,7 +111,7 @@
 | 85 | 艾小虎 | Ai xiao-hu | `custom/legacy_npc/ai_xiao_hu.c` | 焱硝山／山腳下 | 黑齒族 | 武者 | 45 | A | 虎刀門（`fighter.tiger`） | — |
 | 86 | 衛兵 | Guard | `custom/legacy_npc/guard.c` | 白虎堂／白虎堂內院 | 夜叉族 | 軍人 | 20 | B | — | — |
 | 87 | 韓龍 | Han long | `custom/legacy_npc/han_long.c` | 白虎堂／— | 夜叉族 | 武者 | 30 | B | — | — |
-| 88 | 無念大師 | Abbot wu-nian | `d/wele/npc/abbot_wu_nian.c` | 白象寺／白象寺方丈 | 人類 | 和尚 | 65 | A | /d/wele/abbot（2026-12-24 放進地圖） | — |
+| 88 | 無念大師 | Abbot wu-nian | `d/wele/npc/abbot_wu_nian.c` | 白象寺／白象寺方丈 | 人類 | 和尚 | 70 | S | /d/wele/abbot（2026-12-24 放進地圖） | — |
 | 89 | 鍾豪 | Chung hao | `custom/legacy_npc/chung_hao.c` | 碧幽部落／鍾豪房 | 釘靈族 | 武者 | 10 | B | — | — |
 | 90 | 趙弘春 | Chao hong chun | `d/ziyan/npc/chao_hong_chun.c` | 紫煙鎮／— | 人類 | 平民 | 5 | C | — | — |
 | 91 | 上官小翠 | Senkun tez | `d/chin/npc/senkun_tez.c` | 老劍山／客房 | 人類 | 武者 | 10 | B | — | — |

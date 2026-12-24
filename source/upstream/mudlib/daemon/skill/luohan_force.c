@@ -27,6 +27,7 @@ inherit SKILL;
 #define KEE_GAIN        3
 #define KEE_SEN_COST    50
 #define LEARNED         "luohan_force/styles/"      // 已領悟的四式：bowl、pagoda、elephant、gate
+#define FREE_STYLE      "luohan_force/free_style"   // NPC 用：不必領悟、不耗羅漢真氣（無念大師，使用者指示 2026-12-24）
 #define ELEPHANT_TIME   10                          // 騎象笑獅式：5 回合（一回合 2 秒）
 
 private void create()
@@ -191,13 +192,13 @@ private mixed style_ready(object me, string style, string name, int need)
 {
     object *enemies;
 
-    if( !me->query(LEARNED + style) )
+    if( !me->query(FREE_STYLE) && !me->query(LEARNED + style) )
         return notify_fail("你還沒有領悟" + name + "。\n");
     if( me->query_skill("luohan force", 1) < need )
         return notify_fail("你的羅漢降魔功火候未到﹐還施展不了" + name + "。\n");
     if( me->skill_mapped("force") != "luohan force" )
         return notify_fail("你得先以羅漢降魔功為內功﹐才施展得出" + name + "。\n");
-    if( query_kee(me) < 1 )
+    if( !me->query(FREE_STYLE) && query_kee(me) < 1 )
         return notify_fail("你體內的羅漢真氣已然用盡﹐須得先運轉周天。\n");
     enemies = filter(me->query_enemy(), (: objectp($1) && environment($1) == environment($2) :), me);
     if( !sizeof(enemies) ) return notify_fail("你並未與人交手。\n");
@@ -206,6 +207,7 @@ private mixed style_ready(object me, string style, string name, int need)
 
 private void use_kee(object me)
 {
+    if( me->query(FREE_STYLE) ) return;
     me->add_temp(KEE_MARK, -1);
 }
 
