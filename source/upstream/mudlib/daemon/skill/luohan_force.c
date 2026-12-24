@@ -60,7 +60,7 @@ void skill_completed(object me, string sk)
 /* 每級獎勵與里程碑；growth_level 記錄已給過的等級，避免重複發放。 */
 private void level_reward(object me, int lv)
 {
-    int bonus;
+    int *bonus;
 
     if( !userp(me) ) return;
     if( me->query("luohan_force/growth_level") >= lv ) return;
@@ -69,23 +69,25 @@ private void level_reward(object me, int lv)
     me->gain_score("martial art", lv * 10);
     if( lv > 30 ) me->gain_score("martial mastery", (lv - 30) * 10);
 
-    me->advance_stat("gin", 3);
-    me->advance_stat("kee", 3);
-    me->advance_stat("sen", 1);
+    // 每級精、氣、神 +2／+4／+2（使用者指示，2026-12-25）。
+    me->advance_stat("gin", 2);
+    me->advance_stat("kee", 4);
+    me->advance_stat("sen", 2);
 
+    // 里程碑精、氣、神：100 級 20／30／10、140 級 30／50／20、180 級 50／80／30（使用者指示，2026-12-25）。
     switch( lv ) {
-    case 100: bonus = 20; break;
-    case 140: bonus = 30; break;
-    case 180: bonus = 50; break;
+    case 100: bonus = ({ 20, 30, 10 }); break;
+    case 140: bonus = ({ 30, 50, 20 }); break;
+    case 180: bonus = ({ 50, 80, 30 }); break;
     default: return;
     }
     if( me->query("luohan_force/milestone_" + lv) ) return;
     me->set("luohan_force/milestone_" + lv, 1);
     me->set_attr("str", me->query_attr("str", 1) + (lv == 100 ? 1 : 2));
     me->set_attr("con", me->query_attr("con", 1) + (lv == 100 ? 1 : 2));
-    me->advance_stat("gin", bonus);
-    me->advance_stat("kee", bonus);
-    me->advance_stat("sen", bonus);
+    me->advance_stat("gin", bonus[0]);
+    me->advance_stat("kee", bonus[1]);
+    me->advance_stat("sen", bonus[2]);
     tell_object(me, HIY "你的羅漢降魔功又精進了一層﹐周身筋骨隱隱作響。\n"
         "你的膂力增強了。\n"
         "你的根骨也更加堅實了。\n" NOR);
