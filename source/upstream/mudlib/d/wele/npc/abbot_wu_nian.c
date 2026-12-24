@@ -70,6 +70,8 @@ void create()
     // 強度、精氣神與根骨（使用者指示，2026-12-24）：70 S；精 2000、氣 2500、神 1000、根骨 60，
     // 不隨強度自動計算（作法同劉乙忘玄）。
     set_attr("con", 60);
+    set_attr("str", 45);   // 膂力 45（使用者指示，2026-12-24）
+    set_attr("cor", 45);   // 膽識 45（使用者指示，2026-12-24）
     set_stat_maximum("gin", 2000);
     set_stat_maximum("kee", 2500);
     set_stat_maximum("sen", 1000);
