@@ -115,21 +115,23 @@ int accept_info(object ob, string type)
     return type == "skills";
 }
 
+/* 拜師條件（2026-12-25 先照此做，待使用者確認）：平民拜師當下成為和尚；已是和尚但還沒有門派的也收；
+ * 其他職業不能改投。只收男眾，不收刑天、夜叉、阿修羅（這三族本來就不能當和尚）。 */
 int accept_apprentice(object me)
 {
-    string faction = me->query("custom_faction"), race = me->query_race();
+    string faction = me->query("custom_faction"), race = me->query_race(), cls = me->query_class();
 
     if( faction == FACTION ) return 1;
-    if( me->query_class() != "monk" ) {
-        command("say 施主並非佛門中人﹐老衲收不得。");
+    if( race == "headless" || race == "yaksa" || race == "ashura" ) {
+        call_out("refuse_race", 0, me);
         return 0;
     }
     if( me->query("gender") == "female" ) {
         command("say 本寺向來不收女弟子﹐施主的向佛之心﹐老衲心領了。");
         return 0;
     }
-    if( race == "headless" || race == "yaksa" || race == "ashura" ) {
-        call_out("refuse_race", 0, me);
+    if( cls != "commoner" && cls != "monk" ) {
+        command("say 施主早已走上別條路子﹐佛門不奪人所學﹐老衲收不得。");
         return 0;
     }
     if( stringp(faction) && faction != "" ) {
@@ -149,6 +151,7 @@ void refuse_race(object me)
 int init_apprentice(object me)
 {
     if( ::init_apprentice(me) ) {
+        if( me->query_class() != "monk" ) me->set_class("monk");   // 平民拜師當下成為和尚
         me->set("title", "白象寺弟子");
         me->set("custom_faction", FACTION);
         talking = me;
