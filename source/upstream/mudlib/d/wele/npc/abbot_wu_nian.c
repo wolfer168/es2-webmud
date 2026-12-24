@@ -24,7 +24,8 @@ inherit "/custom/legacy_npc/legacy_npc";
 #define PATH_ROOM   "/d/wele/path"
 #define ROAD_ROOM   "/d/wele/zroad"
 
-string *SKILLS = ({ "luohan force", "buddha hands", "chi-yung blaze blade", "anima staff", "chi-yung steps", "absorption" });
+string *SKILLS = ({ "luohan force", "buddha hands", "chi-yung blaze blade", "anima staff", "chi-yung steps", "absorption",
+    "force", "unarmed", "parry", "dodge", "twohanded blade", "twohanded staff" });
 string *ARTS = ({ "luohan force", "buddha hands", "chi-yung blaze blade", "anima staff", "chi-yung steps" });
 
 // 讀理一關的三問：題目、答案關鍵詞（說出其中一個就算答對）。
@@ -62,6 +63,14 @@ void create()
     set_skill("buddha hands", 200);
     set_skill("chi-yung steps", 200);
     set_skill("absorption", 200);
+    set_skill("chi-yung blaze blade", 200);
+    // 基本技能：弟子才向他學得到入門（使用者指示，2026-12-25）。
+    set_skill("force", 200);
+    set_skill("unarmed", 200);
+    set_skill("parry", 200);
+    set_skill("dodge", 200);
+    set_skill("twohanded blade", 200);
+    set_skill("twohanded staff", 200);
     map_skill("force", "luohan force");
     map_skill("twohanded staff", "anima staff");
     map_skill("parry", "anima staff");
@@ -183,6 +192,9 @@ int acquire_skill(object me, string skill)
 
     if( me->query("custom_faction") != FACTION ) return 0;
     if( member_array(skill, SKILLS) == -1 ) return 0;
+    // 內功與羅漢降魔功：人物等級 5 才教（使用者指示，2026-12-25，比照利丰華）。
+    if( (skill == "force" || skill == "luohan force") && me->query_level() < 5 )
+        return notify_fail("無念大師搖頭道﹕你的根基尚淺﹐內功的門道還摸不透﹐先把底子打穩再來。\n");
     if( objectp(art = SKILL_D(skill)) && function_exists("valid_learn", art) && !art->valid_learn(me) ) return 0;
     if( me->query_learn(skill) >= me->skill_threshold(skill, 1) )
         return notify_fail("無念大師微微一笑﹕入門的道理都說給你聽了﹐往後要靠你自己參悟。\n");
