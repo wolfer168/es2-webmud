@@ -1,4 +1,6 @@
 #include <ansi.h>
+#define OVERPOWER_COST   250     // exert overpower 消耗的氣
+#define OVERPOWER_RATIO  150     // 十五成功力
 inherit SKILL;
 
 private void create()
@@ -169,6 +171,23 @@ int do_refresh(object me)
     return 1;
 }
 
+/* overpower（虎刀門鬼才才有，使用者指示 2026-12-24；舊站「消耗 250 氣，作戰時將使出十五成的功力」）：
+ * 消耗 250 氣，把出手功力設成十五成，一直維持到玩家自己用 exert <數字> 改回。
+ * 共用的 exert 指令只能設一到十成，這裡直接設 force_ratio，不動系統指令。 */
+int do_overpower(object me)
+{
+    if( !me->query("tiger_blade/ghost") )
+        return notify_fail("你對瘋虎功的領悟還不夠深﹐催不出更霸道的功力。\n");
+    if( me->query("force_ratio") >= OVERPOWER_RATIO )
+        return notify_fail("你早已將瘋虎功催到了極致。\n");
+    if( me->query_stat("kee") <= OVERPOWER_COST )
+        return notify_fail("你的氣不夠﹐催不動這股霸道的功力。\n");
+    me->consume_stat("kee", OVERPOWER_COST);
+    me->set("force_ratio", OVERPOWER_RATIO);
+    message_vision(HIR "$N仰天一聲虎吼﹐瘋虎功逆衝經脈﹐周身骨節爆響﹐刀上殺氣暴漲！\n" NOR, me, 0, 1);
+    return 1;
+}
+
 varargs int exert_function(object me, string func, object target)
 {
     switch(func) {
@@ -182,6 +201,8 @@ varargs int exert_function(object me, string func, object target)
         return do_powerup(me);
     case "refresh":
         return do_refresh(me);
+    case "overpower":
+        return do_overpower(me);
     default:
         return notify_fail("瘋虎功沒有這種功能。\n");
     }
