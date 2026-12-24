@@ -131,7 +131,7 @@ int accept_apprentice(object me)
         return 0;
     }
     if( cls != "commoner" && cls != "monk" ) {
-        command("say 施主早已走上別條路子﹐佛門不奪人所學﹐老衲收不得。");
+        command("say 施主已心有所向﹐又何必來試探老衲呢？");
         return 0;
     }
     if( stringp(faction) && faction != "" ) {
