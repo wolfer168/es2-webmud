@@ -174,7 +174,7 @@ void apprentice_line(object me, int i)
 {
     string *lines = ({
         "本寺武學出自佛門﹐佛法參透一分﹐武功才精進一分。",
-        "只修武不參禪是一身蠻力﹐只參禪不修武護不住山門﹐兩者偏廢不得。",
+        "我派以禪入武、護國濟民﹐習武鍛體也得修佛養性﹐不可偏廢。",
     });
 
     if( !here(me) || i >= sizeof(lines) ) { done_talking(); return; }
