@@ -192,7 +192,8 @@ int acquire_skill(object me, string skill)
 
 // ------------------------------------------------------------------
 // 戰鬥行為（使用者指示，2026-12-24）：打鬥中每個心跳有 30% 機會施展羅漢降魔功四式，
-// 不耗羅漢真氣：舉缽伏虎式、托塔過江式各 35%，騎象笑獅式 20%（正蓄著時改用舉缽），歡喜看門式 10%。
+// 不耗羅漢真氣：舉缽伏虎式、托塔過江式各 40%，騎象笑獅式 20%（正蓄著時改用舉缽）。
+// 不施展歡喜看門式：掌門不脫離戰鬥（使用者指示，2026-12-24）。
 // ------------------------------------------------------------------
 
 static void heart_beat()
@@ -204,10 +205,9 @@ static void heart_beat()
     if( !this_object() || !living(this_object()) || !is_fighting() || is_busy() ) return;
     if( random(100) >= STYLE_CHANCE ) return;
     r = random(100);
-    if( r < 35 ) style = "bowl";
-    else if( r < 70 ) style = "pagoda";
-    else if( r < 90 ) style = query_temp("luohan_force/elephant") ? "bowl" : "elephant";
-    else style = "gate";
+    if( r < 40 ) style = "bowl";
+    else if( r < 80 ) style = "pagoda";
+    else style = query_temp("luohan_force/elephant") ? "bowl" : "elephant";
     SKILL_D("luohan force")->exert_function(this_object(), style);
 }
 
