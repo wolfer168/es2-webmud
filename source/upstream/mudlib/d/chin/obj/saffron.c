@@ -6,7 +6,7 @@ inherit F_FOOD;
 
 void create()
 {
-    set_name("藏紅花", ({ "saffron" }));
+    set_name("藏紅花", ({ "saffron flower", "flower" }));
     if( !clonep() ) {
         set("unit", "些");
         set("base_unit", "朵");

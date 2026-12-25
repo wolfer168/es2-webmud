@@ -156,6 +156,10 @@
   - 防具：鎧甲 `armor`、衣袍 `cloth`、頭 `helmet`、頸 `necklace`、手 `gloves`、指 `ring`、腰 `belt`、腿 `legs`、腳 `boots`。
 - **例外：可以研讀（`study`）的東西一律加上 `book`**（使用者指示，2026-12-25），放在最後面，已經有就不重複。
   不只書籍：武器防具可以研讀的，物品類別與 `book` 兩個都列，例如玄晦戰甲列 `"black harness", "harness", "armor", "book"`。
+- **例外：鎧甲的合寫字可以拆出 `plate`、`mail`**（使用者指示，2026-12-25）：鎖子甲列 `"ringmail", "armor", "mail"`，
+  銀霜鎧列 `"silver platemail of frost", "platemail", "armor", "plate", "mail"`。
+- **例外：裝在容器裡的酒（液體物件）可以加 `liquor`**（使用者指示，2026-12-25）：它像大水缸裡的水一樣是液體，跟酒壺是兩個東西。
+  例如燒刀子的酒列 `"shaodaozi", "liquor"`，酒壺只列 `"shaodaozi"`。
 - 程式自己認東西用的內部記號（例如 `__ID_ARBAO__`、`snow_inn_waiter`、`coin_money`）不是給玩家打的，照舊保留。
 - **技能的代號只有一個**，存檔、`enable`、技能檔都靠它認，系統沒有別名可列；取名時照完整代號寫，不要拆。
 - 改 ID 前先搜尋程式裡的 `present("…")`、`id("…")`，確認拿掉或新增的字不會讓別的程式找不到或認錯東西。

@@ -5,7 +5,7 @@ inherit F_DRINK;
 
 void create()
 {
-    set_name("燒刀子", ({ "shaodaozi" }));
+    set_name("燒刀子", ({ "shaodaozi", "liquor" }));
     if( !clonep() ) {
         set("long", "高粱釀成的烈酒，酒色清亮，一入喉便像一團火直燒到肚裡。\n");
         set("density", 1);

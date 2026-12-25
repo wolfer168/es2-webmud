@@ -4,7 +4,7 @@ inherit COMBINED_ITEM;
 
 void create()
 {
-	set_name("混沌丹", ({"pill of chaos", "pill"}));
+	set_name("混沌丹", ({"pill of chaos", "pill", "chaos pill"}));
 	if( !clonep() ) {
 		set("unit", "些");
 		set("long",
