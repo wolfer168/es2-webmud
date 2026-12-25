@@ -13,6 +13,6 @@ void create()
     set("value", 200);
     set("long", "一本【無量壽經】，記載無量壽佛發下的四十八大願，以及西方淨土莊嚴殊勝的景象。\n");
     set("required/skill", (["literate": 20, "archaic attainment": 10, "absorption": 25]));
-    set("content", (["literate": 90, "archaic attainment": 80, "absorption": 60]));
+    set("content", (["literate": 90, "archaic attainment": 90, "absorption": 60]));
     setup();
 }

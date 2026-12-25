@@ -14,6 +14,6 @@ void create()
     set("long", "一本【般若波羅密多心經】，經文簡短，卻字字闡述色空不二的般若智慧，是佛門弟子入門必讀的經典。\n");
     set("required/skill", (["literate": 10, "archaic attainment": 0]));
     set("required/class", "monk");
-    set("content", (["literate": 60, "archaic attainment": 25, "absorption": 30]));
+    set("content", (["literate": 60, "archaic attainment": 60, "absorption": 30]));
     setup();
 }
