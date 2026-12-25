@@ -9,7 +9,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("\x1b[1;30m玄晦戰甲\x1b[m", ({ "black harness", "harness", "armor" }));
+    set_name("\x1b[1;30m玄晦戰甲\x1b[m", ({ "black harness", "harness", "armor", "book" }));
     set_weight(5000);
     setup_armor();
 

@@ -9,7 +9,7 @@ inherit F_BLADE;
 
 void create()
 {
-    set_name("\x1b[1;30m邪門歪刀\x1b[m", ({ "evil-lopsided blade", "blade" }));
+    set_name("\x1b[1;30m邪門歪刀\x1b[m", ({ "evil-lopsided blade", "blade", "book" }));
     set_weight(6100);
     init_damage(3, 12, 90, 5, "blade");
 
