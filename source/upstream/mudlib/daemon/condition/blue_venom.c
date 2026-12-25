@@ -62,6 +62,9 @@ void poison(object me, object from)
 {
     mapping data = me->query_condition("blue_venom");
 
+    /* 練武假人是死物，毒上不了身，也不出現中毒的敘述（docs/NPC_DUMMY.md） */
+    if( me->query("training_dummy") ) return;
+
     tell_object(me, "你突然感到一陣冷冽的蝕骨之痛從傷口傳了過來！\n");
     if( environment(me) )
         message("vision", me->name() + "突然感到一陣冷冽的蝕骨之痛從傷口傳了過來！\n",
