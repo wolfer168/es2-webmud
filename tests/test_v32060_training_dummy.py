@@ -74,3 +74,12 @@ def test_no_awareness_and_no_hp_report():
         assert f"case {case}:" in s
     assert 'if( what == "gin" ) return 0;' in s
     assert 'if( what == "kee" ) return 0;' in s
+
+def test_poison_message_skipped_for_dummy():
+    # 中毒敘述在 set_condition() 之前就印出，所以毒的程式要先擋下假人。
+    for f in ("custom/condition/weapon_poison.c", "daemon/condition/blue_venom.c"):
+        body = (MUD / f).read_text(encoding="utf-8").split("void poison(object me, object from)", 1)[1]
+        before = body.split("tell_object(", 1)[0]
+        assert 'if( me->query("training_dummy") ) return;' in before, f
+    gnaw = (MUD / "daemon/race/blackteeth/gnaw.c").read_text(encoding="utf-8")
+    assert 'if (roll < ratio && !victim->query("training_dummy")) {' in gnaw

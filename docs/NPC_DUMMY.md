@@ -10,6 +10,10 @@
   挨打仍回傳正的傷害值，修練經驗照常累計。
 - 毒與狀態：`/feature/char/condition.c` 的 `set_condition()` 遇到 `training_dummy` 直接略過，
   所以任何毒、法術狀態都上不了假人。
+- 中毒敘述（2026-12-25）：毒的敘述原本在 `set_condition()` 之前就印出來，假人沒中毒卻會顯示中毒。
+  改由毒的共用程式先檢查 `training_dummy`，是假人就不印敘述也不上毒：
+  `custom/condition/weapon_poison.c`（六種兵器毒共用）、`daemon/condition/blue_venom.c`（藍涎刀）、
+  `daemon/race/blackteeth/gnaw.c`（黑齒咬擊照樣咬得到，只是沒有毒）。新增自己印敘述的毒時也要先檢查。
 - 假人類 NPC 一律 `inherit "/feature/npc/dummy";`，只寫名字與說明，不再各自複製覆寫。
 
 ## 目前的假人
@@ -19,6 +23,8 @@
 | 冷梅莊假人 | `d/swaylan/lunmay/npc/stake.c` |
 | 百花村石獅子 | `d/npc/stone_lion.c` |
 | 白雲觀石假人 | `d/qiaoyin_east/npc/stone_stake.c` |
+| 武威軍營木樁假人 | `d/wuwei/npc/stake.c` |
+| 幫派木樁林戰魁 | `d/clan/npc/combat_stake.c` |
 | 石製假人（測試用，巫師房間） | `custom/wizroom/w/windstory/obj/stone_stake.c` |
 
 全專案搜過 `training_dummy`、木樁、石獅、石像、稻草人等，只有這些是假人（見上表）；
