@@ -12,4 +12,6 @@
 　 　●tactic charge：虎襲。低頭沉肩撞向對手，必定命中，
 　 　　　　　　　　　　　撞得對手停頓片刻；耗精與氣，精或氣太少時
 　 　　　　　　　　　　　使不出來。要在戰鬥中施展。
+　 　●指定目標：tactic charge for <目標>，例如 tactic charge for bandit；
+　 　　　　　　　目標要正在和你交手。不寫 for 就對第一個交手的對手施展。
 　 練成等級：1 級
