@@ -3,7 +3,7 @@
 
 用法：python3 tools/check_item_placement.py
 只讀檔，不改任何東西。列出兩種問題，有任何一項就以非 0 結束：
-  1. 還寫著舊路徑：程式裡寫的檔案已經搬走（adm/etc/moved_paths），原處也沒有檔案了。
+  1. 還寫著舊路徑：程式裡寫的檔案已經搬走（adm/etc/moved_paths）；原處還留著舊檔也算。
      在正式主機上跑，可以找出還沒上線的創作裡要改的路徑。
   2. 放錯位置：custom/armor、custom/weapon 或某一區 npc/obj/ 裡的裝備，
      照目前用到它的區域應該放在別的資料夾。
@@ -73,7 +73,7 @@ def problems():
     files, refs = scan()
     moved = load_moved()
     stale = [f'{user} 寫著 {target}，已搬到 {final_path(target, moved)}'
-             for user, target in refs if target in moved and target not in files]
+             for user, target in refs if target in moved]
     users = defaultdict(set)
     for user, target in refs:
         if area(user):
