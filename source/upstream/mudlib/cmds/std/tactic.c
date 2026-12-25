@@ -50,7 +50,7 @@ int help(object me)
 
 指定目標﹕後面加上 for <目標>，例如 tactic snake for bandit。
           目標必須是正在和你交手的人。只護住自己的陣式不用指定。
-不寫目標﹕對第一個和你交手的對手施展。
+不寫目標﹕從眼前和你交手的對手中隨機挑一個。
 
 兵法要先用 enable 指令選擇，例如
 enable strategy with tiger_array，陣式的名稱與用法可以參考該兵法的說明

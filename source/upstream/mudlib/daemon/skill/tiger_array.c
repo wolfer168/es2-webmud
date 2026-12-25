@@ -103,16 +103,18 @@ void skill_advanced(object me, string skill)
  * 都要手持雙手槍、雙手槍使用武威槍法、正在戰鬥。精（arrow）或氣（snake、circle）目前值要至少 200。
  * ------------------------------------------------------------------ */
 
+/* 有指定目標：要正在交手。沒指定：從同房間、正在交手的對手裡隨機挑一個（使用者指示，2026-12-25），
+ * 還醒著的優先。 */
 private object pick_target(object me, object target)
 {
-    object ob, *enemies;
+    object *enemies, *awake;
 
-    enemies = filter(me->query_enemy(), (: objectp($1) :));
-    if( !sizeof(enemies) ) return 0;
-    if( !objectp(target) ) return enemies[0];
-    foreach(ob in enemies)
-        if( ob == target ) return target;
-    return 0;
+    enemies = filter(me->query_enemy(), (: objectp($1) && environment($1) == environment($(me)) :));
+    if( objectp(target) )
+        return member_array(target, enemies) >= 0 ? target : 0;
+    awake = filter(enemies, (: living($1) :));
+    if( sizeof(awake) ) enemies = awake;
+    return sizeof(enemies) ? enemies[random(sizeof(enemies))] : 0;
 }
 
 private int can_follow(object me, object victim)
@@ -246,9 +248,11 @@ int tactic_action(object me, string act, object target)
         return notify_fail("需搭配武威槍法才可布" + name + "。\n");
     if( act == "circle" && objectp(target) )
         return notify_fail("方圓陣只護住自己﹐不用指定目標。\n");
-    victim = pick_target(me, target);
-    if( !objectp(victim) )
-        return notify_fail("你並未與這個人交手。\n");
+    if( act != "circle" ) {
+        victim = pick_target(me, target);
+        if( !objectp(victim) )
+            return notify_fail(objectp(target) ? "你並未與這個人交手。\n" : "對手不在眼前。\n");
+    }
 
     if( me->query_temp("tiger_array/cd/" + act) > time() )
         return notify_fail("你的氣息尚未平復﹐還布不出" + name + "。\n");
