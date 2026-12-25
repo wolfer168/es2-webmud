@@ -6,14 +6,6 @@
 
 inherit ROOM;
 
-// 寨中突圍時寨門只進不出：玩家要等平陽寨這一邊歸零才出得去（docs/AREA_PINGYANG.md）。
-int valid_leave(object me, string dir)
-{
-    if( dir == "westdown" && userp(me) && !wizardp(me) && PINGYANG_WAR_D->gate_locked() )
-        return notify_fail("寨門早已用粗木槓死，門後刀槍林立，這會兒是出不去了。\n");
-    return ::valid_leave(me, dir);
-}
-
 void create()
 {
     set("short", "寨門");

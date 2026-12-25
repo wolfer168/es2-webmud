@@ -3,7 +3,7 @@
 //
 // 流程：
 //   軍議堂（/d/pingyang/war_room）look 沙盤 → get 密函：
-//     67% 被發現，沒拿到 → 甲線「寨中突圍」（全寨動員、寨門只進不出）。
+//     67% 被發現，沒拿到 → 甲線「寨中突圍」（全寨動員）。
 //     33% 拿到密函（30 分鐘沒交出去就失效，改名「過時的密函」）。
 //   密函交給公孫一笑 → 甲線；交給姜長纓 → 乙線「平陽來襲」（平陽寨攻打武威軍營）；
 //   交給宗定遠 → 丙線「掃蕩平陽山」（碎石坡擺出軍鼓，交信的人敲三通開戰）。
@@ -116,7 +116,6 @@ void create()
 
 string query_phase() { return phase; }
 string query_line() { return line; }
-int gate_locked() { return phase == "jia"; }
 int letter_available() { return phase == "idle"; }
 object *query_side(string s) { return s == "py" ? side_py - ({ 0 }) : side_ww - ({ 0 }); }
 int query_standing(string s) { return sizeof(filter_array(query_side(s), (: living :))); }
@@ -478,7 +477,7 @@ void start_jia(object who)
 
     begin_war("jia", who);
     shout(HIR, "平陽山上號角連聲，一寨接一寨地響了開去。");
-    shout(HIC, "公孫一笑朗聲道：封了寨門！敢闖寨就把小命擱在這吧！");
+    shout(HIC, "公孫一笑朗聲道：全寨聽令！敢闖寨就把小命擱在這吧！");
     boost_fortress(FORT_ROOMS, 0, 0);
     job((: spawn, PYN "kuo_lieh", 65, "S", "py", PY "upper_camp" :));
     for( i = 0; i < 3; i++ )  job((: spawn, PYN "vanguard", 50, "A", "py", PY + MUSTER_ROOMS[random(sizeof(MUSTER_ROOMS))] :));

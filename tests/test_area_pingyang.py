@@ -144,7 +144,7 @@ def test_event_daemon():
     d = read(MUD / 'daemon/misc/pingyang_war_d.c')
     assert '#define FOUND_CHANCE    67' in d
     assert '#define WAR_LIMIT       (900 * TICK)' in d and '#define TICK            2' in d and '#define LETTER_LIMIT    1800' in d
-    for msg in ['平陽山上號角連聲，一寨接一寨地響了開去。', '公孫一笑朗聲道：封了寨門！敢闖寨就把小命擱在這吧！',
+    for msg in ['平陽山上號角連聲，一寨接一寨地響了開去。', '公孫一笑朗聲道：全寨聽令！敢闖寨就把小命擱在這吧！',
                 '武威軍營外一支響箭破空而起，尖嘯聲拖得老長，久久不散。', '平陽寨突襲武威軍營！',
                 '公孫一笑在轅門前厲聲喝道：定遠奸賊！納命來！', '武威軍營的大軍漫山殺上，要一舉掃平平陽寨！',
                 '廝殺聲漸漸停歇，平陽寨上經此一役元氣大傷。', '平陽寨這一役元氣大傷，所有計畫只能按下不發。']:
@@ -161,7 +161,8 @@ def test_event_daemon():
         assert '#include "/d/pingyang/war_npc.h"' in s and 'PINGYANG_WAR_BOOST;\n    WUWEI_PIKE;\n    setup();' in s, f
         # 武威的人平時就配武威槍法（使用者指示，2026-12-22）
         assert '#include "/d/wuwei/wuwei_pike.h"' in s, f
-    assert 'gate_locked()' in read(P / 'gate.c')
+    # 寨門不封（使用者指示，2026-12-25）
+    assert 'gate_locked' not in read(P / 'gate.c') and 'gate_locked' not in d
     assert 'knock' in read(P / 'obj/war_drum.c') and '(knock)' in read(P / 'obj/war_drum.c')
 
 
