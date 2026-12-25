@@ -54,12 +54,14 @@ private void create()
 
 #define GHOST_MARK  "tiger_blade/ghost"   // 虎刀門鬼才（白象寺藏經塔底讀懂瘋虎功第三層，d/wele/tower.c）
 
-/* 雙手刀；虎刀門鬼才另外可以裝在左手刀上（使用者指示，2026-12-24，docs/martial_arts/白象寺_門派設計.md）。
+/* 雙手刀；虎刀門鬼才另外可以裝在左手刀上（使用者指示，2026-12-24，docs/martial_arts/白象寺_門派設計.md），
+ * 也可以裝在單手刀上（使用者指示，2026-12-25）。
  * enable 指令由玩家自己下，所以用 this_player() 判斷是不是鬼才。 */
 int valid_enable(string usage)
 {
     if( usage == "twohanded blade" ) return 1;
-    return usage == "secondhand blade" && objectp(this_player()) && this_player()->query(GHOST_MARK);
+    if( usage != "secondhand blade" && usage != "blade" ) return 0;
+    return objectp(this_player()) && this_player()->query(GHOST_MARK);
 }
 
 /* 鬼才：追擊打中時抽刀再補一刀，不可迴避、傷害相同（使用者定案，2026-12-24）。 */
