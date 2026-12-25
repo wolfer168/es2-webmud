@@ -147,6 +147,10 @@
   `abbot wu-nian` 列 `"abbot wu-nian", "abbot", "wu-nian", "wu", "nian"`。
 - **完整 ID 裡沒出現的字一律不用**，不另外加職業、身分、種類之類的別名。
   例如白象寺小沙彌的完整 ID 是 `novice`，就不能再加 `monk`；撞鐘僧 `bell monk` 本來就有這個字，才可以用 `monk`。
+- **例外：武器與防具可以加上物品類別的 ID**（使用者指示，2026-12-25），放在最後面，完整 ID 裡已經有就不重複。
+  例如井中月 `ceremonial moon` 列 `"ceremonial moon", "ceremonial", "moon", "blade"`。各類別用的字：
+  - 武器：劍 `sword`、刀 `blade`、斧 `axe`、錐匕 `dagger`、杖 `staff`、槍 `pike`、鎚 `hammer`、鞭 `whip`、針 `needle`。
+  - 防具：鎧甲 `armor`、衣袍 `cloth`、頭 `helmet`、頸 `necklace`、手 `gloves`、指 `ring`、腰 `belt`、腿 `legs`、腳 `boots`。
 - 程式自己認東西用的內部記號（例如 `__ID_ARBAO__`、`snow_inn_waiter`、`coin_money`）不是給玩家打的，照舊保留。
 - **技能的代號只有一個**，存檔、`enable`、技能檔都靠它認，系統沒有別名可列；取名時照完整代號寫，不要拆。
 - 改 ID 前先搜尋程式裡的 `present("…")`、`id("…")`，確認拿掉或新增的字不會讓別的程式找不到或認錯東西。
