@@ -27,6 +27,6 @@ void create()
     setup();
     carry_object("/d/npc/obj/steel_boots")->wear();   // 精鋼戰靴
     carry_object("/d/npc/obj/iron_helmet")->wear();   // 鐵盔
-    carry_object("/d/baobao/npc/obj/steel_bracers")->wear();   // 精鋼護腕
+    carry_object("/d/npc/obj/steel_bracers")->wear();   // 精鋼護腕
     carry_object("/d/npc/obj/ring_armor")->wear();   // 連身鎖子甲
 }

@@ -40,7 +40,7 @@ LONG
     set("attitude", "peaceful");   // 不主動攻擊（土匪檔預設主動攻擊，使用者指示 2026-12-17）
     setup();
     carry_object("/d/swaylan/forest/npc/obj/large_axe")->wield();
-    carry_object("/d/swaylan/forest/npc/obj/dragon_tiger_axe")->wield("secondhand axe");   // 青龍白虎斧
+    carry_object("/d/npc/obj/dragon_tiger_axe")->wield("secondhand axe");   // 青龍白虎斧
     carry_money("silver", 5 + random(26));
 }
 

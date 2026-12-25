@@ -181,18 +181,18 @@ n = 10：  必定釣起
 | 【五脈內經】book of five meridians | `obj/books/book_of_five_meridians.c` | 1 | 10% |
 | 空白符紙 | `custom/item/scroll/blank.c` | 3000 | 10% |
 | 化屍粉 | `obj/dust.c` | 1 | 10% |
-| 龍麟袋 dragon-skin bag | `custom/item/dragon_skin_bag.c` | 1 | 5% |
+| 龍麟袋 dragon-skin bag | `d/wutang/npc/obj/dragon_skin_bag.c` | 1 | 5% |
 | 【真言經】Canon of True Words | `obj/books/canon_of_true_words.c` | 1 | 5% |
 | 先天符 | `custom/item/scroll/nature.c` | 1000 | 5% |
 | 正陽符 | `custom/item/scroll/yang.c` | 1000 | 5% |
 | 少陰符 | `custom/item/scroll/yin.c` | 1000 | 5% |
 | 魚腸 fishy sword | `d/wutang/npc/obj/fishy_sword.c` | 1 | 5% |
 | 盤龍針 dragon needle | `d/wutang/npc/obj/dragon_needle.c` | 1 | 5% |
-| 戰神劈天刀 warlord blade | `d/wutang/npc/obj/warlord_blade.c` | 1 | 5% |
+| 戰神劈天刀 warlord blade | `d/npc/obj/warlord_blade.c` | 1 | 5% |
 | 谷玉 staff of wisdom | `d/wutang/npc/obj/staff_of_wisdom.c` | 1 | 5% |
 | 血月短斧 short axe of bloodmoon | `d/wutang/npc/obj/short_axe_of_bloodmoon.c` | 1 | 5% |
 | 金元寶 sycee | `obj/money/sycee.c` | 1 | 0.01% |
-| 混元一氣袋 | `custom/item/super_skin.c` | 1 | 5% |
+| 混元一氣袋 | `d/npc/obj/super_skin.c` | 1 | 5% |
 
 說明：
 

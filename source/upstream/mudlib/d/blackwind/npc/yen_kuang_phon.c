@@ -36,9 +36,9 @@ void create()
         set_stat_effective(st, v);
         set_stat_current(st, v);
     }
-    carry_object("/custom/weapon/sword/smashing_sword")->wield();   // 巨劍『破石』
-    carry_object("/custom/armor/armor/armor_of_violet_rohan")->wear();   // 紫羅點翠戰甲
-    carry_object("/custom/armor/cloth/sky_earth_cloth")->wear();   // 天地雲衫
+    carry_object("/d/blackwind/npc/obj/smashing_sword")->wield();   // 巨劍『破石』
+    carry_object("/d/blackwind/npc/obj/armor_of_violet_rohan")->wear();   // 紫羅點翠戰甲
+    carry_object("/d/blackwind/npc/obj/sky_earth_cloth")->wear();   // 天地雲衫
 }
 
 // 看到玩家就下殺手（attitude "aggressive"，由戰鬥程式出手），動手時照舊站紀錄喊一句。

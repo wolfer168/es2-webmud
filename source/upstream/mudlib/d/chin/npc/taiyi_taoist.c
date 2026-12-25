@@ -20,5 +20,5 @@ void create()
     set_power("B");
     setup();
     carry_object("/obj/area/obj/longsword")->wield();   // 長劍
-    carry_object("/custom/armor/cloth/gray_taoist_robe")->wear();   // 灰衣道袍
+    carry_object("/d/chin/npc/obj/gray_taoist_robe")->wear();   // 灰衣道袍
 }

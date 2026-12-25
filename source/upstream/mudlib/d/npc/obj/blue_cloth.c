@@ -1,4 +1,4 @@
-// /d/wutang/npc/obj/blue_cloth.c — 青布衣（Blue cloth），五堂鎮青年書生身上的衣服。
+// /d/npc/obj/blue_cloth.c — 青布衣（Blue cloth），五堂鎮青年書生身上的衣服。
 // 依設計表：防禦比一般布衣（obj/area/obj/cloth.c，防禦 1、價值 200）多 3，價值高 50%。
 #include <armor.h>
 

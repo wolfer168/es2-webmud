@@ -47,5 +47,5 @@ LONG
     setup();
     carry_object("/d/npc/obj/steelblade")->wield();
     carry_object("/d/npc/obj/leather_armor")->wear();
-    carry_object("/custom/armor/finger/finger_ring")->wear();   // 手指虎（使用者指示，2026-12-14）
+    carry_object("/d/npc/obj/finger_ring")->wear();   // 手指虎（使用者指示，2026-12-14）
 }

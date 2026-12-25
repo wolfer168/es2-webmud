@@ -24,6 +24,6 @@ void create()
         "中的是是非非。\n");
     set_power("B");
     setup();
-    carry_object("/d/baihua/npc/obj/straw_boots")->wear();   // 草鞋
+    carry_object("/d/npc/obj/straw_boots")->wear();   // 草鞋
     carry_object("/d/npc/obj/hemp_cloth")->wear();   // 麻布衣
 }

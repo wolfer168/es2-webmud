@@ -1,4 +1,4 @@
-// /d/oldpine/npc/obj/plate_gauntlets.c — 鐵片護手（使用者指示，2026-11-30）：膂力 +1、防禦力 3，價值 14000 文。
+// /d/npc/obj/plate_gauntlets.c — 鐵片護手（使用者指示，2026-11-30）：膂力 +1、防禦力 3，價值 14000 文。
 // 老松林匪首身上的護手；武威軍營點兵官派「清剿老松林匪首」的差事時，就是要帶回去的證物（docs/AREA_WUWEI.md 任務一）。
 #include <armor.h>
 

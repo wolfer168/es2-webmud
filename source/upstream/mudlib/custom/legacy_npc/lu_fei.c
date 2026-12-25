@@ -24,7 +24,7 @@ void create()
     setup();
     carry_object("/d/npc/obj/water_dragon_girdle")->wear();   // 蛟龍帶
     carry_object("/d/npc/obj/ring_of_mighty_lord")->wear();   // 霸王指環
-    carry_object("/d/baobao/npc/obj/royal_helmet")->wear();   // 霸王銅冠
+    carry_object("/d/npc/obj/royal_helmet")->wear();   // 霸王銅冠
     carry_object("/d/baobao/npc/obj/royal_armor")->wear();   // 霸王鎧
-    carry_object("/custom/weapon/blunt/whirlwind_blunt")->wield();   // 旋風流星槌
+    carry_object("/d/snow/npc/obj/whirlwind_blunt")->wield();   // 旋風流星槌
 }

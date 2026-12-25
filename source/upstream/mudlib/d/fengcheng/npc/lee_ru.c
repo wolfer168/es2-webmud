@@ -24,5 +24,5 @@ void create()
     set_power("B");
     setup();
     carry_object("/d/npc/obj/black_doli")->wear();   // 黑斗笠
-    carry_object("/d/fengcheng/npc/obj/steel_longsword")->wield();   // 精鋼長劍
+    carry_object("/d/npc/obj/steel_longsword")->wield();   // 精鋼長劍
 }

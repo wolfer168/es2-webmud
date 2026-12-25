@@ -22,8 +22,8 @@ void create()
     set_power("B");
     setup_raider();
     setup();
-    carry_object("/d/lee/npc/obj/black_stone_axe")->wield("axe");
-    carry_object("/d/lee/npc/obj/black_stone_axe")->wield("secondhand axe");
-    carry_object("/custom/armor/waist/golden_jade_belt")->wear();
+    carry_object("/d/npc/obj/black_stone_axe")->wield("axe");
+    carry_object("/d/npc/obj/black_stone_axe")->wield("secondhand axe");
+    carry_object("/d/lee/npc/obj/golden_jade_belt")->wear();
     carry_object("/d/lee/npc/obj/iron_rosary")->wear();
 }

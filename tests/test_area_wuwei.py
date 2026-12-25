@@ -287,9 +287,9 @@ def test_task_three_clues():
 
 def test_task_one_data():
     s = read(NPC / 'fan_tieshan.c')
-    for ev in ('/d/oldpine/npc/obj/plate_gauntlets', '/d/swaylan/forest/npc/obj/bi_jade_armor',
-               '/d/swaylan/forest/npc/obj/dragon_tiger_axe', '/d/swaylan/forest/npc/obj/needle_sword',
-               '/d/lee/npc/obj/black_stone_axe', '/custom/weapon/blunt/black_iron_hammer'):
+    for ev in ('/d/npc/obj/plate_gauntlets', '/d/npc/obj/bi_jade_armor',
+               '/d/npc/obj/dragon_tiger_axe', '/d/npc/obj/needle_sword',
+               '/d/npc/obj/black_stone_axe', '/d/npc/obj/black_iron_hammer'):
         assert '"' + ev + '"' in s, ev
         assert (MUD / (ev.lstrip('/') + '.c')).exists() or current(ev).exists(), ev
     assert '#define TALLY_COUNT 10' in s
@@ -312,7 +312,7 @@ def test_tea_jar_and_food():
 
 
 def test_plate_gauntlets():
-    g = read(MUD / 'd/oldpine/npc/obj/plate_gauntlets.c')
+    g = read(MUD / 'd/npc/obj/plate_gauntlets.c')
     assert '"armor": 3,' in g and '"str": 1,' in g and 'inherit F_HAND_EQ;' in g
     assert 'set("value", 14000);' in g and '彪' not in g.split('set_name')[1] and '徐' not in g.split('set_name')[1]   # 裝備上不放人名
     assert 'plate_gauntlets' in read(MUD / 'd/oldpine/npc/xue_biao.c')

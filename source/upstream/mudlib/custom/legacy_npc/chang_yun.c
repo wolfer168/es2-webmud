@@ -24,8 +24,8 @@ void create()
     set("custom_faction", "fighter.tiger");   // 虎刀門（docs/martial_arts/門派武功對照表.md）
     set_power("B");
     setup();
-    carry_object("/custom/armor/armor/hell_dragon_armor")->wear();   // 冥龍甲
+    carry_object("/d/pingyang/npc/obj/hell_dragon_armor")->wear();   // 冥龍甲
     carry_object("/custom/armor/cloth/tiger_coat")->wear();   // 斑斕虎氅
-    carry_object("/custom/armor/head/war_hat")->wear();   // 戰帽
+    carry_object("/d/lee/npc/obj/war_hat")->wear();   // 戰帽
     carry_object("/custom/weapon/blade/colosus_blade")->wield();   // 巨刀
 }

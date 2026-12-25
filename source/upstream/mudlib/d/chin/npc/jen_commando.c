@@ -27,10 +27,10 @@ void create()
         "有與會的人都知道他是朝廷暗中監視此間武人的密使。\n");
     set_power("B");
     setup();
-    carry_object("/custom/weapon/blade/snow_blade")->wield();   // 啐雪大刀
+    carry_object("/d/chin/npc/obj/snow_blade")->wield();   // 啐雪大刀
     carry_object("/d/npc/obj/ring_of_mighty_lord")->wear();   // 霸王指環
-    carry_object("/d/baobao/npc/obj/royal_helmet")->wear();   // 霸王銅冠
-    carry_object("/custom/armor/armor/iron_armor")->wear();   // 鐵戰甲
-    carry_object("/d/qiaoyin/npc/obj/cyan_cloth")->wear();   // 青布官服
-    carry_object("/d/baobao/npc/obj/steel_bracers")->wear();   // 精鋼護腕
+    carry_object("/d/npc/obj/royal_helmet")->wear();   // 霸王銅冠
+    carry_object("/d/npc/obj/iron_armor")->wear();   // 鐵戰甲
+    carry_object("/d/npc/obj/cyan_cloth")->wear();   // 青布官服
+    carry_object("/d/npc/obj/steel_bracers")->wear();   // 精鋼護腕
 }

@@ -26,7 +26,7 @@ void create()
     carry_object("/d/npc/obj/helmet")->wear();
     carry_object("/d/npc/obj/leather_armor")->wear();
     carry_object("/d/wuwei/npc/obj/nailed_boots")->wear();
-    carry_object("/custom/weapon/pike/war_lance")->wield("twohanded pike");
+    carry_object("/d/wuwei/npc/obj/war_lance")->wield("twohanded pike");
     if( clonep() ) call_out("expire", 600);   // 十分鐘沒人理會就消失
 }
 

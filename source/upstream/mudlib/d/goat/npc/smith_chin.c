@@ -31,8 +31,8 @@ void create()
     set("recovery_msg",
         HIR "\n$N低吼一聲﹐強行催谷真氣﹐滿身筋肉一塊塊鼓了起來﹐竟又抖擻起精神再戰。\n\n" NOR);
     carry_object("/d/goat/npc/obj/rime_blade");   // 霜墨：平時不裝備
-    carry_object("/custom/armor/leg/leather_leggings")->wear();
-    carry_object("/custom/armor/waist/topaz_belt")->wear();
+    carry_object("/d/goat/npc/obj/leather_leggings")->wear();
+    carry_object("/d/goat/npc/obj/topaz_belt")->wear();
 }
 
 // 有人對他出手：開口說話，同時拿起霜墨（只說一次）。

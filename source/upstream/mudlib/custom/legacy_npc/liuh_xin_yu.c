@@ -27,6 +27,6 @@ void create()
     setup();
     carry_object("/d/npc/obj/cloud_boots")->wear();   // 流雲靴
     carry_object("/d/npc/obj/lion_belt")->wear();   // 獅蠻帶
-    carry_object("/d/wutang/npc/obj/blue_cloth")->wear();   // 青布衣
+    carry_object("/d/npc/obj/blue_cloth")->wear();   // 青布衣
     carry_object("/d/shuiyue/npc/obj/colosus_sword")->wield();   // 巨劍
 }

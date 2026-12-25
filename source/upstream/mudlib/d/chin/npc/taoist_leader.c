@@ -40,8 +40,8 @@ void create()
     }));
     set_power("A");
     setup();
-    carry_object("/d/taiyi/npc/obj/shome_sword")->wield();   // 少眉劍
-    carry_object("/d/taiyi/npc/obj/black_cloth_boots")->wear();   // 黑布鞋
+    carry_object("/d/chin/npc/obj/shome_sword")->wield();   // 少眉劍
+    carry_object("/d/chin/npc/obj/black_cloth_boots")->wear();   // 黑布鞋
     carry_object("/d/npc/obj/green_robe")->wear();   // 青衣道袍
 }
 

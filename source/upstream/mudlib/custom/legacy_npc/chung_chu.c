@@ -29,6 +29,6 @@ void create()
     setup();
     carry_object("/d/npc/obj/steel_boots")->wear();   // 精鋼戰靴
     carry_object("/custom/armor/armor/dragon_plate_of_knights")->wear();   // 龍騎戰甲
-    carry_object("/d/baobao/npc/obj/steel_bracers")->wear();   // 精鋼護腕
-    carry_object("/custom/weapon/blunt/crasher_maul")->wield();   // 碎腦鎚
+    carry_object("/d/npc/obj/steel_bracers")->wear();   // 精鋼護腕
+    carry_object("/d/fengcheng/npc/obj/crasher_maul")->wield();   // 碎腦鎚
 }

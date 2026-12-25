@@ -24,8 +24,8 @@ void create()
         "老劍山徑的漫雨刀法, 使得他在武林的名號已是響亮異常!。\n");
     set_power("B");
     setup();
-    carry_object("/custom/armor/armor/shoulder_armor")->wear();   // 藍鋼肩甲
-    carry_object("/custom/armor/feet/flycloud_boots")->wear();   // 流雲鐵靴
-    carry_object("/custom/armor/cloth/broken_iron_cloth")->wear();   // 殘鐵衣
+    carry_object("/d/npc/obj/shoulder_armor")->wear();   // 藍鋼肩甲
+    carry_object("/d/chin/npc/obj/flycloud_boots")->wear();   // 流雲鐵靴
+    carry_object("/d/chin/npc/obj/broken_iron_cloth")->wear();   // 殘鐵衣
     carry_object("/d/npc/obj/ghosts_blade")->wield();   // 百鬼刀
 }

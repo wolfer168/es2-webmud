@@ -21,8 +21,8 @@ void create()
     set_power("B");
     setup_raider();
     setup();
-    carry_object("/custom/armor/finger/finger_ring")->wear();
+    carry_object("/d/npc/obj/finger_ring")->wear();
     carry_object("/d/lee/npc/obj/heart_plate")->wear();
-    carry_object("/custom/armor/waist/blessed_jade")->wear();
+    carry_object("/d/lee/npc/obj/blessed_jade")->wear();
     carry_object("/d/lee/npc/obj/sheepskin_vest")->wear();
 }

@@ -107,7 +107,7 @@ def test_chang_ba():
     for x in ['set_level(67);', 'set_power("S");', 'set_skill("tiger-blade", 200);', 'set_skill("tiger force", 200);',
               'set_attr("cor", 45);', 'set_attr("str", 40);', 'set_attr("con", 60);',
               'set_stat_maximum("gin", 1500);', 'set_stat_maximum("kee", 2000);', 'set_recovery(3);',
-              'exert_function("powerup")', '/custom/weapon/blade/tiger_blade', '/custom/weapon/blade/reckless_blade',
+              'exert_function("powerup")', '/d/blackwind/npc/obj/tiger_blade', '/d/blackwind/npc/obj/reckless_blade',
               'CYN "$N說道﹕想我張霸縱橫一世', '往自己脖子上一抹', '/d/blackwind/npc/obj/chang_ba_head']:
         assert x in s, x
     h = read(B / 'npc/obj/chang_ba_head.c')

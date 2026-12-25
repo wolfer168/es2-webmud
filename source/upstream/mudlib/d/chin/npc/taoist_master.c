@@ -49,10 +49,10 @@ void create()
         set_stat_effective(st, v);
         set_stat_current(st, v);
     }
-    carry_object("/custom/armor/cloth/taoist_robe")->wear();   // 道袍
-    carry_object("/custom/armor/finger/clear_ring")->wear();   // 淨身戒
+    carry_object("/d/chin/npc/obj/taoist_robe")->wear();   // 道袍
+    carry_object("/d/chin/npc/obj/clear_ring")->wear();   // 淨身戒
     // 儀陽劍是唯一的一把；被玩家打走（還在世上）時，正閒道長重生才改帶長劍（2026-11-20）。
-    sword = carry_object("/custom/weapon/sword/yiyoung_sword");   // 儀陽劍
+    sword = carry_object("/d/chin/npc/obj/yiyoung_sword");   // 儀陽劍
     if( !objectp(sword) || environment(sword) != this_object() )
         sword = carry_object("/obj/area/obj/longsword");   // 長劍
     if( objectp(sword) ) sword->wield();

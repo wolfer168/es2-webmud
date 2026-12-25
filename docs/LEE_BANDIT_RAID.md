@@ -72,8 +72,9 @@
 | `custom/armor/cloth/cowhide_vest.c` | `d/npc/obj/cowhide_vest.c` | 同上 |
 | `custom/armor/neck/iron_rosary.c` | `d/ziyan/npc/obj/iron_rosary.c` | 複製到 `d/lee/npc/obj/` |
 | `custom/armor/armor/heart_plate.c` | `d/snowkeep/npc/obj/heart_plate.c` | 複製到 `d/lee/npc/obj/` |
-| `custom/armor/feet/straw_boots.c` | `d/baihua/npc/obj/straw_boots.c` | 複製到 `d/lee/npc/obj/` |
-| `custom/weapon/blunt/black_iron_hammer.c`、`custom/armor/head/war_hat.c`、`golden_jade_belt.c`、`finger_ring.c`、`blessed_jade.c` | 仍在原處（`custom/`） | 直接用 |
+| `custom/armor/feet/straw_boots.c` | `d/npc/obj/straw_boots.c`（2026-12-25 改為多區共用） | 複製到 `d/lee/npc/obj/` |
+| `custom/weapon/blunt/black_iron_hammer.c`、`custom/armor/finger/finger_ring.c` | `d/npc/obj/` | 2026-12-25 搬出裝備庫，多區共用 |
+| `custom/armor/head/war_hat.c`、`custom/armor/waist/golden_jade_belt.c`、`custom/armor/waist/blessed_jade.c` | `d/lee/npc/obj/` | 2026-12-25 搬出裝備庫，李家村專用 |
 
 注意：這些裝備很多是**唯一（F_UNIQUE）**的嗎？製作前逐件檢查；若是唯一，照蔚楓寫法，並先提醒使用者「這件唯一物品沒有替代裝備，要不要設一件？」
 

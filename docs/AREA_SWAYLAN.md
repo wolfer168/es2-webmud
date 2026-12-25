@@ -1291,7 +1291,7 @@ NPC 敘述（新寫；設計表的背景寫進去）：
 ### 製作時發現的問題與決定
 
 - 龍鱗璧玉袍、青龍白虎斧、雙鬢鋏在專案裡**已有 ES2 原資料的物品檔**（`d/swaylan/forest/npc/obj/dragon_jade_robe.c`、
-  `d/swaylan/forest/npc/obj/dragon_tiger_axe.c`、`d/swaylan/forest/npc/obj/needle_sword.c`，目前沒有任何 NPC 使用），
+  `d/npc/obj/dragon_tiger_axe.c`、`d/npc/obj/needle_sword.c`，目前沒有任何 NPC 使用），
   數值與設計表不同（例如原資料的龍鱗璧玉袍是鎧甲、火焰防禦 20、定力 +1，沒有冰防禦；雙鬢鋏沒有射針特攻）。
   → 使用者決定「新數值、舊敘述」（2026-10-30）：這三個原資料檔的名稱與敘述保留，數值改照設計表。
   雙鬢鋏的傷害調到一下最高約 120（含傷害力 +5，使用者指示）；落空時 50% 射針傷氣 10。

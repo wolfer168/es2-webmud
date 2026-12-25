@@ -26,7 +26,7 @@ LONG
     set_power("A");
     set("attitude", "peaceful");   // 不主動攻擊（土匪檔預設主動攻擊，使用者指示 2026-12-17）
     setup();
-    carry_object("/d/swaylan/forest/npc/obj/needle_sword")->wield();      // 雙鬢鋏
+    carry_object("/d/npc/obj/needle_sword")->wield();      // 雙鬢鋏
     carry_object("/d/swaylan/forest/npc/obj/dragon_jade_robe")->wear();    // 龍鱗璧玉袍
     carry_object("/d/swaylan/forest/npc/obj/black_jade_pendant")->wear(); // 玄玉墜
     carry_money("silver", 5 + random(26));

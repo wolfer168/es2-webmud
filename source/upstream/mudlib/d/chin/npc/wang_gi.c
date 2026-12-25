@@ -20,5 +20,5 @@ void create()
     set_power("A");
     setup();
     carry_object("/d/npc/obj/ghosts_blade")->wield();   // 百鬼刀
-    carry_object("/custom/armor/waist/girl_girth")->wear();   // 束腰帶
+    carry_object("/d/chin/npc/obj/girl_girth")->wear();   // 束腰帶
 }
