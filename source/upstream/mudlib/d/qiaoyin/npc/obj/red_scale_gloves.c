@@ -6,7 +6,7 @@ inherit F_HAND_EQ;
 
 void create()
 {
-    set_name("火鱗手套", ({ "red_scale gloves", "gloves" }));
+    set_name("火鱗手套", ({ "red-scale gloves", "gloves" }));
     set_weight(400);
     setup_hand_eq();
 

@@ -6,7 +6,7 @@ inherit F_WAIST_EQ;
 
 void create()
 {
-    set_name("鑲珠束腰", ({ "perl girth", "girth", "belt" }));
+    set_name("鑲珠束腰", ({ "pearl girth", "girth", "belt" }));
     set_weight(800);
     setup_waist_eq();
 

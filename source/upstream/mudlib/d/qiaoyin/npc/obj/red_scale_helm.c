@@ -6,7 +6,7 @@ inherit F_HEAD_EQ;
 
 void create()
 {
-    set_name("火鱗盔", ({ "red_scale helm", "helm", "helmet" }));
+    set_name("火鱗盔", ({ "red-scale helm", "helm", "helmet" }));
     set_weight(800);
     setup_head_eq();
 

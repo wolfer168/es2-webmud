@@ -87,7 +87,7 @@
 | 紫電紅纓槍 | `pike/thunder_pike.c` | thunder pike | 17100 | 650 | twohanded pike | 價值隨機 |
 | 虎鳴槍 | `pike/tiger_pike.c` | tiger pike | 7900 | 100 | pike、secondhand pike |  |
 | 黃銅戰矛 | `pike/war_lance.c` | war lance | 17100 | 200 | twohanded pike | 價值隨機 |
-| 憤怒明王槍 | `pike/wraith_of_warlord.c` | wraith of warlord | 9900 | 450 | pike、secondhand pike | 唯一、劇毒、價值隨機 |
+| 憤怒明王槍 | `pike/wraith_of_warlord.c` | wrath of warlord | 9900 | 450 | pike、secondhand pike | 唯一、劇毒、價值隨機 |
 | 夜叉戢 | `pike/yaksa_pike.c` | yaksa pike | 15700 | 150 | twohanded pike | 價值隨機 |
 
 ## 劍

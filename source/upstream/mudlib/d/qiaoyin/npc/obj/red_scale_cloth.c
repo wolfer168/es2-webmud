@@ -6,7 +6,7 @@ inherit F_CLOTH;
 
 void create()
 {
-    set_name("火鱗衣", ({ "red_scale cloth", "cloth" }));
+    set_name("火鱗衣", ({ "red-scale cloth", "cloth" }));
     set_weight(4000);
     setup_cloth();
 
