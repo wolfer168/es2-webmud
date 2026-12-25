@@ -27,9 +27,9 @@ void create()
     set_power("S");
     setup();
     carry_object("/custom/armor/feet/embroidery_boots")->wear();   // 繡花鞋
-    carry_object("/custom/armor/waist/girl_girth")->wear();   // 束腰帶
+    carry_object("/d/chin/npc/obj/girl_girth")->wear();   // 束腰帶
     carry_object("/custom/armor/finger/bloodjade_ring")->wear();   // 血玉戒指
-    carry_object("/custom/armor/armor/white_dragon_plate")->wear();   // 混天白龍
+    carry_object("/d/goat/npc/obj/white_dragon_plate")->wear();   // 混天白龍
     carry_object("/custom/armor/cloth/tigerish_robe")->wear();   // 虎皮長袍
     carry_object("/custom/armor/neck/tiger_necklace")->wear();   // 虎牙項鏈
 }

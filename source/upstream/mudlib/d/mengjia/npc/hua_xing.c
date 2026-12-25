@@ -23,5 +23,5 @@ void create()
         "便沒了消息，不知為何來孟家莊。\n");
     set_power("A");
     setup();
-    carry_object("/d/mengjia/npc/obj/butterfly_stiletto")->wield();   // 蝴蝶短刺
+    carry_object("/d/npc/obj/butterfly_stiletto")->wield();   // 蝴蝶短刺
 }

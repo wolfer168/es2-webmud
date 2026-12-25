@@ -25,7 +25,7 @@ void create()
         set("wield_as", ({ "sword", "twohanded sword" }));
         set("unit", "把");
         set("value", 120000);
-        set("replica_ob", "/custom/weapon/sword/windfury_sword");
+        set("replica_ob", "/d/swaylan/buxuan/npc/obj/windfury_sword");
         set("long",
             "風泉之劍是步玄派掌門人代代相傳的佩劍，劍長五尺，琉璃護手，象牙劍\n"
             "柄，劍身明澈如鏡，隱隱透出一片淡青色的微光，彷彿有清風在劍脊上流\n"

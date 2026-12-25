@@ -187,10 +187,10 @@ def test_new_npcs_2026_12_10():
     assert (C / 'npc' / 'old_ox.c').exists() and (C / 'npc' / 'ghost_toad.c').exists()
     assert 'ox_tendon' in read(C / 'npc' / 'old_ox.c') and 'poison_frog_meat' in read(C / 'npc' / 'ghost_toad.c')
     pan = read(C / 'npc' / 'pan_chao.c')
-    for item, n in (('/custom/item/ancient_bag', 20), ('/d/chin/npc/obj/ointment', 50), ('/custom/weapon/blade/blue_poison_blade', 2),
+    for item, n in (('/custom/item/ancient_bag', 20), ('/d/chin/npc/obj/ointment', 50), ('/d/chin/npc/obj/blue_poison_blade', 2),
                     ('/d/chin/npc/obj/gone_pill', 30), ('/custom/item/super_skin', 2), ('/d/chin/npc/obj/clear_potion', 10), ('/obj/dust', 5)):
         assert f'"{item}" : {n},' in pan, item
-    assert 'set("value", 500000);' in read(MUD / 'custom/weapon/blade/blue_poison_blade.c')
+    assert 'set("value", 500000);' in read(MUD / 'd/chin/npc/obj/blue_poison_blade.c')
     o = read(C / 'npc' / 'obj' / 'ointment.c')
     assert 'add_action("do_blott", "blott");' in o and '(blott)' in o and 'start_busy(1);' in o and 'set("value", 5000);' in o
     # 可以幫同房間的人貼（blott <id>），藥效看貼的人的神農之術

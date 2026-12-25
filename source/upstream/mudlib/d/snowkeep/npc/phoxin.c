@@ -28,8 +28,8 @@ void create()
         "金籟，一丈之內，我不如佛心」之嘆，由此可見此人之驚人藝業。\n");
     set_power("S");
     setup();
-    carry_object("/d/snowkeep/npc/obj/gold_robe")->wear();   // 金線僧袍
-    carry_object("/d/snowkeep/npc/obj/bamboo_legs")->wear();   // 青竹腿護
+    carry_object("/d/npc/obj/gold_robe")->wear();   // 金線僧袍
+    carry_object("/d/npc/obj/bamboo_legs")->wear();   // 青竹腿護
     carry_object("/d/snowkeep/npc/obj/dark_armor")->wear();   // 闇之絲甲
     carry_object("/d/npc/obj/psakaml")->wear();   // 金剛念珠
     carry_object("/d/snowkeep/npc/obj/cool_iron_dagger")->wield();   // 寒鐵匕首

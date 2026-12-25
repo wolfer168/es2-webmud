@@ -28,8 +28,8 @@ void create()
     set_power("B");
     setup();
     carry_object("/d/qiaoyin_east/npc/obj/boots_of_cleanse")->wear();   // 塵不沾
-    carry_object("/d/swaylan/lunmay/npc/obj/silver_girth")->wear();   // 銀彎束腰
-    carry_object("/custom/armor/armor/white_dragon_plate")->wear();   // 混天白龍
+    carry_object("/d/npc/obj/silver_girth")->wear();   // 銀彎束腰
+    carry_object("/d/goat/npc/obj/white_dragon_plate")->wear();   // 混天白龍
     carry_object("/custom/weapon/sword/cherry_blossoms_sword")->wield();   // 櫻吹雪
-    carry_object("/custom/weapon/sword/white_dragon_fang");   // 白龍牙
+    carry_object("/d/chin/npc/obj/white_dragon_fang");   // 白龍牙
 }

@@ -46,7 +46,20 @@ NPC 與道具檔案**照它出現的位置、和誰帶著它來擺放**，比照
 
 - 原版共用物件庫 `/obj/`（`STOCK_WEAPON`、`STOCK_ARMOR` 的長劍布衣、書、錢、食物、丹藥）維持原位。
 - 系統程式（技能、法術等）也會用到的道具留在系統資料夾，例如 `custom/item/scroll/` 的符紙。
-- 自訂裝備庫 `custom/armor/`、`custom/weapon/` 裡**還沒被任何區域用到**的裝備留在裝備庫；一旦被區域用到，就照上面搬出去。
+- 自訂裝備庫 `custom/armor/`、`custom/weapon/` 裡**還沒被任何區域用到**的裝備留在裝備庫；一旦被區域用到，就照下一節搬出去。
+
+## custom 裡的裝備與跟著人搬家的裝備（使用者指示，2026-12-25）
+
+地圖上的 NPC **不直接引用** `custom/armor/`、`custom/weapon/` 的裝備。把 NPC 放進地圖、或替 NPC 換裝備時，同一個 PR 裡就要把裝備一起搬好：
+
+1. **裝備庫的裝備被用到** → 只有一區用，搬到該區 `npc/obj/`；兩區以上用，搬到 `/d/npc/obj/`。
+   還在 `custom/legacy_npc/` 的舊站 NPC 不算區域；它們也穿同一件時，只改它們寫的路徑。
+2. **某一區的裝備，別區的 NPC 也拿來用** → 從原區搬到 `/d/npc/obj/`，不要跨區引用別人的 `npc/obj/`。
+3. **NPC 搬到別區** → 身上的裝備沒有別人在用，就跟著搬到新區；原區還有人用，就算兩區共用，搬到 `/d/npc/obj/`。
+4. 唯一（`F_UNIQUE`）裝備指定的複製品（`replica_ob`）跟著本尊那一區放。
+
+檢查：`python3 tools/check_item_placement.py` 會列出放錯位置的裝備，以及還寫著舊路徑的程式；`tests/test_item_placement.py` 在開 PR 時自動檢查。
+主機上還沒上線的創作若寫著舊路徑，在主機跑同一支工具就找得到。
 
 ## 搬家程序（以後搬檔案也照這樣做）
 
@@ -55,7 +68,7 @@ NPC 與道具檔案**照它出現的位置、和誰帶著它來擺放**，比照
 3. 把「舊路徑 新路徑」加到 `source/upstream/mudlib/adm/etc/moved_paths` 最後面（舊的不要刪）。
    玩家私人儲物箱、自動載入的物品存的是物品檔路徑；取出時 `/adm/daemons/moved_pathd.c` 會照這張表換成新路徑，玩家的東西不會不見。
 4. 測試要找搬走的檔案，用 `tests/placement.py` 的 `resolve()`、`current()`、`LibDir`（它們讀同一張對照表）。
-5. 跑 `pytest tests/`、`python3 tools/check_big5_text.py`。
+5. 跑 `python3 tools/check_item_placement.py`、`pytest tests/`、`python3 tools/check_big5_text.py`。
 
 ## 2026-11-23 這次搬了哪些
 
@@ -339,3 +352,111 @@ NPC 搬了 71 個檔案（含鬼怪共用的基底 std_ghost），另複製 1 �
 **/d/ziyan/npc/obj/**（13 件）
 
 白干 `baijiu`、\x1b[1;37m闇雲雙刃斧\x1b[m `blackcloud_axe`、鐵佛珠 `iron_rosary`、桑柿汁 `juice`、縣令官印 `magistrate_seal`、\x1b[1;37m偃月刀\x1b[m `moon_blade`、豬心 `pig_heart`、密函 `secret_letter`、\x1b[1;35m烏蠶寶衣\x1b[m `silkworm_tunic`、鋼戰甲 `steel_chain_armor`、果汁瓶 `vase`、白干酒 `white_wine`、\x1b[1;35m驂龍翔\x1b[m `wyvern_axe`
+
+## 2026-12-25 這次搬了哪些
+
+道具 89 件。2026-11-23 那份清單是當時的位置，已被這裡取代的以這裡為準。
+
+### 一、跟著 NPC 搬到新區（劉乙忘玄、白齊 → 青邪）（6 件）
+
+| 道具 | 原位置 | 新位置 |
+|---|---|---|
+| 黃銅佛珠 | `/d/graveyard/npc/obj/copper_rosary` | `/d/chin/npc/obj/copper_rosary` |
+| 百鬼腰束 | `/d/graveyard/npc/obj/ghosts_girdle` | `/d/chin/npc/obj/ghosts_girdle` |
+| 九曲十彎 | `/d/graveyard/npc/obj/god_cane` | `/d/chin/npc/obj/god_cane` |
+| 軟麻青絲衣 | `/d/graveyard/npc/obj/soft_cloth` | `/d/chin/npc/obj/soft_cloth` |
+| 黑布鞋 | `/d/taiyi/npc/obj/black_cloth_boots` | `/d/chin/npc/obj/black_cloth_boots` |
+| \x1b[1;33m少眉劍\x1b[m | `/d/taiyi/npc/obj/shome_sword` | `/d/chin/npc/obj/shome_sword` |
+
+### 二、兩個以上區域共用 → `/d/npc/obj/`（25 件）
+
+| 道具 | 原位置 | 新位置 |
+|---|---|---|
+| 草鞋 | `/d/baihua/npc/obj/straw_boots` | `/d/npc/obj/straw_boots` |
+| \x1b[1;37m霸王銅冠\x1b[m | `/d/baobao/npc/obj/royal_helmet` | `/d/npc/obj/royal_helmet` |
+| 精鋼護腕 | `/d/baobao/npc/obj/steel_bracers` | `/d/npc/obj/steel_bracers` |
+| 精鋼長劍 | `/d/fengcheng/npc/obj/steel_longsword` | `/d/npc/obj/steel_longsword` |
+| 黑石斧 | `/d/lee/npc/obj/black_stone_axe` | `/d/npc/obj/black_stone_axe` |
+| 齊眉棍 | `/d/lee/npc/obj/brow_staff` | `/d/npc/obj/brow_staff` |
+| 緊身衣 | `/d/lee/npc/obj/tight_cloth` | `/d/npc/obj/tight_cloth` |
+| 蝴蝶短刺 | `/d/mengjia/npc/obj/butterfly_stiletto` | `/d/npc/obj/butterfly_stiletto` |
+| 鐵片護手 | `/d/oldpine/npc/obj/plate_gauntlets` | `/d/npc/obj/plate_gauntlets` |
+| 步軍戰鎧 | `/d/qiaoyin/npc/obj/battle_armor` | `/d/npc/obj/battle_armor` |
+| 步軍戰盔 | `/d/qiaoyin/npc/obj/battle_helm` | `/d/npc/obj/battle_helm` |
+| 青布官服 | `/d/qiaoyin/npc/obj/cyan_cloth` | `/d/npc/obj/cyan_cloth` |
+| 大刀 | `/d/snow/npc/obj/large_blade` | `/d/npc/obj/large_blade` |
+| 青竹腿護 | `/d/snowkeep/npc/obj/bamboo_legs` | `/d/npc/obj/bamboo_legs` |
+| 金線僧袍 | `/d/snowkeep/npc/obj/gold_robe` | `/d/npc/obj/gold_robe` |
+| \x1b[0;33m鹿皮手套\x1b[m | `/d/snowkeep/npc/obj/skin_gloves` | `/d/npc/obj/skin_gloves` |
+| 璧玉甲 | `/d/swaylan/forest/npc/obj/bi_jade_armor` | `/d/npc/obj/bi_jade_armor` |
+| \x1b[1;34m青龍\x1b[1;37m白虎斧\x1b[m | `/d/swaylan/forest/npc/obj/dragon_tiger_axe` | `/d/npc/obj/dragon_tiger_axe` |
+| \x1b[1;37m雙鬢鋏\x1b[m | `/d/swaylan/forest/npc/obj/needle_sword` | `/d/npc/obj/needle_sword` |
+| \x1b[1;37m銀彎束腰\x1b[m | `/d/swaylan/lunmay/npc/obj/silver_girth` | `/d/npc/obj/silver_girth` |
+| \x1b[1;37m白玉戒指\x1b[m | `/d/swaylan/lunmay/npc/obj/white_ring` | `/d/npc/obj/white_ring` |
+| 黑醬色馬褂 | `/d/wutang/npc/obj/black_mandarin_jacket` | `/d/npc/obj/black_mandarin_jacket` |
+| 青布衣 | `/d/wutang/npc/obj/blue_cloth` | `/d/npc/obj/blue_cloth` |
+| 淡紅女衫 | `/d/wutang/npc/obj/pink_dress` | `/d/npc/obj/pink_dress` |
+| 戰神劈天刀 | `/d/wutang/npc/obj/warlord_blade` | `/d/npc/obj/warlord_blade` |
+
+### 三、裝備庫（`custom/`）裡地圖 NPC 已在用的（58 件）
+
+| 道具 | 原位置 | 新位置 |
+|---|---|---|
+| \x1b[1;35m紫羅點翠戰甲\x1b[m | `/custom/armor/armor/armor_of_violet_rohan` | `/d/blackwind/npc/obj/armor_of_violet_rohan` |
+| 冥龍甲 | `/custom/armor/armor/hell_dragon_armor` | `/d/pingyang/npc/obj/hell_dragon_armor` |
+| \x1b[1;33m鐵戰甲\x1b[m | `/custom/armor/armor/iron_armor` | `/d/npc/obj/iron_armor` |
+| 猿仙絲冑 | `/custom/armor/armor/monkey_armor` | `/d/chin/npc/obj/monkey_armor` |
+| \x1b[1;34m無形心鏡\x1b[m | `/custom/armor/armor/shapeless_heartguard` | `/d/goat/npc/obj/shapeless_heartguard` |
+| \x1b[1;34m藍鋼肩甲\x1b[m | `/custom/armor/armor/shoulder_armor` | `/d/npc/obj/shoulder_armor` |
+| \x1b[1;37m混天白龍\x1b[m | `/custom/armor/armor/white_dragon_plate` | `/d/goat/npc/obj/white_dragon_plate` |
+| 墨色布衣 | `/custom/armor/cloth/black_cloth` | `/d/chin/npc/obj/black_cloth` |
+| 黑袍 | `/custom/armor/cloth/black_robe` | `/d/goat/npc/obj/black_robe` |
+| 殘鐵衣 | `/custom/armor/cloth/broken_iron_cloth` | `/d/chin/npc/obj/broken_iron_cloth` |
+| 灰衣道袍 | `/custom/armor/cloth/gray_taoist_robe` | `/d/chin/npc/obj/gray_taoist_robe` |
+| 紅色武道衣 | `/custom/armor/cloth/red_cloth` | `/d/chin/npc/obj/red_cloth` |
+| \x1b[1;37m天地雲衫\x1b[m | `/custom/armor/cloth/sky_earth_cloth` | `/d/blackwind/npc/obj/sky_earth_cloth` |
+| 道袍 | `/custom/armor/cloth/taoist_robe` | `/d/chin/npc/obj/taoist_robe` |
+| 絲綢小服 | `/custom/armor/cloth/tender_cloth` | `/d/chin/npc/obj/tender_cloth` |
+| 黃短衫 | `/custom/armor/cloth/yellow_suit` | `/d/blackwind/npc/obj/yellow_suit` |
+| 小繡花鞋 | `/custom/armor/feet/flower_boots` | `/d/chin/npc/obj/flower_boots` |
+| 流雲鐵靴 | `/custom/armor/feet/flycloud_boots` | `/d/chin/npc/obj/flycloud_boots` |
+| 鐵丐靴 | `/custom/armor/feet/iron_boots` | `/d/chin/npc/obj/iron_boots` |
+| 軟皮靴 | `/custom/armor/feet/soft_leather_boots` | `/d/goat/npc/obj/soft_leather_boots` |
+| \x1b[1;37m六合玲瓏靴\x1b[m | `/custom/armor/feet/wonder_boots` | `/d/wele/npc/obj/wonder_boots` |
+| 淨身戒 | `/custom/armor/finger/clear_ring` | `/d/chin/npc/obj/clear_ring` |
+| 手指虎 | `/custom/armor/finger/finger_ring` | `/d/npc/obj/finger_ring` |
+| 黑鐵護手 | `/custom/armor/hand/black_gauntlets` | `/d/blackwind/npc/obj/black_gauntlets` |
+| \x1b[1;37m蠶絲手套\x1b[m | `/custom/armor/hand/silk_gloves` | `/d/goat/npc/obj/silk_gloves` |
+| \x1b[1;32m翠玉髮簪\x1b[m | `/custom/armor/head/jade_hairpin` | `/d/npc/obj/jade_hairpin` |
+| 戰帽 | `/custom/armor/head/war_hat` | `/d/lee/npc/obj/war_hat` |
+| 牛皮綁腿 | `/custom/armor/leg/leather_leggings` | `/d/goat/npc/obj/leather_leggings` |
+| \x1b[1;30m闇之項鏈\x1b[m | `/custom/armor/neck/dark_necklace` | `/d/goat/npc/obj/dark_necklace` |
+| \x1b[1;32m萬福寶玉\x1b[m | `/custom/armor/waist/blessed_jade` | `/d/lee/npc/obj/blessed_jade` |
+| 束腰帶 | `/custom/armor/waist/girl_girth` | `/d/chin/npc/obj/girl_girth` |
+| 金絲翡翠帶 | `/custom/armor/waist/golden_jade_belt` | `/d/lee/npc/obj/golden_jade_belt` |
+| 黃玉佩 | `/custom/armor/waist/topaz_belt` | `/d/goat/npc/obj/topaz_belt` |
+| \x1b[1;37m斬龍斧\x1b[m | `/custom/weapon/axe/dragon_killer_axe` | `/d/snow/npc/obj/dragon_killer_axe` |
+| 深朱闊斧 | `/custom/weapon/axe/red_axe` | `/d/chin/npc/obj/red_axe` |
+| 黑風刀 | `/custom/weapon/blade/black_kris` | `/d/chin/npc/obj/black_kris` |
+| \x1b[1;36m藍涎刀\x1b[0m | `/custom/weapon/blade/blue_poison_blade` | `/d/chin/npc/obj/blue_poison_blade` |
+| 古銅刀 | `/custom/weapon/blade/copper_blade` | `/d/pingyang/npc/obj/copper_blade` |
+| \x1b[1;33m龍紋\x1b[m斬馬刀 | `/custom/weapon/blade/reckless_blade` | `/d/blackwind/npc/obj/reckless_blade` |
+| \x1b[1;37m啐雪大刀\x1b[m | `/custom/weapon/blade/snow_blade` | `/d/chin/npc/obj/snow_blade` |
+| \x1b[1;33m虎紋刀\x1b[m | `/custom/weapon/blade/tiger_blade` | `/d/blackwind/npc/obj/tiger_blade` |
+| 黑鐵大槌 | `/custom/weapon/blunt/black_iron_hammer` | `/d/npc/obj/black_iron_hammer` |
+| 碎腦鎚 | `/custom/weapon/blunt/crasher_maul` | `/d/fengcheng/npc/obj/crasher_maul` |
+| 旋風流星槌 | `/custom/weapon/blunt/whirlwind_blunt` | `/d/snow/npc/obj/whirlwind_blunt` |
+| 椎心刺 | `/custom/weapon/dagger/dire_spike` | `/d/goat/npc/obj/dire_spike` |
+| 黃銅戰矛 | `/custom/weapon/pike/war_lance` | `/d/wuwei/npc/obj/war_lance` |
+| 黑鋼杖 | `/custom/weapon/staff/black_iron_staff` | `/d/chin/npc/obj/black_iron_staff` |
+| 蓮花禪杖 | `/custom/weapon/staff/flower_cane` | `/d/wele/npc/obj/flower_cane` |
+| 金龍杖 | `/custom/weapon/staff/golden_dragon_cane` | `/d/pingyang/npc/obj/golden_dragon_cane` |
+| 追月流星劍 | `/custom/weapon/sword/charm_sword` | `/d/snow/npc/obj/charm_sword` |
+| \x1b[1;37m指南劍\x1b[m | `/custom/weapon/sword/daoist_sword` | `/d/blackwind/npc/obj/daoist_sword` |
+| 英雄劍 | `/custom/weapon/sword/hero_sword` | `/d/blackwind/npc/obj/hero_sword` |
+| \x1b[1;37m巨劍『破石』\x1b[m | `/custom/weapon/sword/smashing_sword` | `/d/blackwind/npc/obj/smashing_sword` |
+| 金蛇劍 | `/custom/weapon/sword/snake_sword` | `/d/blackwind/npc/obj/snake_sword` |
+| \x1b[1;36m泣龍怨\x1b[m | `/custom/weapon/sword/sword_of_dragon_tears` | `/d/snow/npc/obj/sword_of_dragon_tears` |
+| \x1b[1;37m白龍牙\x1b[m | `/custom/weapon/sword/white_dragon_fang` | `/d/chin/npc/obj/white_dragon_fang` |
+| 逐風刃 | `/custom/weapon/sword/windfury_sword` | `/d/swaylan/buxuan/npc/obj/windfury_sword` |
+| \x1b[1;30m儀陽劍\x1b[m | `/custom/weapon/sword/yiyoung_sword` | `/d/chin/npc/obj/yiyoung_sword` |

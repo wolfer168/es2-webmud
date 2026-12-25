@@ -23,8 +23,8 @@ LONG
     set_power("B");
     set("attitude", "peaceful");   // 不主動攻擊（土匪檔預設主動攻擊，使用者指示 2026-12-17）
     setup();
-    carry_object("/custom/armor/head/jade_hairpin")->wear();   // 翠玉髮簪
-    carry_object("/d/wutang/npc/obj/pink_dress")->wear();   // 淡紅女衫
-    carry_object("/d/mengjia/npc/obj/butterfly_stiletto")->wield();   // 蝴蝶短刺（右手）
-    carry_object("/d/mengjia/npc/obj/butterfly_stiletto")->wield("secondhand dagger");   // 蝴蝶短刺（左手）
+    carry_object("/d/npc/obj/jade_hairpin")->wear();   // 翠玉髮簪
+    carry_object("/d/npc/obj/pink_dress")->wear();   // 淡紅女衫
+    carry_object("/d/npc/obj/butterfly_stiletto")->wield();   // 蝴蝶短刺（右手）
+    carry_object("/d/npc/obj/butterfly_stiletto")->wield("secondhand dagger");   // 蝴蝶短刺（左手）
 }

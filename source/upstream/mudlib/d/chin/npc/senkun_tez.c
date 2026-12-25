@@ -22,8 +22,8 @@ void create()
         "她的劍法在巾幗輩中算是蠻突出的一位。\n");
     set_power("B");
     setup();
-    carry_object("/custom/armor/feet/flower_boots")->wear();   // 小繡花鞋
-    carry_object("/custom/armor/head/jade_hairpin")->wear();   // 翠玉髮簪
-    carry_object("/custom/armor/cloth/tender_cloth")->wear();   // 絲綢小服
-    carry_object("/d/fengcheng/npc/obj/steel_longsword")->wield();   // 精鋼長劍
+    carry_object("/d/chin/npc/obj/flower_boots")->wear();   // 小繡花鞋
+    carry_object("/d/npc/obj/jade_hairpin")->wear();   // 翠玉髮簪
+    carry_object("/d/chin/npc/obj/tender_cloth")->wear();   // 絲綢小服
+    carry_object("/d/npc/obj/steel_longsword")->wield();   // 精鋼長劍
 }

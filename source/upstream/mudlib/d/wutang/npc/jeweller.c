@@ -32,7 +32,7 @@ private mixed *PRIZES = ({
     ({ "/custom/item/scroll/yin",                         1000,    500, K_SCROLL }),
     ({ "/d/wutang/npc/obj/fishy_sword",                   1,    500, K_WEAPON }),
     ({ "/d/wutang/npc/obj/dragon_needle",                1,    500, K_WEAPON }),
-    ({ "/d/wutang/npc/obj/warlord_blade",                 1,    500, K_WEAPON }),
+    ({ "/d/npc/obj/warlord_blade",                 1,    500, K_WEAPON }),
     ({ "/d/wutang/npc/obj/staff_of_wisdom",               1,    500, K_WEAPON }),
     ({ "/d/wutang/npc/obj/short_axe_of_bloodmoon",          1,    500, K_WEAPON }),
     ({ "/obj/money/sycee",                                   1,      1, K_MONEY  }),

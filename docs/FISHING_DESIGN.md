@@ -188,7 +188,7 @@ n = 10：  必定釣起
 | 少陰符 | `custom/item/scroll/yin.c` | 1000 | 5% |
 | 魚腸 fishy sword | `d/wutang/npc/obj/fishy_sword.c` | 1 | 5% |
 | 盤龍針 dragon needle | `d/wutang/npc/obj/dragon_needle.c` | 1 | 5% |
-| 戰神劈天刀 warlord blade | `d/wutang/npc/obj/warlord_blade.c` | 1 | 5% |
+| 戰神劈天刀 warlord blade | `d/npc/obj/warlord_blade.c` | 1 | 5% |
 | 谷玉 staff of wisdom | `d/wutang/npc/obj/staff_of_wisdom.c` | 1 | 5% |
 | 血月短斧 short axe of bloodmoon | `d/wutang/npc/obj/short_axe_of_bloodmoon.c` | 1 | 5% |
 | 金元寶 sycee | `obj/money/sycee.c` | 1 | 0.01% |

@@ -50,14 +50,14 @@ void create()
         set_stat_current(st, v);
     }
     // 虎紋刀是唯一的一把；被玩家打走（還在世上）時，張霸重生就改拿龍紋斬馬刀。
-    blade = carry_object("/custom/weapon/blade/tiger_blade");   // 虎紋刀
+    blade = carry_object("/d/blackwind/npc/obj/tiger_blade");   // 虎紋刀
     if( !objectp(blade) || environment(blade) != this_object() )
-        blade = carry_object("/custom/weapon/blade/reckless_blade");   // 龍紋斬馬刀
+        blade = carry_object("/d/blackwind/npc/obj/reckless_blade");   // 龍紋斬馬刀
     if( objectp(blade) ) blade->wield();
-    carry_object("/custom/armor/armor/shoulder_armor")->wear();   // 藍鋼肩甲
-    carry_object("/d/snowkeep/npc/obj/skin_gloves")->wear();   // 鹿皮手套
-    carry_object("/custom/armor/cloth/yellow_suit")->wear();   // 黃短衫
-    carry_object("/custom/weapon/sword/daoist_sword");   // 指南劍（2026-12-13 使用者指示：身上帶著，不裝備）
+    carry_object("/d/npc/obj/shoulder_armor")->wear();   // 藍鋼肩甲
+    carry_object("/d/npc/obj/skin_gloves")->wear();   // 鹿皮手套
+    carry_object("/d/blackwind/npc/obj/yellow_suit")->wear();   // 黃短衫
+    carry_object("/d/blackwind/npc/obj/daoist_sword");   // 指南劍（2026-12-13 使用者指示：身上帶著，不裝備）
 }
 
 // 跟玩家見面就催動瘋虎強盛勢。

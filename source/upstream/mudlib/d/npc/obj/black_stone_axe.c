@@ -1,4 +1,4 @@
-// /d/lee/npc/obj/black_stone_axe.c
+// /d/npc/obj/black_stone_axe.c
 // NEW（野羊山事件新增道具，設計見 docs/LEE_BANDIT_RAID.md）
 #include <ansi.h>
 #include <weapon.h>

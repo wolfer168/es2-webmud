@@ -14,6 +14,6 @@ void create()
     set("custom_faction", "fighter.huge");
     set_power("A");
     setup();
-    carry_object("/custom/weapon/staff/black_iron_staff")->wield();   // 黑鋼杖（雙手）
-    carry_object("/custom/armor/cloth/black_cloth")->wear();   // 墨色布衣
+    carry_object("/d/chin/npc/obj/black_iron_staff")->wield();   // 黑鋼杖（雙手）
+    carry_object("/d/chin/npc/obj/black_cloth")->wear();   // 墨色布衣
 }

@@ -23,7 +23,7 @@ void create()
     carry_object("/obj/area/obj/bastardsword")->wield("twohanded sword");   // 大劍，維持原本的雙握（武器預設改為先單握，2026-12-15）
     carry_object("/d/npc/obj/clothboot")->wear();   // 皂步靴
     carry_object("/d/npc/obj/helmet")->wear();   // 銅盔
-    carry_object("/d/qiaoyin/npc/obj/cyan_cloth")->wear();   // 青布官服
+    carry_object("/d/npc/obj/cyan_cloth")->wear();   // 青布官服
     carry_object("/d/npc/obj/iron_girth")->wear();   // 精鐵環扣
     carry_object("/d/npc/obj/ring_armor")->wear();   // 連身鎖子甲
 }

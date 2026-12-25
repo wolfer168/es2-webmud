@@ -19,9 +19,9 @@ LONG
     );
     // 布莊販售的衣物（2026-10-24）；數字是庫存份數，價錢是各衣物檔自己的 "value"。
     set("merchandise", ([
-        "/d/wutang/npc/obj/black_mandarin_jacket" : 5,
+        "/d/npc/obj/black_mandarin_jacket" : 5,
         "/d/wutang/npc/obj/embroidery_dress" : 5,
-        "/d/wutang/npc/obj/pink_dress" : 5,
+        "/d/npc/obj/pink_dress" : 5,
         "/d/npc/obj/white_cloth" : 2,
         "/d/npc/obj/white_dress" : 2,
     ]));

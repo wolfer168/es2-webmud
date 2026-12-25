@@ -26,8 +26,8 @@ void create()
     PINGYANG_WAR_BOOST;
     WUWEI_PIKE;
     setup();
-    carry_object("/d/qiaoyin/npc/obj/battle_helm")->wear();
-    carry_object("/d/qiaoyin/npc/obj/battle_armor")->wear();
+    carry_object("/d/npc/obj/battle_helm")->wear();
+    carry_object("/d/npc/obj/battle_armor")->wear();
     carry_object("/d/npc/obj/iron_girth")->wear();
     carry_object("/d/npc/obj/steel_boots")->wear();
     // 歲痕槍是唯一的一把；被玩家拿走（還在世上）時，主將重生就改拿百煉鐵槍。

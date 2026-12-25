@@ -30,8 +30,8 @@ def test_skills_and_mapping():
 def test_equipment():
     s = read('d/swaylan/lunmay/npc/may_yin_fong.c')
     for f in ['d/swaylan/lunmay/npc/obj/silver_platemail_of_frost', 'd/swaylan/lunmay/npc/obj/boots_of_flying_cloud',
-              'd/swaylan/lunmay/npc/obj/white_robe', 'd/swaylan/lunmay/npc/obj/white_ring',
-              'd/swaylan/lunmay/npc/obj/white_girth', 'd/swaylan/lunmay/npc/obj/silver_girth',
+              'd/swaylan/lunmay/npc/obj/white_robe', 'd/npc/obj/white_ring',
+              'd/swaylan/lunmay/npc/obj/white_girth', 'd/npc/obj/silver_girth',
               'd/swaylan/lunmay/npc/obj/sword_of_frost_edge', 'd/swaylan/lunmay/npc/obj/dagger_of_frost_edge']:
         assert ('/' + f) in s, f
         assert (MUD / (f + '.c')).exists(), f

@@ -21,5 +21,5 @@ void create()
     set_power("S");
     setup();
     carry_object("/d/npc/obj/peachwood_sword")->wield();   // 桃木劍
-    carry_object("/custom/armor/cloth/taoist_robe")->wear();   // 道袍
+    carry_object("/d/chin/npc/obj/taoist_robe")->wear();   // 道袍
 }

@@ -24,7 +24,7 @@ void create()
     setup();
     carry_object("/d/npc/obj/ring_of_mighty_lord")->wear();   // 霸王指環
     carry_object("/d/npc/obj/steel_armor")->wear();   // 精鋼戰甲
-    carry_object("/custom/weapon/blunt/crasher_maul")->wield("twohanded blunt");   // 碎腦鎚（使用者指示，2026-12-18）
+    carry_object("/d/fengcheng/npc/obj/crasher_maul")->wield("twohanded blunt");   // 碎腦鎚（使用者指示，2026-12-18）
 }
 
 // 繼承官兵檔但不主動追殺有官府記號的人（使用者指示，2026-12-17）。

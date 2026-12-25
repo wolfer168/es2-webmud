@@ -1,4 +1,4 @@
-// /d/lee/npc/obj/tight_cloth.c
+// /d/npc/obj/tight_cloth.c
 // 李家村復原版新增道具；名稱、敘述與特性改依 ES2 原始護具資料「緊身衣(Cloth)」
 // （防禦能力值 5、防禦力 4）。價值、重量維持原值。
 
