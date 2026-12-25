@@ -56,7 +56,8 @@ NPC 與道具檔案**照它出現的位置、和誰帶著它來擺放**，比照
    還在 `custom/legacy_npc/` 的舊站 NPC 不算區域；它們也穿同一件時，只改它們寫的路徑。
 2. **某一區的裝備，別區的 NPC 也拿來用** → 從原區搬到 `/d/npc/obj/`，不要跨區引用別人的 `npc/obj/`。
 3. **NPC 搬到別區** → 身上的裝備沒有別人在用，就跟著搬到新區；原區還有人用，就算兩區共用，搬到 `/d/npc/obj/`。
-4. 唯一（`F_UNIQUE`）裝備指定的複製品（`replica_ob`）跟著本尊那一區放。
+4. `custom/item/` 的袋子同樣照用到的區域放；白甌繡過的 `ancient_bag_plus`、`dragon_skin_bag_plus` 與共用的 `bag_plus.h` 留在 `custom/item/`。
+5. 唯一（`F_UNIQUE`）裝備指定的複製品（`replica_ob`）跟著本尊那一區放。
 
 檢查：`python3 tools/check_item_placement.py` 會列出放錯位置的裝備，以及還寫著舊路徑的程式；`tests/test_item_placement.py` 在開 PR 時自動檢查。
 主機上還沒上線的創作若寫著舊路徑，在主機跑同一支工具就找得到。
@@ -355,7 +356,7 @@ NPC 搬了 71 個檔案（含鬼怪共用的基底 std_ghost），另複製 1 �
 
 ## 2026-12-25 這次搬了哪些
 
-道具 89 件。2026-11-23 那份清單是當時的位置，已被這裡取代的以這裡為準。
+道具 93 件。2026-11-23 那份清單是當時的位置，已被這裡取代的以這裡為準。
 
 ### 一、跟著 NPC 搬到新區（劉乙忘玄、白齊 → 青邪）（6 件）
 
@@ -460,3 +461,12 @@ NPC 搬了 71 個檔案（含鬼怪共用的基底 std_ghost），另複製 1 �
 | 白龍牙 | `/custom/weapon/sword/white_dragon_fang` | `/d/chin/npc/obj/white_dragon_fang` |
 | 逐風刃 | `/custom/weapon/sword/windfury_sword` | `/d/swaylan/buxuan/npc/obj/windfury_sword` |
 | 儀陽劍 | `/custom/weapon/sword/yiyoung_sword` | `/d/chin/npc/obj/yiyoung_sword` |
+
+### 四、`custom/item/` 的袋子（4 件）
+
+| 道具 | 原位置 | 新位置 |
+|---|---|---|
+| 太古塵包 | `/custom/item/ancient_bag` | `/d/npc/obj/ancient_bag` |
+| 混元一氣袋 | `/custom/item/super_skin` | `/d/npc/obj/super_skin` |
+| 混元清水（混元一氣袋裡的水） | `/custom/item/super_skin_water` | `/d/npc/obj/super_skin_water` |
+| 龍麟袋 | `/custom/item/dragon_skin_bag` | `/d/wutang/npc/obj/dragon_skin_bag` |

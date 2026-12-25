@@ -5,7 +5,7 @@
 只讀檔，不改任何東西。列出兩種問題，有任何一項就以非 0 結束：
   1. 還寫著舊路徑：程式裡寫的檔案已經搬走（adm/etc/moved_paths）；原處還留著舊檔也算。
      在正式主機上跑，可以找出還沒上線的創作裡要改的路徑。
-  2. 放錯位置：custom/armor、custom/weapon 或某一區 npc/obj/ 裡的裝備，
+  2. 放錯位置：custom/armor、custom/weapon、custom/item 的袋子，或某一區 npc/obj/ 裡的裝備，
      照目前用到它的區域應該放在別的資料夾。
 """
 from collections import defaultdict
@@ -80,7 +80,8 @@ def problems():
             users[target].add(area(user))
     misplaced = []
     for item in sorted(files):
-        in_library = item.startswith(('/custom/armor/', '/custom/weapon/'))
+        in_library = (item.startswith(('/custom/armor/', '/custom/weapon/'))
+                      or re.fullmatch(r'/custom/item/\w+(?<!_plus)', item))   # 袋子；繡過的 plus 版與符紙留在原處
         in_area = item.startswith('/d/') and '/npc/obj/' in item and not item.startswith('/d/npc/')
         used = users[item]
         if not used or not (in_library or in_area):

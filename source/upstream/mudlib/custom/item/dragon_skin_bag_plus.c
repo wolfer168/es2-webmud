@@ -6,7 +6,7 @@ rule: - 由白甌（d/wutang/npc/bai_ou.c）收下龍麟袋後產生的新物件
       - 記號 bag_embroidered：白甌不再收（「這我已經改過了」）。
 ---*/
 
-inherit "/custom/item/dragon_skin_bag";
+inherit "/d/wutang/npc/obj/dragon_skin_bag";
 
 #include "/custom/item/bag_plus.h"
 

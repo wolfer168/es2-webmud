@@ -503,3 +503,8 @@
 /d/wutang/npc/obj/blue_cloth /d/npc/obj/blue_cloth
 /d/wutang/npc/obj/pink_dress /d/npc/obj/pink_dress
 /d/wutang/npc/obj/warlord_blade /d/npc/obj/warlord_blade
+# 2026-12-25：NPC 販售的袋子也歸位；白甌繡過的 plus 版留在 custom/item（使用者指示）。
+/custom/item/ancient_bag /d/npc/obj/ancient_bag
+/custom/item/super_skin /d/npc/obj/super_skin
+/custom/item/super_skin_water /d/npc/obj/super_skin_water
+/custom/item/dragon_skin_bag /d/wutang/npc/obj/dragon_skin_bag

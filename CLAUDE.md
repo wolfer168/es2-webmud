@@ -82,7 +82,8 @@
   只有一區用放該區 `npc/obj/`，兩區以上用放 `/d/npc/obj/`。只有還沒被任何區域用到的才留在 `custom/`。
 - **不跨區引用別區的 `npc/obj/`**：別區的 NPC 也要用，就把那件搬到 `/d/npc/obj/`；NPC 搬到別區時，身上的裝備一起搬。
 - 改完跑 `python3 tools/check_item_placement.py`，要 0 處、0 件才提交。
-- `custom/item/`（符紙、太古塵包這類多處販售或系統也用的東西）不在上述範圍，要搬先問使用者。
+- `custom/item/` 的袋子（太古塵包、龍麟袋、混元一氣袋）也照這個規則放；白甌繡過的 `*_bag_plus` 留在 `custom/item/`（使用者指示，2026-12-25），
+  符紙 `custom/item/scroll/` 法術程式也在用，留在原處。
 - 原版共用物件庫 `/obj/` 不動；系統程式用到的道具留在系統資料夾。
 - 搬檔案時：`__DIR__` 先改完整路徑、所有引用處改新路徑、把「舊路徑 新路徑」加進 `source/upstream/mudlib/adm/etc/moved_paths`（玩家儲物箱裡的舊物品靠它找到新檔案）。
 

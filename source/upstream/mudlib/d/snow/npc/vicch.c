@@ -100,7 +100,7 @@ void create()
     carry_amount("/obj/money/gold", 40 + random(61));          // 40～100 兩金子
     carry_amount("/obj/money/silver", 1000 + random(1001));    // 1000～2000 兩銀子
     carry_amount("/obj/money/coin", 500 + random(4501));       // 500～5000 文錢
-    carry_object("/custom/item/super_skin");                    // 混元一氣袋
+    carry_object("/d/npc/obj/super_skin");                    // 混元一氣袋
     carry_amount("/obj/food/manto", 20 + random(21));           // 饅頭 20～40 個
     carry_amount("/obj/alchemist/minor_heal_pill", 30 + random(21));   // 小還丹 30～50 粒
     carry_amount("/obj/alchemist/major_heal_pill", 2);          // 大還丹 2 粒
