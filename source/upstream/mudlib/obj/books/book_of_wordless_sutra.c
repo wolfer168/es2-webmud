@@ -13,6 +13,6 @@ void create()
     set("value", 200);
     set("long", "一本【無字真經】，翻開來每一頁都是空白，只有禪定功夫極深的人，才能從一片空白之中悟出真意。\n");
     set("required/skill", (["absorption": 160]));
-    set("content", (["absorption": 200]));
+    set("content", (["literate": 200, "archaic attainment": 200, "absorption": 200]));
     setup();
 }

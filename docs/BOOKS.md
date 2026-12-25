@@ -24,7 +24,7 @@
 | 【天朝異事錄】 | Strange Tales of the Celestial Court | 讀書識字 70、古文造詣 55 | 讀書識字 100、古文造詣 80 | `obj/books/strange_tales_of_the_celestial_court.c` |
 | 【往生經】 | Book of afterlife | 讀書識字 60、善想禪要 75 | 讀書識字 120、古文造詣 120、善想禪要 120 | `obj/books/book_of_afterlife.c` |
 | 【五脈內經】 | Book of five meridians | 讀書識字 60、經脈穴道之學 80、針灸之術 1 | 經脈穴道之學 160 | `obj/books/book_of_five_meridians.c` |
-| 【無字真經】 | Book of wordless sutra | 善想禪要 160 | 善想禪要 200 | `obj/books/book_of_wordless_sutra.c` |
+| 【無字真經】 | Book of wordless sutra | 善想禪要 160 | 讀書識字 200、古文造詣 200、善想禪要 200 | `obj/books/book_of_wordless_sutra.c` |
 | 【六陰八卦譜】 | Manual of Six Yin and Eight Trigrams | 讀書識字 95、古文造詣 75 | 讀書識字 125、古文造詣 125、五行陰陽之學 90 | `obj/books/manual_of_six_yin_and_eight_trigrams.c` |
 | 【陰陽經】 | Book of advanced mysticism | 古文造詣 160、五行陰陽之學 40 | 古文造詣 200、五行陰陽之學 140 | `obj/books/yin_yang_canon.c` |
 | 【水龍經】 | Water Dragon Canon | 讀書識字 120、古文造詣 90 | 五行陰陽之學 160 | `obj/books/water_dragon_canon.c` |
@@ -39,7 +39,7 @@
 ## 佛經的古文造詣上限（使用者指示，2026-12-25）
 
 - 佛經（般若波羅密多心經、無量壽經、大悲咒、往生經、佛名經、法華經）都能讀古文造詣，上限與同一本的讀書識字上限相同。舊站原本的古文上限較低（般若 25、無量壽 80、佛名 90、法華 120，大悲咒與往生經沒有）。
-- 【無字真經】沒有讀書識字上限可對照，暫不變。
+- 【無字真經】讀書識字、古文造詣、善想禪要都能讀到 200（使用者指示，2026-12-25），閱讀門檻仍是善想禪要 160。
 
 ## 書本相關技能（2026-10-16 新增技能檔）
 
