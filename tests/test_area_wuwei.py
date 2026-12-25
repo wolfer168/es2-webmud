@@ -248,6 +248,8 @@ def test_skills_and_command():
     assert 'gain_exp(me, team)' in t and 'improve_skill_exact("tiger_array"' in t and 'improve_skill_exact("strategy"' in t
     c = read(MUD / 'cmds/std/tactic.c')
     assert 'skill_mapped("strategy")' in c and 'tactic_action' in c
+    # 指定目標用 for（使用者指示，2026-12-25）。
+    assert '"%s for %s"' in c and '"%s on %s"' not in c
     i = read(MUD / 'daemon/skill/iron_wall_steps.c')
     assert 'FACTION "soldier.wuwei"' in i and 'usage == "dodge"' in i
     zh = read(MUD / 'data/chinese.o')
