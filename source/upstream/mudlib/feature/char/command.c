@@ -12,6 +12,8 @@ author: Annihilator <taedlar@gmail.com>
 /* 指令搜尋路徑。 */
 static string *path = ({});
 
+private int has_own_action(string fun);
+
 string
 find_command(string verb)
 {
@@ -128,10 +130,24 @@ init_command()
         }
     }
 
-    add_action("command_hook", "", 1);
-    add_action("cmd_quit", "quit");
+    /* 死亡變鬼魂、還陽、巫師升級都會重新 setup()，每次都會走到這裡。
+     * add_action() 不會檢查重複，同一個函式會一直疊上去；指令失敗時 driver
+     * 會換下一份再跑一次，失敗的指令就被重複執行（例如 save 被擋下時
+     * 「會從這裡開始」印好幾行）。已經掛好的就不再掛（使用者同意，2026-12-25）。 */
+    if( !has_own_action("command_hook") ) add_action("command_hook", "", 1);
+    if( !has_own_action("cmd_quit") ) add_action("cmd_quit", "quit");
 
-    if( wizardp(this_object()) ) add_action("cmd_update", "update");
+    if( wizardp(this_object()) && !has_own_action("cmd_update") )
+        add_action("cmd_update", "update");
+}
+
+// 自己身上是否已經掛著這個函式的指令（commands() 每項是 verb、flag、物件、函式）。
+private int
+has_own_action(string fun)
+{
+    foreach( mixed *act in commands() )
+        if( act[2] == this_object() && act[3] == fun ) return 1;
+    return 0;
 }
 
 // cmd_quit()
