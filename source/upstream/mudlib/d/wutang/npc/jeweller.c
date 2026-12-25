@@ -25,18 +25,18 @@ private mixed *PRIZES = ({
     ({ "/obj/books/book_of_five_meridians",                  1,  1000, K_BOOK   }),
     ({ "/custom/item/scroll/blank",                       3000,  1000, K_SCROLL }),
     ({ "/obj/dust",                                          1,  1000, K_DUST   }),
-    ({ "/custom/item/dragon_skin_bag",                       1,    500, K_BAG    }),
+    ({ "/d/wutang/npc/obj/dragon_skin_bag",                       1,    500, K_BAG    }),
     ({ "/obj/books/canon_of_true_words",                     1,    500, K_BOOK   }),
     ({ "/custom/item/scroll/nature",                      1000,    500, K_SCROLL }),
     ({ "/custom/item/scroll/yang",                        1000,    500, K_SCROLL }),
     ({ "/custom/item/scroll/yin",                         1000,    500, K_SCROLL }),
     ({ "/d/wutang/npc/obj/fishy_sword",                   1,    500, K_WEAPON }),
     ({ "/d/wutang/npc/obj/dragon_needle",                1,    500, K_WEAPON }),
-    ({ "/d/wutang/npc/obj/warlord_blade",                 1,    500, K_WEAPON }),
+    ({ "/d/npc/obj/warlord_blade",                 1,    500, K_WEAPON }),
     ({ "/d/wutang/npc/obj/staff_of_wisdom",               1,    500, K_WEAPON }),
     ({ "/d/wutang/npc/obj/short_axe_of_bloodmoon",          1,    500, K_WEAPON }),
     ({ "/obj/money/sycee",                                   1,      1, K_MONEY  }),
-    ({ "/custom/item/super_skin",                            1,    500, K_BAG    }),
+    ({ "/d/npc/obj/super_skin",                            1,    500, K_BAG    }),
 });
 
 private string *PRIZE_SAY = ({

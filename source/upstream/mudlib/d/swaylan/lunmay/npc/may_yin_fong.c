@@ -14,7 +14,7 @@ inherit F_FIGHTER;
 
 #define FACTION         "fighter.lunmay"
 #define WHITE_GIRTH     "/d/swaylan/lunmay/npc/obj/white_girth"
-#define SILVER_GIRTH    "/d/swaylan/lunmay/npc/obj/silver_girth"
+#define SILVER_GIRTH    "/d/npc/obj/silver_girth"
 
 
 void create()
@@ -71,7 +71,7 @@ void create()
     carry_object("/d/swaylan/lunmay/npc/obj/silver_platemail_of_frost")->wear();
     carry_object("/d/swaylan/lunmay/npc/obj/boots_of_flying_cloud")->wear();
     carry_object("/d/swaylan/lunmay/npc/obj/white_robe")->wear();
-    carry_object("/d/swaylan/lunmay/npc/obj/white_ring")->wear();
+    carry_object("/d/npc/obj/white_ring")->wear();
     // 白玉腰帶世上只有一條；已經在別人手上時改穿銀彎束腰。
     if( clonep() ) {
         girth = carry_object(WHITE_GIRTH);

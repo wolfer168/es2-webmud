@@ -53,4 +53,4 @@
 | 霜墨（`rime dark blade`） | `npc/obj/rime_blade.c` | 強度比照磨心刀；膽識 +1、傷害力 +10；不是唯一物品 |
 
 - 羊頭刀、羊角刀改放 `/d/npc/obj/`（李家村與野羊山的山賊共用），舊路徑記在 `adm/etc/moved_paths`。
-- 利丰華、黃十四娘從 `custom/legacy_npc/` 搬來；身上的舊站裝備仍在共用裝備庫（`/custom/`、`/d/npc/obj/` 等），不搬。
+- 利丰華、黃十四娘從 `custom/legacy_npc/` 搬來；身上的舊站裝備 2026-12-25 從自訂裝備庫搬到 `npc/obj/`（和別區共用的放 `/d/npc/obj/`），見 `docs/NPC_ITEM_PLACEMENT.md`。

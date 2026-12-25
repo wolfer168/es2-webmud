@@ -1,5 +1,5 @@
 /* 混元一氣袋 — 奐族製作的神祕水袋，袋中只要還有剩餘，馬上補滿，容量 10 公升。
- * 買到手時已經裝滿。補滿的是袋裡的混元清水（custom/item/super_skin_water.c）。
+ * 買到手時已經裝滿。補滿的是袋裡的混元清水（d/npc/obj/super_skin_water.c）。
  * 設計文件：docs/CUSTOM_ANCIENT_BAG_AND_SUPER_SKIN.md */
 #include <ansi.h>
 
@@ -25,7 +25,7 @@ void create()
     }
     setup();
     if( clonep() ) {
-        object w = new("/custom/item/super_skin_water");
+        object w = new("/d/npc/obj/super_skin_water");
         w->set_volume(SKIN_CAPACITY);
         w->move(this_object());
     }

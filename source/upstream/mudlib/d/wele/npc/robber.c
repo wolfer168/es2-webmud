@@ -30,7 +30,7 @@ void create()
     set_power("A");
     setup();
     carry_object("/d/npc/obj/coarse_cloth")->wear();
-    carry_object("/d/snow/npc/obj/large_blade")->wield("twohanded blade");
+    carry_object("/d/npc/obj/large_blade")->wield("twohanded blade");
     if( clonep() ) call_out("leave", LIFE);
 }
 

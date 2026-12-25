@@ -24,8 +24,8 @@ inherit F_VILLAGER;
 #define EMBROIDERED_FILE "/obj/area/obj/embroidered_cloth"
 #define BAG_FEE     100000                      // 十兩黃金（文）：繡袋子
 // 能繡的袋子 → 繡好後給的新包包（使用者指示，2026-11-24）。
-#define BAG_FILES ([ "/custom/item/dragon_skin_bag" : "/custom/item/dragon_skin_bag_plus", \
-                     "/custom/item/ancient_bag"     : "/custom/item/ancient_bag_plus" ])
+#define BAG_FILES ([ "/d/wutang/npc/obj/dragon_skin_bag" : "/custom/item/dragon_skin_bag_plus", \
+                     "/d/npc/obj/ancient_bag"     : "/custom/item/ancient_bag_plus" ])
 
 #define PAID_CLOTH  1                           // 付的是繡衣服的工錢
 #define PAID_BAG    2                           // 付的是繡袋子的工錢

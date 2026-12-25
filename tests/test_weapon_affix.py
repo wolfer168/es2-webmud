@@ -70,7 +70,7 @@ def test_wutang_guard_wields_blade():
 
 
 def test_dagger_and_staffs_roll_affix():
-    for f, short in (('obj/area/obj/dagger.c', None), ('d/lee/npc/obj/brow_staff.c', '棍'),
+    for f, short in (('obj/area/obj/dagger.c', None), ('d/npc/obj/brow_staff.c', '棍'),
                      ('custom/weapon/staff/long_staff.c', None), ('d/npc/obj/zenstaff.c', '禪杖')):
         s = (MUD / f).read_text(encoding='utf-8')
         assert 'if( clonep() ) ENHANCE_D->roll_affix(this_object());' in s, f

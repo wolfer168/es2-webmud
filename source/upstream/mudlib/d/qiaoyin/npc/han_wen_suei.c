@@ -29,9 +29,9 @@ void create()
     set_power("B");
     setup();
     carry_object("/d/npc/obj/clothboot")->wear();   // 皂步靴
-    carry_object("/d/qiaoyin/npc/obj/cyan_cloth")->wear();   // 青布官服
+    carry_object("/d/npc/obj/cyan_cloth")->wear();   // 青布官服
     carry_object("/d/qiaoyin/npc/obj/thunder_pike")->wield();   // 紫電紅纓槍
-    carry_object("/d/qiaoyin/npc/obj/battle_helm")->wear();   // 步軍戰盔
-    carry_object("/d/qiaoyin/npc/obj/battle_armor")->wear();   // 步軍戰鎧
+    carry_object("/d/npc/obj/battle_helm")->wear();   // 步軍戰盔
+    carry_object("/d/npc/obj/battle_armor")->wear();   // 步軍戰鎧
     carry_object("/obj/cloth")->wear();   // 布衣
 }

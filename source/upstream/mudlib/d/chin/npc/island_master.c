@@ -23,7 +23,7 @@ void create()
     set_power("B");
     setup();
     carry_object("/d/npc/obj/flying_boots")->wear();   // 飛天靴
-    carry_object("/d/wutang/npc/obj/blue_cloth")->wear();   // 青布衣
-    carry_object("/custom/armor/armor/monkey_armor")->wear();   // 猿仙絲冑
-    carry_object("/custom/weapon/sword/white_dragon_fang")->wield();   // 白龍牙
+    carry_object("/d/npc/obj/blue_cloth")->wear();   // 青布衣
+    carry_object("/d/chin/npc/obj/monkey_armor")->wear();   // 猿仙絲冑
+    carry_object("/d/chin/npc/obj/white_dragon_fang")->wield();   // 白龍牙
 }

@@ -32,7 +32,7 @@ void create()
     carry_object("/d/npc/obj/helmet")->wear();
     carry_object("/d/npc/obj/leather_armor")->wear();
     carry_object("/d/npc/obj/clothboot")->wear();
-    carry_object("/custom/weapon/pike/war_lance")->wield("twohanded pike");
+    carry_object("/d/wuwei/npc/obj/war_lance")->wield("twohanded pike");
 }
 
 int accept_fight() { return 0; }

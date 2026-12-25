@@ -14,6 +14,6 @@ void create()
     set("custom_faction", "fighter.huge");
     set_power("A");
     setup();
-    carry_object("/custom/weapon/axe/red_axe")->wield();   // 深朱闊斧
-    carry_object("/custom/armor/cloth/red_cloth")->wear();   // 紅色武道衣
+    carry_object("/d/chin/npc/obj/red_axe")->wield();   // 深朱闊斧
+    carry_object("/d/chin/npc/obj/red_cloth")->wear();   // 紅色武道衣
 }

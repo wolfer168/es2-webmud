@@ -23,6 +23,6 @@ void create()
     carry_object("/d/ziyan/npc/obj/iron_rosary")->wear();   // 鐵佛珠
     carry_object("/d/npc/obj/black_doli")->wear();   // 黑斗笠
     carry_object("/d/qiaoyin/npc/obj/snake_bracers")->wear();   // 纏蛇護手
-    carry_object("/d/lee/npc/obj/tight_cloth")->wear();   // 緊身衣
+    carry_object("/d/npc/obj/tight_cloth")->wear();   // 緊身衣
     carry_object("/custom/weapon/blade/blood_blade")->wield();   // 靈刀祭血
 }

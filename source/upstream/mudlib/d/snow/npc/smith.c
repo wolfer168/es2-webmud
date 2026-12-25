@@ -9,7 +9,7 @@
 inherit F_VILLAGER;
 inherit F_VENDOR;
 
-#define HAMMER   "/custom/weapon/blunt/black_iron_hammer"
+#define HAMMER   "/d/npc/obj/black_iron_hammer"
 #define REWARD   "/d/snow/npc/obj/quake_hammer"
 #define QH_SKILL    "quake hammer"
 #define WORKER   "quake/worker"     // 鐵匠暫存：正在替他掌鎚的人
@@ -39,7 +39,7 @@ void create()
                 __DIR__"obj/shovel": 5,
                 "/obj/area/obj/dagger": 10,
                 "/obj/area/obj/shortsword": 5,
-                "/d/snow/npc/obj/large_blade": 10,  // 大刀（使用者指定，2026-10-19）
+                "/d/npc/obj/large_blade": 10,  // 大刀（使用者指定，2026-10-19）
                 "/d/snow/npc/obj/iron_hammer": 10,  // 鐵鎚（撼山鎚法，2026-11-24）
         ]));
 

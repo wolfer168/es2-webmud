@@ -29,7 +29,7 @@ void create()
         "/d/fengcheng/npc/obj/offering" : 10,
         "/custom/item/scroll/blank" : 2000,
         "/d/npc/obj/bait" : 500,   // 魚餌（釣魚用）
-        "/custom/item/ancient_bag" : 5,
+        "/d/npc/obj/ancient_bag" : 5,
     ]));
     set_power("C");
     setup();

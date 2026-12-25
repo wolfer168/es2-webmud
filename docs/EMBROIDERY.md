@@ -174,8 +174,8 @@ call /adm/daemons/enhanced->set_cloth_affix_by_name(cloth,"錦繡","風波")
 
 | 收下的袋子 | 繡好給的新包包 |
 |---|---|
-| 龍麟袋 `custom/item/dragon_skin_bag.c` | `custom/item/dragon_skin_bag_plus.c` |
-| 太古塵包 `custom/item/ancient_bag.c` | `custom/item/ancient_bag_plus.c` |
+| 龍麟袋 `d/wutang/npc/obj/dragon_skin_bag.c` | `custom/item/dragon_skin_bag_plus.c` |
+| 太古塵包 `d/npc/obj/ancient_bag.c` | `custom/item/ancient_bag_plus.c` |
 
 - 新包包繼承原包包檔，名稱、ID、容量、重量、價值都不變；共用的題名功能寫在 `custom/item/bag_plus.h`。
 - 收下的袋子銷毀，1 tick 後把新包包交給付錢的人；玩家中途走開就沒了（同繡衣服）。

@@ -23,5 +23,5 @@ void create()
     set_power("A");
     setup();
     carry_object("/d/npc/obj/forgod_boots")->wear();   // 封神靴
-    carry_object("/custom/weapon/blunt/crasher_maul")->wield();   // 碎腦鎚
+    carry_object("/d/fengcheng/npc/obj/crasher_maul")->wield();   // 碎腦鎚
 }

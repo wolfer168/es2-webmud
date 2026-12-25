@@ -21,7 +21,7 @@ void create()
     PINGYANG_WAR_BOOST;
     PINGYANG_POZHEN(({ "blade", "secondhand blade", "twohanded blade" }));
     setup();
-    carry_object("/custom/weapon/blade/copper_blade")->wield();
-    carry_object("/d/snowkeep/npc/obj/bamboo_legs")->wear();
+    carry_object("/d/pingyang/npc/obj/copper_blade")->wield();
+    carry_object("/d/npc/obj/bamboo_legs")->wear();
     carry_object("/obj/area/obj/cloth")->wear();
 }

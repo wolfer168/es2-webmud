@@ -30,13 +30,13 @@ void create()
     set("custom_faction", "thief.yin");   // 隱教（docs/martial_arts/門派武功對照表.md）
     set_power("B");
     setup();
-    carry_object("/custom/armor/feet/soft_leather_boots")->wear();   // 軟皮靴
-    carry_object("/custom/armor/armor/shapeless_heartguard")->wear();   // 無形心鏡
-    carry_object("/custom/armor/cloth/black_robe")->wear();   // 黑袍
+    carry_object("/d/goat/npc/obj/soft_leather_boots")->wear();   // 軟皮靴
+    carry_object("/d/goat/npc/obj/shapeless_heartguard")->wear();   // 無形心鏡
+    carry_object("/d/goat/npc/obj/black_robe")->wear();   // 黑袍
     // 兩把椎心刺，主手與副手各一（使用者指示，2026-12-17）。
-    carry_object("/custom/weapon/dagger/dire_spike")->wield("dagger");              // 椎心刺（主手）
-    carry_object("/custom/weapon/dagger/dire_spike")->wield("secondhand dagger");   // 椎心刺（副手）
-    carry_object("/custom/armor/neck/dark_necklace")->wear();   // 闇之項鏈
+    carry_object("/d/goat/npc/obj/dire_spike")->wield("dagger");              // 椎心刺（主手）
+    carry_object("/d/goat/npc/obj/dire_spike")->wield("secondhand dagger");   // 椎心刺（副手）
+    carry_object("/d/goat/npc/obj/dark_necklace")->wear();   // 闇之項鏈
     if( clonep() ) call_out("wander", WANDER_INTERVAL);
 }
 

@@ -1,4 +1,4 @@
-// /d/swaylan/forest/npc/obj/bi_jade_armor.c — 璧玉甲（密林大頭目穿，使用者指示，2026-10-30）：根骨 +1、慧根 +1、防禦力 15。
+// /d/npc/obj/bi_jade_armor.c — 璧玉甲（密林大頭目穿，使用者指示，2026-10-30）：根骨 +1、慧根 +1、防禦力 15。
 #include <armor.h>
 
 inherit F_ARMOR;

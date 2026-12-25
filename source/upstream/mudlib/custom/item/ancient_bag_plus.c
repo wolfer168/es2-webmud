@@ -6,7 +6,7 @@ rule: - 由白甌（d/wutang/npc/bai_ou.c）收下太古塵包後產生的新物
       - 記號 bag_embroidered：白甌不再收（「這我已經改過了」）。
 ---*/
 
-inherit "/custom/item/ancient_bag";
+inherit "/d/npc/obj/ancient_bag";
 
 #include "/custom/item/bag_plus.h"
 

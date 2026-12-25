@@ -27,6 +27,6 @@ LONG
     carry_object("/d/npc/obj/coarse_cloth")->wear();
     carry_object("/obj/area/obj/glaive")->wield();
     carry_object("/d/oldpine/npc/obj/head_cloth")->wear();
-    carry_object("/d/oldpine/npc/obj/plate_gauntlets")->wear();   // 鐵片護手（武威軍營差事的證物）
+    carry_object("/d/npc/obj/plate_gauntlets")->wear();   // 鐵片護手（武威軍營差事的證物）
     carry_money("silver", 20);
 }
