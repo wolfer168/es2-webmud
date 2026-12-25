@@ -154,7 +154,7 @@
   例如井中月列 `"ceremonial moon", "moon", "blade"`。各類別用的字：
   - 武器：劍 `sword`、刀 `blade`、斧 `axe`、錐匕 `dagger`、杖 `staff`、槍 `pike`、鎚 `hammer`、鞭 `whip`、針 `needle`。
   - 防具：鎧甲 `armor`、衣袍 `cloth`、頭 `helmet`、頸 `necklace`、手 `gloves`、指 `ring`、腰 `belt`、腿 `legs`、腳 `boots`。
-- **例外：可以研讀（`study`）的書籍保留 `book`**，放在最後面；書名本來就有 `book` 就不重複。
+- **例外：可以研讀（`study`）的書籍保留 `book`**（使用者指示，2026-12-25），放在最後面；書名本來就有 `book` 就不重複。
 - 程式自己認東西用的內部記號（例如 `__ID_ARBAO__`、`snow_inn_waiter`、`coin_money`）不是給玩家打的，照舊保留。
 - **技能的代號只有一個**，存檔、`enable`、技能檔都靠它認，系統沒有別名可列；取名時照完整代號寫，不要拆。
 - 改 ID 前先搜尋程式裡的 `present("…")`、`id("…")`，確認拿掉或新增的字不會讓別的程式找不到或認錯東西。
