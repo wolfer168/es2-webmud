@@ -31,7 +31,7 @@ void create()
     }));
     set("merchandise", ([
         "/obj/food/ricedough" : 30,
-        "/d/wuwei/obj/fire_stick" : 20,
+        "/d/wele/npc/obj/fire_stick" : 20,
         "/d/wele/npc/obj/salve" : 20,
     ]));
     set_power("C");
