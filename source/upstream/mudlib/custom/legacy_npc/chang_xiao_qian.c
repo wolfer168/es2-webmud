@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("張小簽", ({ "chang xiao qian", "chang", "qian" }));
+    set_name("張小簽", ({ "chang xiao qian", "chang", "xiao qian", "xiao", "qian" }));
     set("title", "江湖藝人");
     set_race("human");
     set_class("commoner");

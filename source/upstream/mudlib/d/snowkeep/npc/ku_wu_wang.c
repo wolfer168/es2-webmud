@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("哭無望", ({ "ku wu wang", "ku", "wang" }));
+    set_name("哭無望", ({ "ku wu wang", "wu wang", "ku", "wu", "wang" }));
     set("title", "哭笑門左使");
     set_race("yenhold");
     set_class("fighter");

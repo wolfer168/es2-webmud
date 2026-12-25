@@ -4,7 +4,7 @@ inherit COMBINED_ITEM;
 
 void create()
 {
-    set_name("金創藥", ({ "salve", "medicine" }));
+    set_name("金創藥", ({ "salve" }));
     if( !clonep() ) {
         set("unit", "包");
         set("base_unit", "包");

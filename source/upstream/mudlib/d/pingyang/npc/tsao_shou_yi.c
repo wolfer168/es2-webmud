@@ -10,7 +10,7 @@ inherit F_BANDIT;   // 土匪檔：殺死的軍人得到戰場功勳（不主動
 void create()
 {
     seteuid(getuid());
-    set_name("曹守義", ({ "tsao shou-yi", "tsao", "shou-yi" }));
+    set_name("曹守義", ({ "tsao shou-yi", "tsao", "shou-yi", "shou", "yi", "shou yi" }));
     set("title", "平陽寨教頭");
     set_race("human");
     set_class("soldier");

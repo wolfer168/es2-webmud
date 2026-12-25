@@ -93,7 +93,7 @@ void die()
 void create()
 {
     seteuid(getuid());
-    set_name("秦朝天", ({ "chin chao tian", "chin", "tian", "chao" }));
+    set_name("秦朝天", ({ "chin chao tian", "chao tian", "chin", "chao", "tian" }));
     set_race("human");
     set_class("fighter");
     set_level(20);

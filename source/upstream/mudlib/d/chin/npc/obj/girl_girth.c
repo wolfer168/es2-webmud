@@ -6,7 +6,7 @@ inherit F_WAIST_EQ;
 
 void create()
 {
-    set_name("束腰帶", ({ "girl girth", "girth" }));
+    set_name("束腰帶", ({ "girl girth", "girth", "belt" }));
     set_weight(300);
     setup_waist_eq();
 

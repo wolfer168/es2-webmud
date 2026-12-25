@@ -16,7 +16,7 @@ varargs int wear(string on_part)
 
 void create()
 {
-    set_name("\x1b[1;34m靈中樞甲\x1b[m", ({ "soul lapis lazuli plate", "plate" }));
+    set_name("\x1b[1;34m靈中樞甲\x1b[m", ({ "soul lapis lazuli plate", "plate", "armor" }));
     set_weight(12000);
     setup_armor();
 

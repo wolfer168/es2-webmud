@@ -6,7 +6,7 @@ inherit F_DAGGER;
 
 void create()
 {
-    set_name("被腐蝕的旋芒", ({ "digested holy sword", "holy sword", "sword" }));
+    set_name("被腐蝕的旋芒", ({ "digested holy sword", "holy sword", "sword", "dagger" }));
     set_weight(5700);
     init_damage(2, 15, 100, 8, "dagger");
     init_damage(2, 15, 100, 8, "secondhand dagger");

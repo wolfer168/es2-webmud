@@ -6,7 +6,7 @@ inherit F_WAIST_EQ;
 
 void create()
 {
-    set_name("精鐵環扣", ({ "iron girth", "girth" }));
+    set_name("精鐵環扣", ({ "iron girth", "girth", "belt" }));
     set_weight(800);
     setup_waist_eq();
 

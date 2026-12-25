@@ -5,7 +5,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【真言經】", ({ "canon of True Words", "canon of true words", "canon", "words", "book" }));
+    set_name("【真言經】", ({ "canon of True Words", "canon of true words", "canon", "words" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

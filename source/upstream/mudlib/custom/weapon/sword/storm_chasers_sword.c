@@ -6,7 +6,7 @@ inherit F_SWORD;
 
 void create()
 {
-    set_name("追風劍", ({ "storm chaser's sword", "storm chasers sword", "sword" }));
+    set_name("追風劍", ({ "storm chaser's sword", "sword" }));
     set_weight(8700);
     init_damage(3, 18, 100, 6, "sword");
 

@@ -15,7 +15,7 @@ void create()
     object sword;
 
     seteuid(getuid());
-    set_name("華子儀", ({ "hua zi-yi", "hua", "zi-yi", "yi" }));
+    set_name("華子儀", ({ "hua zi-yi", "hua", "zi-yi", "zi", "yi", "zi yi" }));
     set("title", "青雲觀主");
     set_race("human");
     set_class("taoist");

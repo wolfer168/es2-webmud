@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_soldier";   // 舊站 NPC＋官兵檔：被�
 void create()
 {
     seteuid(getuid());
-    set_name("司馬蔚", ({ "si-ma wei", "si-ma", "wei" }));
+    set_name("司馬蔚", ({ "si-ma wei", "si-ma", "si ma", "wei" }));
     set("title", "風城大將軍");
     set_race("human");
     set_class("soldier");

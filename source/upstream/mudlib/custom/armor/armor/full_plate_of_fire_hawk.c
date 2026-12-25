@@ -9,7 +9,7 @@ inherit F_ARMOR;
 
 void create()
 {
-    set_name("\x1b[1;31m火鷹戰鎧\x1b[m", ({ "full plate of fire hawk", "plate" }));
+    set_name("\x1b[1;31m火鷹戰鎧\x1b[m", ({ "full plate of fire hawk", "plate", "armor" }));
     set_weight(12000);
     setup_armor();
 

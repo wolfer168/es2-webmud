@@ -4,7 +4,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("駱聲秋", ({ "ro sen chao", "ro", "sen chao", "chao" }));
+    set_name("駱聲秋", ({ "ro sen chao", "ro", "sen chao", "sen", "chao" }));
     set("title", "哭笑門二代弟子");
     set("nickname", "一劍秋落");
     set_race("yenhold");

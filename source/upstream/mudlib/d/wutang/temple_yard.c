@@ -10,7 +10,7 @@ void reset()
     object npc;
 
     ::reset();
-    if( objectp(npc = present("oldman", this_object())) ) npc->reset_stock();
+    if( objectp(npc = present("old man", this_object())) ) npc->reset_stock();
 }
 
 void create()

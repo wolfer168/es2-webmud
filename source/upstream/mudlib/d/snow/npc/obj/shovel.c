@@ -6,7 +6,7 @@ inherit F_PIKE;
 
 void create()
 {
-	set_name("鐵鏟", ({ "shovel" }) );
+	set_name("鐵鏟", ({ "shovel", "pike" }) );
 	set_weight(6000);
 	setup_pike(2, 9, 70, 0);
 

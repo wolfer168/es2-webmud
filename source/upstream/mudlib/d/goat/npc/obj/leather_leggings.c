@@ -6,7 +6,7 @@ inherit F_LEG_EQ;
 
 void create()
 {
-    set_name("牛皮綁腿", ({ "leather leggings", "leggings" }));
+    set_name("牛皮綁腿", ({ "leather leggings", "leggings", "legs" }));
     set_weight(600);
     setup_leg_eq();
 

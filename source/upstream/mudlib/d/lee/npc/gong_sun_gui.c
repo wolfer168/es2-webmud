@@ -7,7 +7,7 @@ inherit "/d/lee/npc/raider";
 void create()
 {
     seteuid(getuid());
-    set_name("公孫歸", ({ "gong-sun gui", "gong-sun", "gui" }));
+    set_name("公孫歸", ({ "gong-sun gui", "gong-sun", "gong sun", "gui" }));
     set("title", "野羊山三當家");
     set_race("human");
     set_class("fighter");

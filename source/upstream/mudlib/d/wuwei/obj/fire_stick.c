@@ -5,7 +5,7 @@ inherit ITEM;
 
 void create()
 {
-    set_name("火摺子", ({ "fire stick", "stick", "tinder" }));
+    set_name("火摺子", ({ "fire stick", "stick" }));
     set_weight(50);
     setup();
     set("unit", "支");

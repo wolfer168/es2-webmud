@@ -6,7 +6,7 @@ inherit F_BLADE;
 
 void create()
 {
-    set_name("井中月", ({ "ceremonial moon", "blade" }));
+    set_name("井中月", ({ "ceremonial moon", "moon", "blade" }));
     set_weight(8300);
     init_damage(4, 14, 110, 1, "blade");
 

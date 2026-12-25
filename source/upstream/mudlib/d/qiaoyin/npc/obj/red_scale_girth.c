@@ -6,7 +6,7 @@ inherit F_WAIST_EQ;
 
 void create()
 {
-    set_name("火鱗腰帶", ({ "red_scale girth", "girth" }));
+    set_name("火鱗腰帶", ({ "red_scale girth", "girth", "belt" }));
     set_weight(800);
     setup_waist_eq();
 

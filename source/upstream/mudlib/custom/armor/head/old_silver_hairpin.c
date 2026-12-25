@@ -6,7 +6,7 @@ inherit F_HEAD_EQ;
 
 void create()
 {
-    set_name("舊銀髮簪", ({ "old silver hairpin", "hairpin" }));
+    set_name("舊銀髮簪", ({ "old silver hairpin", "hairpin", "helmet" }));
     set_weight(100);
     setup_head_eq();
 

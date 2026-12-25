@@ -6,7 +6,7 @@ inherit F_NECK_EQ;
 
 void create()
 {
-    set_name("靈骨", ({ "dragon bone", "bone" }));
+    set_name("靈骨", ({ "dragon bone", "bone", "necklace" }));
     set_weight(300);
     setup_neck_eq();
 

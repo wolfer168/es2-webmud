@@ -12,7 +12,7 @@ void create()
     object blade;
 
     seteuid(getuid());
-    set_name("褚商魂", ({ "chu xang-when", "chu", "xang-when" }));
+    set_name("褚商魂", ({ "chu xang-when", "chu", "xang-when", "xang", "when", "xang when" }));
     set("title", "雪吟莊大弟子");
     set_race("human");
     set_class("fighter");

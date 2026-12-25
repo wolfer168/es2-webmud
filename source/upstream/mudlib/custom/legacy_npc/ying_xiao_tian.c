@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("應曉天", ({ "ying xiao tian", "ying", "tian" }));
+    set_name("應曉天", ({ "ying xiao tian", "ying", "xiao tian", "xiao", "tian" }));
     set("title", "落花劍");
     set_race("human");
     set_class("fighter");

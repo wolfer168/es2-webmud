@@ -6,7 +6,7 @@
 void create()
 {
     seteuid(getuid());
-    set_name("凶暴的野熊", ({ "bear", "wild bear" }));
+    set_name("凶暴的野熊", ({ "wild bear", "bear" }));
     set_race("beast");
     set_class("commoner");
     set_level(1);

@@ -16,7 +16,7 @@ varargs int wear(string on_part)
 
 void create()
 {
-    set_name("厭火之拳", ({ "yenhold gauntlets", "gauntlets" }));
+    set_name("厭火之拳", ({ "yenhold gauntlets", "gauntlets", "gloves" }));
     set_weight(400);
     setup_hand_eq();
 

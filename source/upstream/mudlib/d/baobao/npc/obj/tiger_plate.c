@@ -6,7 +6,7 @@ inherit F_ARMOR;
 
 void create()
 {
-    set_name("\x1b[1;37m虎嘯旭日鎧\x1b[m", ({ "tiger plate", "plate" }));
+    set_name("\x1b[1;37m虎嘯旭日鎧\x1b[m", ({ "tiger plate", "plate", "armor" }));
     set_weight(12000);
     setup_armor();
 

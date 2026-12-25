@@ -9,7 +9,7 @@ inherit F_WAIST_EQ;
 
 void create()
 {
-    set_name("\x1b[1;35m紫雲玉珮\x1b[m", ({ "voliet jade", "jade" }));
+    set_name("\x1b[1;35m紫雲玉珮\x1b[m", ({ "voliet jade", "jade", "belt" }));
     set_weight(800);
     setup_waist_eq();
 

@@ -6,7 +6,7 @@ inherit F_NECK_EQ;
 
 void create()
 {
-    set_name("\x1b[1;37m混沌之鏡\x1b[m", ({ "mirror of chaos", "mirror" }));
+    set_name("\x1b[1;37m混沌之鏡\x1b[m", ({ "mirror of chaos", "mirror", "necklace" }));
     set_weight(500);
     setup_neck_eq();
 

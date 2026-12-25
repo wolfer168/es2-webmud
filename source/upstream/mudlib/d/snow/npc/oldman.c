@@ -10,7 +10,7 @@ inherit F_BANDIT;   // 土匪檔：殺死的軍人得到戰場功勳（使用者
 private void
 create()
 {
-  set_name("黑衣老人", ({ "oldman" }) );
+  set_name("黑衣老人", ({ "old man", "man" }) );
   set_race("human");
   set_class("commoner");
   set_level(7);

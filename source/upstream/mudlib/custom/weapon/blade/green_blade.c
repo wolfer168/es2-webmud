@@ -8,7 +8,7 @@ inherit F_BLADE;
 #define WRAPPED_NAME    "纏布刀"
 #define WRAPPED_IDS     ({ "wrapped blade", "blade" })
 #define DRAWN_NAME      "玉戒尺"
-#define DRAWN_IDS       ({ "green blade", "wrapped blade", "blade" })
+#define DRAWN_IDS       ({ "green blade", "blade" })
 
 varargs int wield(string as_skill)
 {

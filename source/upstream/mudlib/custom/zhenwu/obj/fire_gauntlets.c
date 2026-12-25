@@ -5,7 +5,7 @@ inherit F_HAND_EQ;
 
 void create()
 {
-    set_name("冶磺套", ({ "fire gauntlets", "fire", "gauntlets" }));
+    set_name("冶磺套", ({ "fire gauntlets", "fire", "gauntlets", "gloves" }));
     set_weight(3000);
     setup_hand_eq();
 

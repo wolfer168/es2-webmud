@@ -6,7 +6,7 @@ inherit F_FINGER_EQ;
 
 void create()
 {
-    set_name("茅山信物", ({ "symbol of mao-shan", "ring" }));
+    set_name("茅山信物", ({ "symbol of mao-shan", "symbol", "ring" }));
     set_weight(100);
     setup_finger_eq();
 

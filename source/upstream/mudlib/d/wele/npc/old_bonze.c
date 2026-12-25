@@ -11,7 +11,7 @@ inherit F_VILLAGER;
 void create()
 {
     seteuid(getuid());
-    set_name("老和尚", ({ "old bonze", "bonze", "monk" }));
+    set_name("老和尚", ({ "old bonze", "bonze" }));
     set_race("human");
     set_class("monk");
     set_level(40);

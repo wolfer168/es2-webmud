@@ -11,7 +11,7 @@ int save_room_file(string yn, string file, string str);
 
 void create()
 {
-    set_name("房間編輯器" + RMK_VERSION, ({ "roommaker", "maker" }) );
+    set_name("房間編輯器" + RMK_VERSION, ({ "roommaker" }) );
     set_weight(100);
     set("unit", "個" );
     set("long", @LONG

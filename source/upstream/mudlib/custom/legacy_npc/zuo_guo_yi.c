@@ -11,7 +11,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("左國益", ({ "zuo guo yi", "zuo", "yi" }));
+    set_name("左國益", ({ "zuo guo yi", "zuo", "guo yi", "guo", "yi" }));
     set("title", "地氣塔守衛");
     set_race("human");
     set_class("soldier");

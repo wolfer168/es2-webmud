@@ -14,7 +14,7 @@ void init()
 void create()
 {
     seteuid(getuid());
-    set_name("大觀和尚", ({ "abbot da-gaun", "abbot", "da-gaun", "da gaun" }));
+    set_name("大觀和尚", ({ "abbot da-guan", "abbot", "da-guan", "da", "guan", "da guan" }));
     set_race("human");
     set_class("monk");
     set_level(30);

@@ -16,7 +16,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("劉乙忘玄", ({ "liuye the master of grimace", "liuye", "grimace", "master" }));
+    set_name("劉乙忘玄", ({ "liuye the master of grimace", "master", "liuye" }));
     set("title", "哭笑門門主");
     set("nickname", "哭笑野人");
     set_race("yenhold");

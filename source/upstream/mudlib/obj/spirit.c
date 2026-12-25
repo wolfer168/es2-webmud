@@ -11,7 +11,7 @@ void ask_q();
 
 void create()
 {
-	set_name("小精靈", ({ "spirit","robot" }) );
+	set_name("小精靈", ({ "spirit" }) );
 	set("long", "
 小精靈對看著你, 對你露出詭異的笑容。
 小精靈拿著一個小簿子, 在上面記錄著不回答問題的 robot, 一付要找巫師報告的神情.

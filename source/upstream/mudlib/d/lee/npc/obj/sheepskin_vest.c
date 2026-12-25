@@ -7,7 +7,7 @@ inherit F_CLOTH;
 
 void create()
 {
-    set_name("羊皮罩衫", ({ "sheepskin vest", "vest" }));
+    set_name("羊皮罩衫", ({ "sheepskin vest", "vest", "cloth" }));
     set_weight(3000);
     setup_cloth();
 

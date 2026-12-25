@@ -6,7 +6,7 @@ inherit F_CLOTH;
 
 void create()
 {
-	set_name("肚兜", ({ "tummy cover", "tummy", "cover" }) );
+	set_name("肚兜", ({ "tummy cover", "tummy", "cover", "cloth" }) );
 	set_weight(1000);
 	setup_cloth();
 

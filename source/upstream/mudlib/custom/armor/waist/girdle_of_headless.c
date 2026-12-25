@@ -16,7 +16,7 @@ varargs int wear(string on_part)
 
 void create()
 {
-    set_name("形天之怒", ({ "girdle of headless", "girdle" }));
+    set_name("形天之怒", ({ "girdle of headless", "girdle", "belt" }));
     set_weight(800);
     setup_waist_eq();
 

@@ -19,7 +19,7 @@ int check_essence();
 void create()
 {
     seteuid(getuid());
-    set_name("柳東蘆", ({ "liuh don-lu", "liuh", "don-lu" }));
+    set_name("柳東蘆", ({ "liuh don-lu", "liuh", "don-lu", "don", "lu", "don lu" }));
     set("title", "封山派掌門");
     set_race("human");
     set_class("fighter");

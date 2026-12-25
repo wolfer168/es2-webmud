@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("趙曉九", ({ "chao xiao jiu", "chao", "jiu" }));
+    set_name("趙曉九", ({ "chao xiao jiu", "chao", "xiao jiu", "xiao", "jiu" }));
     set("title", "隱風觀道士");
     set_race("human");
     set_class("taoist");

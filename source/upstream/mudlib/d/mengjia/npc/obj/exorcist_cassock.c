@@ -6,7 +6,7 @@ inherit F_CLOTH;
 
 void create()
 {
-    set_name("\x1b[1;37m伏魔法衣\x1b[m", ({ "exorcist cassock", "cassock" }));
+    set_name("\x1b[1;37m伏魔法衣\x1b[m", ({ "exorcist cassock", "cassock", "cloth" }));
     set_weight(2000);
     setup_cloth();
 

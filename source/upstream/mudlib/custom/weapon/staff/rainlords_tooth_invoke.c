@@ -9,7 +9,7 @@ inherit F_STAFF;
 
 void create()
 {
-    set_name("\x1b[1;36m雨神之牙\x1b[m", ({ "rainlord's tooth", "tooth" }));
+    set_name("\x1b[1;36m雨神之牙\x1b[m", ({ "rainlord's tooth", "tooth", "staff" }));
     set_weight(36000);
     init_damage(4, 18, 225, 10, "twohanded staff");
 

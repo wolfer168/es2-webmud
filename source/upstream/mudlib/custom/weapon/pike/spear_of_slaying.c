@@ -6,7 +6,7 @@ inherit F_PIKE;
 
 void create()
 {
-    set_name("斷魂槍", ({ "spear of slaying", "pike" }));
+    set_name("斷魂槍", ({ "spear of slaying", "spear", "pike" }));
     set_weight(7300);
     init_damage(3, 15, 90, 5, "pike");
     init_damage(3, 15, 90, 5, "secondhand pike");

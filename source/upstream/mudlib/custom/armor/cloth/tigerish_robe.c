@@ -6,7 +6,7 @@ inherit F_CLOTH;
 
 void create()
 {
-    set_name("\x1b[0;33m虎皮長袍\x1b[m", ({ "tigerish robe", "robe" }));
+    set_name("\x1b[0;33m虎皮長袍\x1b[m", ({ "tigerish robe", "robe", "cloth" }));
     set_weight(4000);
     setup_cloth();
 

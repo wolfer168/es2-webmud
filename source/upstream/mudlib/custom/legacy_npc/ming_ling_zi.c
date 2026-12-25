@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("冥靈子", ({ "ming ling zi", "ming", "zi" }));
+    set_name("冥靈子", ({ "ming ling zi", "ming", "ling zi", "ling", "zi" }));
     set_race("malik");
     set_class("taoist");
     set_level(20);

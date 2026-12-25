@@ -6,7 +6,7 @@ inherit F_ARMOR;
 
 void create()
 {
-    set_name("\x1b[1;37m混天白龍\x1b[m", ({ "white-dragon plate", "plate" }));
+    set_name("\x1b[1;37m混天白龍\x1b[m", ({ "white-dragon plate", "plate", "armor" }));
     set_weight(12000);
     setup_armor();
 

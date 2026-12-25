@@ -6,7 +6,7 @@ inherit F_CLOTH;
 
 void create()
 {
-    set_name("\x1b[1;35m烏蠶寶衣\x1b[m", ({ "silkworm tunic", "tunic" }));
+    set_name("\x1b[1;35m烏蠶寶衣\x1b[m", ({ "silkworm tunic", "tunic", "cloth" }));
     set_weight(1000);
     setup_cloth();
 

@@ -5,7 +5,7 @@ inherit F_FOOD;
 
 void create()
 {
-	set_name("月餅", ({"mooncake", "cake"}));
+	set_name("月餅", ({"mooncake"}));
 	if( !clonep() ) {
 		set("unit", "堆");
 		set("base_unit", "個");

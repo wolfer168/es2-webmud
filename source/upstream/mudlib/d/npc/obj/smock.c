@@ -6,7 +6,7 @@ inherit F_ARMOR;
 
 void create()
 {
-	set_name("打鐵褂子", ({ "work smock", "smock" }) );
+	set_name("打鐵褂子", ({ "work smock", "smock", "armor" }) );
 	set_weight(5500);
 	setup_armor();
 

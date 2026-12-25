@@ -6,7 +6,7 @@ inherit F_WAIST_EQ;
 
 void create()
 {
-    set_name("\x1b[1;37m銀彎束腰\x1b[m", ({ "silver girth", "girth" }));
+    set_name("\x1b[1;37m銀彎束腰\x1b[m", ({ "silver girth", "girth", "belt" }));
     set_weight(300);
     setup_waist_eq();
 

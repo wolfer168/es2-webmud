@@ -6,7 +6,7 @@ inherit F_CLOTH;
 
 void create()
 {
-    set_name("雷火天狼罩", ({ "fire-wolf cloak", "cloak" }));
+    set_name("雷火天狼罩", ({ "fire-wolf cloak", "cloak", "cloth" }));
     set_weight(2000);
     setup_cloth();
 

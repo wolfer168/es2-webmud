@@ -6,7 +6,7 @@ inherit F_HEAD_EQ;
 
 void create()
 {
-    set_name("\x1b[1;35m紫玉釵\x1b[m", ({ "violet hairpin", "hairpin" }));
+    set_name("\x1b[1;35m紫玉釵\x1b[m", ({ "violet hairpin", "hairpin", "helmet" }));
     set_weight(100);
     setup_head_eq();
 

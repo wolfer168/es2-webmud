@@ -16,7 +16,7 @@ varargs int wear(string on_part)
 
 void create()
 {
-    set_name("\x1b[1;37m霸王腰帶\x1b[m", ({ "girdle of mighty lord", "girdle" }));
+    set_name("\x1b[1;37m霸王腰帶\x1b[m", ({ "girdle of mighty lord", "girdle", "belt" }));
     set_weight(300);
     setup_waist_eq();
 

@@ -6,7 +6,7 @@ inherit F_HAND_EQ;
 
 void create()
 {
-    set_name("黑鐵護手", ({ "black gauntlets", "gauntlets" }));
+    set_name("黑鐵護手", ({ "black gauntlets", "gauntlets", "gloves" }));
     set_weight(800);
     setup_hand_eq();
 

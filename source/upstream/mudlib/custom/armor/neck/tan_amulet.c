@@ -6,7 +6,7 @@ inherit F_NECK_EQ;
 
 void create()
 {
-    set_name("\x1b[1;31m天鳴之符\x1b[m", ({ "tan amulet", "amulet" }));
+    set_name("\x1b[1;31m天鳴之符\x1b[m", ({ "tan amulet", "amulet", "necklace" }));
     set_weight(200);
     setup_neck_eq();
 

@@ -8,7 +8,7 @@ inherit ITEM;
 void create()
 {
     seteuid(getuid());
-    set_name("箱子", ({ "chest", "box" }));
+    set_name("箱子", ({ "chest" }));
     set_max_encumbrance(30000);
     set("long", "一口蒙著厚厚灰塵的舊木箱，箱蓋半掩著，看起來裡頭放著什麼東西。\n");
     set("no_get", 1);

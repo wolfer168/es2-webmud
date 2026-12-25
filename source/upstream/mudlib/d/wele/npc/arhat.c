@@ -54,12 +54,15 @@ void create()
 void set_arhat(string key)
 {
     mixed *info;
+    string *words;
     int lv, sk;
     string style;
 
     if( !arrayp(info = ARHATS[key]) ) return;
     arhat_key = key;
-    set_name(info[0], ({ info[1], "arhat" }));
+    // 稱號有連字號的，另列空格的寫法（CLAUDE.md 的 ID 規則）。
+    words = explode(info[1], " ");
+    set_name(info[0], ({ info[1] }) + words + (({ replace_string(words[0], "-", " ") }) - words));
     set("long", "一尊銅鑄的" + info[0] + "﹐銅身泛著暗沉的光澤﹐關節處卻轉動自如﹐像是活的一般。\n");
 
     lv = key == "chensi" ? 50 : member_array(key, STYLE_ARHATS) != -1 ? 45 : 40;

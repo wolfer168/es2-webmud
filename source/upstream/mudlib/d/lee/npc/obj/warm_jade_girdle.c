@@ -7,7 +7,7 @@ inherit F_WAIST_EQ;
 
 void create()
 {
-    set_name("暖玉束腰", ({ "warm jade girdle", "girdle" }));
+    set_name("暖玉束腰", ({ "warm jade girdle", "girdle", "belt" }));
     set_weight(800);
     setup_waist_eq();
 

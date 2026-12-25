@@ -16,7 +16,7 @@ varargs int wear(string on_part)
 
 void create()
 {
-    set_name("焦僥靴", ({ "jiaojao's boots", "jiaojao boots", "boots" }));
+    set_name("焦僥靴", ({ "jiaojao's boots", "boots" }));
     set_weight(500);
     setup_feet_eq();
 

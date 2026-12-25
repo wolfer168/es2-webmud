@@ -14,7 +14,7 @@ inherit F_STAFF;
 
 void create()
 {
-    set_name("\x1b[1;37m冥魔杖\x1b[m", ({ "serpent cane", "staff" }));
+    set_name("\x1b[1;37m冥魔杖\x1b[m", ({ "serpent cane", "cane", "staff" }));
     set_weight(19000);
     init_damage(4, 15, 202, 10, "twohanded staff");
 

@@ -8,7 +8,7 @@ inherit F_UNIQUE;
 
 void create()
 {
-	set_name("「尺娘」", ({ "syndicator" }));
+	set_name("「尺娘」", ({ "syndicator", "dagger" }));
 	set_weight(3000);
     setup_dagger(3, 14, 100, 5);
 

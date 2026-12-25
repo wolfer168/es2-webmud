@@ -6,7 +6,7 @@ inherit F_WAIST_EQ;
 
 void create()
 {
-    set_name("靈惑之尾", ({ "dragon tail", "tail" }));
+    set_name("靈惑之尾", ({ "dragon tail", "tail", "belt" }));
     set_weight(1000);
     setup_waist_eq();
 

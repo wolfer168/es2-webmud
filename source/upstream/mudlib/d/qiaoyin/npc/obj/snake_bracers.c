@@ -6,7 +6,7 @@ inherit F_HAND_EQ;
 
 void create()
 {
-    set_name("\x1b[1;37m纏蛇護手\x1b[m", ({ "snake bracers", "bracers" }));
+    set_name("\x1b[1;37m纏蛇護手\x1b[m", ({ "snake bracers", "bracers", "gloves" }));
     set_weight(400);
     setup_hand_eq();
 

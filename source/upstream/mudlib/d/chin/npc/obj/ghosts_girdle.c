@@ -6,7 +6,7 @@ inherit F_WAIST_EQ;
 
 void create()
 {
-    set_name("百鬼腰束", ({ "ghosts girdle", "girdle" }));
+    set_name("百鬼腰束", ({ "ghosts girdle", "girdle", "belt" }));
     set_weight(300);
     setup_waist_eq();
 
