@@ -107,6 +107,7 @@ void create()
     carry_object("/d/npc/obj/psakaml")->wear();   // 金剛念珠
     carry_object("/custom/weapon/staff/flower_cane")->wield();   // 蓮花禪杖
     carry_object("/d/snowkeep/npc/obj/gold_robe")->wear();   // 金線僧袍
+    carry_object("/obj/books/book_of_wordless_sutra");   // 【無字真經】（使用者指示，2026-12-25）
 }
 
 private int here(object who)
