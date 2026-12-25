@@ -144,7 +144,7 @@ def test_event_daemon():
     d = read(MUD / 'daemon/misc/pingyang_war_d.c')
     assert '#define FOUND_CHANCE    67' in d
     assert '#define WAR_LIMIT       (900 * TICK)' in d and '#define TICK            2' in d and '#define LETTER_LIMIT    1800' in d
-    for msg in ['平陽山上號角連聲，一寨接一寨地響了開去。', '公孫一笑朗聲道：封了寨門！敢闖寨就把小命擱在這吧！',
+    for msg in ['平陽山上號角連聲，一寨接一寨地響了開去。', '公孫一笑朗聲道：全寨聽令！敢闖寨就把小命擱在這吧！',
                 '武威軍營外一支響箭破空而起，尖嘯聲拖得老長，久久不散。', '平陽寨突襲武威軍營！',
                 '公孫一笑在轅門前厲聲喝道：定遠奸賊！納命來！', '武威軍營的大軍漫山殺上，要一舉掃平平陽寨！',
                 '廝殺聲漸漸停歇，平陽寨上經此一役元氣大傷。', '平陽寨這一役元氣大傷，所有計畫只能按下不發。']:
@@ -161,7 +161,8 @@ def test_event_daemon():
         assert '#include "/d/pingyang/war_npc.h"' in s and 'PINGYANG_WAR_BOOST;\n    WUWEI_PIKE;\n    setup();' in s, f
         # 武威的人平時就配武威槍法（使用者指示，2026-12-22）
         assert '#include "/d/wuwei/wuwei_pike.h"' in s, f
-    assert 'gate_locked()' in read(P / 'gate.c')
+    # 寨門不封（使用者指示，2026-12-25）
+    assert 'gate_locked' not in read(P / 'gate.c') and 'gate_locked' not in d
     assert 'knock' in read(P / 'obj/war_drum.c') and '(knock)' in read(P / 'obj/war_drum.c')
 
 
@@ -223,15 +224,3 @@ def test_one_letter_per_reset():
     assert 'delete_temp("letter_taken")' in r and 'set_temp("letter_taken", 1)' in r
     d = read(MUD / 'daemon/misc/pingyang_war_d.c')
     assert 'int take_letter(object me, object room)' in d
-
-
-def test_attack_waves():
-    """乙線、丙線攻方分三波進場，每波間隔 30 tick；只和 NPC 交手的照樣移動（使用者指示，2026-12-25）。"""
-    d = read(MUD / 'daemon/misc/pingyang_war_d.c')
-    assert '#define WAVE_GAP        (30 * TICK)' in d
-    assert 'void yi_wave()' in d and 'void bing_wave()' in d
-    for msg in ('營門外塵頭又起，平陽寨的第二路人馬殺到了！', '平陽寨帥旗壓陣，公孫一笑親率最後一路人馬殺進武威軍營！',
-                '山腳下戰鼓又響，武威軍營的第二路官兵往平陽寨殺上來了！', '武威帥旗上山，宗定遠親率最後一路官兵直撲平陽寨！'):
-        assert msg in d
-    assert '(line == "yi" && wave < 3)' in d and '(line == "bing" && wave < 3)' in d
-    assert 'ob->remove_all_enemy();' in d

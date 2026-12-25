@@ -3,7 +3,7 @@
 //
 // 流程：
 //   軍議堂（/d/pingyang/war_room）look 沙盤 → get 密函：
-//     67% 被發現，沒拿到 → 甲線「寨中突圍」（全寨動員、寨門只進不出）。
+//     67% 被發現，沒拿到 → 甲線「寨中突圍」（全寨動員）。
 //     33% 拿到密函（30 分鐘沒交出去就失效，改名「過時的密函」）。
 //   密函交給公孫一笑 → 甲線；交給姜長纓 → 乙線「平陽來襲」（平陽寨攻打武威軍營）；
 //   交給宗定遠 → 丙線「掃蕩平陽山」（碎石坡擺出軍鼓，交信的人敲三通開戰）。
@@ -22,7 +22,6 @@
 #include <ansi.h>
 
 #define TICK            2
-#define WAVE_GAP        (30 * TICK)     // 乙線、丙線攻方分三波進場，每波間隔 30 tick（使用者指示，2026-12-25）
 #define WAR_LIMIT       (900 * TICK)    // 開戰後 900 tick（30 分鐘）沒打完就收兵（使用者指示，2026-12-22）
 #define LETTER_LIMIT    1800    // 密函 30 分鐘沒交出去就失效
 #define DRUM_LIMIT      1800    // 丙線軍鼓擺出來 30 分鐘沒人敲就撤
@@ -96,7 +95,6 @@ static mixed *held = ({});      // 收進後台的原本 NPC：({ 物件, 原本
 static mixed *groups = ({});    // 武威編隊：乙線每格四人一組、丙線三人一組
 static object neutral;          // 丙線隨軍上山、兩邊都不打的姜長纓
 static mapping pending;         // 正要生出來的分身要套用的等級與強度
-static int wave;                // 乙線、丙線攻方已經進場到第幾波（1～3）
 static function *jobs = ({});   // 排隊中的生人工作：一次生太多人會超過單次執行量上限，分批做
 
 void tick();
@@ -105,8 +103,6 @@ void start_jia(object who);
 void start_drum(object who);
 void start_bing();
 void start_yi();
-void yi_wave();
-void bing_wave();
 void finish(string result);
 
 void create()
@@ -120,7 +116,6 @@ void create()
 
 string query_phase() { return phase; }
 string query_line() { return line; }
-int gate_locked() { return phase == "jia"; }
 int letter_available() { return phase == "idle"; }
 object *query_side(string s) { return s == "py" ? side_py - ({ 0 }) : side_ww - ({ 0 }); }
 int query_standing(string s) { return sizeof(filter_array(query_side(s), (: living :))); }
@@ -482,7 +477,7 @@ void start_jia(object who)
 
     begin_war("jia", who);
     shout(HIR, "平陽山上號角連聲，一寨接一寨地響了開去。");
-    shout(HIC, "公孫一笑朗聲道：封了寨門！敢闖寨就把小命擱在這吧！");
+    shout(HIC, "公孫一笑朗聲道：全寨聽令！敢闖寨就把小命擱在這吧！");
     boost_fortress(FORT_ROOMS, 0, 0);
     job((: spawn, PYN "kuo_lieh", 65, "S", "py", PY "upper_camp" :));
     for( i = 0; i < 3; i++ )  job((: spawn, PYN "vanguard", 50, "A", "py", PY + MUSTER_ROOMS[random(sizeof(MUSTER_ROOMS))] :));
@@ -536,39 +531,16 @@ void start_yi()
                 side_ww += ({ ob });
     }
 
-    // 平陽寨：有名號的四位與逃回去的姜長纓 65 S，帶 30 名雜兵（50 A），分三波從官道岔口殺進轅門。
-    wave = 0;
-    yi_wave();
-}
-
-// 乙線平陽寨分三波進場，每波間隔 30 tick（使用者指示，2026-12-25）。
-void yi_wave()
-{
-    int i;
-
-    if( phase != "yi" ) return;
-    switch( ++wave ) {
-    case 1:     // 郭烈帶先鋒 4、刀斧手 6
-        job((: spawn, PYN "kuo_lieh", 65, "S", "py", WW "gate" :));
-        for( i = 0; i < 4; i++ ) job((: spawn, PYN "vanguard", 50, "A", "py", WW "road8" :));
-        for( i = 0; i < 6; i++ ) job((: spawn, PYN "axeman", 50, "A", "py", WW "road8" :));
-        break;
-    case 2:     // 任輕飛、曹守義帶刀斧手 4、嘍囉 8
-        shout(HIR, "營門外塵頭又起，平陽寨的第二路人馬殺到了！");
-        job((: replace, PY "upper_camp", PYN "jen_ching_fei", 65, "S", "py", WW "gate" :));
-        job((: replace, PY "drill_ground", PYN "tsao_shou_yi", 65, "S", "py", WW "gate" :));
-        for( i = 0; i < 4; i++ ) job((: spawn, PYN "axeman", 50, "A", "py", WW "road8" :));
-        for( i = 0; i < 8; i++ ) job((: spawn, PYN "lackey", 50, "A", "py", WW "road8" :));
-        break;
-    case 3:     // 公孫一笑、姜長纓帶嘍囉 8
-        shout(HIR, "平陽寨帥旗壓陣，公孫一笑親率最後一路人馬殺進武威軍營！");
-        job((: replace, PY "inner_chamber", PYN "gong_sun_yi_xiao", 65, "S", "py", WW "gate" :));
-        job((: spawn, WWN "jiang_changying", 65, "S", "py", WW "gate" :));
-        for( i = 0; i < 8; i++ ) job((: spawn, PYN "lackey", 50, "A", "py", WW "road8" :));
-        job((: shout, HIC, "公孫一笑在轅門前厲聲喝道：定遠奸賊！納命來！" :));
-        return;
-    }
-    call_out("yi_wave", WAVE_GAP);
+    // 平陽寨：有名號的四位與逃回去的姜長纓 65 S，帶 30 名雜兵（50 A），從官道岔口殺進轅門。
+    job((: replace, PY "inner_chamber", PYN "gong_sun_yi_xiao", 65, "S", "py", WW "gate" :));
+    job((: replace, PY "upper_camp", PYN "jen_ching_fei", 65, "S", "py", WW "gate" :));
+    job((: replace, PY "drill_ground", PYN "tsao_shou_yi", 65, "S", "py", WW "gate" :));
+    job((: spawn, PYN "kuo_lieh", 65, "S", "py", WW "gate" :));
+    job((: spawn, WWN "jiang_changying", 65, "S", "py", WW "gate" :));
+    for( i = 0; i < 4; i++ )  job((: spawn, PYN "vanguard", 50, "A", "py", WW "road8" :));
+    for( i = 0; i < 10; i++ ) job((: spawn, PYN "axeman", 50, "A", "py", WW "road8" :));
+    for( i = 0; i < 16; i++ ) job((: spawn, PYN "lackey", 50, "A", "py", WW "road8" :));
+    job((: shout, HIC, "公孫一笑在轅門前厲聲喝道：定遠奸賊！納命來！" :));
 }
 
 // ------------------------------------------------------------------
@@ -657,40 +629,18 @@ void start_bing()
     boost_fortress(CLIFF_ROOMS, map(UPPER_ROOMS, (: PY + $1 :)), 1);
     job((: spawn_gold, PYN "kuo_lieh", 65, "S", PY "hall", 5 + random(6) :));
 
-    // 武威：宗定遠、樊鐵山、呂招遠 65 S；八組（一名校尉帶兩名巡營士兵，不提升）三人一組擺陣上山，
-    // 分三波進場，每波間隔 30 tick（使用者指示，2026-12-25）。
+    // 武威：宗定遠、樊鐵山、呂招遠 65 S；八組（一名校尉帶兩名巡營士兵，不提升）三人一組擺陣上山。
+    job((: replace, WW "tent_main", WWN "tsung_dingyuan", 65, "S", "ww", PY "scree" :));
+    job((: replace, WW "muster", WWN "fan_tieshan", 65, "S", "ww", PY "scree" :));
+    job((: replace, WW "recruit", WWN "lu_zhaoyuan", 65, "S", "ww", PY "scree" :));
     groups = ({});
-    wave = 0;
-    bing_wave();
-}
-
-void bing_wave()
-{
-    int i;
-
-    if( phase != "bing" ) return;
-    switch( ++wave ) {
-    case 1:     // 呂招遠帶 3 組
-        job((: replace, WW "recruit", WWN "lu_zhaoyuan", 65, "S", "ww", PY "scree" :));
-        for( i = 0; i < 3; i++ ) job((: make_group :));
-        break;
-    case 2:     // 樊鐵山帶 3 組
-        shout(HIR, "山腳下戰鼓又響，武威軍營的第二路官兵往平陽寨殺上來了！");
-        job((: replace, WW "muster", WWN "fan_tieshan", 65, "S", "ww", PY "scree" :));
-        for( i = 0; i < 3; i++ ) job((: make_group :));
-        break;
-    case 3:     // 宗定遠帶 2 組；姜長纓跟著主將隨軍上山，兩邊都不打、也不算人數
-        shout(HIR, "武威帥旗上山，宗定遠親率最後一路官兵直撲平陽寨！");
-        job((: replace, WW "tent_main", WWN "tsung_dingyuan", 65, "S", "ww", PY "scree" :));
-        for( i = 0; i < 2; i++ ) job((: make_group :));
-        neutral = find_npc(WW "yard_w", WWN "jiang_changying");
-        if( objectp(neutral) ) {
-            held += ({ ({ neutral, WW "yard_w" }) });
-            neutral->move(PY "scree");
-        }
-        return;
+    for( i = 0; i < 8; i++ ) job((: make_group :));
+    // 姜長纓隨軍上山，兩邊都不打、也不算人數。
+    neutral = find_npc(WW "yard_w", WWN "jiang_changying");
+    if( objectp(neutral) ) {
+        held += ({ ({ neutral, WW "yard_w" }) });
+        neutral->move(PY "scree");
     }
-    call_out("bing_wave", WAVE_GAP);
 }
 
 // ------------------------------------------------------------------
@@ -788,12 +738,6 @@ private void act(object ob)
 
     if( !r || !living(ob) || ob->is_busy() ) return;
     if( ob->is_fighting() ) {
-        // 和玩家交手的人留下來打；只和 NPC 交手的照樣移動（使用者指示，2026-12-25）：
-        // 收招離開這一場，往下一格推進，免得整批人卡在同一格互打。
-        if( sizeof(filter_array(ob->query_enemy(), (: objectp($1) && userp($1) :))) ) return;
-        if( random(100) >= 50 || !stringp(d = step_dir(ob)) ) return;
-        ob->remove_all_enemy();
-        "/cmds/std/go"->main(ob, d);
         return;
     }
     foes = foes_in(ob, r);
@@ -846,12 +790,11 @@ int check_end()
     side_ww -= ({ 0 });
     // 歸零：這一邊的人全都倒在地上（被玩家殺掉的已經除名）。NPC 之間只打暈、醒來再戰，
     // 光靠 NPC 互打幾乎分不出勝負，要玩家介入才會推動；否則 900 tick 後收兵（使用者指示，2026-12-22）。
-    // 攻方還有後續的波次沒進場，場上的攻方全倒也不算歸零（使用者同意，2026-12-25）。
-    if( !(line == "yi" && wave < 3) && !sizeof(filter_array(side_py, (: living :))) ) {
+    if( !sizeof(filter_array(side_py, (: living :))) ) {
         finish(line + "_py_down");
         return 1;
     }
-    if( line != "jia" && !(line == "bing" && wave < 3) && !sizeof(filter_array(side_ww, (: living :))) ) {
+    if( line != "jia" && !sizeof(filter_array(side_ww, (: living :))) ) {
         finish(line + "_ww_down");
         return 1;
     }
@@ -928,9 +871,6 @@ void finish(string result)
     remove_call_out("war_timeout");
     remove_call_out("check_end");
     remove_call_out("work");
-    remove_call_out("yi_wave");
-    remove_call_out("bing_wave");
-    wave = 0;
     jobs = ({});
     restore_all();
     switch( result ) {
