@@ -103,12 +103,15 @@ private int do_charge(object me, object target)
 
     if( !me->is_fighting() )
         return notify_fail("你必須在戰鬥中才能施展虎襲。\n");
-    /* 沒指定目標時，從同房間、正在交手的對手裡隨機挑一個（使用者指示，2026-12-25），還醒著的優先。 */
+    /* 沒指定目標時，先撞用 charge 指令選定的首要攻擊目標，沒有就從同房間、
+     * 正在交手的對手裡隨機挑一個，還醒著的優先（使用者指示，2026-12-25）。 */
     foes = filter(me->query_enemy(), (: objectp($1) && environment($1) == environment($(me)) :));
     if( objectp(target) ) {
         if( member_array(target, foes) == -1 )
             return notify_fail("你並未與這個人交手。\n");
         victim = target;
+    } else if( objectp(victim = me->query_charging()) && member_array(victim, foes) >= 0 ) {
+        // 首要攻擊目標還在眼前交手，就撞他。
     } else {
         awake = filter(foes, (: living($1) :));
         if( sizeof(awake) ) foes = awake;

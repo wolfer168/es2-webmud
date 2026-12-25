@@ -103,8 +103,8 @@ void skill_advanced(object me, string skill)
  * 都要手持雙手槍、雙手槍使用武威槍法、正在戰鬥。精（arrow）或氣（snake、circle）目前值要至少 200。
  * ------------------------------------------------------------------ */
 
-/* 有指定目標：要正在交手。沒指定：從同房間、正在交手的對手裡隨機挑一個（使用者指示，2026-12-25），
- * 還醒著的優先。 */
+/* 有指定目標：要正在交手。沒指定：先打用 charge 指令選定的首要攻擊目標，沒有就從同房間、
+ * 正在交手的對手裡隨機挑一個，還醒著的優先（使用者指示，2026-12-25）。 */
 private object pick_target(object me, object target)
 {
     object *enemies, *awake;
@@ -112,6 +112,8 @@ private object pick_target(object me, object target)
     enemies = filter(me->query_enemy(), (: objectp($1) && environment($1) == environment($(me)) :));
     if( objectp(target) )
         return member_array(target, enemies) >= 0 ? target : 0;
+    target = me->query_charging();
+    if( objectp(target) && member_array(target, enemies) >= 0 ) return target;
     awake = filter(enemies, (: living($1) :));
     if( sizeof(awake) ) enemies = awake;
     return sizeof(enemies) ? enemies[random(sizeof(enemies))] : 0;
