@@ -15,7 +15,7 @@ void init()
 void create()
 {
     seteuid(getuid());
-    set_name("火工僧", ({ "kitchen monk", "monk" }));
+    set_name("火工僧", ({ "kitchen monk", "kitchen", "monk" }));
     set_race("human");
     set_class("monk");
     set_level(25);

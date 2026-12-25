@@ -8,7 +8,7 @@ inherit "/d/wutang/npc/rickshaw";
 void create()
 {
     seteuid(getuid());
-    set_name("老火", ({ "old fire", "fire" }));
+    set_name("老火", ({ "old fire", "old", "fire" }));
     set_race("human");
     set_class("commoner");
     set_level(1);

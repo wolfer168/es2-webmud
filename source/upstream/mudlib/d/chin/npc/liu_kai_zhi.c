@@ -75,7 +75,7 @@ void write_letter(object ob)
 void create()
 {
     seteuid(getuid());
-    set_name("劉愾之", ({ "liu kai-zhi", "liu", "kai-zhi" }));
+    set_name("劉愾之", ({ "liu kai-zhi", "liu", "kai-zhi", "kai", "zhi" }));
     set_race("human");
     set_class("fighter");
     set_level(20);

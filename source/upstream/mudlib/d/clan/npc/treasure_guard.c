@@ -5,7 +5,7 @@
 
 void create()
 {
-    set_name("寶閣護衛", ({ "treasure guard", "guard" }));
+    set_name("寶閣護衛", ({ "treasure guard", "treasure", "guard" }));
     set_race("human");
     set_class("fighter");
     set_level(25);

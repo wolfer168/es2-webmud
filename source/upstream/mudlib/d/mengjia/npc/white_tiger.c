@@ -6,7 +6,7 @@
 void create()
 {
     seteuid(getuid());
-    set_name("白額虎", ({ "white tiger", "tiger" }));
+    set_name("白額虎", ({ "white tiger", "white", "tiger" }));
     set_race("beast");
     set_class("commoner");
     set_level(1);

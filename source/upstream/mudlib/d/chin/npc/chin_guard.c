@@ -4,7 +4,7 @@ inherit "/d/chin/npc/chin_base";   // 青邪衛士共用基底：殺了會被青
 void create()
 {
     seteuid(getuid());
-    set_name("青邪宮武士", ({ "chin guard", "guard" }));
+    set_name("青邪宮武士", ({ "chin guard", "chin", "guard" }));
     set_race("yenhold");
     set_class("fighter");
     set_level(30);

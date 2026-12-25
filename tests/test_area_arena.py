@@ -103,7 +103,7 @@ def test_stand_legacy_text():
 
 def test_npc_ids():
     assert 'set_name("張副將", ({ "chang arbitrator", "chang", "arbitrator" }));' in read(A / 'npc/chang.c')
-    assert 'set_name("司馬牙將", ({ "si-ma assistant", "si-ma", "assistant" }));' in read(A / 'npc/si_ma.c')
+    assert 'set_name("司馬牙將", ({ "si-ma assistant", "si-ma", "si", "ma", "assistant" }));' in read(A / 'npc/si_ma.c')
 
 
 def test_arena_rules():

@@ -31,7 +31,7 @@ void setup()
 void create()
 {
     seteuid(getuid());
-    set_name("破蠡", ({ "nightmare tiger", "tiger" }));
+    set_name("破蠡", ({ "nightmare tiger", "nightmare", "tiger" }));
     set("title", "狻猊");
     set_race("beast");
     set_class("commoner");

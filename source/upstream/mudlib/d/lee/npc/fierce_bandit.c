@@ -7,7 +7,7 @@ inherit "/d/lee/npc/raider";
 void create()
 {
     seteuid(getuid());
-    set_name("野羊山山賊", ({ "fierce bandit", "bandit" }));
+    set_name("野羊山山賊", ({ "fierce bandit", "fierce", "bandit" }));
     set_race("human");
     set_class("fighter");
     set_level(40);

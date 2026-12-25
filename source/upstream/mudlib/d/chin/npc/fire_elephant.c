@@ -4,7 +4,7 @@
 void create()
 {
     seteuid(getuid());
-    set_name("太炎魔象", ({ "inferno-fire elephant", "elephant" }));
+    set_name("太炎魔象", ({ "inferno-fire elephant", "inferno-fire", "inferno", "fire", "elephant" }));
     set_race("beast");
     set_class("commoner");
     set_level(80);

@@ -11,7 +11,7 @@ inherit F_VILLAGER;
 void create()
 {
     seteuid(getuid());
-    set_name("小尼姑", ({ "young nun", "nun" }));
+    set_name("小尼姑", ({ "young nun", "young", "nun" }));
     set_race("human");
     set_class("monk");
     set_level(5);

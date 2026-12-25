@@ -27,7 +27,7 @@ int do_register(string arg)
 
 void create()
 {
-    set_name("城隍爺", ({ "town god", "god" }));
+    set_name("城隍爺", ({ "town god", "town", "god" }));
     set("age", 800);
     set("long", @LONG
 你面前這位身穿紫紅色官服的老人便是此地的城隍爺了﹐土地公掌管陽間之事﹐城隍爺掌管的就是陰間之事﹐陽間的人死了﹐鬼魂都要找城隍爺報到(register)才能往生輪迴﹐否則便會淪落為孤魂野鬼。

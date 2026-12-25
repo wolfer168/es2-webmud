@@ -6,7 +6,7 @@ inherit F_FIGHTER;
 void create()
 {
     seteuid(getuid());
-    set_name("南宮恨", ({ "nan kong hen", "nan", "hen" }));
+    set_name("南宮恨", ({ "nan kong hen", "nan kong", "kong hen", "nan", "kong", "hen" }));
     set_race("human");
     set_class("taoist");
     set_level(40);

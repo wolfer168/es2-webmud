@@ -8,7 +8,7 @@ inherit F_FIGHTER;
 void create()
 {
     seteuid(getuid());
-    set_name("無嗔", ({ "wu-chen", "wu", "chen", "monk" }));
+    set_name("無嗔", ({ "wu-chen", "wu", "chen" }));
     set("title", "羅漢堂首座");
     set_race("human");
     set_class("monk");

@@ -4,7 +4,7 @@
 void create()
 {
     seteuid(getuid());
-    set_name("鬼臉蟾", ({ "ghost toad", "toad" }));
+    set_name("鬼臉蟾", ({ "ghost toad", "ghost", "toad" }));
     set_race("beast");
     set_class("commoner");
     set_level(1);

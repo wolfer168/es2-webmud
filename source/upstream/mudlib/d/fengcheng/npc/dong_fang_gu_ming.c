@@ -18,7 +18,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("東方孤冥", ({ "dong-fang gu ming", "dong-fang", "ming" }));
+    set_name("東方孤冥", ({ "dong-fang gu ming", "dong-fang gu", "gu ming", "dong-fang", "dong", "fang", "gu", "ming" }));
     set("title", "玄天教主");
     set_race("human");
     set_class("scholar");

@@ -6,7 +6,7 @@
 void create()
 {
     seteuid(getuid());
-    set_name("野山羊", ({ "wild goat", "goat" }));
+    set_name("野山羊", ({ "wild goat", "wild", "goat" }));
     set_race("beast");
     set_class("commoner");
     set_level(1);

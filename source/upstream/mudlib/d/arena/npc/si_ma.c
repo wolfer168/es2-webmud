@@ -13,7 +13,7 @@ inherit F_SOLDIER;
 void create()
 {
     seteuid(getuid());
-    set_name("司馬牙將", ({ "si-ma assistant", "si-ma", "assistant" }));
+    set_name("司馬牙將", ({ "si-ma assistant", "si-ma", "si", "ma", "assistant" }));
     set("title", "擂台助理");
     set_race("human");
     set_class("soldier");

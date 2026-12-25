@@ -5,7 +5,7 @@
 
 void create()
 {
-    set_name("門派供奉", ({ "guest leader", "leader" }));
+    set_name("門派供奉", ({ "guest leader", "guest", "leader" }));
     set_race("human");
     set_class("soldier");
     set_level(20);

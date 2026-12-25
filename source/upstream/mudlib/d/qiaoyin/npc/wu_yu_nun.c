@@ -11,7 +11,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("無慾師太", ({ "wu-yu nun", "wu-yu", "nun" }));
+    set_name("無慾師太", ({ "wu-yu nun", "wu-yu", "wu", "yu", "nun" }));
     set("title", "太陰門弟子");
     set_race("human");
     set_class("monk");

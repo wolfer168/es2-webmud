@@ -7,7 +7,7 @@ inherit F_VILLAGER;
 void create()
 {
     seteuid(getuid());
-    set_name("老土", ({ "old tu", "tu" }));
+    set_name("老土", ({ "old tu", "old", "tu" }));
     set("title", "村長");
     set_race("human");
     set_class("commoner");

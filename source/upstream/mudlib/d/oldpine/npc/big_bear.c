@@ -23,7 +23,7 @@ void flee_away()
 void create()
 {
     seteuid(getuid());
-    set_name("大黑熊", ({ "big bear", "bear" }));
+    set_name("大黑熊", ({ "big bear", "big", "bear" }));
     set_race("beast");
     set_class("commoner");
     set_level(1);

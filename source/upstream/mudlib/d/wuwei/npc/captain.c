@@ -9,7 +9,7 @@ inherit F_SOLDIER;
 void create()
 {
     seteuid(getuid());
-    set_name("武威校尉", ({ "wuwei captain", "captain" }));
+    set_name("武威校尉", ({ "wuwei captain", "wuwei", "captain" }));
     set_race("human");
     set_class("soldier");
     set_level(40);

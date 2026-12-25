@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("黃天霸", ({ "huang tien-ba", "huang", "tien-ba" }));
+    set_name("黃天霸", ({ "huang tien-ba", "huang", "tien-ba", "tien", "ba" }));
     set("title", "黃家鏢局總鏢頭");
     set("nickname", "霸王刀");
     set_race("yaksa");

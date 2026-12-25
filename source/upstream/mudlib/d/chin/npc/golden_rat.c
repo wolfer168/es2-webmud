@@ -137,7 +137,7 @@ void setup()
 void create()
 {
     seteuid(getuid());
-    set_name("小金鼠", ({ "golden rat", "rat" }));
+    set_name("小金鼠", ({ "golden rat", "golden", "rat" }));
     set_race("beast");
     set_class("commoner");
     set_level(1);

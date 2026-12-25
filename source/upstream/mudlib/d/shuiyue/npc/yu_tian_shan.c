@@ -6,7 +6,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("余天山", ({ "yu tian-shan", "yu", "tian-shan" }));
+    set_name("余天山", ({ "yu tian-shan", "yu", "tian-shan", "tian", "shan" }));
     set("title", "百步穿楊");
     set_race("human");
     set_class("fighter");

@@ -9,7 +9,7 @@ inherit "/d/wutang/npc/rickshaw";
 void create()
 {
     seteuid(getuid());
-    set_name("小鼠兒", ({ "young man", "man" }));
+    set_name("小鼠兒", ({ "young man", "young", "man" }));
     set_race("human");
     set_class("commoner");
     set_level(1);

@@ -6,7 +6,7 @@ inherit F_VILLAGER;
 void create()
 {
     seteuid(getuid());
-    set_name("小藥童", ({ "herb boy", "boy" }));
+    set_name("小藥童", ({ "herb boy", "herb", "boy" }));
     set_race("human");
     set_class("commoner");
     set_level(1);

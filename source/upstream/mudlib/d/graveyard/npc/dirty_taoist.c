@@ -17,7 +17,7 @@ void drink();
 void create()
 {
     seteuid(getuid());
-    set_name("邋遢道士", ({ "dirty taoist", "taoist" }));
+    set_name("邋遢道士", ({ "dirty taoist", "dirty", "taoist" }));
     set_race("human");
     set_class("taoist");
     set_level(10);

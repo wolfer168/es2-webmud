@@ -4,7 +4,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("紫衣道人", ({ "secret taoist", "taoist" }));
+    set_name("紫衣道人", ({ "secret taoist", "secret", "taoist" }));
     set_race("human");
     set_class("taoist");
     set_level(60);

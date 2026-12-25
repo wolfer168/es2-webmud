@@ -4,7 +4,7 @@
 void create()
 {
     seteuid(getuid());
-    set_name("踏天神牛", ({ "old ox", "ox" }));
+    set_name("踏天神牛", ({ "old ox", "old", "ox" }));
     set_race("beast");
     set_class("commoner");
     set_level(1);

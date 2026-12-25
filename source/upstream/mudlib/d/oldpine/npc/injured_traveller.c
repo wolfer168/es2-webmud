@@ -8,7 +8,7 @@ inherit F_VILLAGER;
 void create()
 {
     seteuid(getuid());
-    set_name("受傷的旅客", ({ "injured traveller", "traveller" }));
+    set_name("受傷的旅客", ({ "injured traveller", "injured", "traveller" }));
     set_race("human");
     set_class("commoner");
     set_level(1);

@@ -11,7 +11,7 @@ inherit F_VILLAGER;
 void create()
 {
     seteuid(getuid());
-    set_name("神算子", ({ "fortune teller", "teller" }));
+    set_name("神算子", ({ "fortune teller", "fortune", "teller" }));
     set_race("human");
     set_class("alchemist");
     set_level(10);

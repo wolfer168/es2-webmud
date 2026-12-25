@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("歐陽芝", ({ "ou-yang zhi", "ou-yang", "zhi" }));
+    set_name("歐陽芝", ({ "ou-yang zhi", "ou-yang", "ou", "yang", "zhi" }));
     set("nickname", "神算無疑");
     set_race("human");
     set_class("scholar");

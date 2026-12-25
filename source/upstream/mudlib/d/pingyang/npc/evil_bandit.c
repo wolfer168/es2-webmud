@@ -10,7 +10,7 @@ inherit F_BANDIT;   // 土匪檔：預設主動攻擊，殺死的軍人得到戰
 void create()
 {
     seteuid(getuid());
-    set_name("平陽山惡匪", ({ "horror bandit", "bandit" }));
+    set_name("平陽山惡匪", ({ "horror bandit", "horror", "bandit" }));
     set_race("human");
     set_class("fighter");
     set_level(55);

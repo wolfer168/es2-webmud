@@ -14,7 +14,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("林正陽", ({ "lin zheng yang", "lin", "yang" }));
+    set_name("林正陽", ({ "lin zheng yang", "lin zheng", "zheng yang", "lin", "zheng", "yang" }));
     set("title", "靈雲觀觀主");
     set_race("human");
     set_class("taoist");

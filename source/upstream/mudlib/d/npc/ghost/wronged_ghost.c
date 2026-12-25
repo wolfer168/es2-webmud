@@ -3,7 +3,7 @@ inherit "/d/npc/ghost/std_ghost";
 
 void create()
 {
-    set_name("枉死鬼", ({ "wronged ghost", "ghost" }));
+    set_name("枉死鬼", ({ "wronged ghost", "wronged", "ghost" }));
     set("long",
         "一個因意外而亡的枉死鬼，無法投胎轉世，只能在事發地點附近遊蕩，\n"
         "一遍又一遍地重複著死前的那一刻。\n");

@@ -22,7 +22,7 @@ void create()
     object girth;
 
     seteuid(getuid());
-    set_name("梅影風", ({ "may yin fong", "may", "fong" }));
+    set_name("梅影風", ({ "may yin fong", "may yin", "yin fong", "may", "yin", "fong" }));
     set("title", "冷梅莊莊主");
     set_race("human");
     set_class("fighter");
