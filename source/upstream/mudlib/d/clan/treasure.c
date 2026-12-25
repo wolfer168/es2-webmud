@@ -148,7 +148,8 @@ int do_buy(string arg)
     weight = is_stack(proto) ? proto->query("base_weight") * count : proto->weight() * count;
     if( me->query_encumbrance() + weight > me->query_strength("carriage") )
         return say_no("這麼多" + proto->name(1) + "你拿不動﹐少買一些吧。\n");
-    if( sizeof(all_inventory(me)) + (is_stack(proto) ? 1 : count) > 20 )
+    if( sizeof(all_inventory(me)) + (is_stack(proto) ? 1 : count)
+        > (me->query_max_items() || 20) )   // 20：重開前舊人物沒有這個函式
         return say_no("你身上已經沒有空位再攜帶這麼多東西了。\n");
 
     price = unit_price(proto) * count;

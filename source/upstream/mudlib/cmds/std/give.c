@@ -91,7 +91,7 @@ do_give(object me, object item, object who)
         // 若之後才搬不進去，東西還在玩家身上卻已拿到好處（使用者定案，2026-11-22）。
         // 錢（value() 有值）交出後直接銷毀，不佔 NPC 的位子，不必檢查。
         if( !item->value()
-        &&  (sizeof(all_inventory(who)) >= 20
+        &&  (sizeof(all_inventory(who)) >= (who->query_max_items() || 20)   // 20：重開前舊人物沒有這個函式
             || who->query_encumbrance() + item->weight() > who->query_strength("carriage")) )
             return notify_fail(who->name() + "身上已經放不下了。\n");
         if( !who->accept_object(me, item) ) return 0;

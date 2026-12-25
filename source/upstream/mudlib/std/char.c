@@ -291,6 +291,10 @@ revive_faint()
     unconcious(" <復活後昏迷不醒>");
 }
 
+// 身上最多能帶幾項東西（玩家與 NPC 共用；原為 20，使用者指示改為 22，2026-12-25）。
+// give 指令、幫派珍寶閣也讀這裡，之後要調整只改這個數字。
+int query_max_items() { return 22; }
+
 // overrides
 
 int
@@ -301,7 +305,7 @@ receive_object(object ob, int from_inventory)
     if( query_encumbrance() + ob->weight() > query_strength("carriage") )
         return notify_fail(ob->name() + "現在對你來說太重了。\n");
 
-    if( sizeof(all_inventory(this_object())) >= 20 )
+    if( sizeof(all_inventory(this_object())) >= query_max_items() )
         return notify_fail("你身上已經沒有空位再攜帶其他東西了。\n");
 
     return 1;
