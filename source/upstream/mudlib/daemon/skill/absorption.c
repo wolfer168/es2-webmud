@@ -4,8 +4,9 @@
 //    （feature/char/skill.c 的 ATTR_GROWTH 表，absorption → wis）。
 // 3. 打坐（zazen，使用者定案，2026-10-19）：和尚才能打坐。每 tick 消耗神
 //    （10 - (random(慧根)+1)/8，最少 0），
-//    每 3 tick 神上限 -1；神低於 10 時出定。每 tick 得 慧根版智力公式 的點數，
-//    每 2 tick 得 (random(慧根)+1)/6 禪定修養，並在自己畫面顯示一句心經。
+//    每 3 tick 神上限 -1；神低於 10 時出定。
+//    每 2 tick 得 3 + (1～慧根/6 隨機) 禪定修養，並在自己畫面顯示一句心經。
+//    打坐不再增加善想禪要（使用者指示，2026-12-25）：善想禪要改由研讀佛經提升（讀書點數照一般書本，看悟性）。
 //    100 級時慧根固定 +3（這一級不再擲每 5 級的慧根機率）。
 // 2. 每升到第 sk 級，獲得 sk × 30 點禪定修養（cultivation）與 sk × 30 點佛學修為（buddhology）。
 //    一次升多級時每一級都給。只對玩家生效。
@@ -111,10 +112,10 @@ int do_zazen(object me)
     if( cost > 0 ) me->consume_stat("sen", cost);
     if( tick % 3 == 0 ) me->damage_stat("sen", 1);
 
-    me->improve_skill_exact("absorption", (random(w) + 1) * (random(w) + 1) + random(w));
-
     if( tick % 2 == 0 ) {
-        if( (n = (random(w) + 1) / 6) > 0 ) me->gain_score("cultivation", n);
+        // 禪定修養 3 + (1～慧根/6 隨機)（使用者指示，2026-12-25）
+        n = 3 + 1 + random(w / 6 > 0 ? w / 6 : 1);
+        me->gain_score("cultivation", n);
         // 心經只有打坐的人自己看到（使用者定案，2026-10-19），綠字（使用者指示，2026-12-25）。
         tell_object(me, GRN + SUTRA[(tick / 2 - 1) % sizeof(SUTRA)] + "\n" NOR);
     }
@@ -135,8 +136,8 @@ int halt_zazen(object me, object who, string how)
 int start_zazen(object me)
 {
     if( me->query_class() != "monk" )
-        return notify_fail("你並非佛門弟子﹐無從參習善想禪要。\n");
-    // 成為和尚就能打坐，從零開始參習，不必向師父學（使用者指示，2026-12-25）。
+        return notify_fail("你並非佛門弟子﹐不懂得打坐參禪的法門。\n");
+    // 成為和尚就能打坐，不必向師父學（使用者指示，2026-12-25）。
     if( me->is_fighting() )
         return notify_fail("刀光劍影之中﹐如何靜得下心來打坐？\n");
     if( me->is_busy() )
