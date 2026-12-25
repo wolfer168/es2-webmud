@@ -15,7 +15,7 @@ inherit "/custom/legacy_npc/legacy_soldier";   // 舊站 NPC＋官兵檔：被�
 void create()
 {
     seteuid(getuid());
-    set_name("韓文緒", ({ "han wen-suei", "han", "wen-suei", "wen", "suei" }));
+    set_name("韓文緒", ({ "han wen-suei", "han", "wen-suei" }));
     set("title", "喬陰縣督護衛");
     set_race("yenhold");
     set_class("soldier");

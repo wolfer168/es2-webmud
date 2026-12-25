@@ -85,7 +85,7 @@ void check_ankle(object who)
 void create()
 {
     seteuid(getuid());
-    set_name("百里七寒", ({ "beili-chi han", "beili-chi", "beili", "chi", "han" }));
+    set_name("百里七寒", ({ "beili-chi han", "beili-chi", "han" }));
     set("title", "才丐");
     set_race("human");
     set_class("fighter");

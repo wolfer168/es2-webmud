@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("軒轅劍月", ({ "xun-yuan jian yue", "xun-yuan jian", "jian yue", "xun-yuan", "xun", "yuan", "jian", "yue" }));
+    set_name("軒轅劍月", ({ "xun-yuan jian yue", "xun-yuan", "yue" }));
     set("nickname", "劍皇");
     set_race("human");
     set_class("fighter");

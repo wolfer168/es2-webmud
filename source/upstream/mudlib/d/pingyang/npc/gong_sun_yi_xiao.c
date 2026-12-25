@@ -13,7 +13,7 @@ void create()
     int sk;
 
     seteuid(getuid());
-    set_name("公孫一笑", ({ "gong-sun yi xiao", "gong-sun yi", "yi xiao", "gong-sun", "gong", "sun", "yi", "xiao" }));
+    set_name("公孫一笑", ({ "gong-sun yi xiao", "gong-sun", "yi xiao" }));
     set("title", "平陽寨寨主");
     set_race("human");
     set_class("soldier");

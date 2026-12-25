@@ -4,7 +4,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("老和尚", ({ "old bonze", "old", "bonze" }));
+    set_name("老和尚", ({ "old bonze", "bonze" }));
     set_race("human");
     set_class("monk");
     set_level(20);

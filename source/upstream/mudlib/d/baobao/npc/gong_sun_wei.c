@@ -18,7 +18,7 @@ varargs string short(int raw)
 void create()
 {
     seteuid(getuid());
-    set_name("公孫微", ({ "gong-sun wei", "gong-sun", "gong", "sun", "wei" }));
+    set_name("公孫微", ({ "gong-sun wei", "gong-sun", "wei" }));
     set("nickname", "神行無蹤");
     set_race("jiaojao");
     set_class("thief");

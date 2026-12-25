@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("梅嵐武", ({ "may lan-wu", "may", "lan-wu", "lan", "wu" }));
+    set_name("梅嵐武", ({ "may lan-wu", "may", "lan-wu" }));
     set("nickname", "追風劍");
     set_race("human");
     set_class("fighter");

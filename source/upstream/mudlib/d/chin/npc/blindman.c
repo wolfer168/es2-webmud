@@ -4,7 +4,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("盲眼漢子", ({ "blindman" }));
+    set_name("盲眼漢子", ({ "blindman", "man" }));
     set_race("human");
     set_class("fighter");
     set_level(15);

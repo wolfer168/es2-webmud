@@ -17,7 +17,7 @@ int on_business = 0;
 void create() {
     mapping gt;
 
-    set_name ("掌櫃", ({ "innkeeper" }) );
+    set_name ("掌櫃", ({ "innkeeper", "keeper" }) );
     set_race ("human"); set_class ("commoner");
     set_level (4);
 

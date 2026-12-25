@@ -4,7 +4,7 @@
 void create()
 {
     seteuid(getuid());
-    set_name("小老鼠", ({ "tiny mouse", "tiny", "mouse" }));
+    set_name("小老鼠", ({ "tiny mouse", "mouse" }));
     set_race("beast");
     set_class("commoner");
     set_level(1);

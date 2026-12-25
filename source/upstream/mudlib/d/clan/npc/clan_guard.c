@@ -5,7 +5,7 @@
 
 void create()
 {
-    set_name("幫派護衛", ({ "clan guard", "clan", "guard" }));
+    set_name("幫派護衛", ({ "clan guard", "guard" }));
     set_race("human");
     set_class("fighter");
     set_level(15);

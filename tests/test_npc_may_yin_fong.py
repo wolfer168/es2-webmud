@@ -11,7 +11,7 @@ def test_spawn_and_power():
     # 2026-10-30 起在冷梅莊正廳出生（d/swaylan/lunmay/hall.c）。
     assert '"/d/swaylan/lunmay/npc/may_yin_fong" : 1,' in read('d/swaylan/lunmay/hall.c')
     s = read('d/swaylan/lunmay/npc/may_yin_fong.c')
-    for line in ['set_name("梅影風", ({ "may yin fong", "may yin", "yin fong", "may", "yin", "fong" }));', 'set_race("human");',
+    for line in ['set_name("梅影風", ({ "may yin fong", "may", "fong" }));', 'set_race("human");',
                  'set_class("fighter");', 'set_level(60);', 'set("age", 55);', 'set_power("S");']:
         assert line in s
 

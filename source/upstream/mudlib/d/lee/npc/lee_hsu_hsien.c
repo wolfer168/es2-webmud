@@ -6,7 +6,7 @@ inherit F_VILLAGER;
 
 void create()
 {
-    set_name("李勖賢", ({ "lee hsu hsien", "lee hsu", "hsu hsien", "lee", "hsu", "hsien" }));
+    set_name("李勖賢", ({ "lee hsu hsien", "hsu hsien", "lee", "hsu", "hsien" }));
     set_race("human");
     set_class("scholar");
     set_level(10);

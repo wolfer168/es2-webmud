@@ -11,7 +11,7 @@ inherit F_BANDIT;   // 土匪檔：殺死的軍人得到戰場功勳（不主動
 void create()
 {
     seteuid(getuid());
-    set_name("封子硯", ({ "feng tzu-yen", "feng", "tzu-yen", "tzu", "yen" }));
+    set_name("封子硯", ({ "feng tzu-yen", "feng", "tzu-yen" }));
     set("title", "平陽寨軍師");
     set_race("human");
     set_class("scholar");

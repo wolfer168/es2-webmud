@@ -6,7 +6,7 @@
 void create()
 {
     seteuid(getuid());
-    set_name("獼猴", ({ "macaque" }));
+    set_name("獼猴", ({ "macaque", "monkey" }));
     set_race("beast");
     set_class("commoner");
     set_level(1);

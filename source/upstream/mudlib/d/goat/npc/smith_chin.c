@@ -12,7 +12,7 @@ inherit F_FIGHTER;
 void create()
 {
     seteuid(getuid());
-    set_name("秦老", ({ "chin lao", "chin", "lao" }));
+    set_name("秦老", ({ "chin lao", "chin", "smith" }));
     set("title", "鐵匠");
     set_race("headless");
     set_class("fighter");

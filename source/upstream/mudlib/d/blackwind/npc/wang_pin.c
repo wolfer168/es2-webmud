@@ -16,7 +16,7 @@ void init()
 void create()
 {
     seteuid(getuid());
-    set_name("王品", ({ "wang pin", "wang", "pin" }));
+    set_name("王品", ({ "old cook", "cook", "wang pin", "wang" }));
     set("title", "老廚子");
     set_race("human");
     set_class("commoner");

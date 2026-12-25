@@ -13,7 +13,7 @@ void init()
 void create()
 {
     seteuid(getuid());
-    set_name("客店主人", ({ "innkeeper" }));
+    set_name("客店主人", ({ "innkeeper", "keeper" }));
     set_race("human");
     set_class("commoner");
     set_level(1);

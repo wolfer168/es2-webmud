@@ -10,7 +10,7 @@ inherit F_BANDIT;   // 土匪檔：預設主動攻擊，殺死的軍人得到戰
 void create()
 {
     seteuid(getuid());
-    set_name("平陽寨嘍囉", ({ "pingyang lackey", "pingyang", "lackey" }));
+    set_name("平陽寨嘍囉", ({ "pingyang lackey", "lackey", "bandit" }));
     set_race("human");
     set_class("fighter");
     set_level(50);

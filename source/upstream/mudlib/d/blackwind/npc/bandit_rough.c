@@ -7,7 +7,7 @@ inherit "/feature/npc/bandit.c";   // 土匪檔（F_BANDIT）：預設主動攻�
 void create()
 {
     seteuid(getuid());
-    set_name("黑風寨悍匪", ({ "fierce bandit", "fierce", "bandit" }));
+    set_name("黑風寨悍匪", ({ "fierce bandit", "bandit" }));
     set_race("human");
     set_class("fighter");
     set_level(25);

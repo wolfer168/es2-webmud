@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_soldier";   // 舊站 NPC＋官兵檔：被�
 void create()
 {
     seteuid(getuid());
-    set_name("司馬雷", ({ "si-ma lei", "si-ma", "si", "ma", "lei" }));
+    set_name("司馬雷", ({ "si-ma lei", "si-ma", "lei" }));
     set_race("ashura");
     set_class("soldier");
     set_level(60);

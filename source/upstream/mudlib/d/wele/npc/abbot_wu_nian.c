@@ -45,7 +45,7 @@ void create()
     object boots;
 
     seteuid(getuid());
-    set_name("無念大師", ({ "abbot wu-nian", "abbot", "wu-nian", "wu", "nian" }));
+    set_name("無念大師", ({ "abbot wu-nian", "abbot", "wu-nian" }));
     set("title", "白象寺方丈");
     set_race("human");
     set_class("monk");

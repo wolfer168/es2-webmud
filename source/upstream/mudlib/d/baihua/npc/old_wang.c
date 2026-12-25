@@ -12,7 +12,7 @@ inherit F_VILLAGER;
 void create()
 {
     seteuid(getuid());
-    set_name("老王", ({ "old wang", "old", "wang" }));
+    set_name("老王", ({ "old wang", "wang" }));
     set_race("human");
     set_class("commoner");
     set_level(1);

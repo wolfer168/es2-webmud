@@ -5,7 +5,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("守墓人", ({ "tomb guard", "tomb", "guard" }));
+    set_name("守墓人", ({ "tomb guard", "guard" }));
     set_race("human");
     set_class("taoist");
     set_level(50);

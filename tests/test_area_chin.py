@@ -220,7 +220,7 @@ def test_saffron():
 def test_blade_man():
     assert '"/d/chin/npc/blade_man" : 1' in room_src('L30')
     b = read(C / 'npc' / 'blade_man.c')
-    assert 'set_name("刀客", ({ "blade man", "blade", "man" }));' in b
+    assert 'set_name("刀客", ({ "blade man", "man" }));' in b
     assert 'carry_object("/obj/area/obj/blade")->wield();' in b and 'carry_object("/obj/area/obj/cloth")->wear();' in b
 
 

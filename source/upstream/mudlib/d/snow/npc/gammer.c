@@ -27,7 +27,7 @@ static mapping limited_dirs = ([
 
 void create()
 {
-	set_name("瞎眼老太婆", ({ "blind gammer", "blind", "gammer", "__ID_GAMMER__" }) );
+	set_name("瞎眼老太婆", ({ "blind gammer", "gammer", "__ID_GAMMER__" }) );
 	set_race("human");
 	set_class("thief");
 	set_level(20);

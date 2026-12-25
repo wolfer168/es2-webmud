@@ -11,7 +11,7 @@ inherit F_VILLAGER;
 void create()
 {
     seteuid(getuid());
-    set_name("算命先生", ({ "fortune teller", "fortune", "teller" }));
+    set_name("算命先生", ({ "fortune teller", "teller" }));
     set_race("human");
     set_class("commoner");
     set_level(10);

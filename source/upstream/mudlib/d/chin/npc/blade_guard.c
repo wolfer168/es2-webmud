@@ -31,7 +31,7 @@ void patrol()
 void create()
 {
     seteuid(getuid());
-    set_name("青邪帶刀衛", ({ "blade guard", "blade", "guard" }));
+    set_name("青邪帶刀衛", ({ "blade guard", "guard" }));
     set_race("yenhold");
     set_class("fighter");
     set_level(20);

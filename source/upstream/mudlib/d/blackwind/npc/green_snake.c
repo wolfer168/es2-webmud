@@ -6,7 +6,7 @@
 void create()
 {
     seteuid(getuid());
-    set_name("青竹絲", ({ "green snake", "green", "snake" }));
+    set_name("青竹絲", ({ "green snake", "snake" }));
     set_race("beast");
     set_class("commoner");
     set_level(1);

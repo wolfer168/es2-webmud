@@ -42,7 +42,7 @@ void ledger()
 
 void create()
 {
-    set_name("李嘯天", ({ "lee xiao tian", "lee xiao", "xiao tian", "lee", "xiao", "tian" }));
+    set_name("李嘯天", ({ "lee xiao tian", "lee", "xiao", "tian" }));
     set_race("human");
     set_class("fighter");
     set_level(20);

@@ -25,7 +25,7 @@ void setup()
 void create()
 {
     seteuid(getuid());
-    set_name("雪白巨猿", ({ "huge monkey", "huge", "monkey" }));
+    set_name("雪白巨猿", ({ "huge monkey", "monkey" }));
     set_race("beast");
     set_class("commoner");
     set_level(1);

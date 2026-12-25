@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("馬鍾聖", ({ "ma zhong shen", "ma zhong", "zhong shen", "ma", "zhong", "shen" }));
+    set_name("馬鍾聖", ({ "ma zhong shen", "ma", "shen" }));
     set_race("blackteeth");
     set_class("fighter");
     set_level(30);

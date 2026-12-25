@@ -13,7 +13,7 @@ int freed;
 void create()
 {
     seteuid(getuid());
-    set_name("白鹿", ({ "white deer", "white", "deer" }));
+    set_name("白鹿", ({ "white deer", "deer" }));
     set_race("beast");
     set_class("commoner");
     set_level(5);

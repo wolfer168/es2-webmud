@@ -4,7 +4,7 @@ inherit "/feature/npc/dummy";
 
 void create()
 {
-    set_name("戰魁", ({ "combat stake", "combat", "stake" }));
+    set_name("戰魁", ({ "combat stake", "stake" }));
     set_race("human");
     set_class("commoner");
     set_level(20);
