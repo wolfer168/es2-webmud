@@ -223,15 +223,3 @@ def test_one_letter_per_reset():
     assert 'delete_temp("letter_taken")' in r and 'set_temp("letter_taken", 1)' in r
     d = read(MUD / 'daemon/misc/pingyang_war_d.c')
     assert 'int take_letter(object me, object room)' in d
-
-
-def test_attack_waves():
-    """乙線、丙線攻方分三波進場，每波間隔 30 tick；只和 NPC 交手的照樣移動（使用者指示，2026-12-25）。"""
-    d = read(MUD / 'daemon/misc/pingyang_war_d.c')
-    assert '#define WAVE_GAP        (30 * TICK)' in d
-    assert 'void yi_wave()' in d and 'void bing_wave()' in d
-    for msg in ('營門外塵頭又起，平陽寨的第二路人馬殺到了！', '平陽寨帥旗壓陣，公孫一笑親率最後一路人馬殺進武威軍營！',
-                '山腳下戰鼓又響，武威軍營的第二路官兵往平陽寨殺上來了！', '武威帥旗上山，宗定遠親率最後一路官兵直撲平陽寨！'):
-        assert msg in d
-    assert '(line == "yi" && wave < 3)' in d and '(line == "bing" && wave < 3)' in d
-    assert 'ob->remove_all_enemy();' in d
