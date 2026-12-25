@@ -92,26 +92,31 @@ void skill_advanced(object me, string skill)
 }
 
 /* ------------------------------------------------------------------
- * tactic（使用者定案，2026-11-26）：tactic <陣式> [on 目標]
+ * tactic（使用者定案，2026-11-26）：tactic <陣式> [for 目標]
  *   arrow  鋒矢陣：連出 1 + 隊友人數 槍（最多 4 槍），每槍都是一般出手；耗目前精的 1/10；冷卻 2 tick。
  *   snake  長蛇陣：一槍刺出，打中後對手停頓（單人 1 tick、有隊友 2 tick），對手悟性靈性高時可能看破；
  *          耗氣上限的 1/20；冷卻 1 tick。
  *   circle 方圓陣：收槍成守勢，短時間內防禦提高（時間到自動取消）；耗氣上限的 1/20；冷卻 2 tick。
- * 隊友 = 同房間、同隊、而且正和同一個對手交手的人，最多算 3 人。
+ *          只護住自己，不用指定目標（使用者指示，2026-12-25）。
+ * 隊友 = 同房間、同隊、而且正和同一個對手交手的人，最多算 3 人；方圓陣沒有目標，和自己任何一個對手交手的都算。
  * 威力 P = 虎賁陣訣等級 + 悟性 + 靈性。
  * 都要手持雙手槍、雙手槍使用武威槍法、正在戰鬥。精（arrow）或氣（snake、circle）目前值要至少 200。
  * ------------------------------------------------------------------ */
 
+/* 有指定目標：要正在交手。沒指定：先打用 charge 指令選定的首要攻擊目標，沒有就從同房間、
+ * 正在交手的對手裡隨機挑一個，還醒著的優先（使用者指示，2026-12-25）。 */
 private object pick_target(object me, object target)
 {
-    object ob, *enemies;
+    object *enemies, *awake;
 
-    enemies = filter(me->query_enemy(), (: objectp($1) :));
-    if( !sizeof(enemies) ) return 0;
-    if( !objectp(target) ) return enemies[0];
-    foreach(ob in enemies)
-        if( ob == target ) return target;
-    return 0;
+    enemies = filter(me->query_enemy(), (: objectp($1) && environment($1) == environment($(me)) :));
+    if( objectp(target) )
+        return member_array(target, enemies) >= 0 ? target : 0;
+    target = me->query_charging();
+    if( objectp(target) && member_array(target, enemies) >= 0 ) return target;
+    awake = filter(enemies, (: living($1) :));
+    if( sizeof(awake) ) enemies = awake;
+    return sizeof(enemies) ? enemies[random(sizeof(enemies))] : 0;
 }
 
 private int can_follow(object me, object victim)
@@ -120,10 +125,10 @@ private int can_follow(object me, object victim)
         && environment(me) == environment(victim);
 }
 
-/* 同房隊友（也正和這個對手交手），最多算 TEAM_MAX 人。 */
-private int formation_size(object me, object victim)
+/* 同房隊友（也正和 foes 其中一個交手），最多算 TEAM_MAX 人。 */
+private int formation_size(object me, object *foes)
 {
-    object *team, ob;
+    object *team, ob, foe;
     int n;
 
     team = me->query_team();
@@ -131,8 +136,8 @@ private int formation_size(object me, object victim)
     foreach(ob in team) {
         if( ob == me || !objectp(ob) || !living(ob) ) continue;
         if( environment(ob) != environment(me) ) continue;
-        if( !ob->is_fighting(victim) ) continue;
-        n++;
+        foreach(foe in foes)
+            if( objectp(foe) && ob->is_fighting(foe) ) { n++; break; }
     }
     return n > TEAM_MAX ? TEAM_MAX : n;
 }
@@ -191,7 +196,7 @@ void circle_end(object me, int amount)
         message_vision(CYN "$N" CYN "收槍而立﹐陣勢漸漸散去。\n" NOR, me, 0, 1);
 }
 
-private int do_circle(object me, object victim, object weapon, int team)
+private int do_circle(object me, int team)
 {
     int amount, ticks;
 
@@ -243,9 +248,13 @@ int tactic_action(object me, string act, object target)
     /* 雙手槍要使用武威槍法才能布陣（使用者指示，2026-12-14）。 */
     if( me->skill_mapped("twohanded pike") != "wuwei_pike" )
         return notify_fail("需搭配武威槍法才可布" + name + "。\n");
-    victim = pick_target(me, target);
-    if( !objectp(victim) )
-        return notify_fail("你並未與這個人交手。\n");
+    if( act == "circle" && objectp(target) )
+        return notify_fail("方圓陣只護住自己﹐不用指定目標。\n");
+    if( act != "circle" ) {
+        victim = pick_target(me, target);
+        if( !objectp(victim) )
+            return notify_fail(objectp(target) ? "你並未與這個人交手。\n" : "對手不在眼前。\n");
+    }
 
     if( me->query_temp("tiger_array/cd/" + act) > time() )
         return notify_fail("你的氣息尚未平復﹐還布不出" + name + "。\n");
@@ -259,7 +268,7 @@ int tactic_action(object me, string act, object target)
     if( me->query_stat(res) < PERFORM_MIN || me->query_stat(res) <= cost )
         return notify_fail("你的" + label + "不足﹐布不出" + name + "。\n");
 
-    team = formation_size(me, victim);
+    team = formation_size(me, act == "circle" ? me->query_enemy() : ({ victim }));
     if( act == "circle" && me->query_temp("tiger_array/circle") )
         return notify_fail("方圓陣的陣勢還沒散﹐不必再布。\n");
 
@@ -270,6 +279,6 @@ int tactic_action(object me, string act, object target)
     switch( act ) {
     case "arrow":  return do_arrow(me, victim, weapon, team);
     case "snake":  return do_snake(me, victim, weapon, team);
-    default:       return do_circle(me, victim, weapon, team);
+    default:       return do_circle(me, team);
     }
 }

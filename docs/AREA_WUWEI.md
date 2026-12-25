@@ -286,7 +286,7 @@ NPC 身上若帶唯一裝備，照蔚楓的寫法並先提醒使用者。
 | 鐵壁身法 | 閃躲 | 任務三獎勵（**限武威軍營軍人**，使用者定案，2026-11-30） | 軍陣中進退的步法 |
 
 - **戰術兵法（strategy）是一類技能，施展它的指令是 `tactic`**（使用者指示，2026-11-26），
-  比照咒術（spells）與 `cast`：兵法技能 enable 在 strategy 上，`tactic <陣式> [on 目標]` 交給該技能檔處理。
+  比照咒術（spells）與 `cast`：兵法技能 enable 在 strategy 上，`tactic <陣式> [for 目標]` 交給該技能檔處理。
   目前遊戲裡沒有 strategy 這類技能，也沒有 `tactic` 指令，要新增（`cmds/std/tactic.c`、基本技能 strategy 與技能系統登記），
   屬於系統面，**使用者已同意新增 strategy 與 `tactic`**（2026-11-26）；實際要動的檔案清單查清楚後再列給使用者。
 - 兵法的威力看**悟性與靈性**（類似法術 magic）；不同的兵法是不同的技能，各自 enable 在 strategy 上（一次只能 enable 一套）。
