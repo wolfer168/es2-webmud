@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("榮世國", ({ "rong shi guo", "rong", "guo" }));
+    set_name("榮世國", ({ "rong shi guo", "rong", "shi guo", "shi", "guo" }));
     set_race("human");
     set_class("fighter");
     set_level(40);

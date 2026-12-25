@@ -87,11 +87,11 @@
 | 精鐵環扣 | `waist/iron_girth.c` | iron girth | 800 | 6 | 原資料 |  |
 | 獅蠻帶 | `waist/lion_belt.c` | lion belt | 300 | 150 | 中等 |  |
 | 寒梅玉珮 | `waist/lunmay_jade.c` | lunmay jade | 800 | 650 | 珍品 |  |
-| 鑲珠束腰 | `waist/perl_girth.c` | perl girth | 800 | 900 | 原資料 |  |
+| 鑲珠束腰 | `waist/perl_girth.c` | pearl girth | 800 | 900 | 原資料 |  |
 | 赤煌靈索 | `waist/red_belt.c` | red belt | 300 | 100 | 中等 |  |
-| 火鱗腰帶 | `waist/red_scale_girth.c` | red_scale girth | 800 | 100 | 原資料 |  |
+| 火鱗腰帶 | `waist/red_scale_girth.c` | red-scale girth | 800 | 100 | 原資料 |  |
 | 銀彎束腰 | `waist/silver_girth.c` | silver girth | 300 | 6 | 原資料 |  |
-| 紫雲玉珮 | `waist/voliet_jade.c` | voliet jade | 800 | 650 | 珍品 | 唯一 |
+| 紫雲玉珮 | `waist/voliet_jade.c` | violet jade | 800 | 650 | 珍品 | 唯一 |
 | 蛟龍帶 | `waist/water_dragon_girdle.c` | water dragon girdle | 300 | 10 | 原資料 |  |
 | 白玉腰帶 | `waist/white_girth.c` | white girth | 800 | 500 | 原資料 | 唯一 |
 | 流雲清玉帶 | `waist/white_jade_girth.c` | white-jade girth | 800 | 300 | 原資料 |  |

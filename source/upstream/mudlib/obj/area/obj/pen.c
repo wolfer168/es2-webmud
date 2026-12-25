@@ -6,7 +6,7 @@ inherit F_DAGGER;
 
 void create()
 {
-	set_name("判官筆", ({ "pen" }));
+	set_name("判官筆", ({ "pen", "dagger" }));
 	set_weight(3000);
 	setup_dagger(3,8,80,3);
 

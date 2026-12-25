@@ -6,7 +6,7 @@ inherit F_FINGER_EQ;
 
 void create()
 {
-    set_name("邪骨指環", ({ "symbol of dao", "ring" }));
+    set_name("邪骨指環", ({ "symbol of dao", "symbol", "ring" }));
     set_weight(100);
     setup_finger_eq();
 

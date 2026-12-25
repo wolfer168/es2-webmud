@@ -134,6 +134,37 @@
 - 秦（鐵匠秦老）拼 `chin`、黃（黃十四娘）照舊站拼 `huang`（使用者同意，2026-12-16，野羊山）。
 - 人物 ID 對照表在 Google 試算表 ES2-new 的「ID」分頁，改檔案時以那份表為準。
 
+## ID 要列齊、不加外來字（使用者指示，2026-12-25）
+
+凡是有名稱與 ID 的（人物、物品與其他用 `set_name` 取名的東西）都適用。新做或修改時，
+`set_name` 第二個參數一次列齊，不要留給使用者事後補。**第一個一定是完整 ID**（遊戲裡名稱後面括號顯示的就是它），後面依種類列：
+
+- **一般人物、動物、物品（形容詞＋名詞）**：只再列最後的名詞，不單列形容詞。
+  `wild boar` 列 `"wild boar", "boar"`；`iron cloth` 列 `"iron cloth", "cloth"`；`sword of frost` 的名詞是 `sword`。
+  表示職司的字可以留，例如撞鐘僧 `"bell monk", "bell", "monk"`。
+- **單姓＋名字**：姓、名字、名字的每個字。林正陽列 `"lin zheng yang", "lin", "zheng yang", "zheng", "yang"`。
+- **姓氏（含複姓）不與中間的字合併**：不列 `lin zheng`、`gong-sun yi`。
+- **複姓**：列連字號與空格兩種寫法，不拆成單字。公孫微列 `"gong-sun wei", "gong-sun", "gong sun", "wei"`。
+- **名字有連字號**：連字號、空格兩種寫法與每個字都列。蕭秋山列 `"hsiao chu-san", "hsiao", "chu-san", "chu san", "chu", "san"`。
+- **法號、道號、稱號有連字號**：列連字號與空格兩種寫法，不拆成單字。
+  無念大師列 `"abbot wu-nian", "abbot", "wu-nian", "wu nian"`；伏虎羅漢列 `"tiger-tamer arhat", "tiger-tamer", "tiger tamer", "arhat"`。
+- **完整 ID 裡沒出現的字一律不用**，不另外加職業、身分、種類之類的別名。
+  例如白象寺小沙彌的完整 ID 是 `novice`，就不能再加 `monk`；平陽寨先鋒 `pingyang vanguard` 不加 `bandit`。
+- **例外：武器與防具加上物品類別的 ID**，放在最後面，已經有就不重複。
+  例如井中月列 `"ceremonial moon", "moon", "blade"`。各類別用的字：
+  - 武器：劍 `sword`、刀 `blade`、斧 `axe`、錐匕 `dagger`、杖 `staff`、槍 `pike`、鎚 `hammer`、鞭 `whip`、針 `needle`。
+  - 防具：鎧甲 `armor`、衣袍 `cloth`、頭 `helmet`、頸 `necklace`、手 `gloves`、指 `ring`、腰 `belt`、腿 `legs`、腳 `boots`。
+- **例外：可以研讀（`study`）的東西一律加上 `book`**（使用者指示，2026-12-25），放在最後面，已經有就不重複。
+  不只書籍：武器防具可以研讀的，物品類別與 `book` 兩個都列，例如玄晦戰甲列 `"black harness", "harness", "armor", "book"`。
+- **例外：鎧甲的合寫字可以拆出 `plate`、`mail`**（使用者指示，2026-12-25）：鎖子甲列 `"ringmail", "armor", "mail"`，
+  銀霜鎧列 `"silver platemail of frost", "platemail", "armor", "plate", "mail"`。
+- **例外：裝在容器裡的酒（液體物件）可以加 `liquor`**（使用者指示，2026-12-25）：它像大水缸裡的水一樣是液體，跟酒壺是兩個東西。
+  例如燒刀子的酒列 `"shaodaozi", "liquor"`，酒壺只列 `"shaodaozi"`。
+- 程式自己認東西用的內部記號（例如 `__ID_ARBAO__`、`snow_inn_waiter`、`coin_money`）不是給玩家打的，照舊保留。
+- **技能的代號只有一個**，存檔、`enable`、技能檔都靠它認，系統沒有別名可列；取名時照完整代號寫，不要拆。
+- 改 ID 前先搜尋程式裡的 `present("…")`、`id("…")`，確認拿掉或新增的字不會讓別的程式找不到或認錯東西。
+- `tests/test_npc_ids.py` 會檢查地圖人物的 ID。
+
 ## ID 不用中文（使用者指示，2026-12-01）
 
 - 新做或修改人物、物品的 ID（`set_name` 第二個參數裡的每一個 ID）**一律只用英文**，不放中文 ID，

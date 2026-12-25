@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("許彥之", ({ "hsu yen-chih", "hsu", "yen-chih" }));
+    set_name("許彥之", ({ "hsu yen-chih", "hsu", "yen-chih", "yen", "chih", "yen chih" }));
     set_race("human");
     set_class("fighter");
     set_level(20);

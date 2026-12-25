@@ -6,7 +6,7 @@ inherit F_WAIST_EQ;
 
 void create()
 {
-    set_name("\x1b[1;32m萬福寶玉\x1b[m", ({ "blessed jade", "jade" }));
+    set_name("\x1b[1;32m萬福寶玉\x1b[m", ({ "blessed jade", "jade", "belt" }));
     set_weight(800);
     setup_waist_eq();
 

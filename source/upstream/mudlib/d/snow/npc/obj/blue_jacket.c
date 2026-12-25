@@ -5,7 +5,7 @@ inherit F_CLOTH;
 
 void create()
 {
-	set_name("藍衣套", ({ "blue jacket", "jacket" }) );
+	set_name("藍衣套", ({ "blue jacket", "jacket", "cloth" }) );
 	set_weight(2000);
 	setup_cloth();
 	if( !clonep() ) {

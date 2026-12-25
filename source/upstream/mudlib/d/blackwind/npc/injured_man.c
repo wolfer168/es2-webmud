@@ -11,7 +11,7 @@ inherit F_VILLAGER;
 void create()
 {
     seteuid(getuid());
-    set_name("受傷漢子", ({ "injured man", "man" }));
+    set_name("受傷漢子", ({ "injured man", "injured", "man" }));
     set_race("human");
     set_class("commoner");
     set_level(5);

@@ -8,7 +8,7 @@ inherit F_STUDY;
 
 void create()
 {
-    set_name("【於蘭兵書】", ({ "yulan treatise", "military treatise", "treatise", "book" }));
+    set_name("【於蘭兵書】", ({ "yulan treatise", "treatise", "book" }));
     set_weight(1000);
     set("unit", "本");
     set("value", 200);

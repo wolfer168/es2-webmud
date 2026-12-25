@@ -5,7 +5,7 @@ inherit F_HAND_EQ;
 
 void create()
 {
-    set_name("銳士護腕", ({ "elite bracers", "bracers" }));
+    set_name("銳士護腕", ({ "elite bracers", "bracers", "gloves" }));
     set_weight(800);
     setup_hand_eq();
 

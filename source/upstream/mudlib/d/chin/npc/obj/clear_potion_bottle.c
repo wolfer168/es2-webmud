@@ -7,7 +7,7 @@ inherit ITEM;
 
 void create()
 {
-    set_name("天清玉露", ({ "clear potion", "potion", "bottle" }));
+    set_name("天清玉露", ({ "clear potion", "potion" }));
     set_weight(200);
     set_max_encumbrance(3000);   // 和 /obj/bottle 一樣，空瓶可以拿去裝水
     if( !clonep() ) {

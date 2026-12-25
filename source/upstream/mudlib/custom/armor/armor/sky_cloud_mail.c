@@ -6,7 +6,7 @@ inherit F_ARMOR;
 
 void create()
 {
-    set_name("\x1b[1;34m天羅雲翳\x1b[m", ({ "sky cloud mail", "mail" }));
+    set_name("\x1b[1;34m天羅雲翳\x1b[m", ({ "sky cloud mail", "mail", "armor" }));
     set_weight(3000);
     setup_armor();
 

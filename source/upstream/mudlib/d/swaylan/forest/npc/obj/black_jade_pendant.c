@@ -7,7 +7,7 @@ inherit F_NECK_EQ;
 
 void create()
 {
-    set_name(RED "玄玉墜" NOR, ({ "black jade pendant", "pendant" }));
+    set_name(RED "玄玉墜" NOR, ({ "black jade pendant", "pendant", "necklace" }));
     set_weight(200);
     setup_neck_eq();
 

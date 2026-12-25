@@ -16,7 +16,7 @@ inherit F_VILLAGER;
 void create()
 {
     seteuid(getuid());
-    set_name("陳學亮", ({ "chen xue-liang", "chen", "xue-liang" }));
+    set_name("陳學亮", ({ "chen xue-liang", "chen", "xue-liang", "xue liang", "xue", "liang" }));
     set("title", "劍甲門傳人");
     set_race("human");
     set_class("alchemist");

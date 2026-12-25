@@ -6,7 +6,7 @@ inherit F_ARMOR;
 
 void create()
 {
-    set_name("\x1b[1;34m無形心鏡\x1b[m", ({ "shapeless heartguard", "heartguard" }));
+    set_name("\x1b[1;34m無形心鏡\x1b[m", ({ "shapeless heartguard", "heartguard", "armor" }));
     set_weight(2000);
     setup_armor();
 

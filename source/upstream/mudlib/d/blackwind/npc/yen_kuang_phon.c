@@ -13,7 +13,7 @@ inherit "/feature/npc/bandit.c";   // 土匪檔（F_BANDIT）：預設主動攻�
 void create()
 {
     seteuid(getuid());
-    set_name("閻狂風", ({ "yen kuang phon", "yen", "phon" }));
+    set_name("閻狂風", ({ "yen kuang phon", "kuang phon", "yen", "phon", "kuang" }));
     set("title", "黑風寨四頭目");
     set_race("yaksa");
     set_class("fighter");

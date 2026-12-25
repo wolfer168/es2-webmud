@@ -5,7 +5,7 @@ inherit F_CLOTH;
 
 void create()
 {
-    set_name("平陽戰襖", ({ "pingyang war coat", "coat" }));
+    set_name("平陽戰襖", ({ "pingyang war coat", "coat", "cloth" }));
     set_weight(4000);
     setup_cloth();
 

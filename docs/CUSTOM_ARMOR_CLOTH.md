@@ -74,7 +74,7 @@
 | 霓虹采裳 | `rainbow_gown.c` | rainbow gown | 1000 | 250 | 中等 |
 | 紅色武道衣 | `red_cloth.c` | red cloth | 2000 | 30 | 普通 |
 | 鮮紅道袍 | `red_robe.c` | red robe | 2000 | 8 | 原資料 |
-| 火鱗衣 | `red_scale_cloth.c` | red_scale cloth | 4000 | 200 | 原資料 |
+| 火鱗衣 | `red_scale_cloth.c` | red-scale cloth | 4000 | 200 | 原資料 |
 | 七星道袍 | `seven_star_robe.c` | seven star robe | 1000 | 100 | 原資料 |
 | 天蠶寶衣 | `silk_cloth.c` | silk cloth | 1000 | 150 | 中等 |
 | 烏蠶寶衣 | `silkworm_tunic.c` | silkworm tunic | 1000 | 300 | 珍品 |

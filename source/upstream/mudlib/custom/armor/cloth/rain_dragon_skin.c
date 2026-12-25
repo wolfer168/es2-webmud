@@ -6,7 +6,7 @@ inherit F_CLOTH;
 
 void create()
 {
-    set_name("\x1b[1;36m天龍鱗\x1b[m", ({ "rain dragon skin", "skin" }));
+    set_name("\x1b[1;36m天龍鱗\x1b[m", ({ "rain dragon skin", "skin", "cloth" }));
     set_weight(4000);
     setup_cloth();
 

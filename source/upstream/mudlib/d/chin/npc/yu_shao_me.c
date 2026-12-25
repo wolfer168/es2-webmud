@@ -179,7 +179,7 @@ void pay_learned(object who)
 void create()
 {
     seteuid(getuid());
-    set_name("語小梅", ({ "yu shao me", "yu", "me" }));
+    set_name("語小梅", ({ "yu shao me", "shao me", "yu", "shao", "me" }));
     set("title", "女兒村弟子");
     set_race("human");
     set_class("thief");

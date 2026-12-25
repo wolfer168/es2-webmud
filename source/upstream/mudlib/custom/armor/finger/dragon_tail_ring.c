@@ -6,7 +6,7 @@ inherit F_FINGER_EQ;
 
 void create()
 {
-    set_name("\x1b[1;37m暴龍尾骨\x1b[m", ({ "dragon tail", "ring" }));
+    set_name("\x1b[1;37m暴龍尾骨\x1b[m", ({ "dragon tail", "tail", "ring" }));
     set_weight(500);
     setup_finger_eq();
 

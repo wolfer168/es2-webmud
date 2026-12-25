@@ -6,7 +6,7 @@ inherit F_CLOTH;
 
 void create()
 {
-    set_name("皮背心", ({ "leather vest", "vest" }));
+    set_name("皮背心", ({ "leather vest", "vest", "cloth" }));
     set_weight(4000);
     setup_cloth();
 

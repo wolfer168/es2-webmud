@@ -26,7 +26,7 @@ void idle_chat(string cmd);
 void create()
 {
     seteuid(getuid());
-    set_name("二念老僧", ({ "eaname old-bonze", "old-bonze", "bonze" }));
+    set_name("二念老僧", ({ "eaname old-bonze", "eaname", "old-bonze", "old", "bonze", "old bonze" }));
     set("title", "清境寺住持");
     set_race("human");
     set_class("monk");

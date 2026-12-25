@@ -6,7 +6,7 @@ inherit F_WAIST_EQ;
 
 void create()
 {
-    set_name("\x1b[1;32m鱷神束帶\x1b[m", ({ "crocodile girth", "girth" }));
+    set_name("\x1b[1;32m鱷神束帶\x1b[m", ({ "crocodile girth", "girth", "belt" }));
     set_weight(800);
     setup_waist_eq();
 

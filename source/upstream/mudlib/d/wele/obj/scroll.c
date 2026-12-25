@@ -5,7 +5,7 @@ inherit ITEM;
 
 void create()
 {
-    set_name("《護法論》殘卷", ({ "scroll", "sutra" }));
+    set_name("《護法論》殘卷", ({ "sutra scroll", "scroll" }));
     set("unit", "卷");
     set("no_get", 1);
     set_weight(300);

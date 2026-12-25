@@ -6,7 +6,7 @@ inherit F_DAGGER;
 
 void create()
 {
-	set_name("小刀", ({ "knife" }) );
+	set_name("小刀", ({ "knife", "dagger" }) );
 	set_weight(900);
 	setup_dagger(1, 14, 20, 0);
 

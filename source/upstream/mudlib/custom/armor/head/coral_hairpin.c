@@ -6,7 +6,7 @@ inherit F_HEAD_EQ;
 
 void create()
 {
-    set_name("珊瑚髮釵", ({ "coral hairpin", "hairpin" }));
+    set_name("珊瑚髮釵", ({ "coral hairpin", "hairpin", "helmet" }));
     set_weight(100);
     setup_head_eq();
 

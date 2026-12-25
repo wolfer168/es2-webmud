@@ -213,7 +213,7 @@ def test_taoist_master_stats():
 def test_saffron():
     assert '"/d/chin/obj/saffron" : 2' in room_src('J14')
     f = read(C / 'obj' / 'saffron.c')
-    assert 'set_name("藏紅花", ({ "saffron", "flower" }));' in f and 'set("base_value", 2000);' in f and 'inherit COMBINED_ITEM;' in f
+    assert 'set_name("藏紅花", ({ "saffron flower", "flower" }));' in f and 'set("base_value", 2000);' in f and 'inherit COMBINED_ITEM;' in f
     assert 'supplement_stat("food", 20)' in f and f.count('10 + random(6)') == 3
 
 

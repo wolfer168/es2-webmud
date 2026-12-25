@@ -6,7 +6,7 @@ inherit F_ARMOR;
 
 void create()
 {
-    set_name("鎖鏈背心", ({ "chain shirt", "shirt" }));
+    set_name("鎖鏈背心", ({ "chain shirt", "shirt", "armor" }));
     set_weight(8000);
     setup_armor();
 

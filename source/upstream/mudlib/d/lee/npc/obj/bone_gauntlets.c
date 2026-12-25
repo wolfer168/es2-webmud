@@ -7,7 +7,7 @@ inherit F_HAND_EQ;
 
 void create()
 {
-    set_name("羊骨護手", ({ "bone gauntlets", "gauntlets" }));
+    set_name("羊骨護手", ({ "bone gauntlets", "gauntlets", "gloves" }));
     set_weight(900);
     setup_hand_eq();
 

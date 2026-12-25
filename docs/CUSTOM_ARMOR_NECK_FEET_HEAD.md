@@ -38,7 +38,7 @@
 | 龍兒鎖 | `neck/necklace_of_daughter.c` | necklace of daughter | 200 | 150 | 依重量 |  |
 | 金剛念珠 | `neck/psakaml.c` | psakaml | 800 | 250 | 依重量 |  |
 | 紅寶石項鍊 | `neck/ruby_necklace.c` | ruby necklace | 200 | 100 | 依重量 |  |
-| 暗默珠 | `neck/silance_rosary.c` | silance rosary | 200 | 100 | 原資料 |  |
+| 暗默珠 | `neck/silance_rosary.c` | silence rosary | 200 | 100 | 原資料 |  |
 | 天鳴之符 | `neck/tan_amulet.c` | tan amulet | 200 | 150 | 依重量 |  |
 | 虎牙項鏈 | `neck/tiger_necklace.c` | tiger necklace | 200 | 150 | 依重量 | 唯一 |
 
@@ -63,7 +63,7 @@
 | 青雲戰靴 | `feet/green_boots_of_soldier.c` | green boots of soldier | 2000 | 250 | 中等 |  |
 | 鐵丐靴 | `feet/iron_boots.c` | iron boots | 2000 | 300 | 中等 |  |
 | 啖紅裐雲靴 | `feet/red_boots.c` | red boots | 500 | 100 | 中等 |  |
-| 火鱗靴 | `feet/red_scale_boots.c` | red_scale boots | 1000 | 100 | 原資料 |  |
+| 火鱗靴 | `feet/red_scale_boots.c` | red-scale boots | 1000 | 100 | 原資料 |  |
 | 青蟒靴 | `feet/snakeskin_boots.c` | snakeskin boots | 1000 | 50 | 原資料 |  |
 | 軟皮靴 | `feet/soft_leather_boots.c` | boots | 1000 | 5 | 原資料 |  |
 | 玄蛛皂白靴 | `feet/spider_boots.c` | spider boots | 500 | 150 | 原資料 |  |
@@ -93,7 +93,7 @@
 | 狙首盔 | `head/monkey_helmet.c` | monkey helmet | 800 | 50 | 原資料 |  |
 | 紫雲盔 | `head/purple_helmet.c` | purple helmet | 2000 | 120 | 中等 | 2026-11-14 改為智慧 +1、精神 +1、防禦 25，重量與價值同金羽神盔（華子儀裝備） |
 | 鮮紅道冠 | `head/red_hat.c` | red hat | 300 | 10 | 原資料 |  |
-| 火鱗盔 | `head/red_scale_helm.c` | red_scale helm | 800 | 150 | 原資料 |  |
+| 火鱗盔 | `head/red_scale_helm.c` | red-scale helm | 800 | 150 | 原資料 |  |
 | 霸王銅冠 | `head/royal_helmet.c` | royal helmet | 2000 | 40 | 原資料 | 限軍人 |
 | 獸骨盔 | `head/skull_helmet.c` | skull helmet | 800 | 500 | 原資料 |  |
 | 遮陽大帽 | `head/sun_helmet.c` | sun helmet | 300 | 5 | 原資料 |  |
@@ -102,4 +102,4 @@
 | 戰帽 | `head/war_hat.c` | war hat | 300 | 10 | 原資料 |  |
 | 白馬盔 | `head/white_helmet.c` | white helmet | 2000 | 50 | 原資料 |  |
 | 風獅吞面盔 | `head/wind_lion_helmet.c` | wind lion helmet | 800 | 300 | 中等 |  |
-| 狼皮帽 | `head/woof_hat.c` | woof hat | 800 | 10 | 普通 |  |
+| 狼皮帽 | `head/woof_hat.c` | wolf hat | 800 | 10 | 普通 |  |

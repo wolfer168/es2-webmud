@@ -10,7 +10,7 @@ inherit F_BANDIT;   // 土匪檔：殺死的軍人得到戰場功勳（不主動
 void create()
 {
     seteuid(getuid());
-    set_name("任輕飛", ({ "jen ching-fei", "jen", "ching-fei" }));
+    set_name("任輕飛", ({ "jen ching-fei", "jen", "ching-fei", "ching", "fei", "ching fei" }));
     set("title", "平陽寨三寨主");
     set_race("human");
     set_class("fighter");

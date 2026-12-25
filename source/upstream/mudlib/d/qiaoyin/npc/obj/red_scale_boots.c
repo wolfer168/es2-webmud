@@ -6,7 +6,7 @@ inherit F_FEET_EQ;
 
 void create()
 {
-    set_name("火鱗靴", ({ "red_scale boots", "boots" }));
+    set_name("火鱗靴", ({ "red-scale boots", "boots" }));
     set_weight(1000);
     setup_feet_eq();
 

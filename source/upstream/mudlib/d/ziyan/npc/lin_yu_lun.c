@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_soldier";   // 舊站 NPC＋官兵檔：被�
 void create()
 {
     seteuid(getuid());
-    set_name("林育崙", ({ "lin yu lun", "lin", "lun" }));
+    set_name("林育崙", ({ "lin yu lun", "yu lun", "lin", "yu", "lun" }));
     set("title", "酉縣總捕頭");
     set_race("human");
     set_class("soldier");

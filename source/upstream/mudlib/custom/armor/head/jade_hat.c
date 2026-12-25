@@ -6,7 +6,7 @@ inherit F_HEAD_EQ;
 
 void create()
 {
-    set_name("\x1b[1;32m綠玉頂戴\x1b[m", ({ "jade hat", "hat" }));
+    set_name("\x1b[1;32m綠玉頂戴\x1b[m", ({ "jade hat", "hat", "helmet" }));
     set_weight(300);
     setup_head_eq();
 

@@ -59,7 +59,7 @@ int do_corrupt(string arg)
 
 void create()
 {
-    set_name("腐蝕之手", ({ "corrosive hands", "hands" }));
+    set_name("腐蝕之手", ({ "corrosive hands", "hands", "gloves" }));
     set_weight(400);
     setup_hand_eq();
 

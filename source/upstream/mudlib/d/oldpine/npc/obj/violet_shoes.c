@@ -6,7 +6,7 @@ inherit F_FEET_EQ;
 
 void create()
 {
-    set_name("\x1b[1;35m紫紗靴\x1b[m", ({ "violet shoes", "shoes" }));
+    set_name("\x1b[1;35m紫紗靴\x1b[m", ({ "violet shoes", "shoes", "boots" }));
     set_weight(500);
     setup_feet_eq();
 

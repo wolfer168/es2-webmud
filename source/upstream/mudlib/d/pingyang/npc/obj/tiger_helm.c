@@ -5,7 +5,7 @@ inherit F_HEAD_EQ;
 
 void create()
 {
-    set_name("虎頭鐵盔", ({ "tiger head helm", "helm" }));
+    set_name("虎頭鐵盔", ({ "tiger head helm", "helm", "helmet" }));
     set_weight(2500);
     setup_head_eq();
 

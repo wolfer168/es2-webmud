@@ -6,7 +6,7 @@ inherit F_HEAD_EQ;
 
 void create()
 {
-    set_name("\x1b[1;36m飛涎羽\x1b[0m", ({ "bigbird feather", "feather" }));
+    set_name("\x1b[1;36m飛涎羽\x1b[0m", ({ "bigbird feather", "feather", "helmet" }));
     set_weight(100);
     setup_head_eq();
 

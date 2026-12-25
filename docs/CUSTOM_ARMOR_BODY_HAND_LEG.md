@@ -50,7 +50,7 @@
 | 軟櫬甲 | `armor/padded_armor.c` | padded armor | 3000 | 95 | 原資料 |  |
 | 紫雲戰甲 | `armor/purple_cloud_mail.c` | purple-cloud mail | 12000 | 100 | 原資料 |  |
 | 生鐵戰甲 | `armor/raw_iron_armor.c` | iron armor | 12000 | 450 | 中等 |  |
-| 火鱗胸鎧 | `armor/red_scale_plate.c` | red_scale plate | 5000 | 500 | 原資料 |  |
+| 火鱗胸鎧 | `armor/red_scale_plate.c` | red-scale plate | 5000 | 500 | 原資料 |  |
 | 連身鎖子甲 | `armor/ring_armor.c` | ring armor | 8000 | 50 | 普通 |  |
 | 鎖子甲 | `armor/ringmail.c` | ringmail | 8000 | 80 | 原資料 |  |
 | 霸王鎧 | `armor/royal_armor.c` | royal armor | 12000 | 150 | 原資料 | 限軍人 |
@@ -82,7 +82,7 @@
 | 針織手套 | `hand/embroidery_gloves.c` | embroidery gloves | 200 | 50 | 普通 |  |
 | 心殘爪 | `hand/heartless_claw.c` | heartless claw | 400 | 250 | 中等 |  |
 | 玉蟒鱗護 | `hand/python_gloves.c` | python gloves | 400 | 100 | 中等 |  |
-| 火鱗手套 | `hand/red_scale_gloves.c` | red_scale gloves | 400 | 100 | 原資料 |  |
+| 火鱗手套 | `hand/red_scale_gloves.c` | red-scale gloves | 400 | 100 | 原資料 |  |
 | 霸王手套 | `hand/royal_gloves.c` | royal gloves | 400 | 100 | 中等 | 限軍人 |
 | 蠶絲手套 | `hand/silk_gloves.c` | silk gloves | 200 | 10 | 原資料 |  |
 | 鹿皮手套 | `hand/skin_gloves.c` | skin gloves | 400 | 10 | 普通 |  |
@@ -101,6 +101,6 @@
 | 白熊護腿 | `leg/bear_legs.c` | bear legs | 600 | 10 | 普通 |  |
 | 牛皮綁腿 | `leg/leather_leggings.c` | leather leggings | 600 | 5 | 原資料 |  |
 | 風塵腿護 | `leg/red_dust_legs.c` | red-dust legs | 300 | 40 | 普通 |  |
-| 火鱗脛甲 | `leg/red_scale_leggings.c` | red_scale leggings | 1000 | 100 | 原資料 |  |
+| 火鱗脛甲 | `leg/red_scale_leggings.c` | red-scale leggings | 1000 | 100 | 原資料 |  |
 | 星雲腿護 | `leg/star_studded_legs.c` | star_studded legs | 1000 | 50 | 原資料 |  |
 | 烈陽護膝 | `leg/sun_legs.c` | sun legs | 600 | 50 | 原資料 |  |

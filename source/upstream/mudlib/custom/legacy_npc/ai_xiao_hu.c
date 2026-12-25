@@ -10,7 +10,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("艾小虎", ({ "ai xiao-hu", "ai", "xiao-hu", "xiao" }));
+    set_name("艾小虎", ({ "ai xiao-hu", "ai", "xiao-hu", "xiao hu", "xiao", "hu" }));
     set("title", "殺手");
     set_race("blackteeth");
     set_class("fighter");

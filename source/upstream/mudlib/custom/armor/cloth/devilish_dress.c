@@ -6,7 +6,7 @@ inherit F_CLOTH;
 
 void create()
 {
-    set_name("水慾羽衣", ({ "devilish dress", "dress" }));
+    set_name("水慾羽衣", ({ "devilish dress", "dress", "cloth" }));
     set_weight(1000);
     setup_cloth();
 

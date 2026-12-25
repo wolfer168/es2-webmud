@@ -6,7 +6,7 @@ inherit F_HEAD_EQ;
 
 void create()
 {
-    set_name("鬼面", ({ "ghost mask", "mask" }));
+    set_name("鬼面", ({ "ghost mask", "mask", "helmet" }));
     set_weight(800);
     setup_head_eq();
 

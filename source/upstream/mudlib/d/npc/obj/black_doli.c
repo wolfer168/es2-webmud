@@ -6,7 +6,7 @@ inherit F_HEAD_EQ;
 
 void create()
 {
-    set_name("\x1b[1;30m黑斗笠\x1b[m", ({ "black doli", "doli" }));
+    set_name("\x1b[1;30m黑斗笠\x1b[m", ({ "black doli", "doli", "helmet" }));
     set_weight(300);
     setup_head_eq();
 

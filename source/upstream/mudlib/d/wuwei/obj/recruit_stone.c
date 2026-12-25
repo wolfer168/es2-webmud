@@ -11,7 +11,7 @@ inherit ITEM;
 
 void create()
 {
-    set_name("徵兵石", ({ "recruit stone", "recruitstone", "recruit", "stone" }));
+    set_name("徵兵石", ({ "recruit stone", "stone" }));
     set("no_get", "徵兵石深植地下，任你怎麼使力也搬不動它。\n");
     set("long", "武威軍營徵兵處，可在此登記 (enlist) 成為軍人。\n");
     set_weight(999999);

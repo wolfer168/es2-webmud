@@ -6,7 +6,7 @@ inherit F_FOOD;
 
 void create()
 {
-    set_name("大冰糖葫蘆", ({ "big candied hawthorn", "big hawthorn" }));
+    set_name("大冰糖葫蘆", ({ "big candied hawthorn", "hawthorn" }));
     if( !clonep() ) {
         set("unit", "堆");
         set("base_unit", "串");

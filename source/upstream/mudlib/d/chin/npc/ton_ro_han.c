@@ -4,7 +4,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 void create()
 {
     seteuid(getuid());
-    set_name("四尊銅羅漢", ({ "ton ro han", "ro han", "han" }));
+    set_name("四尊銅羅漢", ({ "ton ro han", "ro han", "ton", "ro", "han" }));
     set_race("ashura");
     set_class("fighter");
     set_level(50);

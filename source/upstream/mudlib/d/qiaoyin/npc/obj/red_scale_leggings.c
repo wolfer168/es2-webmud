@@ -6,7 +6,7 @@ inherit F_LEG_EQ;
 
 void create()
 {
-    set_name("火鱗脛甲", ({ "red_scale leggings", "leggings" }));
+    set_name("火鱗脛甲", ({ "red-scale leggings", "leggings", "legs" }));
     set_weight(1000);
     setup_leg_eq();
 

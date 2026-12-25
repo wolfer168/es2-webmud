@@ -6,7 +6,7 @@ inherit F_CLOTH;
 
 void create()
 {
-    set_name("窮奇皮", ({ "tigerish skin", "skin" }));
+    set_name("窮奇皮", ({ "tigerish skin", "skin", "cloth" }));
     set_weight(4000);
     setup_cloth();
 

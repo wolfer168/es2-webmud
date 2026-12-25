@@ -6,7 +6,7 @@ inherit F_HAND_EQ;
 
 void create()
 {
-    set_name("\x1b[1;33m心殘爪\x1b[m", ({ "heartless claw", "claw" }));
+    set_name("\x1b[1;33m心殘爪\x1b[m", ({ "heartless claw", "claw", "gloves" }));
     set_weight(400);
     setup_hand_eq();
 

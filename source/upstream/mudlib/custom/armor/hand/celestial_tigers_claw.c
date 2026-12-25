@@ -6,7 +6,7 @@ inherit F_HAND_EQ;
 
 void create()
 {
-    set_name("天邪虎爪", ({ "celestial tiger's claw", "claw" }));
+    set_name("天邪虎爪", ({ "celestial tiger's claw", "claw", "gloves" }));
     set_weight(800);
     setup_hand_eq();
 

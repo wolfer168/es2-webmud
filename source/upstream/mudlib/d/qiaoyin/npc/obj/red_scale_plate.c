@@ -6,7 +6,7 @@ inherit F_ARMOR;
 
 void create()
 {
-    set_name("火鱗胸鎧", ({ "red_scale plate", "plate" }));
+    set_name("火鱗胸鎧", ({ "red-scale plate", "plate", "armor" }));
     set_weight(5000);
     setup_armor();
 

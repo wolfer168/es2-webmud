@@ -6,7 +6,7 @@ inherit F_HAND_EQ;
 
 void create()
 {
-    set_name("\x1b[1;30m暗金護腕\x1b[m", ({ "bracers of darkness", "bracers" }));
+    set_name("\x1b[1;30m暗金護腕\x1b[m", ({ "bracers of darkness", "bracers", "gloves" }));
     set_weight(200);
     setup_hand_eq();
 

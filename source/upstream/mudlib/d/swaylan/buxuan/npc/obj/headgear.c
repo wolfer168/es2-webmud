@@ -6,7 +6,7 @@ inherit F_HEAD_EQ;
 
 void create()
 {
-    set_name("紫紗逍遙巾", ({ "headgear" }));
+    set_name("紫紗逍遙巾", ({ "headgear", "helmet" }));
     set_weight(300);
     setup_head_eq();
 

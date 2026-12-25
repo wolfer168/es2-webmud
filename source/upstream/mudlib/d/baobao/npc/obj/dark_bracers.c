@@ -16,7 +16,7 @@ varargs int wear(string on_part)
 
 void create()
 {
-    set_name("\x1b[1;30m闇之護手\x1b[m", ({ "dark bracers", "bracers" }));
+    set_name("\x1b[1;30m闇之護手\x1b[m", ({ "dark bracers", "bracers", "gloves" }));
     set_weight(200);
     setup_hand_eq();
 

@@ -6,7 +6,7 @@ inherit F_BLADE;
 
 void create()
 {
-	set_name("短刀", ({ "kris" }) );
+	set_name("短刀", ({ "kris", "blade" }) );
 	set_weight(4000);
 	setup_blade(1, 17, 40, 1);
 

@@ -6,7 +6,7 @@ inherit F_ARMOR;
 
 void create()
 {
-    set_name("\x1b[1;36m紫雲戰甲\x1b[m", ({ "purple-cloud mail", "mail" }));
+    set_name("\x1b[1;36m紫雲戰甲\x1b[m", ({ "purple-cloud mail", "mail", "armor" }));
     set_weight(12000);
     setup_armor();
 

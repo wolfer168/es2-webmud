@@ -5,7 +5,7 @@ inherit F_NECK_EQ;
 
 void create()
 {
-    set_name("念珠", ({ "rosary" }));
+    set_name("念珠", ({ "rosary", "necklace" }));
     set_weight(20);
     setup_neck_eq();
 

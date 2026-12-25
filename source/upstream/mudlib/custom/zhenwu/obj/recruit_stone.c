@@ -10,7 +10,7 @@ inherit ITEM;
 
 void create()
 {
-    set_name("五十斤大石", ({"recruit stone", "recruitstone", "recruit", "stone", "rock"}));
+    set_name("五十斤大石", ({"recruit stone", "stone"}));
     set("no_get", "這塊大石深植地下，任你怎麼使力也搬不動它。\n");
     set("long", "一塊五十斤重的大石，是振武軍營新兵登記 (enlist) 的地方，也是軍士平日舉重練力的器具，可在此練習 (train) 野戰的本事。\n");
     set_weight(999999);

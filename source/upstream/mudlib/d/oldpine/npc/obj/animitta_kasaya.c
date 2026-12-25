@@ -6,7 +6,7 @@ inherit F_CLOTH;
 
 void create()
 {
-    set_name("\x1b[1;31m無相福田\x1b[m", ({ "animitta kasaya", "kasaya" }));
+    set_name("\x1b[1;31m無相福田\x1b[m", ({ "animitta kasaya", "kasaya", "cloth" }));
     set_weight(2000);
     setup_cloth();
 

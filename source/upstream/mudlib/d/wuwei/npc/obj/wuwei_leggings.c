@@ -5,7 +5,7 @@ inherit F_LEG_EQ;
 
 void create()
 {
-    set_name("武威護腿", ({ "wuwei leggings", "leggings" }));
+    set_name("武威護腿", ({ "wuwei leggings", "leggings", "legs" }));
     set_weight(600);
     setup_leg_eq();
 

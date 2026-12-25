@@ -8,7 +8,7 @@ inherit F_VILLAGER;
 void create()
 {
     seteuid(getuid());
-    set_name("知客僧", ({ "reception monk", "monk" }));
+    set_name("知客僧", ({ "reception monk", "reception", "monk" }));
     set_race("human");
     set_class("monk");
     set_level(20);

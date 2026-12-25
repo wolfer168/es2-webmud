@@ -6,7 +6,7 @@ inherit F_FEET_EQ;
 
 void create()
 {
-    set_name("羅漢鞋", ({ "luohan shoes", "shoes" }));
+    set_name("羅漢鞋", ({ "luohan shoes", "shoes", "boots" }));
     set_weight(600);
     setup_feet_eq();
 

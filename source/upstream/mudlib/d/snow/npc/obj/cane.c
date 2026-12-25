@@ -6,7 +6,7 @@ inherit F_STAFF;
 
 void create()
 {
-	set_name("拐杖", ({ "cane" }) );
+	set_name("拐杖", ({ "cane", "staff" }) );
 	set_weight(2400);
 	setup_staff(1, 19, 130, 0);
 

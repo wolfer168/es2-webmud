@@ -12,7 +12,7 @@ inherit "/feature/npc/bandit.c";   // 土匪檔（F_BANDIT）：預設主動攻�
 void create()
 {
     seteuid(getuid());
-    set_name("李洪雲", ({ "lee hon-yun", "lee", "hon-yun", "yun", "hon" }));
+    set_name("李洪雲", ({ "lee hon-yun", "lee", "hon-yun", "hon yun", "hon", "yun" }));
     set("title", "山寨總管");
     set_race("yaksa");
     set_class("fighter");

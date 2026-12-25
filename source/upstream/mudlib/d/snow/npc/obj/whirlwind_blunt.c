@@ -6,7 +6,7 @@ inherit F_BLUNT;
 
 void create()
 {
-    set_name("旋風流星槌", ({ "whirlwind blunt", "blunt" }));
+    set_name("旋風流星槌", ({ "whirlwind blunt", "blunt", "hammer" }));
     set_weight(26700);
     init_damage(4, 26, 127, 4, "twohanded blunt");
 

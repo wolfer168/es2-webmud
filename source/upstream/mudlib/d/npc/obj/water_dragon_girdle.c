@@ -6,7 +6,7 @@ inherit F_WAIST_EQ;
 
 void create()
 {
-    set_name("蛟龍帶", ({ "water dragon girdle", "girdle" }));
+    set_name("蛟龍帶", ({ "water dragon girdle", "girdle", "belt" }));
     set_weight(300);
     setup_waist_eq();
 

@@ -10,7 +10,7 @@ inherit F_SOLDIER;
 void create()
 {
     seteuid(getuid());
-    set_name("守門士兵", ({ "gate guard", "guard", "soldier" }));
+    set_name("守門士兵", ({ "gate guard", "guard" }));
     set_race("human");
     set_class("soldier");
     set_level(35);

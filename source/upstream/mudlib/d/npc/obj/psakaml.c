@@ -6,7 +6,7 @@ inherit F_NECK_EQ;
 
 void create()
 {
-    set_name("金剛念珠", ({ "psakaml" }));
+    set_name("金剛念珠", ({ "psakaml", "necklace" }));
     set_weight(800);
     setup_neck_eq();
 

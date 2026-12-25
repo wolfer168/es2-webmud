@@ -5,7 +5,7 @@ inherit F_HEAD_EQ;
 
 void create()
 {
-    set_name("頭巾", ({ "head cloth", "cloth" }));
+    set_name("頭巾", ({ "head cloth", "cloth", "helmet" }));
     set_weight(100);
     setup_head_eq();
 

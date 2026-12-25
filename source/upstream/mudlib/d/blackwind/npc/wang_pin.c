@@ -1,4 +1,4 @@
-// /d/blackwind/npc/wang_pin.c — 黑風山寨 NPC：老廚子 王品（Old cook），在山寨伙房賣吃食與燒刀子。
+// /d/blackwind/npc/wang_pin.c — 黑風山寨 NPC：老廚子 王品（Wang pin），在山寨伙房賣吃食與燒刀子。
 // 2026-12-14 使用者指示：廚藝高超，新做兩道菜與一種酒，另賣饅頭與牛肉包子；不主動攻擊，戰場功勳 250。
 // 販賣寫法照 d/wuwei/npc/waiter.c。區域文件見 docs/AREA_BLACKWIND.md。
 
@@ -16,7 +16,7 @@ void init()
 void create()
 {
     seteuid(getuid());
-    set_name("王品", ({ "old cook", "cook", "wang pin", "wang" }));
+    set_name("王品", ({ "wang pin", "pin", "wang" }));
     set("title", "老廚子");
     set_race("human");
     set_class("commoner");

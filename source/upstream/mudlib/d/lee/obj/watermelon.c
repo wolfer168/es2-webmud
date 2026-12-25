@@ -9,7 +9,7 @@ inherit F_FOOD;
 
 void create()
 {
-    set_name("西瓜", ({ "watermelon", "melon" }));
+    set_name("西瓜", ({ "watermelon" }));
     if( !clonep() ) {
         set("unit", "堆");
         set("base_unit", "顆");

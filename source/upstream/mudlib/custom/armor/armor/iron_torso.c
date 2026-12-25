@@ -6,7 +6,7 @@ inherit F_ARMOR;
 
 void create()
 {
-    set_name("鑌鐵胸鎧", ({ "iron torso", "torso" }));
+    set_name("鑌鐵胸鎧", ({ "iron torso", "torso", "armor" }));
     set_weight(12000);
     setup_armor();
 

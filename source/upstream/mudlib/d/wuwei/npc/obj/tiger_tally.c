@@ -8,7 +8,7 @@ private string owner_id;
 
 void create()
 {
-    set_name("武威虎符腰牌", ({ "tiger tally", "tally" }));
+    set_name("武威虎符腰牌", ({ "tiger tally", "tally", "belt" }));
     set_weight(800);
     setup_waist_eq();
 

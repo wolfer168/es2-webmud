@@ -6,7 +6,7 @@ inherit F_ARMOR;
 
 void create()
 {
-    set_name("護心鏡", ({ "heart plate", "plate" }));
+    set_name("護心鏡", ({ "heart plate", "plate", "armor" }));
     set_weight(6000);
     setup_armor();
 

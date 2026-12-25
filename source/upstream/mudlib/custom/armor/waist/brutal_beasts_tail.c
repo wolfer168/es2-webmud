@@ -6,7 +6,7 @@ inherit F_WAIST_EQ;
 
 void create()
 {
-    set_name("\x1b[1;31m雍和尾\x1b[m", ({ "brutal beast's tail", "tail" }));
+    set_name("\x1b[1;31m雍和尾\x1b[m", ({ "brutal beast's tail", "tail", "belt" }));
     set_weight(1000);
     setup_waist_eq();
 
