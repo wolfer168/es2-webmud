@@ -2,6 +2,6 @@
 　 技能種類：閃躲
 　 學習條件：白象寺弟子；上限是善想禪要 + 10
 　 任務起始：無念大師
-　 安裝：enable dodge chi-yung steps
+　 安裝：enable dodge with chi-yung steps
 　 練成等級：10 級
 　 相關參考：help bonze.wele

@@ -2,7 +2,7 @@
 　 技能種類：內功
 　 學習條件：白象寺弟子，等級 >=5；上限是善想禪要 + 10，參佛不夠就練不上去
 　 任務起始：無念大師
-　 安裝：enable force luohan force
+　 安裝：enable force with luohan force
 　 特殊能力：
 　 　●exert luohan force：打坐修練羅漢降魔功。
 　 　●exert refresh：消耗氣，回復精。

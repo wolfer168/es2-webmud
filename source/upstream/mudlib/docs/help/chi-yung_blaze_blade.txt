@@ -2,7 +2,7 @@
 　 技能種類：刀法（雙手握刀）
 　 學習條件：白象寺弟子，羅漢降魔功 30 以上；上限是善想禪要 + 10
 　 任務起始：無念大師
-　 安裝：enable blade chi-yung blaze blade
+　 安裝：enable twohanded blade with chi-yung blaze blade
 　 特殊能力：
 　 　●赤焰騰空、烈火焚城、劫火燎原三招帶火：同一擊的傷害是平常的
 　 　　　一點二倍，其中三分之一是火傷，照對手的火焰防禦折減；

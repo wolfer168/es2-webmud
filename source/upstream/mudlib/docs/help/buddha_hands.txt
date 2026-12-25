@@ -2,7 +2,7 @@
 　 技能種類：徒手、招架
 　 學習條件：白象寺弟子；上限是善想禪要 + 10
 　 任務起始：無念大師
-　 安裝：enable unarmed buddha hands、enable parry buddha hands
+　 安裝：enable unarmed with buddha hands、enable parry with buddha hands
 　 特殊能力：
 　 　●葉底藏花：千葉掌法 100 起，空手招架成功時，有機會順勢還一掌。
 　 練成等級：20 級
