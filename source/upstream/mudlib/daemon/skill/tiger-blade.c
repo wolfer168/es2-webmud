@@ -100,6 +100,8 @@ void attack_using(object me, object opponent, object weapon)
     int ratio, first_follow, second_follow;
 
     if( !opponent ) return;
+    // 死亡、離線重登後殘留的十五成功力調回十成（overpower 消散規則見 tiger_force.c）
+    if( me->query("force_ratio") > 100 ) SKILL_D("tiger force")->check_overpower(me);
     strike(me, opponent, weapon);
 
     if( !(ratio = me->query("force_ratio")) ) ratio = 75;

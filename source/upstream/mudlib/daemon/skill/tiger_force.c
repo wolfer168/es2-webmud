@@ -3,6 +3,8 @@
 #define OVERPOWER_RATIO  150     // 十五成功力
 inherit SKILL;
 
+void end_overpower(object me);
+
 private void create()
 {
     seteuid(getuid());
@@ -128,6 +130,7 @@ void remove_powerup(object me, int damage_bonus, int attack_bonus)
     me->add_temp("apply/attack", -attack_bonus);
     me->delete_temp("tiger_force/powerup");
     tell_object(me, HIY "你體內奔騰的瘋虎勁逐漸平復，攻勢也恢復如常。\n" NOR);
+    end_overpower(me);   // overpower 跟瘋虎強盛勢一起消散（使用者指示，2026-12-25）
 }
 
 int do_powerup(object me)
@@ -172,25 +175,62 @@ int do_refresh(object me)
 }
 
 /* overpower（虎刀門鬼才才有，使用者指示 2026-12-24；舊站「消耗 250 氣，作戰時將使出十五成的功力」）：
- * 消耗 250 氣，把出手功力設成十五成，一直維持到玩家自己用 exert <數字> 改回。
- * 共用的 exert 指令只能設一到十成，這裡直接設 force_ratio，不動系統指令。
- * 系統的內力上限（氣 × 500）不解開；十五成的效果是瘋虎刀法每一刀傷害多五成（寫在 tiger-blade.c）。 */
+ * 消耗 250 氣，把出手功力設成十五成。共用的 exert 指令只能設一到十成，這裡直接設 force_ratio，不動系統指令。
+ * 瘋虎刀法的招式在十五成時不受「氣 × 500」的內力上限（寫在 tiger-blade.c）。
+ *
+ * 消散（使用者指示，2026-12-25）：消散＝出手功力調回十成（exert 100）；
+ *   - 開著瘋虎強盛勢時，跟瘋虎強盛勢一起消散（不論先開哪一個）。
+ *   - 沒開瘋虎強盛勢時，持續時間跟瘋虎強盛勢一樣（瘋虎功 × 3 ÷ 2 秒）；時間到若正開著強盛勢，就等強盛勢一起散。
+ *   - 死亡時 temp 會被清掉（chard make_ghost），離線重登 temp 也不在；
+ *     之後只要用瘋虎刀法出手或運瘋虎功，發現功力還是十五成卻沒有 overpower 標記，就調回十成（check_overpower）。
+ *   - 玩家消散前自己用 exert 改成別的數字，就不動他的設定。
+ * 標記記在 temp tiger_force/overpower（開啟時的 time()），舊的計時到了比對不上就不處理。 */
+void end_overpower(object me)
+{
+    if( !objectp(me) || !me->query_temp("tiger_force/overpower") ) return;
+    me->delete_temp("tiger_force/overpower");
+    if( me->query("force_ratio") != OVERPOWER_RATIO ) return;
+    me->set("force_ratio", 100);
+    tell_object(me, HIY "你只覺經脈一陣酸麻﹐逆衝的瘋虎功漸漸退回丹田﹐刀上殺氣隨之收斂。\n" NOR);
+}
+
+void expire_overpower(object me, int token)
+{
+    if( !objectp(me) || me->query_temp("tiger_force/overpower") != token ) return;
+    if( me->query_temp("tiger_force/powerup") ) return;   // 正開著強盛勢：等強盛勢散了一起散
+    end_overpower(me);
+}
+
+// 功力還是十五成，卻沒有 overpower 標記（死亡、離線重登後）：調回十成，不顯示訊息。
+void check_overpower(object me)
+{
+    if( !objectp(me) || me->query_temp("tiger_force/overpower") ) return;
+    if( me->query("force_ratio") == OVERPOWER_RATIO ) me->set("force_ratio", 100);
+}
+
 int do_overpower(object me)
 {
+    int token;
+
     if( !me->query("tiger_blade/ghost") )
         return notify_fail("你對瘋虎功的領悟還不夠深﹐催不出更霸道的功力。\n");
+    check_overpower(me);
     if( me->query("force_ratio") >= OVERPOWER_RATIO )
         return notify_fail("你早已將瘋虎功催到了極致。\n");
     if( me->query_stat("kee") <= OVERPOWER_COST )
         return notify_fail("你的氣不夠﹐催不動這股霸道的功力。\n");
     me->consume_stat("kee", OVERPOWER_COST);
     me->set("force_ratio", OVERPOWER_RATIO);
+    token = time();
+    me->set_temp("tiger_force/overpower", token);
     message_vision(HIR "$N仰天一聲虎吼﹐瘋虎功逆衝經脈﹐周身骨節爆響﹐刀上殺氣暴漲！\n" NOR, me, 0, 1);
+    call_out("expire_overpower", me->query_skill("tiger force", 1) * 3 / 2, me, token);
     return 1;
 }
 
 varargs int exert_function(object me, string func, object target)
 {
+    check_overpower(me);
     switch(func) {
     case "tiger force":
     case "tiger-force":     // 舊寫法，仍可使用
