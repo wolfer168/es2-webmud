@@ -194,7 +194,9 @@ int help(object me)
 神回滿時會自動出定﹐也可以用 halt 提早起身。
 戰鬥中不能打坐﹐打坐時遭人攻擊會倉促出定。
 
-打坐調息只為恢復﹐和參習善想禪要的 zazen 不同﹐兩者不能同時進行。
+打坐調息只為恢復﹐和增加禪定修養的 zazen 不同﹐兩者不能同時進行。
+
+相關參考：help absorption、help zazen
 HELP
     );
     return 1;

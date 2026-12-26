@@ -44,3 +44,18 @@
 　 　●exert roar：天邪虎嘯。
 　 　●exert ghost：提高警覺與攻勢。
 　 相關參考：help celestial_force
+
+[1;33m◎ 天邪神掌（celestial palm）[0m
+　 技能種類：拳腳
+　 學習條件：天邪神功練到極處，解謎習得（尚未開放）
+　 特殊能力：
+　 　●定人、虎嘯、回氣
+　 　●perform unarmed:cele zarn：天邪掌。
+　 相關參考：help celestial_palm
+
+[1;33m◎ 六陰絕識劍（six-dao-sword）[0m
+　 技能種類：劍術（副手劍）
+　 學習條件：雪吟莊弟子的進階技能（尚未開放）
+　 特殊能力：
+　 　●天譴劍式、血噬劍式
+　 相關參考：help six-dao-sword
