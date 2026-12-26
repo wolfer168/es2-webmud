@@ -77,13 +77,42 @@ string parry_message(object me, object attacker, int full)
     })[random(3)];
 }
 
-/* 金剛護法（100 級，被動）：手持大日金剛杖法的雙手杖招架成功時，有 技能 ÷ 10 % 的機會
- * 回復自己的氣 技能 ÷ 4。（草案：和區冥杖法的震退區隔，治療門派以護身為主。） */
+/* 金剛護法（100 級起，被動；使用者定案，2026-12-26）：手持大日金剛杖法的雙手杖招架成功時，
+ * 有 慧根 % 的機會回復自己的氣 技能 ÷ 4，同時防禦力（護甲）與風火雷冰傷害防禦力各 + 技能 ÷ 10。
+ * 加成不重複疊加（已有就不再加），離開戰鬥後歸零。 */
+#define GUARD_KEYS  ({ "armor", "armor_vs_fire", "armor_vs_ice", "armor_vs_lightning", "armor_vs_wind" })
+#define GUARD_TEMP  "vajra_staff/guard"
+
+void remove_guard(object me)
+{
+    int n;
+
+    if( !objectp(me) ) return;
+    n = me->query_temp(GUARD_TEMP);
+    if( n <= 0 ) return;
+    foreach( string key in GUARD_KEYS ) me->add_temp("apply/" + key, -n);
+    me->delete_temp(GUARD_TEMP);
+}
+
+/* 每 2 秒看一次：離開戰鬥就把加成拿掉。 */
+void check_guard(object me)
+{
+    if( !objectp(me) || !me->query_temp(GUARD_TEMP) ) return;
+    if( !me->is_fighting() ) { remove_guard(me); return; }
+    call_out("check_guard", 2, me);
+}
+
 void do_guard(object me, int sk)
 {
+    int n = sk / 10;
+
     if( !objectp(me) || !living(me) ) return;
     message_vision(HIY "$N杖勢一收﹐默誦一聲佛號﹐翻騰的氣血漸漸平復下來。\n" NOR, me);
     me->supplement_stat("kee", sk / 4);
+    if( me->query_temp(GUARD_TEMP) ) return;
+    foreach( string key in GUARD_KEYS ) me->add_temp("apply/" + key, n);
+    me->set_temp(GUARD_TEMP, n);
+    call_out("check_guard", 2, me);
 }
 
 void parry_success(object me, object attacker, int full)
@@ -95,6 +124,6 @@ void parry_success(object me, object attacker, int full)
     if( me->skill_mapped("twohanded staff") != art_id ) return;
     sk = me->query_skill(art_id, 1);
     if( sk < GUARD_LEVEL ) return;
-    if( random(1000) >= sk ) return;   // 技能 ÷ 10 %
+    if( random(100) >= me->query_attr("wis") ) return;   // 慧根 %
     call_out("do_guard", 0, me, sk);
 }

@@ -39,6 +39,11 @@ def test_vajra_staff():
     assert '"bonze.kind"' in s
     assert s.count('"lvl"') == 6
     assert "你終於練成了大日金剛杖法。" in s
+    # 金剛護法：慧根 % 觸發；防禦與四屬性防禦 + 技能/10，離開戰鬥歸零（使用者定案，2026-12-26）
+    assert 'random(100) >= me->query_attr("wis")' in s
+    assert '"armor", "armor_vs_fire", "armor_vs_ice", "armor_vs_lightning", "armor_vs_wind"' in s
+    assert "int n = sk / 10;" in s
+    assert "!me->is_fighting()" in s
 
 
 def test_abbot_apprentice():
