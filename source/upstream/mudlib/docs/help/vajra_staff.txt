@@ -1,0 +1,10 @@
+[1;33m◎ 大日金剛杖法（vajra staff）[0m
+　 技能種類：杖法（雙手握杖）、招架
+　 學習條件：寶蓮寺弟子
+　 任務起始：無想禪師
+　 安裝：enable twohanded staff with vajra staff、
+　 　　　enable parry with vajra staff
+　 特殊能力：
+　 　●金剛護法：大日金剛杖法 100 起，雙手握杖招架成功時，有機會
+　 　　　回復一些氣。
+　 相關參考：help bonze.kind
