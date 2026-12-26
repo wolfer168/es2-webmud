@@ -140,8 +140,20 @@ int do_remedy(object me, string stat, object target)
     return 1;
 }
 
+/* 和尚進階法門（大悲咒、長生禪法）不另外 enable：用本門法術施法時，認不得的法術名稱轉過去。 */
+string *ADV_MAGIC = ({ "mercy magic", "longevity magic" });
+
+int conjure_adv(object me, string spell, object target)
+{
+    foreach(string sk in ADV_MAGIC)
+        if( SKILL_D(sk)->handles(spell) ) return SKILL_D(sk)->conjure_magic(me, spell, target);
+    return -1;
+}
+
 int conjure_magic(object me, string spell, object target)
 {
+    int r;
+
     if( !me->query_skill("kindness magic", 1) && !me->query_learn("kindness magic") )
         return notify_fail("你還沒學會善想禪法。\n");
     switch( spell ) {
@@ -150,6 +162,7 @@ int conjure_magic(object me, string spell, object target)
     case "sen-remedy": return do_remedy(me, "sen", target);
     case "hp-remedy":  return do_remedy(me, "HP", target);
     default:
+        if( (r = conjure_adv(me, spell, target)) >= 0 ) return r;
         return notify_fail("指令格式﹕conjure <法術名稱> [on <對象>]\n");
     }
 }
