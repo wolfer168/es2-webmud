@@ -62,6 +62,16 @@ bash ~/es2-webmud/deploy/oracle/update.sh hot
 若這次含 Neolith 原始碼或 `server/package*` 的變動，hot 會留下記號，之後跑一般的 `update.sh` 會補編譯。
 不加 `hot` 時，`update.sh` 的行為不變。
 
+## 主機上改過的檔案（中文字典等）
+
+遊戲裡的 `chinese` 指令會改寫 `data/chinese.o`，`edemote` 會改寫 `data/emoted.o`；以前這會讓 `git` 拒絕更新。
+現在 `update.sh`（含 `hot`）會先把主機上改過的檔案連同改動備份到 `~/es2-backups/local-時間/`，再更新：
+
+- 字典與表情：和 git 新版三方合併，主機上加的詞與 git 新加的詞都留著（`tools/merge_lpc_save.py`）。
+  `hot` 模式下遊戲還在用舊字典，報告會列出要在遊戲裡貼的 `chinese` 指令；**不要用 `update` 重載字典**，會把記憶體裡的舊字典寫回去。
+- 其他檔案（例如說明檔）：還原成 git 版本，主機上的改動留在備份資料夾的 `local-changes.patch`，報告會列出是哪些檔案。
+- 拉程式失敗時會把主機原本的檔案放回去，不會半途卡住。
+
 ## 快速查看這次改了哪些檔案
 
 ```

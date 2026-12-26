@@ -38,7 +38,12 @@ hot_report() {
 
     echo
     echo "==== 這次更新要做的事（免重開模式）===="
-    if [ -z "$RESTART$WIZ" ] && [ "$WEB$CODEX$SERVER" = "000" ]; then
+    if [ -n "$CHINESE_CMDS" ]; then
+        echo
+        echo "【中文字典】遊戲還在用舊字典，巫師登入後先貼上這些指令（不要用 update 重載字典）："
+        echo "$CHINESE_CMDS" | sed '/^$/d; s/^/  /'
+    fi
+    if [ -z "$RESTART$WIZ$CHINESE_CMDS" ] && [ "$WEB$CODEX$SERVER" = "000" ]; then
         echo "沒有需要處理的變動。"
         return
     fi
@@ -75,8 +80,58 @@ echo "已備份：data-$STAMP.tar.gz"
 echo "==== 2/4 拉最新程式（分支 $BRANCH）===="
 OLD=$(git -C "$APP_DIR" rev-parse HEAD)
 git -C "$APP_DIR" fetch origin "$BRANCH"
-git -C "$APP_DIR" checkout -B "$BRANCH" "origin/$BRANCH"
+# 主機上改過的 git 檔案會擋住更新（例如遊戲裡 chinese 指令寫過的中文字典 data/chinese.o）。
+# 先把它們連同改動備份到 $BACKUP_DIR/local-時間/，還原成 git 版本再更新；
+# 遊戲會寫的存檔（字典、表情）更新後再和新版合併回去，兩邊的詞都留著。
+LOCAL_DIR="$BACKUP_DIR/local-$STAMP"
+DIRTY=()
+while IFS= read -r -d '' f; do DIRTY+=("$f"); done < <(git -C "$APP_DIR" diff -z --name-only HEAD)
+if [ "${#DIRTY[@]}" -gt 0 ]; then
+    mkdir -p "$LOCAL_DIR"
+    git -C "$APP_DIR" diff HEAD > "$LOCAL_DIR/local-changes.patch"
+    for f in "${DIRTY[@]}"; do
+        if [ -f "$APP_DIR/$f" ]; then
+            mkdir -p "$LOCAL_DIR/$(dirname "$f")"
+            cp -p "$APP_DIR/$f" "$LOCAL_DIR/$f"
+        fi
+    done
+    git -C "$APP_DIR" checkout HEAD -- "${DIRTY[@]}"
+fi
+if ! git -C "$APP_DIR" checkout -B "$BRANCH" "origin/$BRANCH"; then
+    # 更新失敗：把主機原本的檔案放回去，遊戲照舊運作。
+    for f in "${DIRTY[@]}"; do
+        [ -f "$LOCAL_DIR/$f" ] && cp -p "$LOCAL_DIR/$f" "$APP_DIR/$f"
+    done
+    echo "！！拉程式失敗，主機上的檔案已放回原狀，沒有更新。請把上面的錯誤訊息貼給 Claude。"
+    exit 1
+fi
 NEW=$(git -C "$APP_DIR" rev-parse HEAD)
+
+# 遊戲會寫的存檔：和新版三方合併（主機加的詞保留、git 新加的詞補上）。
+SAVE_FILES=(source/upstream/mudlib/data/chinese.o source/upstream/mudlib/data/emoted.o)
+CHINESE_CMDS=""
+OTHER_DIRTY=()
+for f in "${DIRTY[@]}"; do
+    case " ${SAVE_FILES[*]} " in
+        *" $f "*) ;;
+        *) OTHER_DIRTY+=("$f"); continue ;;
+    esac
+    [ -f "$LOCAL_DIR/$f" ] || continue
+    git -C "$APP_DIR" show "$OLD:$f" > "$LOCAL_DIR/$f.base" 2>/dev/null || rm -f "$LOCAL_DIR/$f.base"
+    if OUT=$(python3 "$APP_DIR/tools/merge_lpc_save.py" "$LOCAL_DIR/$f.base" "$LOCAL_DIR/$f" "$APP_DIR/$f" "$APP_DIR/$f" --chinese-commands); then
+        echo "已合併主機上的 $f（原檔備份在 $LOCAL_DIR）"
+        echo "$OUT" | grep -v $'^CMD\t' | sed '/^$/d' || true
+        CHINESE_CMDS+=$(echo "$OUT" | grep $'^CMD\t' | cut -f2- || true)
+    else
+        cp -p "$LOCAL_DIR/$f" "$APP_DIR/$f"
+        echo "！！$f 合併失敗，先放回主機原本的檔案（git 新增的內容這次沒有補上）。"
+    fi
+done
+if [ "${#OTHER_DIRTY[@]}" -gt 0 ]; then
+    echo "！！以下檔案在主機上被改過，已還原成 git 版本後更新："
+    printf '  %s\n' "${OTHER_DIRTY[@]}"
+    echo "  主機上的改動備份在：$LOCAL_DIR/local-changes.patch"
+fi
 
 if [ "$HOT" = 1 ]; then
     CHANGED=$(git -C "$APP_DIR" diff --name-only "$OLD" "$NEW")
