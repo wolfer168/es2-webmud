@@ -14,6 +14,7 @@ def test_kindness_magic_spells_and_growth():
     for spell in ("gin-remedy", "kee-remedy", "sen-remedy", "hp-remedy"):
         assert f'case "{spell}"' in s
     assert "int query_entry_level() { return 5; }" in s
+    assert "尚未練成" not in s          # 未練成也能施法，靠施法練上去（2026-12-26）
     assert 'advance_stat("gin", 1)' in s
     assert 'advance_stat("kee", 2)' in s
     assert 'advance_stat("sen", 3)' in s

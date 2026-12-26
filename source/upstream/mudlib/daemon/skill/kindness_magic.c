@@ -124,8 +124,7 @@ int do_remedy(object me, string stat, object target)
     env = environment(target);
     if( objectp(env) && function_exists("arena_defeat", env) )
         return notify_fail("擂台上的勝負﹐佛法不便插手。\n");
-    if( me->query_skill("kindness magic", 1) < query_entry_level() )
-        return notify_fail("你的善想禪法尚未練成﹐還施展不出來。\n");
+    // 不擋未練成：還沒練成也能施法，靠施法累積點數練上去（2026-12-26，比照太陰秘法）。
     if( !spend_cultivation(me, REMEDY_COST) ) return 0;
 
     n = remedy_amount(me, stat);
