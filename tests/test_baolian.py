@@ -60,7 +60,7 @@ def test_abbot_apprentice():
 
 def test_temperance():
     s = _read("daemon/condition/drunk.c")
-    assert '({ "bonze.wele", "bonze.kind" })' in s
+    assert '"bonze.wele", "bonze.kind"' in s
 
 
 def test_help_and_chinese():

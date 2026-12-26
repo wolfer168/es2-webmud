@@ -9,12 +9,12 @@ private void create()
 }
 
 // 白象寺、寶蓮寺弟子：醉意過半（第三階段）。在判定各階段之前先記下醉意。
-// 寶蓮寺比照白象寺禁酒（使用者定案，2026-12-26，docs/martial_arts/寶蓮寺_門派設計.md）。
+// 寶蓮寺、天月庵比照白象寺禁酒（使用者定案，2026-12-26，docs/martial_arts/寶蓮寺_門派設計.md、天月庵_門派設計.md）。
 private int wele_level;
 
 private int temperance_faction(object me)
 {
-    return member_array(me->query("custom_faction"), ({ "bonze.wele", "bonze.kind" })) >= 0;
+    return member_array(me->query("custom_faction"), ({ "bonze.wele", "bonze.kind", "bonze.moon" })) >= 0;
 }
 
 private int wele_poisoned(object me, int drunk_cap)

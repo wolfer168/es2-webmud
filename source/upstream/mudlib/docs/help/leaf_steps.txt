@@ -1,0 +1,6 @@
+[1;33m◎ 落葉身法（leaf steps）[0m
+　 技能種類：閃躲
+　 學習條件：天月庵弟子
+　 任務起始：無慾師太
+　 安裝：enable dodge with leaf steps
+　 相關參考：help bonze.moon
