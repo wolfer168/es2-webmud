@@ -34,7 +34,7 @@ private void create()
            "action": "$N腰身一矮﹐右腿自下而上勾絆﹐" MOVE("貼身絆摔") "直逼$n的$l" ]),
         ([ "name": "反剪雙臂", "lvl": 20, "attack": 7, "defense": 4, "force": 1, "bonus": 0,  "damage_type": "瘀傷",
            "action": "$N左手按肩右手拿肘﹐" MOVE("反剪雙臂") "擰著$n的$l往身後折去" ]),
-        ([ "name": "斷脈切腕", "lvl": 30, "attack": 8, "defense": 3, "force": 2, "bonus": 5,  "damage_type": "割傷",
+        ([ "name": "斷脈切腕", "lvl": 30, "attack": 8, "defense": 3, "force": 2, "bonus": 5,  "damage_type": "瘀傷",
            "action": "$N掌緣一豎﹐" MOVE("斷脈切腕") "快如閃電地切向$n的$l" ]),
     });
 
