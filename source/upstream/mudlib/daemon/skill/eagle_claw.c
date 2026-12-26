@@ -36,7 +36,7 @@ private void create()
            "action": "$N雙臂一振騰身而起﹐使出「振羽裂雲」左爪凌空撕向$n的$l" ]),
         ([ "name": "迴風攫兔", "lvl": 40, "attack": 6, "defense": 4, "force": 3, "bonus": 5,  "damage_type": "抓傷",
            "action": "$N掠過$n身側驀地迴身﹐「迴風攫兔」反手一爪拿向$n的$l" ]),
-        ([ "name": "孤啄千仞", "lvl": 60, "attack": 6, "defense": 3, "force": 3, "bonus": 10, "damage_type": "刺傷",
+        ([ "name": "孤啄千仞", "lvl": 60, "attack": 6, "defense": 3, "force": 3, "bonus": 10, "damage_type": "瘀傷",
            "action": "$N駢指如喙疾探而出﹐一記「孤啄千仞」直插$n的$l" ]),
         ([ "name": "搏天掏心", "lvl": 80, "attack": 6, "defense": 3, "force": 4, "bonus": 15, "damage_type": "內傷",
            "action": "$N足尖一點凌空翻落﹐雙爪一前一後﹐「搏天掏心」直掏$n的$l" ]),

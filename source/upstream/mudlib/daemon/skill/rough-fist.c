@@ -29,7 +29,7 @@ private void create()
            "action": "$N抓起地上一把沙土﹐「濁魚攪水」往$n臉上一揚﹐跟著一腳踹向$n的$l" ]),
         ([ "name": "大鵬展翅", "lvl": 10, "attack": 8, "defense": 1, "force": 2, "bonus": 10, "damage_type": "瘀傷",
            "action": "$N兩臂亂揮像隻瘋雞﹐「大鵬展翅」整個人撲上去﹐雙肘亂搗$n的$l" ]),
-        ([ "name": "赤魈攀樹", "lvl": 20, "attack": 6, "defense": 6, "force": 1, "bonus": 5, "damage_type": "割傷",
+        ([ "name": "赤魈攀樹", "lvl": 20, "attack": 6, "defense": 6, "force": 1, "bonus": 5, "damage_type": "抓傷",
            "action": "$N抓耳撓腮蹦上蹦下﹐「赤魈攀樹」猴兒似的竄到跟前﹐一爪抓向$n的$l" ]),
         ([ "name": "旱魃出世", "lvl": 30, "attack": 7, "defense": 4, "force": 1, "bonus": 5, "damage_type": "瘀傷",
            "action": "$N閉著眼大吼一聲﹐使出「旱魃出世」﹐不管不顧地雙拳亂掄砸向$n的$l" ]),
