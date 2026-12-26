@@ -3,6 +3,7 @@ description: 太陰秘法（moon magic）。天月庵（bonze.moon）本門法�
              first-break（破妄：法術能力值、咒術能力）、second-break（破怯：攻擊能力值、攻勢等級）、
              third-break（破昧：警覺性、行動力）三道加持可以施在自己或別人身上；
              fourth-break（破邪）是一招佛法屬性傷害，打在對手的氣上，不受防禦與抗性抵抗。
+             四破沒有等級門檻，學了就能施放（使用者定案，2026-12-26：不然練不上去）。
              設計見 docs/martial_arts/天月庵_門派設計.md（使用者定案，2026-12-26）。
 ---*/
 #include <ansi.h>
@@ -10,7 +11,6 @@ description: 太陰秘法（moon magic）。天月庵（bonze.moon）本門法�
 inherit SKILL;
 
 #define FACTION         "bonze.moon"
-#define BREAK_LEVEL     60          // 四破都從 60 級起可以施放
 #define BLESS_COST      30          // 一、二、三破：每次耗禪定修養 30
 #define STRIKE_SEN      10          // 四破：不耗禪定修養，每次耗神 10（使用者定案，2026-12-26）
 #define TICK_SECONDS    2
@@ -122,8 +122,6 @@ int do_bless(object me, string spell, object target)
     if( !living(target) || !target->is_character() || environment(target) != environment(me) )
         return notify_fail("太陰秘法只能施在活人身上。\n");
     sk = me->query_skill("moon magic", 1);
-    if( sk < BREAK_LEVEL )
-        return notify_fail("你的太陰秘法火候未到﹐還使不出這一破。\n");
     if( me->query_score("cultivation") < BLESS_COST )
         return notify_fail("你的禪定修為不足﹐催不動太陰秘法。\n");
     me->gain_score("cultivation", -BLESS_COST);
@@ -143,7 +141,7 @@ int do_bless(object me, string spell, object target)
     // 同一破只有一層：重施就以新的數值、新的時間取代（set_condition 會先撤掉舊的）。
     target->set_condition(cnd, ([
         "amount": amount,
-        "until":  time() + sk * TICK_SECONDS,
+        "until":  time() + (sk > 0 ? sk : 1) * TICK_SECONDS,
         "serial": time() * 1000 + random(1000),
     ]));
     magic_gain(me, 1);
@@ -184,8 +182,6 @@ int do_strike(object me, object target)
         return notify_fail("這裡沒有這個對手。\n");
     if( environment(me)->query("no_fight") )
         return notify_fail("這裡禁止戰鬥。\n");
-    if( me->query_skill("moon magic", 1) < BREAK_LEVEL )
-        return notify_fail("你的太陰秘法火候未到﹐還使不出這一破。\n");
     if( me->query_stat("sen") < STRIKE_SEN )
         return notify_fail("你心神不濟﹐催不動太陰秘法。\n");
     if( me->query_stat_current("kee") <= 0 )
@@ -214,8 +210,7 @@ int conjure_magic(object me, string spell, object target)
 {
     if( !me->query_skill("moon magic", 1) && !me->query_learn("moon magic") )
         return notify_fail("你還沒學會太陰秘法。\n");
-    if( me->query_skill("moon magic", 1) < query_entry_level() )
-        return notify_fail("你的太陰秘法尚未練成﹐還施展不出來。\n");
+    // 不擋未練成：還沒練成也能施法，靠施法累積點數練上去（使用者定案，2026-12-26）。
     // conjure 把法術名稱的空白換成底線；兩種寫法都認。
     spell = replace_string(spell, "_", "-");
     switch( spell ) {

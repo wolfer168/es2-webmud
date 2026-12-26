@@ -18,7 +18,8 @@ def test_moon_magic_breaks_and_growth():
     assert 'advance_stat("gin", 1)' in s
     assert 'advance_stat("kee", 1)' in s
     assert 'advance_stat("sen", 4)' in s
-    assert "BREAK_LEVEL     60" in s
+    # 四破沒有等級門檻，未練成也能施法（使用者定案，2026-12-26）
+    assert "BREAK_LEVEL" not in s and "火候未到" not in s and "尚未練成" not in s
     assert "BLESS_COST      30" in s and '"cultivation"' in s
     assert "STRIKE_SEN      10" in s
     # 公式（使用者定案，2026-12-26）
