@@ -28,7 +28,7 @@ def test_affix_tables_match_design():
 
 
 def test_all_area_weapons_roll_on_creation():
-    for f in ('longsword', 'shortsword', 'blade', 'glaive', 'bastardsword', 'broadsword', 'greatsword',
+    for f in ('longsword', 'shortsword', 'kris', 'blade', 'glaive', 'bastardsword', 'broadsword', 'greatsword',
               'curved_blade', 'weirblade', 'broadaxe', 'pike', 'rod'):
         s = (MUD / 'obj/area/obj' / (f + '.c')).read_text(encoding='utf-8')
         assert 'if( clonep() ) ENHANCE_D->roll_affix(this_object());' in s, f
@@ -120,3 +120,10 @@ def test_wizard_can_set_cloth_affix_by_name():
     assert 'apply_cloth_affix(ob, affix);' in body
     doc = (MUD.parents[2] / 'docs/EMBROIDERY.md').read_text(encoding='utf-8')
     assert 'set_cloth_affix_by_name(cloth,"錦繡","風波")' in doc
+
+
+def test_hsu_yen_chih_dual_wields_kris():
+    # 許彥之主手、左手各拿一把短刀（使用者指示，2026-12-26）。
+    s = (MUD / 'd/snowkeep/npc/hsu_yen_chih.c').read_text(encoding='utf-8')
+    assert 'carry_object("/obj/area/obj/kris")->wield("blade");' in s
+    assert 'carry_object("/obj/area/obj/kris")->wield("secondhand blade");' in s
