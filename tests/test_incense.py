@@ -59,5 +59,8 @@ def test_prayer_uses_wisdom_and_own_formula():
 def test_help_and_chinese():
     assert (ML / "docs/help/incense_magic.txt").exists()
     assert '"incense magic":"迷羅香法"' in (ML / "data/chinese.o").read_text(encoding="utf-8")
+    # 三選二法門寫在 help bonze.adv，不放在兩派的門派說明（使用者指示，2026-12-26）
+    assert "help incense_magic" in _read("docs/help/bonze.adv.txt")
     for f in ("bonze.kind.txt", "bonze.moon.txt"):
-        assert "help incense_magic" in _read("docs/help/" + f)
+        assert "incense magic" not in _read("docs/help/" + f)
+        assert "help bonze.adv" in _read("docs/help/" + f)

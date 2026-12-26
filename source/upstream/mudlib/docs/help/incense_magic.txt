@@ -19,4 +19,4 @@
 　 　●pray incense：點燃前手捧迷羅香祝禱，祝禱文一段段念出，念完再
 　 　　　從頭念起；每段耗神並增進迷羅香法，點數看慧根。同一炷香可以
 　 　　　反覆祝禱，點香本身不增進迷羅香法。
-　 相關參考：help bonze.kind、help bonze.moon
+　 相關參考：help bonze.adv
