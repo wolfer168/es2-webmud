@@ -8,12 +8,18 @@ private void create()
     DAEMON_D->register_condition_daemon("drunk");
 }
 
-// 白象寺弟子：醉意過半（第三階段）。在判定各階段之前先記下醉意。
+// 白象寺、寶蓮寺弟子：醉意過半（第三階段）。在判定各階段之前先記下醉意。
+// 寶蓮寺比照白象寺禁酒（使用者定案，2026-12-26，docs/martial_arts/寶蓮寺_門派設計.md）。
 private int wele_level;
+
+private int temperance_faction(object me)
+{
+    return member_array(me->query("custom_faction"), ({ "bonze.wele", "bonze.kind" })) >= 0;
+}
 
 private int wele_poisoned(object me, int drunk_cap)
 {
-    return me->query("custom_faction") == "bonze.wele" && wele_level >= drunk_cap / 2;
+    return temperance_faction(me) && wele_level >= drunk_cap / 2;
 }
 
 void condition_update(object me, string cnd, mixed cnd_data)
@@ -125,8 +131,8 @@ void apply_drunk(object me, int drunkness)
 
     drunk = me->query_condition("drunk") + drunkness;
 
-    // 白象寺弟子：每喝一口含酒的東西，重大惡行 +100（使用者定案，2026-12-24）。
-    if( drunkness > 0 && me->query("custom_faction") == "bonze.wele" )
+    // 白象寺、寶蓮寺弟子：每喝一口含酒的東西，重大惡行 +100（使用者定案，2026-12-24、2026-12-26）。
+    if( drunkness > 0 && temperance_faction(me) )
         me->gain_score("mortal sin", 100);
 
     drunk_cap = me->query_attr("spi", 1) * me->query_stat_maximum("water") / 100;

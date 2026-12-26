@@ -1,0 +1,16 @@
+[1;33m◎ 善想禪法（kindness magic）[0m
+　 技能種類：法術
+　 學習條件：寶蓮寺弟子
+　 任務起始：無想禪師
+　 安裝：enable magic with kindness magic
+　 特殊能力：
+　 　●conjure gin-remedy on <對象>：補對方精的現在值。
+　 　●conjure kee-remedy on <對象>：補對方氣的現在值。
+　 　●conjure sen-remedy on <對象>：補對方神的現在值。
+　 　●conjure hp-remedy on <對象>：補對方的形體。
+　 　　　以上四道法術每次耗禪定修養 30，不指定對象就補自己；
+　 　　　回復量看善想禪法與慧根；擂台上的人補不到。
+　 　●佛化：善想禪法 140 以上，打坐時有機會進入佛化。佛化期間誰都
+　 　　　看不見你，施法耗用的禪定修養減半，維持的時間看善想禪要；
+　 　　　一出手攻擊就現形。
+　 相關參考：help bonze.kind

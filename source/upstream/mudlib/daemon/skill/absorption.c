@@ -120,6 +120,10 @@ int do_zazen(object me)
         tell_object(me, GRN + SUTRA[(tick / 2 - 1) % sizeof(SUTRA)] + "\n" NOR);
     }
 
+    // 寶蓮寺弟子善想禪法 140 以上：打坐時每 tick 有機會進入佛化（使用者定案，2026-12-26）。
+    if( me->query("custom_faction") == "bonze.kind" )
+        SKILL_D("kindness magic")->try_fohua(me);
+
     if( me->query_stat("sen") < 10 ) {
         end_zazen(me, 1);
         return 0;
