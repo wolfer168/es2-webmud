@@ -206,8 +206,20 @@ int do_strike(object me, object target)
     return 1;
 }
 
+/* 和尚進階法門（大悲咒、長生禪法）不另外 enable：用本門法術施法時，認不得的法術名稱轉過去。 */
+string *ADV_MAGIC = ({ "mercy magic", "longevity magic" });
+
+int conjure_adv(object me, string spell, object target)
+{
+    foreach(string sk in ADV_MAGIC)
+        if( SKILL_D(sk)->handles(spell) ) return SKILL_D(sk)->conjure_magic(me, spell, target);
+    return -1;
+}
+
 int conjure_magic(object me, string spell, object target)
 {
+    int r;
+
     if( !me->query_skill("moon magic", 1) && !me->query_learn("moon magic") )
         return notify_fail("你還沒學會太陰秘法。\n");
     // 不擋未練成：還沒練成也能施法，靠施法累積點數練上去（使用者定案，2026-12-26）。
@@ -219,6 +231,7 @@ int conjure_magic(object me, string spell, object target)
     case "third-break":  return do_bless(me, spell, target);
     case "fourth-break": return do_strike(me, target);
     default:
+        if( (r = conjure_adv(me, spell, target)) >= 0 ) return r;
         return notify_fail("指令格式﹕conjure first-break｜second-break｜third-break [on <對象>]﹐"
             "conjure fourth-break [on <敵人>]\n");
     }
