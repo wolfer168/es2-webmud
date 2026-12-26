@@ -29,3 +29,14 @@ def test_ashura_player_target_limits():
     for s in ('!interactive(obj)', 'me->is_apprentice_of(obj)',
               'query_stat("fatigue") >= 80', 'obj->query_stat_current("kee") <= 0'):
         assert s in body
+
+
+def test_ashura_skips_teammates_only():
+    """同隊不自動比試；單獨跟隨照樣觸發（使用者指示，2026-12-26）。"""
+    body = _start_ashura()
+    check = 'if( arrayp(team = me->query_team()) && member_array(obj, team) >= 0 ) return;'
+    assert check in body
+    assert body.index(check) < body.index('chance = 100')
+    assert 'query_leader' not in body
+    # 手動 fight 不受組隊影響
+    assert 'query_team' not in (MUD / 'cmds/std/fight.c').read_text()
