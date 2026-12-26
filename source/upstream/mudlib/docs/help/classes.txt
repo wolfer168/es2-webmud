@@ -25,4 +25,8 @@
 【 書生 】
   scholar.myst     步玄派            scholar.sky      玄天派
 
-相關：help skill、help race
+【 和尚 】
+  bonze.wele       白象寺            bonze.kind       寶蓮寺
+  bonze.moon       天月庵
+
+相關：help skill、help race、help race.detail
