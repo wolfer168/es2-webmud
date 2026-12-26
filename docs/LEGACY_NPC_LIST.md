@@ -46,7 +46,7 @@
 | 20 | 歐陽芝 | Ou-yang zhi | `d/baobao/npc/ou_yang_zhi.c` | 名山書肆、八寶樓／歐陽書屋 | 人類 | 書生 | 30 | B | 步玄派（`scholar.myst`） | — |
 | 21 | 劉乙忘玄 | Liuye the Master of Grimace | `d/chin/npc/liuye_the_master_of_grimace.c` | 哭笑門、青邪宮／青邪宮哭笑門鎮心（2026-12-09 起坐鎮青邪宮 N22，不再巡邏） | 厭火族 | 武者 | 70 | S | 哭笑門（`fighter.huge`） | — |
 | 22 | 劉可 | Liu ko | `custom/legacy_npc/liu_ko.c` | 哭笑門／— | 厭火族 | 平民 | 1 | C | — | — |
-| 23 | 無慾師太 | Wu-yu nun | `d/qiaoyin/npc/wu_yu_nun.c` | 哭笑門／— | 人類 | 和尚 | 30 | B | — | — |
+| 23 | 無慾師太 | Wu-yu nun | `d/qiaoyin/npc/wu_yu_nun.c` | 哭笑門／— | 人類 | 和尚 | 65 | S | 天月庵（`bonze.moon`，師父，2026-12-26） | — |
 | 24 | 陰雨巖 | Yin euyen | `d/qiaoyin/npc/yin_euyen.c` | 喬陰縣／— | 人類 | 武者 | 20 | C | — | — |
 | 25 | 韓文緒 | Han wen-suei | `d/qiaoyin/npc/han_wen_suei.c` | 喬陰縣／— | 厭火族 | 軍人 | 30 | B | — | — |
 | 26 | 柳風 | Liuh feng | `custom/legacy_npc/liuh_feng.c` | 天寒村／『域水客棧』 | 巫首族 | 道士 | 20 | B | — | — |
@@ -154,13 +154,12 @@
 
 ## 尚未製作的裝備（NPC 身上先空著）
 
-共 34 種。做好後在對應 NPC 檔案加上 `carry_object(...)` 即可。
+共 33 種。做好後在對應 NPC 檔案加上 `carry_object(...)` 即可。
 
 | 裝備 | 誰身上 |
 |---|---|
 | 【脈穴內經】(Book of anatomy) | 桃仙 |
 | 五行針(Needle of alchemy) | 葬心 |
-| 僧衣(Robe) | 無慾師太 |
 | 大斗笠(Big cap) | 公孫志、徐小惡 |
 | 大蠻刀(Heavy blade) | 查思古禮 |
 | 天山野蔘鬚(Senxu) | 桃仙 |
