@@ -20,7 +20,7 @@
           "exists": true
         }
       ],
-      "sha256": "08b90b9b9c0f4701241aa47c963802471549af76a47ed2776452b9da94a5d28d"
+      "sha256": "3b45831b64887833622962b1ec40f7c34232416e6abdc1cfaa2f655bb79d810d"
     },
     {
       "file": "gammer.c",
@@ -36,7 +36,7 @@
           "exists": true
         }
       ],
-      "sha256": "67635ebd4a43f9c542e03cbf004c3d3a05e375bf089ed93eb0f96dce8abe09ae"
+      "sha256": "c2596f5faa11f53ff200a147c5486a86ee311a4e577425dc93f129c003400ca2"
     },
     {
       "file": "teacher.c",
