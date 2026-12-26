@@ -1,6 +1,6 @@
 # 武器附加屬性（隨機前綴／後綴）
 
-依 es2_pal「武器附加屬性表」製作，套用在 `obj/area/obj/` 的 12 種一般武器：長劍、短劍、單刀、鬼頭刀、大劍（bastardsword、greatsword）、闊劍、彎刀、大刀、板斧、長槍、鐵鞭，以及匕首（`obj/area/obj/dagger.c`）、齊眉棍（`d/npc/obj/brow_staff.c`）、木杖（`custom/weapon/staff/long_staff.c`）、禪杖（`d/npc/obj/zenstaff.c`）和竹釣竿（`d/wutang/npc/obj/bamboo_fishing_rod.c`），以及巨劍（`d/shuiyue/npc/obj/colosus_sword.c`，2026-11-14 加入，出詞綴機會 3 倍）。
+依 es2_pal「武器附加屬性表」製作，套用在 `obj/area/obj/` 的 13 種一般武器：長劍、短劍、短刀（2026-12-26 加入）、單刀、鬼頭刀、大劍（bastardsword、greatsword）、闊劍、彎刀、大刀、板斧、長槍、鐵鞭，以及匕首（`obj/area/obj/dagger.c`）、齊眉棍（`d/npc/obj/brow_staff.c`）、木杖（`custom/weapon/staff/long_staff.c`）、禪杖（`d/npc/obj/zenstaff.c`）和竹釣竿（`d/wutang/npc/obj/bamboo_fishing_rod.c`），以及巨劍（`d/shuiyue/npc/obj/colosus_sword.c`，2026-11-14 加入，出詞綴機會 3 倍）。
 
 ## 規則
 
@@ -10,7 +10,7 @@
 - **商店販賣的武器一律是普通品**（使用者決定，2026-10-16）：商人交貨時改回普通武器
   （`feature/npc/vendor.c` 的 `plain_goods()`），名稱、價錢、能力都是原本的。當鋪轉賣的是玩家當掉的武器，照原樣保留。
   **必須有前綴才會有後綴。**
-- 名稱為「前綴＋後綴＋武器種類」，原名改顯示成種類：劍類（長劍、短劍、大劍、闊劍）→「劍」，刀類（單刀、鬼頭刀、彎刀、大刀）→「刀」，匕首→「匕」，木杖→「杖」，齊眉棍→「棍」，禪杖→「禪杖」，斧→「斧」，槍→「槍」，鐵鞭→「鞭」，竹釣竿→「竿」。例如「黑鋼劍 (Long sword)」「精鋼火炎劍 (Short sword)」。英文名稱不變，用來分辨是哪一種。
+- 名稱為「前綴＋後綴＋武器種類」，原名改顯示成種類：劍類（長劍、短劍、大劍、闊劍）→「劍」，刀類（單刀、短刀、鬼頭刀、彎刀、大刀）→「刀」，匕首→「匕」，木杖→「杖」，齊眉棍→「棍」，禪杖→「禪杖」，斧→「斧」，槍→「槍」，鐵鞭→「鞭」，竹釣竿→「竿」。例如「黑鋼劍 (Long sword)」「精鋼火炎劍 (Short sword)」。英文名稱不變，用來分辨是哪一種。
 - 整把名稱用同一個顏色：只有前綴就用前綴的顏色，有後綴就用後綴的顏色。沒有詞綴的武器維持原名、不上色。
 - 種類依武器的 `wield_as` 判斷；個別武器可以用 `set("affix_short_name", ...)` 自己指定（鐵鞭、齊眉棍、禪杖、竹釣竿就是這樣）。
 - 武器原本的特性會保留，詞綴加在上面（例如竹釣竿的捕魚技巧 +3）。

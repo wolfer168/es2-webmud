@@ -26,5 +26,6 @@ void create()
     carry_object("/obj/area/obj/leather_boot")->wear();   // 皮短靴
     carry_object("/d/npc/obj/lion_belt")->wear();   // 獅蠻帶
     carry_object("/d/snowkeep/npc/obj/heart_armor")->wear();   // 掩心甲
-    carry_object("/obj/area/obj/kris")->wield();   // 短刀
+    carry_object("/obj/area/obj/kris")->wield("blade");   // 短刀（主手）
+    carry_object("/obj/area/obj/kris")->wield("secondhand blade");   // 短刀（左手）
 }
