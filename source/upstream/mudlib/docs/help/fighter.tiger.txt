@@ -31,7 +31,7 @@
 　 特殊能力：
 　 　●exert tiger force：打坐修練。
 　 　●exert refresh：運氣回精。
-　 　●瘋虎強盛勢
+　 　●exert powerup：瘋虎強盛勢
 　 相關參考：help tiger_force
 
 [1;33m◎ 狻猊步法（tiger-steps）[0m
