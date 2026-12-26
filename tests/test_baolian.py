@@ -44,6 +44,7 @@ def test_vajra_staff():
     assert '"armor", "armor_vs_fire", "armor_vs_ice", "armor_vs_lightning", "armor_vs_wind"' in s
     assert "int n = sk / 10;" in s
     assert "!me->is_fighting()" in s
+    assert "me->add_temp(GUARD_TEMP, n)" in s            # 每次觸發都疊加
 
 
 def test_abbot_apprentice():
