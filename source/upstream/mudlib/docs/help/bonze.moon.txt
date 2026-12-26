@@ -35,16 +35,6 @@
 　 任務起始：無慾師太
 　 相關參考：help leaf_steps
 
-[1;33m◎ 迷羅香法（incense magic）[0m
-　 技能種類：知識
-　 學習條件：善想禪要與門派武學都練到個人上限；寶蓮寺、天月庵都可學，
-　 　　　　　與大悲咒、長生訣三項只能學兩項
-　 任務起始：無想禪師
-　 特殊能力：
-　 　●light incense：點燃迷羅香，恢復同一處玩家的精、氣、神。
-　 　●pray incense：點香之前祝禱，增進迷羅香法。
-　 相關參考：help incense_magic
-
 [1;33m◎ 善想禪要（absorption）[0m
 　 技能種類：知識
 　 學習條件：和尚，不限門派；不必拜師，研讀佛經提升
@@ -52,3 +42,5 @@
 　 　●zazen：盤膝打坐，增加禪定修養。
 　 　●meditation：盤膝冥思，加快神的恢復。
 　 相關參考：help absorption
+
+進階法門：help bonze.adv

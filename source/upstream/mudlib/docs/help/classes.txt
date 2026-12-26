@@ -27,6 +27,6 @@
 
 【 和尚 】
   bonze.wele       白象寺            bonze.kind       寶蓮寺
-  bonze.moon       天月庵
+  bonze.moon       天月庵            bonze.adv        進階法門
 
 相關：help skill、help race、help race.detail
