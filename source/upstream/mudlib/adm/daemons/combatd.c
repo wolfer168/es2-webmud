@@ -698,6 +698,7 @@ void
 start_ashura (object me, object obj)
 {
     int chance;
+    object *team;
 
     if( !me || !obj ) return;
 
@@ -724,6 +725,10 @@ start_ashura (object me, object obj)
        || me->is_apprentice_of(obj)
        || obj->is_fighting(me) ) )
         return;
+
+    /* 同隊的隊長、隊友之間不自動出手，要比試就自己下 fight 邀請。只看組隊（team），
+     * 單獨跟隨（follow）照樣觸發；對隊外的人與 NPC 照舊（使用者指示，2026-12-26）。 */
+    if( arrayp(team = me->query_team()) && member_array(obj, team) >= 0 ) return;
 
     chance = 100 - (int)me->query_attr("cps") * 3;
     if( chance < 30 ) chance = 30;
