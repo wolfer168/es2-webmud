@@ -69,7 +69,7 @@ bash ~/es2-webmud/deploy/oracle/update.sh hot
 
 - 字典與表情：和 git 新版三方合併，主機上加的詞與 git 新加的詞都留著（`tools/merge_lpc_save.py`）。
   `hot` 模式下遊戲還在用舊字典，報告會列出要在遊戲裡貼的 `chinese` 指令；**不要用 `update` 重載字典**，會把記憶體裡的舊字典寫回去。
-- 其他檔案（例如說明檔）：還原成 git 版本，主機上的改動留在備份資料夾的 `local-changes.patch`，報告會列出是哪些檔案。
+- 其他檔案（例如說明檔）：還原成 git 版本，報告會列出是哪些檔案。工作目錄的改動存成 `local-changes.patch`，暫存區（`git add` 過）的改動存成 `staged-changes.patch`，原本的 `git status` 存成 `status.txt`。
 - 拉程式失敗時會把主機原本的檔案放回去，不會半途卡住。
 
 ## 快速查看這次改了哪些檔案

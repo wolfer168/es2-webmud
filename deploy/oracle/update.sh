@@ -84,18 +84,30 @@ git -C "$APP_DIR" fetch origin "$BRANCH"
 # 先把它們連同改動備份到 $BACKUP_DIR/local-時間/，還原成 git 版本再更新；
 # 遊戲會寫的存檔（字典、表情）更新後再和新版合併回去，兩邊的詞都留著。
 LOCAL_DIR="$BACKUP_DIR/local-$STAMP"
+# 工作目錄和暫存區（git add 過）的改動都要算，例如加進暫存區後又被刪掉的檔案。
 DIRTY=()
-while IFS= read -r -d '' f; do DIRTY+=("$f"); done < <(git -C "$APP_DIR" diff -z --name-only HEAD)
+while IFS= read -r -d '' f; do
+    case " ${DIRTY[*]-} " in *" $f "*) ;; *) DIRTY+=("$f") ;; esac
+done < <(git -C "$APP_DIR" diff -z --name-only HEAD; git -C "$APP_DIR" diff -z --cached --name-only HEAD)
 if [ "${#DIRTY[@]}" -gt 0 ]; then
     mkdir -p "$LOCAL_DIR"
+    git -C "$APP_DIR" status --short --untracked-files=no > "$LOCAL_DIR/status.txt"
     git -C "$APP_DIR" diff HEAD > "$LOCAL_DIR/local-changes.patch"
+    git -C "$APP_DIR" diff --cached HEAD > "$LOCAL_DIR/staged-changes.patch"
     for f in "${DIRTY[@]}"; do
-        if [ -f "$APP_DIR/$f" ]; then
-            mkdir -p "$LOCAL_DIR/$(dirname "$f")"
-            cp -p "$APP_DIR/$f" "$LOCAL_DIR/$f"
+        mkdir -p "$LOCAL_DIR/$(dirname "$f")"
+        [ -f "$APP_DIR/$f" ] && cp -p "$APP_DIR/$f" "$LOCAL_DIR/$f"
+        git -C "$APP_DIR" show ":$f" > "$LOCAL_DIR/$f.staged" 2>/dev/null || rm -f "$LOCAL_DIR/$f.staged"
+    done
+    # 暫存區和工作目錄都還原成目前版本；git 裡沒有的檔案（主機上自己加的）已備份，從工作目錄移走。
+    git -C "$APP_DIR" reset -q -- "${DIRTY[@]}"
+    for f in "${DIRTY[@]}"; do
+        if git -C "$APP_DIR" cat-file -e "HEAD:$f" 2>/dev/null; then
+            git -C "$APP_DIR" checkout -- "$f"
+        else
+            rm -f "$APP_DIR/$f"
         fi
     done
-    git -C "$APP_DIR" checkout HEAD -- "${DIRTY[@]}"
 fi
 if ! git -C "$APP_DIR" checkout -B "$BRANCH" "origin/$BRANCH"; then
     # 更新失敗：把主機原本的檔案放回去，遊戲照舊運作。
@@ -130,7 +142,7 @@ done
 if [ "${#OTHER_DIRTY[@]}" -gt 0 ]; then
     echo "！！以下檔案在主機上被改過，已還原成 git 版本後更新："
     printf '  %s\n' "${OTHER_DIRTY[@]}"
-    echo "  主機上的改動備份在：$LOCAL_DIR/local-changes.patch"
+    echo "  主機上的改動備份在：$LOCAL_DIR（local-changes.patch、staged-changes.patch、status.txt）"
 fi
 
 if [ "$HOT" = 1 ]; then
