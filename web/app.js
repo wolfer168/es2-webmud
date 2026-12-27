@@ -1102,6 +1102,8 @@ function mapMeta(id){
   };
 }
 function sameMapLayer(a,b){const ma=mapMeta(a),mb=mapMeta(b);return !ma.layer||!mb.layer||ma.layer===mb.layer;}
+// 不標成紫色區域分隔格的房間（出口通往別區，但地圖上當一般格子）。
+const PLAIN_BORDER_ROOMS=new Set(['/d/fengcheng/stone_road1','/d/mengjia/crossroad','/d/fengcheng/gate','/d/shuiyue/stone_road']);
 function sameMapArea(a,b){const ma=mapMeta(a);if(!ma.area)return true;const mb=mapMeta(b);return !mb.area?false:ma.area===mb.area;}
 
 function beginRuntimeRoomSnapshot(id,label){
@@ -1320,6 +1322,8 @@ function renderLocalMap(){
       boundarySet.add(id);boundarySet.add(e.to);
     }
   }
+  // 使用者指定（2026-12-27）：這幾格雖然出口通往別的區域，地圖上仍當一般格子顯示，不標成紫色的區域分隔格。
+  for(const id of PLAIN_BORDER_ROOMS)boundarySet.delete(id);
   const svg=document.createElementNS(NS,'svg');// 縮放改用 viewBox 以視窗中心為準放大縮小，畫面永遠填滿整個地圖框（以前用 CSS scale 縮小時四周會空一圈、邊緣的格子被切掉）。
   const vw=W/mapZoom,vh=H/mapZoom;
   svg.setAttribute('viewBox',`${cx-vw/2} ${cy-vh/2} ${vw} ${vh}`);svg.setAttribute('class','topology-svg');
