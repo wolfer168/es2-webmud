@@ -93,8 +93,8 @@ private void speak(object me)
     if( life < 30 ) s = pick(STAGE1, 1);
     else if( life < SAFE_LIFE ) s = pick(STAGE2, 2);
     else s = pick(STAGE3, 3);
-    // 敘述青色、說的話綠色、不加引號（使用者指示，2026-12-27）。
-    message_vision(CYN + replace_string(s, "@", title_of(me)) + "\n" NOR, this_object(), me);
+    // 帶話的句子：前段不上色、說的話綠色、不加引號（使用者指示，2026-12-27）。
+    message_vision(replace_string(s, "@", title_of(me)) + "\n" NOR, this_object(), me);
 }
 
 /* 玩家念大悲咒（/daemon/skill/mercy_magic.c 轉過來）。 */
