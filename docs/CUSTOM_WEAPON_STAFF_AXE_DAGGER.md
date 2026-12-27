@@ -89,7 +89,7 @@
 | 「赤」 | `dagger/chi_dagger.c` | chi dagger | 5700 | 450 | dagger、secondhand dagger | 價值隨機 |
 | 幽雲短匕 | `dagger/cloud_dagger.c` | cloud dagger | 7600 | 40 | dagger、secondhand dagger |  |
 | 寒鐵匕首 | `dagger/cool_iron_dagger.c` | cool-iron dagger | 5700 | 50 | dagger、secondhand dagger |  |
-| 血刃 | `dagger/cruel_dagger.c` | cruel dagger | 6300 | 850 | dagger、secondhand dagger | 價值隨機 |
+| 血刃 | `dagger/cruel_dagger.c`（已搬到 `d/fengcheng/npc/obj/`，2026-12-27） | cruel dagger | 6300 | 850 | dagger、secondhand dagger | 價值隨機 |
 | 椎心刺 | `dagger/dire_spike.c` | dire spike | 7600 | 100 | dagger、secondhand dagger |  |
 | 暴龍牙 | `dagger/dragon_dagger.c` | dragon dagger | 5700 | 1 | dagger、secondhand dagger |  |
 | 罪牙匕 | `dagger/evil_grin_dagger.c` | evil-grin dagger | 8800 | 150 | dagger、secondhand dagger |  |

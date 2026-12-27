@@ -1,6 +1,6 @@
 // /d/fengcheng/npc/chang_yan_lai.c — 風城 NPC：冷梅莊弟子 張雁來（J10 青雲觀）。
 //
-// 舊站人物：冷梅莊弟子 張雁來(Zhang yan lai)，舊站裝備精鋼長劍、真元戰袍（reference/es2_records/es2_pal/）。
+// 舊站人物：冷梅莊弟子 張雁來(Zhang yan lai)。裝備由使用者指定（2026-12-27）：落楓劍、血刃、生鐵護甲、真元戰袍。
 // 身世見 docs/世界觀與年表.md 智賢八年：父親張雲梵為護好友東方孤冥戰死，東方孤冥把他送進冷梅莊學藝。
 // 強度約為楊子陵（武者 45 級、A）的 120%（使用者指示，2026-12-27）：武者 54 級、A，
 // 門派技能由系統依等級自動補上（寒梅心法、冷梅劍法、傲梅暗劍訣等，見 docs/CUSTOM_NPC_SKILL.md）。
@@ -32,7 +32,8 @@ LONG
     set("custom_faction", "fighter.lunmay");   // 門派記號（docs/CUSTOM_NPC_SKILL.md）
     set_power("A");
     setup();
-    carry_object("/d/npc/obj/steel_longsword")->wield();   // 精鋼長劍
-    carry_object("/d/npc/obj/black_iron_dagger")->wield();   // 左手匕首，施展傲梅暗劍訣
+    carry_object("/d/fengcheng/npc/obj/sword_of_falling_maple")->wield();   // 落楓劍
+    carry_object("/d/fengcheng/npc/obj/cruel_dagger")->wield();   // 血刃（左手），施展傲梅暗劍訣
+    carry_object("/d/fengcheng/npc/obj/cast_iron_armor")->wear();   // 生鐵護甲
     carry_object("/d/npc/obj/force_cloth")->wear();   // 真元戰袍
 }

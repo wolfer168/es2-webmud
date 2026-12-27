@@ -510,3 +510,6 @@
 /custom/item/dragon_skin_bag /d/wutang/npc/obj/dragon_skin_bag
 # 2026-12-27：真元戰袍風城張雁來也穿，搬到共用區。
 /d/snowkeep/npc/obj/force_cloth /d/npc/obj/force_cloth
+# 2026-12-27：張雁來的血刃、落楓劍（只有風城用）。
+/custom/weapon/dagger/cruel_dagger /d/fengcheng/npc/obj/cruel_dagger
+/custom/weapon/sword/sword_of_falling_maple /d/fengcheng/npc/obj/sword_of_falling_maple

@@ -390,6 +390,8 @@ NPC 搬了 71 個檔案（含鬼怪共用的基底 std_ghost），另複製 1 �
 | 金線僧袍 | `/d/snowkeep/npc/obj/gold_robe` | `/d/npc/obj/gold_robe` |
 | 鹿皮手套 | `/d/snowkeep/npc/obj/skin_gloves` | `/d/npc/obj/skin_gloves` |
 | 真元戰袍 | `/d/snowkeep/npc/obj/force_cloth` | `/d/npc/obj/force_cloth` |
+| 血刃 | `/custom/weapon/dagger/cruel_dagger` | `/d/fengcheng/npc/obj/cruel_dagger` |
+| 落楓劍 | `/custom/weapon/sword/sword_of_falling_maple` | `/d/fengcheng/npc/obj/sword_of_falling_maple` |
 | 璧玉甲 | `/d/swaylan/forest/npc/obj/bi_jade_armor` | `/d/npc/obj/bi_jade_armor` |
 | 青龍白虎斧 | `/d/swaylan/forest/npc/obj/dragon_tiger_axe` | `/d/npc/obj/dragon_tiger_axe` |
 | 雙鬢鋏 | `/d/swaylan/forest/npc/obj/needle_sword` | `/d/npc/obj/needle_sword` |

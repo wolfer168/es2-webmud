@@ -139,7 +139,7 @@
 | 烏讎劍 | `sword/sword_of_black_justice.c` | sword of black justice | 7900 | 1500 | sword、secondhand sword |  |
 | 命運之刃 | `sword/sword_of_destiny.c` | sword of destiny | 19000 | 450 | twohanded sword | 價值隨機 |
 | 泣龍怨 | `sword/sword_of_dragon_tears.c` | sword of dragon tears | 16900 | 950 | twohanded sword | 價值隨機 |
-| 落楓劍 | `sword/sword_of_falling_maple.c` | sword of falling maple | 7200 | 800 | sword、secondhand sword | 價值隨機 |
+| 落楓劍 | `sword/sword_of_falling_maple.c`（已搬到 `d/fengcheng/npc/obj/`，2026-12-27） | sword of falling maple | 7200 | 800 | sword、secondhand sword | 價值隨機 |
 | 寒霜劍 | `sword/sword_of_frost_edge.c` | sword of frost-edge | 8700 | 150 | sword |  |
 | 凝霜 | `sword/sword_of_holy_frost.c` | sword of holy frost | 16900 | 650 | twohanded sword | 價值隨機 |
 | 蔑天劍 | `sword/sword_of_killing_god.c` | sword of killing god | 19000 | 250 | twohanded sword | 唯一、價值隨機 |
