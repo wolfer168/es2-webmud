@@ -25,8 +25,8 @@ LONG
     // 約 5～7 tick 說一句（每 tick 16% 機率）。
     set("chat_chance", 15);
     set("chat_msg", ({
-        (: command, "emote 在香爐前站了許久，伸手把爐中將盡的殘香扶正" :),
-        (: command, "emote 按著劍柄望向山下的風城，眉間隱隱壓著心事" :),
+        (: command, "emote 在香爐前站了許久，伸手把爐中將盡的殘香扶正。" :),
+        (: command, "emote 按著劍柄望向山下的風城，眉間隱隱壓著心事。" :),
         (: command, "say 東方伯伯總說家父那條命是他欠下的，這話我聽了許多年，從來沒怪過他。" :),
     }));
     set("custom_faction", "fighter.lunmay");   // 門派記號（docs/CUSTOM_NPC_SKILL.md）
