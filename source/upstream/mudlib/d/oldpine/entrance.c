@@ -4,6 +4,8 @@
 
 inherit ROOM;
 
+string look_scrape();
+
 void create()
 {
     set("short", "老松林");
@@ -16,6 +18,41 @@ LONG
         "south" : __DIR__"clearing_w",
     ]));
     set("map/area", "老松林");
+    set("detail/松樹", (: look_scrape :));
     setup();
-    replace_program(ROOM);
+}
+
+// ------------------------------------------------------------------
+// 迷羅香法學法任務（三選二，使用者定案，2026-12-27）：接了無想禪師的任務才找得到香材。
+// ------------------------------------------------------------------
+#define GATHER_ITEM "/d/oldpine/obj/pine_resin"
+#define GATHER_GOT  "bonze_adv/incense_got/resin"
+
+private int can_gather(object me)
+{
+    return objectp(me) && me->query("bonze_adv/incense_magic") == 1 && !me->query(GATHER_GOT);
+}
+
+string look_scrape()
+{
+    if( can_gather(this_player()) )
+        return "松樹的樹皮皸裂﹐裂縫裡凝著一塊塊琥珀色的松脂﹐湊近便聞得到一股清苦的松香﹐可以刮 (scrape) 下一些。\n";
+    return "松樹的樹皮皸裂﹐一株挨著一株﹐林子裡滿是松針的氣味。\n";
+}
+
+void init()
+{
+    add_action("do_scrape", "scrape");
+}
+
+int do_scrape(string arg)
+{
+    object me = this_player();
+
+    if( !arg || member_array(arg, ({ "松脂", "松樹", "resin" })) < 0 ) return 0;
+    if( !can_gather(me) ) return notify_fail("樹皮上的松脂早就乾硬了﹐刮不下什麼來。\n");
+    if( present("pine resin", me) ) return notify_fail("你身上已經有一塊松脂了。\n");
+    new(GATHER_ITEM)->move(me);
+    message_vision("$N用指甲沿著樹皮的裂縫﹐小心刮下一塊琥珀色的松脂。\n", me);
+    return 1;
 }

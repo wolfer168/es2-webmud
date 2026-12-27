@@ -5,6 +5,8 @@
 //   不收刑天、夜叉、阿修羅、厭火、黑齒、釘靈（使用者定案，2026-12-26，同寶蓮寺）。
 // - 傳授太陰秘法、太陰七損鞭、落葉身法與入門的基本技能；善想禪要靠打坐自然領會，不必傳授。
 // - 見到醉酒的弟子會告誡（天月庵比照白象寺禁酒）。
+// 2026-12-27 大悲咒學法任務（三選二，見 /d/npc/bonze_adv.h）：修為夠的人進別院就開口；
+//   答應後暫時能用 conjure mercy 救西門外官道上的嘍囉（/d/qiaoyin/npc/wounded_lackey.c），救活回來點化。
 
 
 #include <ansi.h>
@@ -12,6 +14,10 @@ inherit "/custom/legacy_npc/legacy_npc";
 
 #define FACTION "bonze.moon"
 #define TICK    2
+
+#include "/d/npc/bonze_adv.h"
+
+int mercy_greet(object me);
 
 string *SKILLS = ({ "moon magic", "moon whip", "leaf steps", "magic", "whip", "dodge" });
 string *NO_RACE = ({ "headless", "yaksa", "ashura", "yenhold", "blackteeth", "dingling" });
@@ -152,6 +158,7 @@ void init()
     object me = this_player();
 
     ::init();
+    if( userp(me) && !objectp(talking) && !objectp(adv_talking) && mercy_greet(me) ) return;
     if( !userp(me) || me->query("custom_faction") != FACTION || objectp(talking) ) return;
     if( me->query_condition("drunk") > 0 ) {
         talking = me;
@@ -165,4 +172,66 @@ void scold_drunk(object me)
     command("emote 皺起眉頭。");
     command("say 出家人沾了酒﹐佛前怎生交代？");
     done_talking();
+}
+
+// ------------------------------------------------------------------
+// 大悲咒學法任務（三選二，使用者定案，2026-12-27）
+// 進度 bonze_adv/mercy_magic：1 去救嘍囉（暫時能對他念 conjure mercy）、2 救活了、-1 學成。
+// 嘍囉斷氣時記 bonze_adv/mercy_failed，回來挨一句，之後等嘍囉重新出現再救。
+// ------------------------------------------------------------------
+#define ADV_SKILL   "mercy magic"
+
+int mercy_greet(object me)
+{
+    switch( adv_stage(me, ADV_SKILL) ) {
+    case 0:
+        if( !adv_ready(me, ADV_SKILL) ) return 0;
+        adv_start_lines(me, ({
+            ({ "cyn", "$N拂塵一擺﹐上上下下打量了$n一遍。", 1 }),
+            ({ "say", "底子挺實。", 1 }),
+            ({ "mutter", "這大悲咒總得有人傳下去。", 1 }),
+            ({ "say", "城外官道上躺著一個黑風寨的賊﹐還剩半口氣。", 1 }),
+            ({ "say", "若願意﹐這大悲咒入門 (mercy) 便傳了你﹐領悟多少看你造化了。", 0 }),
+        }));
+        me->set_temp("bonze_adv/asked", ADV_SKILL);
+        return 1;
+    case 1:
+        if( me->query("bonze_adv/mercy_failed") ) {
+            me->delete("bonze_adv/mercy_failed");
+            adv_start_lines(me, ({
+                ({ "cyn", "$N拂塵往臂彎裡一擱。", 1 }),
+                ({ "say", "死了﹖過幾天再去看看﹐官道上不缺快死的人。", 0 }),
+            }));
+            return 1;
+        }
+        adv_start_lines(me, ({ ({ "say", "人還在西門外﹐去吧。", 0 }) }));
+        return 1;
+    case 2:
+        adv_start_lines(me, ({
+            ({ "cyn", "$N聽$n說完﹐半晌沒有作聲。", 1 }),
+            ({ "say", "當年哭笑門殺上山﹐也有人把我從死人堆裡拖了出來。", 1 }),
+            ({ "say", "坐下。", 1 }),
+            ({ "cyn", "$N平靜地將大悲咒一字一句傳授給$n。", 1 }),
+            ({ "call", "finish_mercy", 0 }),
+        }));
+        return 1;
+    }
+    return 0;
+}
+
+void relay_say(object who, string msg)
+{
+    if( who->query_temp("bonze_adv/asked") != ADV_SKILL || adv_stage(who, ADV_SKILL) != 0 ) return;
+    if( !adv_yes(msg) || objectp(adv_talking) ) return;
+    who->delete_temp("bonze_adv/asked");
+    adv_set_stage(who, ADV_SKILL, 1);
+    adv_start_lines(who, ({
+        ({ "cyn", "$N把大悲咒的頭幾句念給$n聽﹐要$n跟著念了三遍。", 1 }),
+        ({ "say", "人在西門外﹐去吧。", 0 }),
+    }));
+}
+
+void finish_mercy(object me)
+{
+    adv_teach(me, ADV_SKILL);
 }

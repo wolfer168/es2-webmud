@@ -102,6 +102,10 @@ int do_mercy(object me, object target)
 
 int conjure_magic(object me, string spell, object target)
 {
+    // 學法任務：無慾師太答應傳授後，還沒學會也能對官道上的嘍囉念大悲咒（使用者定案，2026-12-27）。
+    if( spell == "mercy" && !knows(me) && objectp(target)
+    &&  me->query("bonze_adv/mercy_magic") == 1 && function_exists("quest_mercy", target) )
+        return target->quest_mercy(me);
     if( !knows(me) ) return notify_fail("你還沒學會大悲咒。\n");
     if( spell == "mercy" ) return do_mercy(me, target);
     return notify_fail("指令格式﹕conjure mercy [on <對象>]\n");

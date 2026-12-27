@@ -46,3 +46,35 @@ def test_help_and_chinese():
     assert (ML / "docs/help/longevity_magic.txt").exists()
     adv = _read("docs/help/bonze.adv.txt")
     assert "help mercy_magic" in adv and "help longevity_magic" in adv
+
+
+def test_quest_common_rules():
+    h = _read("d/npc/bonze_adv.h")
+    assert 'case "bonze.moon": return ({ "moon magic", "moon whip", "leaf steps" });' in h
+    assert 'case "bonze.kind": return ({ "kindness magic", "vajra staff" });' in h
+    assert "me->restored_skill_cap(s)" in h                 # 天賦上限
+    assert "adv_count(me) >= 2" in h                        # 三選二
+    for f in ("d/swaylan/temple/npc/abbot.c", "d/qiaoyin/npc/wu_yu_nun.c", "d/oldpine/npc/da_guan.c"):
+        s = _read(f)
+        assert '#include "/d/npc/bonze_adv.h"' in s and "void relay_say(object who, string msg)" in s
+        assert 'set("no_slave", 1);' in s
+        # 進房間自動開口（不必 ask）
+        assert "_greet(" in s[s.index("void init()"):]
+
+
+def test_quest_npcs_and_items():
+    lackey = _read("d/qiaoyin/npc/wounded_lackey.c")
+    assert "int quest_mercy(object me)" in lackey and 'set("no_slave", 1);' in lackey
+    assert '"bonze_adv/mercy_magic") == 1 && function_exists("quest_mercy", target)' in _read("daemon/skill/mercy_magic.c")
+    assert '__DIR__"npc/wounded_lackey"' in _read("d/qiaoyin/highway.c")
+    boy = _read("d/oldpine/npc/liao_chen.c")
+    assert 'set_name("了塵", ({ "novice liao-chen", "novice", "liao-chen", "liao chen" }));' in boy
+    assert '__DIR__"npc/liao_chen"' in _read("d/oldpine/reeds_exit.c")
+    for i, f in enumerate(["reeds", "reeds2", "reeds3", "reeds4", "reeds5", "reeds_exit"], 1):
+        assert f"#define REEDS_STEP {i}" in _read(f"d/oldpine/{f}.c")
+    # 香材接了任務才找得到
+    for room, verb in (("d/oldpine/entrance.c", "scrape"), ("d/swaylan/temple/side_hall.c", "sweep"),
+                       ("d/swaylan/old_ferry.c", "pull")):
+        s = _read(room)
+        assert f"({verb})" in s and 'me->query("bonze_adv/incense_magic") == 1' in s
+    assert "prayer_line(round)" in _read("d/swaylan/temple/npc/obj/heart_incense.c")

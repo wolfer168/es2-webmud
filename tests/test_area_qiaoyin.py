@@ -24,7 +24,7 @@ def exits(path):
 def test_rooms_and_npcs():
     rooms = sorted(p.stem for p in Q.glob('*.c'))
     assert len(rooms) == 36   # 2026-12-19 金錢賭坊（gamble）
-    assert len(list((Q / 'npc').glob('*.c'))) == 21   # 2026-12-19 莊家冷面鬼手（gamer）   # 2026-11-23 NPC 歸位（docs/NPC_ITEM_PLACEMENT.md）：六位舊站 NPC、市井無賴搬進來，野狗搬到 /d/npc
+    assert len(list((Q / 'npc').glob('*.c'))) == 22   # 2026-12-27 受傷的嘍囉（大悲咒學法任務）；2026-12-19 莊家冷面鬼手（gamer）   # 2026-11-23 NPC 歸位（docs/NPC_ITEM_PLACEMENT.md）：六位舊站 NPC、市井無賴搬進來，野狗搬到 /d/npc
     for r in rooms:
         s = read(Q / (r + '.c'))
         assert 'set("map/area", "喬陰縣");' in s, r

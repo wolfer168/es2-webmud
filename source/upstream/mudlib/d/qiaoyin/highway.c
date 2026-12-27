@@ -16,6 +16,10 @@ LONG
         "northwest" : "/d/wutang/three_way",
         "east" : __DIR__"wgate",
     ]));
+    // 大悲咒學法任務的嘍囉（2026-12-27）：救活或斷氣後離開，房間重置時再躺回來。
+    set("objects", ([
+        __DIR__"npc/wounded_lackey" : 1,
+    ]));
     set("map/area", "喬陰縣");
     setup();
     replace_program(ROOM);

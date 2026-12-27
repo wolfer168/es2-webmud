@@ -4,6 +4,9 @@
 
 inherit ROOM;
 
+#define REEDS_STEP 2
+#include "/d/oldpine/reeds_mark.h"
+
 void create()
 {
     set("short", "蘆葦叢");
@@ -20,5 +23,9 @@ LONG
     set("map/area", "迷霧森林");
     set("map/layer", "蘆葦叢");
     setup();
-    replace_program(ROOM);
+}
+
+void init()
+{
+    reeds_mark(this_player());
 }

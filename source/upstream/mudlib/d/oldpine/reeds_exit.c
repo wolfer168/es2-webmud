@@ -4,6 +4,9 @@
 
 inherit ROOM;
 
+#define REEDS_STEP 6
+#include "/d/oldpine/reeds_mark.h"
+
 void create()
 {
     set("short", "蘆葦叢");
@@ -16,9 +19,14 @@ LONG
     ]));
     set("objects", ([
         __DIR__"npc/herbalist" : 1,
+        __DIR__"npc/liao_chen" : 1,   // 長生禪法學法任務（2026-12-27）
     ]));
     set("map/area", "迷霧森林");
     set("map/layer", "蘆葦叢邊緣");
     setup();
-    replace_program(ROOM);
+}
+
+void init()
+{
+    reeds_mark(this_player());
 }

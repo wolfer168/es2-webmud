@@ -22,6 +22,11 @@ private void create()
     setup();
 }
 
+void skill_completed(object me, string skill)
+{
+    tell_object(me, HIG "你終於練成了迷羅香法。\n" NOR);
+}
+
 /* 迷羅香法靠解任務學，師父不直接傳授。 */
 int valid_learn(object me)
 {
@@ -43,6 +48,10 @@ string *PRAYER = ({
     "願鎮侮天。永封混沌界。",
     "天朝萬民。安然免災厄。",
 });
+
+/* 祝禱文給別的物件用（迷羅香法學法任務的心香，d/swaylan/temple/npc/obj/heart_incense.c）。 */
+int prayer_size() { return sizeof(PRAYER); }
+string prayer_line(int i) { return PRAYER[i % sizeof(PRAYER)]; }
 
 /* 每回合耗神：和讀書相同，10 - (1～慧根/7 隨機)。 */
 int prayer_cost(object me)
