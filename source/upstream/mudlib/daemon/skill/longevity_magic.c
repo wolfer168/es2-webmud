@@ -10,7 +10,7 @@ description: 長生禪法（longevity magic）。寶蓮寺、天月庵弟子的�
 inherit SKILL;
 
 #define HEAL_COST       5           // balance、renew 每次耗禪定修養
-#define PEACE_COST      5           // peace 每次耗禪定修養（使用者沒指定，暫照恢復）
+#define PEACE_COST      30          // peace 每次耗禪定修養（使用者定案，2026-12-27）
 #define LINK_KEY        "longevity/link"
 
 private void create()
@@ -156,7 +156,7 @@ int do_heal(object me, string spell, object target)
 
 /* ------------------------------------------------------------------
  * 止鬥：同一處正在打鬥的人全都停手；成功率＝慧根 %。擂台上無效。
- * （舊站只記「機率看慧根」；全場停手是暫定，待使用者確認。）
+ * （舊站只記「機率看慧根」；全場停手，使用者定案 2026-12-27。）
  * ------------------------------------------------------------------ */
 int do_peace(object me)
 {

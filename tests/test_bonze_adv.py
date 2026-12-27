@@ -24,6 +24,7 @@ def test_longevity_rules():
     assert 'if( spell == "renew" ) return sk + ab / 8;' in s
     assert "return sk + ab / 4;" in s
     assert "HEAL_COST       5" in s
+    assert "PEACE_COST      30" in s                       # 止鬥禪定 30（使用者定案，2026-12-27）
     assert "if( !userp(target)" in s                       # 只能連結玩家
     link = s[s.index("int do_link"):s.index("int heal_amount")]
     assert "cultivation" not in link and "magic_gain(me);" in link   # 連結不扣禪定、照樣給點數
