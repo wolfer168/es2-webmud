@@ -1102,9 +1102,12 @@ function mapMeta(id){
   };
 }
 function sameMapLayer(a,b){const ma=mapMeta(a),mb=mapMeta(b);return !ma.layer||!mb.layer||ma.layer===mb.layer;}
-// 不標成紫色區域分隔格的房間（出口通往別區，但地圖上當一般格子）。
-const PLAIN_BORDER_ROOMS=new Set(['/d/fengcheng/stone_road1','/d/mengjia/crossroad','/d/fengcheng/gate','/d/shuiyue/stone_road']);
-function sameMapArea(a,b){const ma=mapMeta(a);if(!ma.area)return true;const mb=mapMeta(b);return !mb.area?false:ma.area===mb.area;}
+// 合併成同一張地圖的區域（使用者指定，2026-12-27）：孟家莊、風城、水月村三區的座標本來就接在一起，
+// 交界的四格（風城石板路／孟家莊十字路口、風城城門口／水月村石板路）當一般格子，地圖不做區域轉換，
+// 走過交界時整片地圖照常連著顯示，不標紫色分隔格、不切換成另一區的地圖。
+const MAP_AREA_GROUP={'孟家莊':'風城','水月村':'風城'};
+function mapAreaKey(area){return MAP_AREA_GROUP[area]||area;}
+function sameMapArea(a,b){const ma=mapMeta(a);if(!ma.area)return true;const mb=mapMeta(b);return !mb.area?false:mapAreaKey(ma.area)===mapAreaKey(mb.area);}
 
 function beginRuntimeRoomSnapshot(id,label){
   const rawId=String(id||'').replace(/#\d+$/,'');
@@ -1322,8 +1325,6 @@ function renderLocalMap(){
       boundarySet.add(id);boundarySet.add(e.to);
     }
   }
-  // 使用者指定（2026-12-27）：這幾格雖然出口通往別的區域，地圖上仍當一般格子顯示，不標成紫色的區域分隔格。
-  for(const id of PLAIN_BORDER_ROOMS)boundarySet.delete(id);
   const svg=document.createElementNS(NS,'svg');// 縮放改用 viewBox 以視窗中心為準放大縮小，畫面永遠填滿整個地圖框（以前用 CSS scale 縮小時四周會空一圈、邊緣的格子被切掉）。
   const vw=W/mapZoom,vh=H/mapZoom;
   svg.setAttribute('viewBox',`${cx-vw/2} ${cy-vh/2} ${vw} ${vh}`);svg.setAttribute('class','topology-svg');
