@@ -44,7 +44,7 @@ def test_rooms_and_npcs():
             assert (S / 'npc' / (npc + '.c')).exists(), (r, npc)
     assert 'set("map/layer", "二樓");' in read(S / 'inn2.c')
     assert 'set("map/layer", "城樓");' in read(S / 'tower.c')
-    assert len(list((S / 'npc').glob('*.c'))) == 10   # 2026-11-23 NPC 歸位（docs/NPC_ITEM_PLACEMENT.md）：放進風城的三位舊站 NPC
+    assert len(list((S / 'npc').glob('*.c'))) == 11   # 2026-11-23 NPC 歸位：放進風城的三位舊站 NPC；2026-12-27 加青雲觀張雁來
 
 
 def test_exits_are_two_way():

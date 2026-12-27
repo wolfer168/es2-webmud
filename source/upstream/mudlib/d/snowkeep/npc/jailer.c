@@ -20,7 +20,7 @@ void create()
     set_power("A");
     setup();
     carry_object("/d/snowkeep/npc/obj/blade_of_hydra_bone")->wield();   // 蛟骨刀
-    carry_object("/d/snowkeep/npc/obj/force_cloth")->wear();             // 真元戰袍
+    carry_object("/d/npc/obj/force_cloth")->wear();             // 真元戰袍
     carry_object("/d/snowkeep/npc/obj/sun_legs")->wear();                  // 烈陽護膝
     carry_object("/d/snowkeep/npc/obj/perl_girth")->wear();              // 鑲珠束腰
 }

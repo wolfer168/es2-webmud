@@ -16,6 +16,7 @@ LONG
     ]));
     set("objects", ([
         __DIR__"npc/hua_zi_yi" : 1,
+        __DIR__"npc/chang_yan_lai" : 1,
     ]));
     set("map/area", "風城");
     setup();

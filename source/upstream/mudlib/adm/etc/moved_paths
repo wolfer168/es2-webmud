@@ -508,3 +508,5 @@
 /custom/item/super_skin /d/npc/obj/super_skin
 /custom/item/super_skin_water /d/npc/obj/super_skin_water
 /custom/item/dragon_skin_bag /d/wutang/npc/obj/dragon_skin_bag
+# 2026-12-27：真元戰袍風城張雁來也穿，搬到共用區。
+/d/snowkeep/npc/obj/force_cloth /d/npc/obj/force_cloth

@@ -112,3 +112,4 @@
 | 103 | 五堂鎮 | 青年書生 | `d/wutang/npc/young_scholar.c` | 平民 | 10 | C |
 | 104 | 五堂鎮 | 雍泰 | `d/wutang/npc/yung_tai.c` | 武者 | 20 | B |
 | 105 | 五堂鎮 | 梅影風 | `d/swaylan/lunmay/npc/may_yin_fong.c` | 武者 | 60 | S |
+| 106 | 風城 | 張雁來 | `d/fengcheng/npc/chang_yan_lai.c` | 武者 | 54 | A |
