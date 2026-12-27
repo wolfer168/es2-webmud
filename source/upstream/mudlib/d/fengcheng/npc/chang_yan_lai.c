@@ -15,7 +15,7 @@ void create()
     set_race("human");
     set_class("fighter");
     set_level(54);
-    set("title", "冷梅莊弟子");
+    set("title", "冷梅莊一代弟子");
     set("gender", "male");
     set("age", 36);
     set("long", @LONG
