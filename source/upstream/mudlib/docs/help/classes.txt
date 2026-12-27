@@ -2,30 +2,30 @@
 
 各門派的師父、技能與學習條件，請查閱該門派的說明。
 
-【 武者 】升級：根骨/２  機敏/４  靈性/８
+【 武者 】升級：根骨／２  機敏／４  靈性／８
   fighter.fonxan   封山派            fighter.lunmay   冷梅莊
   fighter.tiger    虎刀門            fighter.huge     哭笑門
   fighter.snow     雪吟莊
 
-【 軍人 】升級：根骨/３  機敏/３  靈性/８
+【 軍人 】升級：根骨／３  機敏／３  靈性／８
   soldier.ber      振武軍營          soldier.wuwei    武威軍營
 
-【 道士 】升級：根骨/４  機敏/４  靈性/３
+【 道士 】升級：根骨／４  機敏／４  靈性／３
   taoist.fire      朱衣派            taoist.storm     玄衣派
   taoist.thunder   紫衣派            taoist.freeze    素衣派
   mao-shan.fog     幻霧觀            mao-shan.wind    隱風觀
   mao-shan.cloud   靈雲觀
 
-【 方士 】升級：根骨/４  機敏/４  靈性/４
+【 方士 】升級：根骨／４  機敏／４  靈性／４
   alchemist.dragon 龍圖丹派          alchemist.wu     武陀灸堂
 
-【 盜賊 】升級：根骨/４  機敏/２  靈性/８
+【 盜賊 】升級：根骨／４  機敏／２  靈性／８
   thief.longye     瑯夷派            thief.yin        隱教
 
-【 書生 】升級：根骨/３  機敏/５  靈性/３
+【 書生 】升級：根骨／３  機敏／５  靈性／３
   scholar.myst     步玄派            scholar.sky      玄天派
 
-【 和尚 】升級：根骨/６  機敏/６  靈性/６
+【 和尚 】升級：根骨／６  機敏／６  靈性／６
   bonze.wele       白象寺            bonze.kind       寶蓮寺
   bonze.moon       天月庵            bonze.adv        進階法門
 
