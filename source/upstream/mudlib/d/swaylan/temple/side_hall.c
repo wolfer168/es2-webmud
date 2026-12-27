@@ -1,6 +1,7 @@
 // /d/swaylan/temple/side_hall.c — 寶蓮寺（AC12）。房間敘述依設計表需求撰寫。
 
 #include <room.h>
+#include <ansi.h>
 
 inherit ROOM;
 
@@ -53,6 +54,6 @@ int do_sweep(string arg)
     if( !can_gather(me) ) return notify_fail("佛龕底下打掃得乾乾淨淨﹐沒什麼好掃的。\n");
     if( present("incense dust", me) ) return notify_fail("你身上已經有一撮香屑了。\n");
     new(GATHER_ITEM)->move(me);
-    message_vision("$N俯身探進佛龕底下﹐用衣袖輕輕掃起一撮陳年香屑。\n", me);
+    message_vision(CYN "$N俯身探進佛龕底下﹐用衣袖輕輕掃起一撮陳年香屑。\n" NOR, me);
     return 1;
 }

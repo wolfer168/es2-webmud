@@ -92,7 +92,7 @@ void adv_say_lines(object me, mixed *lines, int i)
     case "say":    command("say " + ln[1]); break;
     case "cyn":    message_vision(CYN + ln[1] + "\n" NOR, this_object(), me); break;
     case "mutter":
-        message("sound", name() + "喃喃道﹕" + HIG + ln[1] + "\n" NOR, environment());
+        message("sound", CYN + name() + "喃喃道﹕" + ln[1] + "\n" NOR, environment());
         break;
     case "call":   call_other(this_object(), ln[1], me); break;
     }

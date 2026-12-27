@@ -1,6 +1,7 @@
 // /d/oldpine/entrance.c — 老松林（D4）。房間敘述依設計表提示撰寫。
 
 #include <room.h>
+#include <ansi.h>
 
 inherit ROOM;
 
@@ -53,6 +54,6 @@ int do_scrape(string arg)
     if( !can_gather(me) ) return notify_fail("樹皮上的松脂早就乾硬了﹐刮不下什麼來。\n");
     if( present("pine resin", me) ) return notify_fail("你身上已經有一塊松脂了。\n");
     new(GATHER_ITEM)->move(me);
-    message_vision("$N用指甲沿著樹皮的裂縫﹐小心刮下一塊琥珀色的松脂。\n", me);
+    message_vision(CYN "$N用指甲沿著樹皮的裂縫﹐小心刮下一塊琥珀色的松脂。\n" NOR, me);
     return 1;
 }

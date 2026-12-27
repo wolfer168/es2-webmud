@@ -40,8 +40,8 @@ LONG
     set("no_slave", 1);
     set("chat_chance", 3);
     set("chat_msg", ({
-        (: command, "emote 揉著腫起來的腳踝﹐眼眶紅紅的。" :),
-        (: command, "emote 豎起耳朵聽著蘆葦叢裡的動靜﹐身子縮成一團。" :),
+        (: message_vision, CYN "$N揉著腫起來的腳踝﹐眼眶紅紅的。\n" NOR, this_object() :),
+        (: message_vision, CYN "$N豎起耳朵聽著蘆葦叢裡的動靜﹐身子縮成一團。\n" NOR, this_object() :),
     }));
     set_power("C");
     setup();
@@ -54,7 +54,7 @@ private int here(object who)
 
 private void whisper(string msg)
 {
-    message("sound", name() + "小聲道﹕" + HIG + msg + "\n" NOR, environment());
+    message("sound", name() + "小聲道﹕" + HIG + msg + "\n" NOR, environment());   // 前面不上色、說的話綠色
 }
 
 void init()
@@ -136,9 +136,9 @@ void follow_tick()
     if( there != here_room ) {
         if( adjacent(here_room, there) ) {
             lost = 0;
-            message("vision", name() + "一瘸一拐地跟了上去。\n", here_room, this_object());
+            message("vision", CYN + name() + "一瘸一拐地跟了上去。\n" NOR, here_room, this_object());
             move(there);
-            message("vision", name() + "一瘸一拐地走了過來。\n", there, this_object());
+            message("vision", CYN + name() + "一瘸一拐地走了過來。\n" NOR, there, this_object());
         } else lost++;          // 走遠了：在原地等人回來帶
     }
     if( environment() == environment(leader) && base_name(environment()) == TEMPLE
@@ -156,9 +156,9 @@ void go_rest()
     remove_call_out("follow_tick");
     if( objectp(leader) ) leader->delete_temp("bonze_adv/liao_chen");
     if( environment() && base_name(environment()) == TEMPLE )
-        message_vision("$N朝兩人合十行了一禮﹐一瘸一拐地往後院去了。\n", this_object());
+        message_vision(CYN "$N朝兩人合十行了一禮﹐一瘸一拐地往後院去了。\n" NOR, this_object());
     else
-        message_vision("$N四下張望了一會兒﹐一瘸一拐地自己找路走了。\n", this_object());
+        message_vision(CYN "$N四下張望了一會兒﹐一瘸一拐地自己找路走了。\n" NOR, this_object());
     call_out("leave_world", 0);
 }
 

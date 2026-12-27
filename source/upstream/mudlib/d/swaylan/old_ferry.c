@@ -1,6 +1,7 @@
 // /d/swaylan/old_ferry.c — 水嵐縣（W10）。房間敘述依設計表需求撰寫。
 
 #include <room.h>
+#include <ansi.h>
 
 inherit ROOM;
 
@@ -53,6 +54,6 @@ int do_pull(string arg)
     if( !can_gather(me) ) return notify_fail("泥灘裡的蘆葦根盤根錯節﹐你拔了半天也拔不出什麼。\n");
     if( present("calamus root", me) ) return notify_fail("你身上已經有一截菖蒲根了。\n");
     new(GATHER_ITEM)->move(me);
-    message_vision("$N踩進泥灘﹐攥住一叢菖蒲連根拔起﹐甩了甩上頭的河泥。\n", me);
+    message_vision(CYN "$N踩進泥灘﹐攥住一叢菖蒲連根拔起﹐甩了甩上頭的河泥。\n" NOR, me);
     return 1;
 }

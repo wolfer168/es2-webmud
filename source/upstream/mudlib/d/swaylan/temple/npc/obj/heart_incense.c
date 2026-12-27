@@ -36,7 +36,7 @@ private void scatter(object me)
 {
     if( objectp(me) ) {
         me->delete_temp("heart_incense_praying");
-        message_vision("$N手中的心香忽地散成一捧香灰﹐從指縫間簌簌落下。\n", me);
+        message_vision(CYN "$N手中的心香忽地散成一捧香灰﹐從指縫間簌簌落下。\n" NOR, me);
     }
     destruct(this_object());
 }
@@ -58,7 +58,7 @@ int pray_tick(object me)
     me->delete_temp("heart_incense_praying");
     me->set(STAGE, 3);
     set("prayed", 1);
-    message_vision("$N念完最後一句﹐緩緩睜開雙眼﹐手中的心香隱隱透出一股清香。\n", me);
+    message_vision(CYN "$N念完最後一句﹐緩緩睜開雙眼﹐手中的心香隱隱透出一股清香。\n" NOR, me);
     return 0;
 }
 
@@ -86,7 +86,7 @@ int do_pray(string arg)
 
     round = 0;
     me->set_temp("heart_incense_praying", 1);
-    message_vision("$N雙手捧著心香跪在菩薩座前﹐垂目合十﹐低聲祝禱起來。\n", me);
+    message_vision(CYN "$N雙手捧著心香跪在菩薩座前﹐垂目合十﹐低聲祝禱起來。\n" NOR, me);
     me->start_busy((: pray_tick, me :), (: halt_pray, me :));
     return 1;
 }
