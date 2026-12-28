@@ -17,6 +17,7 @@ LONG
         "enter" : __DIR__"peak_cave",
     ]));
     set("map/area", "六甲山");
+    set("map/layer", "峰頂");
     setup();
     replace_program(ROOM);
 }

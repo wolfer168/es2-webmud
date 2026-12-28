@@ -1,0 +1,186 @@
+"""羅城（d/luocheng/）：李家村往東過溪的死城、六甲山，與收魂傘任務、鬼王散殃。
+
+設計與使用者決定見 docs/AREA_LUOCHENG.md。
+"""
+from pathlib import Path
+import json
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+MUD = ROOT / 'source' / 'upstream' / 'mudlib'
+L = MUD / 'd' / 'luocheng'
+OPP = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east', 'northeast': 'southwest',
+       'southwest': 'northeast', 'northwest': 'southeast', 'southeast': 'northwest', 'enter': 'out', 'out': 'enter',
+       'up': 'down', 'down': 'up', 'northup': 'southdown', 'southdown': 'northup', 'eastdown': 'westup',
+       'westup': 'eastdown', 'northwestup': 'southeastdown', 'southeastdown': 'northwestup',
+       'northeastup': 'southwestdown', 'southwestdown': 'northeastup'}
+NOSTART = set('﹗！？﹖，﹐。﹒、；﹔：﹕」』）】〉》…')
+OLD = {'north_street', 'south_street', 'square', 'alley', 'peak_wu', 'peak_zi', 'peak_cave', 'peak_yin',
+       'secret_room', 'inn', 'school', 'herb_shop', 'pawnshop'}   # 舊站原文
+
+
+def read(p):
+    return p.read_text(encoding='utf-8')
+
+
+def rooms():
+    return sorted(L.glob('*.c'))
+
+
+def exits(path):
+    m = re.search(r'set\("exits", \(\[(.*?)\]\)\);', read(path), re.S)
+    out = {}
+    for d, rel, ab in re.findall(r'"([a-z]+)" : (?:__DIR__"([^"]+)"|"(/[^"]+)")', m.group(1) if m else ''):
+        out[d] = rel or ab
+    return out
+
+
+def long_of(path):
+    return re.search(r'@LONG\n(.*?)\nLONG', read(path), re.S).group(1)
+
+
+def width(s):
+    return sum(2 if ord(c) > 127 else 1 for c in s)
+
+
+def wrap(s, w=70, first=4):
+    out, n = '', first
+    for ch in s:
+        cw = 2 if ord(ch) > 127 else 1
+        if n + cw > w and ch not in NOSTART:
+            out += '\n'
+            n = 0
+        out += ch
+        n += cw
+    return out.split('\n')
+
+
+def test_room_count_and_link_from_lee():
+    assert len(rooms()) == 31
+    lee = read(MUD / 'd/lee/riverside_n2.c')
+    assert '"east" : "/d/luocheng/bridge"' in lee
+    assert exits(L / 'bridge.c')['west'] == '/d/lee/riverside_n2'
+
+
+def test_exits_are_two_way():
+    for p in rooms():
+        for d, to in exits(p).items():
+            if to.startswith('/'):
+                continue
+            back = exits(L / (to + '.c'))
+            assert back.get(OPP[d]) == p.stem, (p.stem, d, to)
+
+
+def test_room_text_rules():
+    for p in rooms():
+        text = long_of(p)
+        assert '\n' not in text and not re.search(r'[a-zA-Z]', text), p.stem   # 房間敘述不寫指令
+        lines = wrap(text)
+        assert max(width(x) + (4 if i == 0 else 0) for i, x in enumerate(lines)) <= 72, p.stem
+        if p.stem not in OLD:
+            assert 3 <= len(lines) <= 4 and width(lines[-1]) >= 12, (p.stem, len(lines))
+            assert '舊站原文' not in read(p), p.stem
+        else:
+            assert '舊站原文' in read(p), p.stem
+
+
+def test_safe_rooms_and_mortuary():
+    for stem in ('inn', 'pawnshop', 'herb_shop'):
+        assert 'set("no_fight", 1)' in read(L / f'{stem}.c'), stem
+    assert 'valid_startroom' in read(L / 'inn.c')
+    assert 'no_fight' not in read(L / 'mortuary.c')   # 鬼王在義莊出現，要打得起來
+
+
+def test_explore_actions_hint_only_in_details():
+    alley, wu, yin = read(L / 'alley.c'), read(L / 'peak_wu.c'), read(L / 'peak_yin.c')
+    assert 'add_action("do_search", "search")' in alley and '(search)' in alley and 'obj/school_key' in alley
+    assert 'add_action("do_jump", "jump")' in wu and '(jump)' in wu and '__DIR__"peak_yin"' in wu
+    assert 'add_action("do_climb", "climb")' in yin and '(climb)' in yin and '__DIR__"peak_wu"' in yin
+    assert '"lock" : "luocheng_school"' in read(L / 'school.c') and '"lock" : "luocheng_school"' in read(L / 'secret_room.c')
+    assert 'set("lock", "luocheng_school")' in read(L / 'obj/school_key.c')
+
+
+def test_quest_npcs():
+    t, b = read(L / 'npc/taoist_sui_yuan.c'), read(L / 'npc/bonze_kong_kong.c')
+    assert '"taoist sui-yuan", "taoist", "sui-yuan", "sui yuan"' in t and 'set("no_slave", 1)' in t
+    assert '"bonze kong-kong", "bonze", "kong-kong", "kong kong"' in b and 'set("no_slave", 1)' in b
+    assert '"monk"' not in b.split('set_name')[1].split(')')[0]   # ID 用 bonze，不用 monk
+    assert 'apply/vision_of_ghost' in t   # 看得見鬼才搭話
+    h = read(L / 'npc/soul_umbrella.h')
+    assert '#define UMB_YIN_NEED    49' in h and '#define UMB_YANG_NEED   81' in h
+    for n, tier in ((7, 0), (8, 1), (15, 1), (16, 2), (25, 2), (26, 3), (49, 3), (50, 4), (62, 4), (63, 5), (80, 5), (81, 6)):
+        lim = [8, 16, 26, 50, 63, 81]
+        assert sum(n >= x for x in lim) == tier
+    for x in ('n < 8', 'n < 16', 'n < 26', 'n < 50', 'n < 63', 'n < 81', '63 + random(19)'):
+        assert x in h, x
+    gear = re.search(r'UMB_RACE_GEAR = \(\{(.*?)\}\);', h, re.S).group(1)
+    names = re.findall(r'"([a-z_]+)"', gear)
+    assert len(names) == 12
+    for n in names:
+        s = read(L / 'npc/obj' / f'{n}.c')
+        assert 'query_race() != "' in s and 'F_UNIQUE' not in s, n
+
+
+def test_umbrella_capture_rule():
+    u = read(L / 'npc/obj/soul_umbrella.c')
+    assert 'add_action("do_capture", "capture")' in u and '(capture)' in u
+    assert 'inherits(GHOST_BASE, ob)' in u and 'no_capture' in u and '"life_form") == "ghost"' in u
+    assert 'apply/vision_of_ghost' in u and 'no_fight' not in u.split('int do_capture')[1]
+    assert '收魂傘內共有 " + ghosts + " 隻孤魂野鬼。' in u
+    assert 'query_autoload' in u and 'query_autoload' in read(L / 'npc/obj/grey_umbrella.c')
+    assert 'set("no_capture", 1)' in read(MUD / 'd/npc/ghost/ghost_child.c')
+    assert 'add_action("do_recall", "recall")' in read(L / 'npc/obj/hearth_scroll.c')
+
+
+def test_boss_and_generals():
+    s = read(L / 'npc/san_yang.c')
+    assert 'set_level(70)' in s and 'set_power("S")' in s and 'set_class("soldier")' in s
+    assert '#define SAN_GIN     2500' in s and '#define SAN_KEE     2500' in s and '#define SAN_SEN     1200' in s
+    assert 'call_out("summon_general", 2 * 2' in s and 'GENERAL_NAMES' in s and 'victim_name' in s
+    g = read(L / 'npc/ghost_general.h')
+    assert 'set_level(60)' in g and 'set_recovery(1)' in g and 'start_busy(2)' in g
+    assert '#define GENERAL_GIN     1500' in g and '#define GENERAL_KEE     2000' in g and '#define GENERAL_SEN     1000' in g
+    for src in (s, g):
+        assert 'berserking && type == "kee"' in src   # 狂擊不扣氣
+    dmg = {'break_wheel_axe': (4, 18, 150, 27), 'hellfire_blade': (3, 25, 90, 8), 'phosphor_sword': (3, 18, 80, 6),
+           'soul_guide_staff': (4, 8, 80, 10), 'soul_crusher_hammer': (5, 21, 166, 45)}
+    lo_hi = {'break_wheel_axe': (31, 99), 'hellfire_blade': (11, 83), 'phosphor_sword': (9, 60),
+             'soul_guide_staff': (14, 42), 'soul_crusher_hammer': (50, 150)}
+    for f, (m, r, st, roll) in dmg.items():
+        w = read(L / 'npc/obj' / f'{f}.c')
+        assert f'init_damage({m}, {r}, {st}, {roll},' in w, f
+        assert (m + roll, m * r + roll) == lo_hi[f], f
+        assert 'F_UNIQUE' not in w
+    assert 'query_attr("str") < 45' in read(L / 'npc/obj/soul_crusher_hammer.c')
+
+
+def test_items_moved_out_of_custom():
+    moved = read(MUD / 'adm/etc/moved_paths')
+    for old in ('/custom/weapon/sword/red_of_sword', '/custom/armor/neck/malik_necklace', '/custom/armor/leg/dingling_legs',
+                '/custom/armor/finger/woochan_ring', '/custom/armor/feet/jiaojao_boots',
+                '/custom/armor/waist/girdle_of_headless', '/custom/armor/hand/yenhold_gauntlets'):
+        name = old.rsplit('/', 1)[1]
+        assert f'{old} /d/luocheng/npc/obj/{name}' in moved
+        assert not (MUD / (old.lstrip('/') + '.c')).exists()
+        assert (L / 'npc/obj' / f'{name}.c').exists()
+
+
+def test_static_map():
+    g = json.loads(read(ROOT / 'web/world_static_map.json'))
+    ids = [n for n in g['nodes'] if n['id'].startswith('/d/luocheng/')]
+    assert len(ids) == 31
+    pos = [(n['x'], n['y'], n.get('layer')) for n in ids]
+    assert len(pos) == len(set(pos))
+    assert any(e['from'] == '/d/lee/riverside_n2' and e['to'] == '/d/luocheng/bridge' for e in g['edges'])
+    vec = {'north': (0, -1), 'south': (0, 1), 'east': (1, 0), 'west': (-1, 0),
+           'northeast': (1, -1), 'northwest': (-1, -1), 'southeast': (1, 1), 'southwest': (-1, 1)}
+    node = {n['id']: n for n in ids}
+    for e in g['edges']:
+        a, b = node.get(e['from']), node.get(e['to'])
+        if not a or not b or a.get('area') != b.get('area') or a.get('layer') != b.get('layer'):
+            continue
+        d = e['direction']
+        base = d[:-2] if d.endswith('up') else d[:-4] if d.endswith('down') else d
+        if base not in vec:
+            continue
+        assert (b['x'] - a['x'], b['y'] - a['y']) == vec[base], (e['from'], d)

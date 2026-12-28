@@ -18,6 +18,7 @@ LONG
     ]));
     set("detail/冰牆", "冰牆厚得看不透﹐牆後隱隱有一對血紅的眼睛﹐你一伸手﹐指尖便凍得發麻﹐這冰牆憑你現在是打不碎的。");
     set("map/area", "六甲山");
+    set("map/layer", "峰頂");
     setup();
     replace_program(ROOM);
 }

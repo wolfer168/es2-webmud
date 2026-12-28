@@ -5706,6 +5706,227 @@
       "y": 22,
       "mode": "single",
       "layer": "羅漢陣"
+    },
+    {
+      "id": "/d/luocheng/bridge",
+      "label": "溪上石橋",
+      "area": "羅城",
+      "x": 6,
+      "y": -2
+    },
+    {
+      "id": "/d/luocheng/road",
+      "label": "荒草官道",
+      "area": "羅城",
+      "x": 7,
+      "y": -2
+    },
+    {
+      "id": "/d/luocheng/west_gate",
+      "label": "西城門",
+      "area": "羅城",
+      "x": 8,
+      "y": -2
+    },
+    {
+      "id": "/d/luocheng/west_street",
+      "label": "西大街",
+      "area": "羅城",
+      "x": 9,
+      "y": -2
+    },
+    {
+      "id": "/d/luocheng/mortuary",
+      "label": "義莊",
+      "area": "羅城",
+      "x": 9,
+      "y": -3
+    },
+    {
+      "id": "/d/luocheng/school",
+      "label": "羅城私塾",
+      "area": "羅城",
+      "x": 9,
+      "y": -1
+    },
+    {
+      "id": "/d/luocheng/secret_room",
+      "label": "私塾密室",
+      "area": "羅城",
+      "x": 9,
+      "y": -1,
+      "layer": "地下"
+    },
+    {
+      "id": "/d/luocheng/square",
+      "label": "廣場",
+      "area": "羅城",
+      "x": 10,
+      "y": -2
+    },
+    {
+      "id": "/d/luocheng/north_street",
+      "label": "北大街",
+      "area": "羅城",
+      "x": 10,
+      "y": -3
+    },
+    {
+      "id": "/d/luocheng/empty_house",
+      "label": "空民房",
+      "area": "羅城",
+      "x": 10,
+      "y": -4
+    },
+    {
+      "id": "/d/luocheng/manor",
+      "label": "荒宅",
+      "area": "羅城",
+      "x": 10,
+      "y": -5
+    },
+    {
+      "id": "/d/luocheng/inn",
+      "label": "羅城客棧",
+      "area": "羅城",
+      "x": 11,
+      "y": -3
+    },
+    {
+      "id": "/d/luocheng/inn_room",
+      "label": "客棧客房",
+      "area": "羅城",
+      "x": 11,
+      "y": -3,
+      "layer": "二樓"
+    },
+    {
+      "id": "/d/luocheng/south_street",
+      "label": "南大街",
+      "area": "羅城",
+      "x": 10,
+      "y": -1
+    },
+    {
+      "id": "/d/luocheng/alley",
+      "label": "後街窄巷",
+      "area": "羅城",
+      "x": 10,
+      "y": 0
+    },
+    {
+      "id": "/d/luocheng/east_street1",
+      "label": "東大街",
+      "area": "羅城",
+      "x": 11,
+      "y": -2
+    },
+    {
+      "id": "/d/luocheng/pawnshop",
+      "label": "當鋪",
+      "area": "羅城",
+      "x": 11,
+      "y": -1
+    },
+    {
+      "id": "/d/luocheng/east_street2",
+      "label": "東大街",
+      "area": "羅城",
+      "x": 12,
+      "y": -2
+    },
+    {
+      "id": "/d/luocheng/herb_shop",
+      "label": "黃記藥鋪",
+      "area": "羅城",
+      "x": 12,
+      "y": -3
+    },
+    {
+      "id": "/d/luocheng/east_gate",
+      "label": "東城門",
+      "area": "羅城",
+      "x": 13,
+      "y": -2
+    },
+    {
+      "id": "/d/luocheng/burning_pit",
+      "label": "焚屍坑",
+      "area": "羅城",
+      "x": 14,
+      "y": -1
+    },
+    {
+      "id": "/d/luocheng/post_house",
+      "label": "廢棄驛館",
+      "area": "羅城",
+      "x": 15,
+      "y": -1
+    },
+    {
+      "id": "/d/luocheng/mountain_foot",
+      "label": "六甲山腳",
+      "area": "六甲山",
+      "x": 14,
+      "y": -3
+    },
+    {
+      "id": "/d/luocheng/mountain_path",
+      "label": "山路",
+      "area": "六甲山",
+      "x": 14,
+      "y": -4
+    },
+    {
+      "id": "/d/luocheng/peak_chen",
+      "label": "甲辰峰",
+      "area": "六甲山",
+      "x": 13,
+      "y": -5
+    },
+    {
+      "id": "/d/luocheng/peak_shen",
+      "label": "甲申峰",
+      "area": "六甲山",
+      "x": 15,
+      "y": -5
+    },
+    {
+      "id": "/d/luocheng/peak_xu",
+      "label": "甲戌峰",
+      "area": "六甲山",
+      "x": 16,
+      "y": -5
+    },
+    {
+      "id": "/d/luocheng/peak_wu",
+      "label": "甲午峰",
+      "area": "六甲山",
+      "x": 14,
+      "y": -5
+    },
+    {
+      "id": "/d/luocheng/peak_yin",
+      "label": "甲寅峰",
+      "area": "六甲山",
+      "x": 14,
+      "y": -6
+    },
+    {
+      "id": "/d/luocheng/peak_zi",
+      "label": "甲子中峰",
+      "area": "六甲山",
+      "x": 14,
+      "y": -7,
+      "layer": "峰頂"
+    },
+    {
+      "id": "/d/luocheng/peak_cave",
+      "label": "甲子峰頂洞",
+      "area": "六甲山",
+      "x": 15,
+      "y": -7,
+      "layer": "峰頂"
     }
   ],
   "edges": [
@@ -15925,6 +16146,366 @@
       "from": "/d/wuwei/road8",
       "to": "/d/wele/road_s1",
       "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/bridge",
+      "to": "/d/lee/riverside_n2",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/bridge",
+      "to": "/d/luocheng/road",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/road",
+      "to": "/d/luocheng/bridge",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/road",
+      "to": "/d/luocheng/west_gate",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/west_gate",
+      "to": "/d/luocheng/road",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/west_gate",
+      "to": "/d/luocheng/west_street",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/west_street",
+      "to": "/d/luocheng/west_gate",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/west_street",
+      "to": "/d/luocheng/square",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/west_street",
+      "to": "/d/luocheng/mortuary",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/west_street",
+      "to": "/d/luocheng/school",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/mortuary",
+      "to": "/d/luocheng/west_street",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/school",
+      "to": "/d/luocheng/west_street",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/school",
+      "to": "/d/luocheng/secret_room",
+      "direction": "down",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/secret_room",
+      "to": "/d/luocheng/school",
+      "direction": "up",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/square",
+      "to": "/d/luocheng/west_street",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/square",
+      "to": "/d/luocheng/east_street1",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/square",
+      "to": "/d/luocheng/north_street",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/square",
+      "to": "/d/luocheng/south_street",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/north_street",
+      "to": "/d/luocheng/square",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/north_street",
+      "to": "/d/luocheng/empty_house",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/north_street",
+      "to": "/d/luocheng/inn",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/empty_house",
+      "to": "/d/luocheng/north_street",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/empty_house",
+      "to": "/d/luocheng/manor",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/manor",
+      "to": "/d/luocheng/empty_house",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/inn",
+      "to": "/d/luocheng/north_street",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/inn",
+      "to": "/d/luocheng/inn_room",
+      "direction": "up",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/inn_room",
+      "to": "/d/luocheng/inn",
+      "direction": "down",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/south_street",
+      "to": "/d/luocheng/square",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/south_street",
+      "to": "/d/luocheng/alley",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/alley",
+      "to": "/d/luocheng/south_street",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/east_street1",
+      "to": "/d/luocheng/square",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/east_street1",
+      "to": "/d/luocheng/east_street2",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/east_street1",
+      "to": "/d/luocheng/pawnshop",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/pawnshop",
+      "to": "/d/luocheng/east_street1",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/east_street2",
+      "to": "/d/luocheng/east_street1",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/east_street2",
+      "to": "/d/luocheng/east_gate",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/east_street2",
+      "to": "/d/luocheng/herb_shop",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/herb_shop",
+      "to": "/d/luocheng/east_street2",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/east_gate",
+      "to": "/d/luocheng/east_street2",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/east_gate",
+      "to": "/d/luocheng/mountain_foot",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/east_gate",
+      "to": "/d/luocheng/burning_pit",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/burning_pit",
+      "to": "/d/luocheng/east_gate",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/burning_pit",
+      "to": "/d/luocheng/post_house",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/post_house",
+      "to": "/d/luocheng/burning_pit",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/mountain_foot",
+      "to": "/d/luocheng/east_gate",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/mountain_foot",
+      "to": "/d/luocheng/mountain_path",
+      "direction": "northup",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/mountain_path",
+      "to": "/d/luocheng/mountain_foot",
+      "direction": "southdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/mountain_path",
+      "to": "/d/luocheng/peak_chen",
+      "direction": "northwestup",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/mountain_path",
+      "to": "/d/luocheng/peak_shen",
+      "direction": "northeastup",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/peak_chen",
+      "to": "/d/luocheng/mountain_path",
+      "direction": "southeastdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/peak_shen",
+      "to": "/d/luocheng/mountain_path",
+      "direction": "southwestdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/peak_shen",
+      "to": "/d/luocheng/peak_xu",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/peak_shen",
+      "to": "/d/luocheng/peak_wu",
+      "direction": "westup",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/peak_xu",
+      "to": "/d/luocheng/peak_shen",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/peak_wu",
+      "to": "/d/luocheng/peak_shen",
+      "direction": "eastdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/peak_yin",
+      "to": "/d/luocheng/peak_zi",
+      "direction": "up",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/peak_zi",
+      "to": "/d/luocheng/peak_yin",
+      "direction": "down",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/peak_zi",
+      "to": "/d/luocheng/peak_cave",
+      "direction": "enter",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/peak_cave",
+      "to": "/d/luocheng/peak_zi",
+      "direction": "out",
+      "resolved": true
+    },
+    {
+      "from": "/d/lee/riverside_n2",
+      "to": "/d/luocheng/bridge",
+      "direction": "east",
       "resolved": true
     }
   ],
