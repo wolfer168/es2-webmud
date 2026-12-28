@@ -18,6 +18,7 @@ LONG
     ]));
     set("objects", ([
         __DIR__"npc/peddler" : 1,
+        "/d/npc/ghost/wandering_soul" : 1,
     ]));
     set("detail/亭柱", "亭柱上密密麻麻刻滿了字，有一行寫著「此去兆隱，前程珍重」，另一行卻只歪歪斜斜地記著「欠酒錢三十文」，也不知欠的是誰。");
     set("map/area", "水嵐縣");

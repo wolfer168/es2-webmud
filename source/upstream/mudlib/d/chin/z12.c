@@ -41,6 +41,9 @@ LONG
     set("exits", ([
         "out" : __DIR__"z14",
     ]));
+    set("objects", ([
+        "/d/npc/ghost/mountain_sprite" : 1,
+    ]));
     set("map/area", "青邪宮");
     set("map/layer", "地下");
     setup();

@@ -34,6 +34,7 @@ void create()
 LONG
     );
     set("ghost_chat", ({ }));
+    set("no_capture", 1);   // 收魂傘不收城隍爺（全地圖鬼魂擴充，2026-12-28）
     setup_ghost(500, 500);
     // 城隍爺坐鎮廟中，不四處遊蕩。
     delete("chat_chance");

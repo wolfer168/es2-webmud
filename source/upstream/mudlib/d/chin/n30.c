@@ -37,6 +37,9 @@ LONG
     set("exits", ([
         "east" : __DIR__"p30",
     ]));
+    set("objects", ([
+        "/d/npc/ghost/tennjyouname" : 1,
+    ]));
     set("map/area", "青邪宮");
     setup();
 }

@@ -18,6 +18,9 @@ LONG
         "south" : __DIR__"dirt_road",
     ]));
     set("no_fight", 1);   // 渡口一律非戰區（使用者指示，2026-10-30）
+    set("objects", ([
+        "/d/npc/ghost/kosamebou" : 1,
+    ]));
     set("map/area", "水嵐縣");
     set("detail/泥灘", (: look_pull :));
     setup();

@@ -15,6 +15,9 @@ LONG
         "west" : __DIR__"big_hall",
         "south" : __DIR__"east_street3",
     ]));
+    set("objects", ([
+        "/d/npc/ghost/iyaya" : 1,
+    ]));
     set("map/area", "喬陰縣");
     setup();
     replace_program(ROOM);

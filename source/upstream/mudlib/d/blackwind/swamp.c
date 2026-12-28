@@ -19,6 +19,7 @@ LONG
     ]));
     set("objects", ([
         __DIR__"npc/wild_duck" : 4,
+        "/d/npc/ghost/water_goblin" : 1,
     ]));
     set("map/area", "黑森林");
     setup();

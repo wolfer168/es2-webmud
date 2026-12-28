@@ -16,6 +16,9 @@ LONG
         "east" : __DIR__"watermelon_s3",
         "north" : __DIR__"watermelon_n2"
     ]));
+    set("objects", ([
+        "/d/npc/ghost/hungry_ghost" : 1,
+    ]));
     setup();
     replace_program(ROOM);
     set("map/area", "李家村");

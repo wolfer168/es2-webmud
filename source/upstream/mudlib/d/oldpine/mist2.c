@@ -18,6 +18,7 @@ LONG
     set("objects", ([
         __DIR__"npc/seller" : 1,
         "/d/npc/man" : 1,
+        "/d/npc/ghost/wandering_soul" : 1,
     ]));
     set("map/area", "迷霧森林");
     setup();

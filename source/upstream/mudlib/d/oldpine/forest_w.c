@@ -15,6 +15,9 @@ LONG
         "northeast" : __DIR__"forest_n1",
         "south" : __DIR__"crossing",
     ]));
+    set("objects", ([
+        "/d/npc/ghost/mountain_sprite" : 1,
+    ]));
     set("map/area", "老松林");
     setup();
     replace_program(ROOM);
