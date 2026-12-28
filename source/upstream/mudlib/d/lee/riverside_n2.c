@@ -12,9 +12,11 @@ void create()
 LONG
     );
     set("exits", ([
-        "south" : __DIR__"riverside_n1"
+        "south" : __DIR__"riverside_n1",
+        "east" : "/d/luocheng/bridge",   // 往東過溪上石橋到羅城（docs/AREA_LUOCHENG.md）
     ]));
     set("fishing", 1);
+    set("detail/石橋", "東邊一座單孔石橋跨過溪水﹐橋那頭的路荒草叢生﹐少有人走。");
     set("detail/溪水", "垂柳的枝條拂著水面，柳蔭下的溪水特別清涼，魚兒喜歡聚在這兒，垂釣 (fish) 想必有魚上鉤。");
     setup();
     replace_program(ROOM);

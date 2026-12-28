@@ -513,3 +513,11 @@
 # 2026-12-27：張雁來的血刃、落楓劍（只有風城用）。
 /custom/weapon/dagger/cruel_dagger /d/fengcheng/npc/obj/cruel_dagger
 /custom/weapon/sword/sword_of_falling_maple /d/fengcheng/npc/obj/sword_of_falling_maple
+# 2026-12-28：羅城收魂傘任務的獎品（只有羅城用）：朱綸祭劍與六件現有的種族裝備。
+/custom/weapon/sword/red_of_sword /d/luocheng/npc/obj/red_of_sword
+/custom/armor/neck/malik_necklace /d/luocheng/npc/obj/malik_necklace
+/custom/armor/leg/dingling_legs /d/luocheng/npc/obj/dingling_legs
+/custom/armor/finger/woochan_ring /d/luocheng/npc/obj/woochan_ring
+/custom/armor/feet/jiaojao_boots /d/luocheng/npc/obj/jiaojao_boots
+/custom/armor/waist/girdle_of_headless /d/luocheng/npc/obj/girdle_of_headless
+/custom/armor/hand/yenhold_gauntlets /d/luocheng/npc/obj/yenhold_gauntlets

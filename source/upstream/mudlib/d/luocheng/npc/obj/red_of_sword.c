@@ -1,4 +1,4 @@
-/* 朱綸祭劍 — ES2 原始武器資料。所屬 NPC 另行設定。 */
+/* 朱綸祭劍 — ES2 原始武器資料。羅城收魂傘任務的獎品（d/luocheng/npc/soul_umbrella.h；2026-12-28 由 custom/ 搬來）。 */
 #include <ansi.h>
 #include <weapon.h>
 

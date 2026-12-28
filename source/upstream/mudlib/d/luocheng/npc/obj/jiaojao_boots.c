@@ -1,4 +1,4 @@
-/* 焦僥靴 — ES2 參考資料（es2tips 等）。所屬 NPC 另行設定。 */
+/* 焦僥靴 — ES2 參考資料（es2tips 等）。羅城收魂傘任務的獎品（d/luocheng/npc/soul_umbrella.h；2026-12-28 由 custom/ 搬來）。 */
 #include <ansi.h>
 #include <armor.h>
 
