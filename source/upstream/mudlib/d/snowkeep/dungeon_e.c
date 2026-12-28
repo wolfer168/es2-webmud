@@ -32,6 +32,7 @@ LONG
     ]));
     set("objects", ([
         "/d/snowkeep/npc/yu_lan_jian_yi" : 1,
+        "/d/npc/ghost/ghost_of_hate" : 1,
     ]));
     set("map/area", "雪吟莊");
     set("map/layer", "地下");

@@ -16,6 +16,7 @@ LONG
     ]));
     set("objects", ([
         "/d/chin/npc/mowen_cook" : 1,
+        "/d/npc/ghost/hungry_ghost" : 1,
     ]));
     set("map/area", "青邪宮");
     setup();

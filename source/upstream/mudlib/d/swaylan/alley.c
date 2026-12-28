@@ -15,6 +15,9 @@ LONG
         "west" : __DIR__"street2",
         "northeast" : __DIR__"street_se",
     ]));
+    set("objects", ([
+        "/d/npc/ghost/iyaya" : 1,
+    ]));
     set("map/area", "水嵐縣");
     setup();
     replace_program(ROOM);

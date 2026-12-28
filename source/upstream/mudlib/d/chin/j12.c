@@ -16,6 +16,7 @@ LONG
     ]));
     set("objects", ([
         "/d/chin/npc/fool_girl" : 1,
+        "/d/npc/ghost/wronged_ghost" : 1,
     ]));
     set("map/area", "青邪宮");
     set("map/layer", "井底");

@@ -37,11 +37,13 @@ KIND_ORDER = list(WEAPON_KIND)
 CLASS_NAME = {'soldier': '軍人', 'fighter': '武者', 'thief': '盜賊', 'taoist': '道士', 'alchemist': '方士',
               'scholar': '書生', 'monk': '和尚', 'commoner': '平民'}
 RACE_NAME = {'headless': '形天族', 'human': '人類', 'malik': '巫首', 'yaksa': '夜叉', 'ashura': '阿修羅'}
-DIR_AREA = {  # 沒有 map/area 的房間，依目錄給區域名稱
+DIR_AREA = {  # 沒有 map/area 的房間，依所在目錄給區域名稱
+    'd/wele/maze': '白象寺',   # 白象寺的十八羅漢室
+    'd/clan': '幫派',
 }
 # 不公開的目錄：這些目錄的房間不列入區域；裡面的 NPC 與物品只有被公開房間放置或
 # 公開 NPC 攜帶時才列出（例如家園傳送師放在雪亭鎮客棧）。
-HIDDEN_DIRS = ['/custom/wizroom/', '/custom/home/']
+HIDDEN_DIRS = ['/custom/wizroom/', '/custom/home/', '/d/pingyang/hold']   # hold：平陽密函事件的後台房間
 # 地圖手動調整（只影響圖鑑顯示）：房間 -> (參考房間, 往東格數, 往南格數)
 MAP_POS = {
     # 百花村（d/baihua）：依設計表格位（相對於山腰上 F10）。懸崖平台靠 climb／eastup 進出、
@@ -1053,7 +1055,7 @@ def collect():
     armors[:] = [a for a in armors if not hidden(a['id']) or a['id'] in carried]
     items[:] = [i for i in items if not hidden(i['id']) or i['id'] in carried]
     for r in rooms.values():
-        key = r['area'] or DIR_AREA.get(r['id'].rsplit('/', 2)[0].lstrip('/'), r['id'].rsplit('/', 2)[0].lstrip('/'))
+        key = r['area'] or DIR_AREA.get(r['id'].rsplit('/', 1)[0].lstrip('/'), r['id'].rsplit('/', 1)[0].lstrip('/'))
         r['areaKey'] = key
         areas[key].append(r['id'])
     npc_rooms = defaultdict(list)

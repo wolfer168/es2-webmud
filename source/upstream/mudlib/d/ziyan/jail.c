@@ -28,6 +28,7 @@ LONG
     set("objects", ([
         "/d/ziyan/npc/lin_yu_lun" : 1,
         __DIR__"npc/constable" : 2,
+        "/d/npc/ghost/ghost_of_hate" : 1,
     ]));
     set("map/area", "水嵐縣");
     setup();

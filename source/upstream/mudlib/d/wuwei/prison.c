@@ -14,6 +14,9 @@ LONG
     set("exits", ([
         "north" : __DIR__"barracks",
     ]));
+    set("objects", ([
+        "/d/npc/ghost/ghost_of_hate" : 1,
+    ]));
     set("map/area", "武威軍營");
     setup();
     replace_program(ROOM);

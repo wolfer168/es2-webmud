@@ -16,6 +16,7 @@ LONG
     ]));
     set("objects", ([
         __DIR__"npc/student" : 3,
+        "/d/npc/ghost/poltergeist" : 1,
     ]));
     set("map/area", "百花村");
     setup();

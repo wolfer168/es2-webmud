@@ -20,6 +20,7 @@ LONG
     ]));
     set("objects", ([
         __DIR__"npc/bandit_thug" : 2,
+        "/d/npc/ghost/wronged_ghost" : 1,
     ]));
     set("map/area", "野羊山");
     setup();

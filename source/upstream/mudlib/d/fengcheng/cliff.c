@@ -16,6 +16,7 @@ LONG
     ]));
     set("objects", ([
         "/d/npc/man" : 1,
+        "/d/npc/ghost/wronged_ghost" : 1,
     ]));
     set("map/area", "風城");
     setup();

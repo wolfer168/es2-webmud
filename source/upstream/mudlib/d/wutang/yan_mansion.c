@@ -15,6 +15,9 @@ LONG
         "in" : __DIR__"yan_hall",
         "south" : __DIR__"yan_gate",
     ]));
+    set("objects", ([
+        "/d/npc/ghost/tennjyouname" : 1,
+    ]));
     set("map/area", "五堂鎮");
     setup();
     replace_program(ROOM);

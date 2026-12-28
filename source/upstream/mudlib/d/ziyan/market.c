@@ -15,6 +15,9 @@ LONG
         "north" : __DIR__"lane",
         "south" : __DIR__"inn_street",
     ]));
+    set("objects", ([
+        "/d/npc/ghost/hungry_ghost" : 1,
+    ]));
     set("map/area", "水嵐縣");
     setup();
     replace_program(ROOM);

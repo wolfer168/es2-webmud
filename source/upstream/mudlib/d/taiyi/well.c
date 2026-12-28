@@ -79,6 +79,9 @@ LONG
     set("exits", ([
     ]));
     set("map/layer", "地下");
+    set("objects", ([
+        "/d/npc/ghost/ungaikyou" : 1,
+    ]));
     set("map/area", "太乙觀");
     setup();
 }

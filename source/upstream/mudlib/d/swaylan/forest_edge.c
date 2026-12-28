@@ -35,6 +35,9 @@ LONG
     set("exits", ([
         "southwest" : __DIR__"east_gate",
     ]));
+    set("objects", ([
+        "/d/npc/ghost/mountain_sprite" : 1,
+    ]));
     set("map/area", "水嵐縣");
     setup();
 }

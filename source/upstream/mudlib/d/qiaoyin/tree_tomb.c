@@ -22,6 +22,7 @@ LONG
     ]));
     set("objects", ([
         __DIR__"npc/fortune_teller" : 1,
+        "/d/npc/ghost/mountain_sprite" : 1,
     ]));
     set("map/area", "喬陰縣");
     setup();

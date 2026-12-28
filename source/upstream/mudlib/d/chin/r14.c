@@ -70,6 +70,9 @@ LONG
         "west" : __DIR__"p14",
         "east" : __DIR__"t14",
     ]));
+    set("objects", ([
+        "/d/npc/ghost/kosamebou" : 1,
+    ]));
     set("map/area", "青邪宮");
     set("map/layer", "地下");
     setup();
