@@ -19,6 +19,7 @@ LONG
     ]));
     set("objects", ([
         __DIR__"npc/old_bonze" : 1,
+        "/d/npc/ghost/wandering_soul" : 1,
     ]));
     set("detail/解劍石", "青石上「解劍」二字刻得端正，只是寺規的提醒，進寺的人倒也不必真把兵刃留下。");
     set("detail/功德箱", "一只漆色斑駁的木箱，投錢的縫口被銅錢磨得發亮。不是白象寺弟子的香客，要先給老和尚一百兩銀子的香火錢 (give 100 silver to old bonze) 才進得了寺門。");

@@ -17,6 +17,7 @@ LONG
     ]));
     set("objects", ([
         __DIR__"npc/lee_shan" : 1,
+        "/d/npc/ghost/iyaya" : 1,
     ]));
     set("map/area", "五堂鎮");
     setup();

@@ -1,5 +1,5 @@
 /* CUSTOM GHOST NPC: 淘氣鬼（舊站〈各種鬼魂〉，reference/es2_records/es2tips/2014-02-05-各種鬼魂-Ghosts.txt）
- * 全地圖鬼魂擴充（使用者指示，2026-12-28）：各區每 20 間房一隻，設計頁 docs/GHOST_PLACEMENT.md。
+ * 全地圖鬼魂擴充（使用者指示，2026-12-28）：各區每 15 間房一隻，設計頁 docs/GHOST_PLACEMENT.md。
  */
 inherit "/d/npc/ghost/std_ghost";
 

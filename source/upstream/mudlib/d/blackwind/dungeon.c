@@ -30,6 +30,7 @@ LONG
     ]));
     set("objects", ([
         __DIR__"npc/sen_chun" : 1,
+        "/d/npc/ghost/ghost_of_hate" : 1,
     ]));
     set("map/area", "黑風寨");
     set("map/layer", "地下");

@@ -18,6 +18,9 @@ LONG
         "south" : __DIR__"d38",
     ]));
     set("outdoors", "chin");
+    set("objects", ([
+        "/d/npc/ghost/wandering_soul" : 1,
+    ]));
     set("map/area", "青邪宮");
     setup();
     replace_program(ROOM);

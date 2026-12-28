@@ -22,6 +22,7 @@ LONG
     set("objects", ([
         __DIR__"npc/chang" : 1,
         __DIR__"npc/si_ma" : 1,
+        "/d/npc/ghost/wronged_ghost" : 1,
     ]));
     set("detail/規定", "木牆上貼著比武大會的規定：每場比武繳交五兩黃金，由張副將安排上台；台上不論生死，被打倒的人由小兵抬下台醫治，最後留在台上的人就是勝者。");
     set("no_fight", 1);

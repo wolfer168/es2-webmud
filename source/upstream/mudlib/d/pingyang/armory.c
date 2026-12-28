@@ -19,6 +19,7 @@ LONG
     set("detail/火油", "罈口用泥封得嚴嚴實實，湊近了還聞得到一股刺鼻的油味。");
     set("objects", ([
         __DIR__"npc/fierce_bandit" : 1,
+        "/d/npc/ghost/hikesibaba" : 1,
     ]));
     set("map/area", "平陽寨");
     set("map/layer", "中寨");
