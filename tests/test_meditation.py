@@ -35,3 +35,11 @@ def test_start_and_end_messages():
     for msg in ("盤腿而坐﹐低誦一聲佛號", "收功起身﹐眼中神光湛然",
                 "緩緩收攝氣息﹐睜開眼睛站了起來", "正自冥思﹐忽遭襲擊只得倉促迎敵"):
         assert msg in SRC
+
+
+def test_stops_when_it_cannot_recover():
+    # 2026-12-28 修正：飲水歸零會一直卡在打坐裡
+    assert "string blocked_msg(object me)" in SRC
+    assert "if( msg = blocked_msg(me) ) {" in SRC
+    for msg in ("MSG_THIRSTY", "MSG_HUNGRY", "MSG_HEAVY"):
+        assert f"return {msg};" in SRC

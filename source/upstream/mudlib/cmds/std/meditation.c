@@ -13,6 +13,7 @@
 //    抽到第 9 句時，下一個 tick 固定接第 10 句，第 10 句不單獨出現。
 // 4. 結束：神的現在值與上限都回滿自動出定；halt 自己停下；
 //    被攻擊（進入戰鬥）時倉促出定；離開原地也會出定。
+//    口渴、負重過重，或肚子餓而神已回到受損的上限（再坐也回不了）時，收功起身。
 //    開始與結束的敘述同房的人看得到，各一句（使用者挑定）。
 // 設計討論見專案執行緒「設計和尚 meditation 打坐指令」（2026-12-25）。
 
@@ -45,6 +46,11 @@ private string *THOUGHTS = ({
 #define MSG_HALT        "$N緩緩收攝氣息﹐睜開眼睛站了起來。\n"
 #define MSG_ATTACKED    "$N正自冥思﹐忽遭襲擊只得倉促迎敵。\n"
 
+// 恢復不下去時出定（2026-12-28 修正：飲水歸零會一直卡在打坐裡）。
+#define MSG_THIRSTY     "$N喉頭乾得發緊﹐再也坐不住﹐只得收功起身。\n"
+#define MSG_HUNGRY      "$N腹中飢火中燒﹐心神難以安定﹐只得收功起身。\n"
+#define MSG_HEAVY       "$N身上負擔太重﹐氣息難以調勻﹐只得收功起身。\n"
+
 private void create() { seteuid(getuid()); }
 
 // 神的現在值與上限是否都已回滿。
@@ -70,6 +76,23 @@ private string attr_for(string st)
     case "kee": return "con";
     }
     return "spi";
+}
+
+// 這時候還能不能靠打坐恢復；不能就回傳出定的敘述，能就回傳 0。
+// 規則和自然恢復一樣：沒水或負重過重什麼都不回；沒食物不回上限，
+// 所以現在值已經回到上限、上限又還沒滿時，再坐也沒用。
+string blocked_msg(object me)
+{
+    string st;
+
+    if( me->query_stat("water") < 1 ) return MSG_THIRSTY;
+    if( me->over_encumbranced() ) return MSG_HEAVY;
+    if( me->query_race() == "woochan" || me->query_stat("food") > 0 ) return 0;
+    foreach(st in STATS) {
+        if( me->query_stat_maximum(st) < 1 ) continue;
+        if( me->query_stat(st) < me->query_stat_effective(st) ) return 0;
+    }
+    return MSG_HUNGRY;
 }
 
 // 一個 tick 的恢復量；回傳是否有恢復到任何一點。
@@ -132,6 +155,8 @@ private void end_meditation(object me, string msg)
 
 int do_meditation(object me)
 {
+    string msg;
+
     if( !me ) return 0;
 
     if( me->is_fighting() ) {
@@ -140,6 +165,11 @@ int do_meditation(object me)
     }
     if( environment(me) != me->query_temp(TEMP "/room") ) {
         end_meditation(me, 0);
+        return 0;
+    }
+
+    if( msg = blocked_msg(me) ) {
+        end_meditation(me, msg);
         return 0;
     }
 
@@ -172,6 +202,12 @@ int main(object me, string arg)
         return notify_fail("你正忙著別的事﹐靜不下心來。\n");
     if( is_fully_rested(me) )
         return notify_fail("你心神清明﹐用不著打坐調息。\n");
+    if( me->query_stat("water") < 1 )
+        return notify_fail("你口乾舌燥﹐靜不下心來打坐。\n");
+    if( me->over_encumbranced() )
+        return notify_fail("你身上負擔太重﹐氣息難以調勻。\n");
+    if( blocked_msg(me) )
+        return notify_fail("你腹中飢餓﹐心神難以安定。\n");
 
     me->delete_temp(TEMP);
     me->set_temp(TEMP "/room", environment(me));
@@ -192,6 +228,7 @@ int help(object me)
 口渴或負重過重時回不了﹐肚子餓時受損的上限回不了。
 
 神回滿時會自動出定﹐也可以用 halt 提早起身。
+口渴、負重過重﹐或肚子餓到再坐也回不了時﹐也會收功起身。
 戰鬥中不能打坐﹐打坐時遭人攻擊會倉促出定。
 
 打坐調息只為恢復﹐和增加禪定修養的 zazen 不同﹐兩者不能同時進行。
