@@ -12,7 +12,8 @@ def _read(p):
 def test_incense_item():
     s = _read("d/swaylan/temple/npc/obj/incense.c")
     assert 'set_name("迷羅香", ({ "milo incense", "incense" }))' in s
-    assert 'set("value", 1500)' in s                      # 十五兩
+    assert 'set("base_value", 1500)' in s                 # 十五兩一炷
+    assert 'inherit COMBINED_ITEM;' in s                    # 可堆疊（2026-12-29）
     assert 'add_action("do_light", "light")' in s
     assert 'add_action("do_pray", "pray")' in s
     a = _read("d/swaylan/temple/npc/abbot.c")

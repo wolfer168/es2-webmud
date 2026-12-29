@@ -25,7 +25,7 @@
 
 string *UMB_RACE_GEAR = ({
     "malik_necklace", "dingling_legs", "woochan_ring", "jiaojao_boots", "girdle_of_headless", "yenhold_gauntlets",
-    "ashura_mask", "yaksa_cloth", "human_jade", "avatar_jewel", "blackteeth_mask", "rainner_plate",
+    "ashura_mask", "yaksa_plate", "human_jade", "avatar_jewel", "blackteeth_mask", "rainner_robe",
 });
 
 /* ------------------------------------------------------------------
@@ -390,9 +390,24 @@ int umb_accept_bless(object me, object ob, string what)
     return 1;
 }
 
+void umb_after_bless_rest(object me);
+
 void umb_after_bless(object me, object ob)
 {
+    // 迷羅香可以堆疊（2026-12-29）：整堆交過來只收一炷，多的還給施主。
+    if( objectp(ob) && objectp(me) && ob->query_amount() > 1 ) {
+        ob->add_amount(-1);
+        message_vision("$N留下一炷迷羅香﹐把其餘的還給了$n。\n", this_object(), me);
+        ob->move(me);
+        umb_after_bless_rest(me);
+        return;
+    }
     if( objectp(ob) ) destruct(ob);
+    umb_after_bless_rest(me);
+}
+
+void umb_after_bless_rest(object me)
+{
     if( !objectp(me) ) return;
     if( !me->query_temp(UMB_KEY "grey") ) {
         command("say 香是有了﹐傘呢？");
