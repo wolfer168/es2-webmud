@@ -205,3 +205,13 @@ def test_oolong_pill():
     for s in ('"gin", 30', '"kee", 30', '"water", 15', '"food", 3'):
         assert s in p
     assert 'npc/obj/oolong_pill' in read(L / 'npc/old_huang.c')
+
+
+def test_boss_devour_order_and_last_words():
+    """散殃先吞屍體再吞活鬼將、只在房間重置時退場；一僧一道臨死互相調侃（使用者指示，2026-12-29）。"""
+    boss = read(L / 'npc/san_yang.c')
+    assert boss.index('victim_name') < boss.index('luocheng_general") && living(ob)')
+    assert 'idle_check' not in boss
+    assert 'retreat()' in read(L / 'altar_yard.c')
+    h = read(L / 'npc/soul_umbrella.h')
+    assert 'LAST_WORDS' in h and 'unconcious' in h and ' ... ' in h

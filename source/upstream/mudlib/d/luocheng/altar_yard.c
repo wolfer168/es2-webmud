@@ -25,5 +25,13 @@ LONG
     ]));
     set("map/area", "羅城");
     setup();
-    replace_program(ROOM);
+}
+
+// 房間重置（reborn）時，還留在這裡的鬼王散殃帶著鬼將退回地縫（使用者指示，2026-12-29：
+// 脫離戰鬥不會自己消失，只有房間重置才收走）；之後一僧一道照常重生。
+void reset()
+{
+    foreach( object ob in all_inventory(this_object()) )
+        if( base_name(ob) == "/d/luocheng/npc/san_yang" ) ob->retreat();
+    ::reset();
 }

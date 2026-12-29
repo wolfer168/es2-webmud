@@ -432,3 +432,56 @@ int accept_object(object me, object ob)
     }
     return 0;
 }
+
+/* ------------------------------------------------------------------
+ * 臨死前互相調侃（使用者指示，2026-12-29）：說話的人快斷氣，句子斷斷續續；
+ * 另一個人還活著就回他一句，已經不在（或昏過去）就只有臨死那句。
+ * ------------------------------------------------------------------ */
+
+mapping LAST_WORDS = ([
+    "taoist" : ({
+        "禿驢 ... 老道 ... 先走一步 ... 你那往生咒 ... 可別 ... 唸錯了 ...",
+        "道兄放心﹐貧僧這回一個字都不唸錯﹐唸完再跟你算這筆帳。",
+        "禿驢 ... 你等等 ... 老道 ... 這就下去 ... 跟你吵 ...",
+    }),
+    "bonze" : ({
+        "道兄 ... 貧僧 ... 四大皆空 ... 就是 ... 你那張符 ... 還是 ... 畫歪了 ...",
+        "死禿驢﹐到這時候還挑老道的符！你給我撐著﹐別走！",
+        "道兄 ... 你走得 ... 太急 ... 符紙 ... 都沒帶上 ...",
+    }),
+]);
+
+void umb_last_words()
+{
+    string other = UMB_ROLE == "taoist" ? "bonze" : "taoist";
+    object partner = umb_find(other);
+    string *w = LAST_WORDS[UMB_ROLE];
+
+    // 一條命只說一次；打鬥中多半是先昏倒再被殺，所以昏倒前就說，死時已經說過就不再說。
+    if( !environment() || !living(this_object()) || query_temp("umb_last_said") ) return;
+    set_temp("umb_last_said", 1);
+    if( objectp(partner) ) {
+        command("say " + w[0]);
+        if( living(partner) ) partner->umb_cmd("say " + w[1]);
+    } else
+        command("say " + w[2]);
+}
+
+// 昏倒後醒過來就算撿回一條命，下次快斷氣時再說一次。
+varargs void revive(int quiet)
+{
+    delete_temp("umb_last_said");
+    ::revive(quiet);
+}
+
+varargs void unconcious(string reason)
+{
+    umb_last_words();
+    ::unconcious(reason);
+}
+
+void die()
+{
+    umb_last_words();
+    ::die();
+}

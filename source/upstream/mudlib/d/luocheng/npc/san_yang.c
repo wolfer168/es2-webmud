@@ -4,10 +4,10 @@
 //   - 70 級、S 級、軍人；精／氣／神 2500／2500／1200；名字用紅色、鬼將用暗藍。
 //   - 出場先不動手，大笑一僧一道好心做壞事；說完（start_battle）對在場的玩家與一僧一道出手，
 //     叫出第一名鬼將，之後每隔 2 tick 再叫一名，共四名，一登場就對在場所有人出手。
-//   - 瀕死時抓一名活著的鬼將吞下補滿；鬼將死光了就吞鬼將的屍體。
+//   - 瀕死時先吞鬼將的屍體（兵器裝備留在地上），沒有屍體才抓活著的鬼將吞下（裝備跟著消失），吞了就補滿（2026-12-29）。
 //   - 施展狂擊（berserk）不扣氣，扣精照舊。
 //   - 身上的千冤甲、斷輪斧、踏冥護腿、縛魂索都不是唯一物品。
-//   - 房間裡沒有玩家一陣子，就帶著鬼將退回地縫（不會一直留在法壇小院）。
+//   - 脫離戰鬥也不會自己消失，要等法壇小院重置（reborn）才帶著鬼將退回地縫（2026-12-29）。
 
 #include <ansi.h>
 #include <npc.h>
@@ -17,12 +17,11 @@
 #define SAN_SEN     1200
 #define OBJ         "/d/luocheng/npc/obj/"
 #define NPCDIR      "/d/luocheng/npc/"
-#define IDLE_LIMIT  60      // 沒有玩家在場多少 tick 就退回地縫
 
 string *GENERALS = ({ "general_hellfire", "general_phosphor", "general_soul_guide", "general_soul_crusher" });
 string *GENERAL_NAMES = ({ "赤獄鬼將", "燐火鬼將", "引魂鬼將", "碎魄鬼將" });
 
-static int berserking, idle, battle;
+static int berserking, battle;
 
 void do_berserk();
 
@@ -66,7 +65,6 @@ void create()
     carry_object(OBJ "nether_legs")->wear();
     carry_object(OBJ "soul_binding_rope")->wear();
     carry_object(OBJ "break_wheel_axe")->wield("twohanded axe");
-    if( clonep() ) call_out("idle_check", 2);
 }
 
 // 出場台詞由法壇小院的一僧一道帶著唸（soul_umbrella.h 的 TALK_BOSS）。
@@ -152,30 +150,33 @@ void restore_all()
     clear_statistic_flags();
 }
 
-// 先吞活著的鬼將；沒有了就吞鬼將的屍體。吞到了回傳 1。
+// 先吞鬼將的屍體（屍體上的兵器裝備留在地上）；沒有屍體才抓活著的鬼將吞下（他身上的裝備跟著消失）。
+// 吞到了回傳 1。（使用者指示，2026-12-29）
 int devour()
 {
     object env = environment();
 
     foreach( object ob in all_inventory(env) ) {
+        if( member_array(ob->query("victim_name"), GENERAL_NAMES) < 0 ) continue;
+        message_vision(CYN "$N撲到" + ob->name() + "上﹐撕下一大塊塞進嘴裡﹐身上的黑氣又濃了幾分。\n" NOR, this_object());
+        all_inventory(ob)->move(env);   // 鬼將的兵器裝備留在地上
+        destruct(ob);
+        restore_all();
+        return 1;
+    }
+    foreach( object ob in all_inventory(env) ) {
         if( ob->query("luocheng_general") && living(ob) ) {
             message_vision(CYN "$N一把抓住$n﹐張口就吞了下去﹐身上的傷口一下子合攏了。\n" NOR, this_object(), ob);
+            foreach( object it in all_inventory(ob) ) destruct(it);   // 連人帶兵器一起吞下，什麼也不留
             destruct(ob);
             restore_all();
             return 1;
         }
     }
-    foreach( object ob in all_inventory(env) ) {
-        if( member_array(ob->query("victim_name"), GENERAL_NAMES) < 0 ) continue;
-        message_vision(CYN "$N撲到" + ob->name() + "上﹐撕下一大塊塞進嘴裡﹐身上的黑氣又濃了幾分。\n" NOR, this_object());
-        all_inventory(ob)->move(env);   // 鬼將的兵器留在地上
-        destruct(ob);
-        restore_all();
-        return 1;
-    }
     return 0;
 }
 
+// 房間重置（reborn）時由法壇小院呼叫：散殃帶著鬼將退回地縫。打不完、沒人打都不會自己消失。
 void retreat()
 {
     object env = environment();
@@ -196,20 +197,6 @@ static void heart_beat()
     if( battle && env && living(this_object()) && near_death() ) devour();
     ::heart_beat();
     if( !this_object() || !(env = environment()) ) return;
-}
-
-// 每 tick 看一次房間裡有沒有玩家；連續一陣子沒有就退回地縫（用 call_out，不靠心跳）。
-void idle_check()
-{
-    object env = environment();
-
-    if( !this_object() ) return;
-    if( env && sizeof(filter_array(all_inventory(env), (: userp($1) :))) ) idle = 0;
-    else if( ++idle >= IDLE_LIMIT ) {
-        retreat();
-        return;
-    }
-    call_out("idle_check", 2);
 }
 
 void die()
