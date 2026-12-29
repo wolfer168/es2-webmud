@@ -46,6 +46,7 @@ void general_setup()
     set_stat_maximum("sen", GENERAL_SEN);
     set("recovery_msg", CYN "\n$N從懷裡摸出一顆黑丹吞下﹐一股陰氣從$N身上湧了出來﹐四下登時冷得像冰窖一樣。\n\n" NOR);
     set_power("S");
+    set_attr("con", 60);   // 根骨 60（使用者指示，2026-12-29）；在 setup() 前設，形體上限照根骨 x 5 算成 300
 }
 
 void do_berserk()
@@ -65,7 +66,6 @@ varargs int consume_stat(string type, int damage, object who)
 void general_after_setup()
 {
     set_recovery(1);   // 一顆鬼丹
-    set_attr("con", 60);   // 根骨 60（使用者指示，2026-12-29）
     foreach( string st, int v in ([ "gin": GENERAL_GIN, "kee": GENERAL_KEE, "sen": GENERAL_SEN ]) ) {
         set_stat_effective(st, v);
         set_stat_current(st, v);

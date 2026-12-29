@@ -54,8 +54,8 @@ void create()
     set_stat_maximum("kee", SAN_KEE);
     set_stat_maximum("sen", SAN_SEN);
     set_power("S");
+    set_attr("con", 80);   // 根骨 80（使用者指示，2026-12-29）；要在 setup() 前設，形體上限才會照根骨 x 5 算成 400
     setup();
-    set_attr("con", 80);   // 根骨 80（使用者指示，2026-12-29）
     foreach( string st, int v in ([ "gin": SAN_GIN, "kee": SAN_KEE, "sen": SAN_SEN ]) ) {
         set_stat_effective(st, v);
         set_stat_current(st, v);

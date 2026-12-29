@@ -219,4 +219,7 @@ def test_boss_devour_order_and_last_words():
     # 出場：四名鬼將一次叫出來，舔嘴唇那句拿掉
     assert 'summon_all' in boss and '舔了舔嘴唇' not in h and '一個也別想走！' in h
     g = read(L / 'npc/ghost_general.h')
+    # 根骨要在 setup() 之前設，形體上限才會照根骨 x 5 算（散殃 400、鬼將 300）
+    assert boss.index('set_attr("con", 80)') < boss.index('setup();')
+    assert g.index('set_attr("con", 60)') < g.index('void general_after_setup')
     assert 'set_attr("con", 60)' in g and 'general_eat_pill' in g and 'yin_burst();' in g
