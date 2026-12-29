@@ -108,7 +108,7 @@ void umb_run(object me, mixed *lines, int i, int keep)
         umb_run(me, lines, i + 1, keep);
         return;
     }
-    call_out("umb_run", lines[i][3] * UMB_TICK + 1, me, lines, i + 1, keep);
+    call_out("umb_run", lines[i][3] * UMB_TICK, me, lines, i + 1, keep);
 }
 
 varargs void umb_start(object me, mixed *lines, int keep)
@@ -185,16 +185,12 @@ mixed *TALK_BOSS = ({
     ({ "taoist", "cyn",   "$N繞著院子補插一圈桃木樁﹐空空和尚盤膝坐在中間﹐把收魂傘慢慢撐開。", 2 }),
     ({ "bonze",  "cyn",   "傘裡的冤魂一湧而出﹐院子裡陰風大作﹐桃木樁一根接一根裂開。", 1 }),
     ({ "bonze",  "call",  "umb_return_empty", 1 }),
-    // 散殃出場到開口這幾句在同一個 tick 內說完（停頓 0），之後才是兩人的台詞（使用者指示，2026-12-29）。
+    // 散殃出場到開口這幾句在同一個 tick 內說完（停頓 0）（使用者指示，2026-12-29）。
     ({ "taoist", "cyn",   "地面喀啦一聲裂開一道縫﹐一股腥臭的黑氣從縫裡冒了上來。", 0 }),
     ({ "taoist", "call",  "umb_spawn_boss", 0 }),
     ({ "boss",   "act",   "仰天大笑|好一個和尚﹐好一個道士！", 0 }),
     ({ "boss",   "say",   "本王在下面餓了不知多少年﹐你們倒好﹐替本王把一城的冤魂收齊了。", 1 }),
-    ({ "taoist", "act",   "罵道|都是你這禿驢﹐說什麼一次超度乾淨！", 1 }),
-    ({ "bonze",  "act",   "罵道|是誰說傘裡越多越好的？", 1 }),
-    ({ "taoist", "act",   "一把將和尚扯到身後﹐抽出桃木劍|躲好﹐別礙事。", 1 }),
-    ({ "bonze",  "act",   "又擋到老道身前﹐雙掌合十|阿彌陀佛﹐道兄先走。", 1 }),
-    // 再過 1 tick，四名鬼將一次全部出來，散殃開口後開戰。
+    // 下一個 tick：四名鬼將一次全部出來，散殃開口後當下開戰；從地裂到開打共 2 tick（使用者指示，2026-12-29，老道與和尚的台詞拿掉）。
     ({ "boss",   "call",  "start_battle", 0 }),
     ({ "boss",   "say",   "一個也別想走！", 0 }),
 });
