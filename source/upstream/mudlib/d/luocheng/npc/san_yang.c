@@ -128,6 +128,8 @@ void start_battle(object me)
     set("attitude", "aggressive");
     summon_all();
     attack_all(this_object());
+    // 下 kill 之後才開口，前後各空一行（使用者指示，2026-12-29）。
+    message_vision("\n$N說道﹕" HIG "一個也別想走！\n" NOR "\n", this_object());
 }
 
 /* ------------------------------------------------------------------
