@@ -1,5 +1,5 @@
 #include <ansi.h>
-// /d/luocheng/npc/town_god.c — 羅城 NPC：城隍爺，坐在破廟（d/luocheng/ruined_temple）。複製自 /d/wutang/npc/town_god.c（有特殊功能的 NPC 各區一份）。
+// /d/luocheng/npc/town_god.c — 羅城 NPC：城隍爺，坐在東城門外的破廟（d/luocheng/ruined_temple）。複製自 /d/wutang/npc/town_god.c（有特殊功能的 NPC 各區一份）。
 
 inherit "/d/npc/ghost/std_ghost";
 

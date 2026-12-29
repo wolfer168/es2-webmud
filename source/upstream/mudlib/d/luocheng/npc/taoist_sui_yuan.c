@@ -1,5 +1,5 @@
-// /d/luocheng/npc/taoist_sui_yuan.c — 羅城 NPC：「半吊子」隨緣老道，在破廟（d/luocheng/ruined_temple.c）。
-// 收魂傘任務的起點：當下看得見鬼的人走進破廟，他才搭話。嘴硬、符畫得歪，相信先收再說；
+// /d/luocheng/npc/taoist_sui_yuan.c — 羅城 NPC：「半吊子」隨緣老道，在法壇小院（d/luocheng/altar_yard.c）。
+// 收魂傘任務的起點：當下看得見鬼的人走進法壇小院，他才搭話。嘴硬、符畫得歪，相信先收再說；
 // 法力不夠，要靠空空和尚加持。和空空和尚一見面就鬥嘴，誰也少不了誰。
 // 任務流程與台詞見 soul_umbrella.h、docs/AREA_LUOCHENG.md（使用者定案，2026-12-28）。
 

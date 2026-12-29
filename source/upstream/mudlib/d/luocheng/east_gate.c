@@ -14,6 +14,7 @@ LONG
     );
     set("exits", ([
         "west" : __DIR__"east_street2",
+        "east" : __DIR__"ruined_temple",
         "northeast" : __DIR__"mountain_foot",
         "southeast" : __DIR__"burning_pit",
     ]));

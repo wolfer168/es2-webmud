@@ -5736,8 +5736,8 @@
       "y": -2
     },
     {
-      "id": "/d/luocheng/ruined_temple",
-      "label": "破廟",
+      "id": "/d/luocheng/altar_yard",
+      "label": "法壇小院",
       "area": "羅城",
       "x": 9,
       "y": -3
@@ -5847,6 +5847,13 @@
       "label": "東城門",
       "area": "羅城",
       "x": 13,
+      "y": -2
+    },
+    {
+      "id": "/d/luocheng/ruined_temple",
+      "label": "破廟",
+      "area": "羅城",
+      "x": 14,
       "y": -2
     },
     {
@@ -16198,7 +16205,7 @@
     },
     {
       "from": "/d/luocheng/west_street",
-      "to": "/d/luocheng/ruined_temple",
+      "to": "/d/luocheng/altar_yard",
       "direction": "north",
       "resolved": true
     },
@@ -16209,7 +16216,7 @@
       "resolved": true
     },
     {
-      "from": "/d/luocheng/ruined_temple",
+      "from": "/d/luocheng/altar_yard",
       "to": "/d/luocheng/west_street",
       "direction": "south",
       "resolved": true
@@ -16374,6 +16381,18 @@
       "from": "/d/luocheng/herb_shop",
       "to": "/d/luocheng/east_street2",
       "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/east_gate",
+      "to": "/d/luocheng/ruined_temple",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/luocheng/ruined_temple",
+      "to": "/d/luocheng/east_gate",
+      "direction": "west",
       "resolved": true
     },
     {

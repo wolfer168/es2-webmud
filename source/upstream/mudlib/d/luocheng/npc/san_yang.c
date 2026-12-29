@@ -1,4 +1,4 @@
-// /d/luocheng/npc/san_yang.c — 羅城：鬼王散殃。收魂傘裡收了 81 隻以上的孤魂野鬼交給破廟的一僧一道，
+// /d/luocheng/npc/san_yang.c — 羅城：鬼王散殃。收魂傘裡收了 81 隻以上的孤魂野鬼交給法壇小院的一僧一道，
 // 兩人開壇超度時地府裂開，他從地縫裡爬出來（d/luocheng/npc/soul_umbrella.h 的 TALK_BOSS）。
 // 設計見 docs/AREA_LUOCHENG.md「鬼王散殃」（使用者定案，2026-12-28）：
 //   - 70 級、S 級、軍人；精／氣／神 2500／2500／1200；名字用紅色、鬼將用暗藍。
@@ -7,7 +7,7 @@
 //   - 瀕死時抓一名活著的鬼將吞下補滿；鬼將死光了就吞鬼將的屍體。
 //   - 施展狂擊（berserk）不扣氣，扣精照舊。
 //   - 身上的千冤甲、斷輪斧、踏冥護腿、縛魂索都不是唯一物品。
-//   - 房間裡沒有玩家一陣子，就帶著鬼將退回地縫（不會一直留在破廟）。
+//   - 房間裡沒有玩家一陣子，就帶著鬼將退回地縫（不會一直留在法壇小院）。
 
 #include <ansi.h>
 #include <npc.h>
@@ -69,7 +69,7 @@ void create()
     if( clonep() ) call_out("idle_check", 2);
 }
 
-// 出場台詞由破廟的一僧一道帶著唸（soul_umbrella.h 的 TALK_BOSS）。
+// 出場台詞由法壇小院的一僧一道帶著唸（soul_umbrella.h 的 TALK_BOSS）。
 void umb_cmd(string str) { command(str); }
 
 void do_berserk()
