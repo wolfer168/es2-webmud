@@ -5736,8 +5736,8 @@
       "y": -2
     },
     {
-      "id": "/d/luocheng/mortuary",
-      "label": "義莊",
+      "id": "/d/luocheng/ruined_temple",
+      "label": "破廟",
       "area": "羅城",
       "x": 9,
       "y": -3
@@ -16198,7 +16198,7 @@
     },
     {
       "from": "/d/luocheng/west_street",
-      "to": "/d/luocheng/mortuary",
+      "to": "/d/luocheng/ruined_temple",
       "direction": "north",
       "resolved": true
     },
@@ -16209,7 +16209,7 @@
       "resolved": true
     },
     {
-      "from": "/d/luocheng/mortuary",
+      "from": "/d/luocheng/ruined_temple",
       "to": "/d/luocheng/west_street",
       "direction": "south",
       "resolved": true

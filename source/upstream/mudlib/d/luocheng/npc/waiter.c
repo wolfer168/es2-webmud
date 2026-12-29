@@ -19,7 +19,7 @@ void create()
         (: command, "yawn" :),
         (: command, "emote 拿抹布在桌上隨手抹了兩下﹐又靠回柱子邊。" :),
         (: command, "say 客官要吃什麼跟掌櫃說﹐小的腿痠。" :),
-        (: command, "say 前兩天又有人說在義莊門口看見白影子 ... 小的才不信。" :),
+        (: command, "say 前兩天又有人說在破廟門口看見白影子 ... 小的才不信。" :),
     }));
     set_power("C");
     setup();

@@ -1,5 +1,5 @@
 // /d/luocheng/npc/innkeeper.c — 羅城 NPC：掌櫃（Innkeeper，舊站人物），在羅城客棧（d/luocheng/inn.c）。
-// 賣饅頭與水袋。區域文件見 docs/AREA_LUOCHENG.md。
+// 賣饅頭與小水袋。區域文件見 docs/AREA_LUOCHENG.md。
 
 #include <npc.h>
 inherit F_VILLAGER;
@@ -30,7 +30,7 @@ void create()
     }));
     set("merchandise", ([
         "/obj/food/manto" : 30,
-        "/d/npc/obj/waterskin" : 20,
+        "/d/luocheng/npc/obj/small_waterskin" : 20,
     ]));
     set_power("C");
     setup();

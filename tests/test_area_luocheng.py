@@ -84,11 +84,11 @@ def test_room_text_rules():
             assert '舊站原文' in read(p), p.stem
 
 
-def test_safe_rooms_and_mortuary():
+def test_safe_rooms_and_ruined_temple():
     for stem in ('inn', 'pawnshop', 'herb_shop'):
         assert 'set("no_fight", 1)' in read(L / f'{stem}.c'), stem
     assert 'valid_startroom' in read(L / 'inn.c')
-    assert 'no_fight' not in read(L / 'mortuary.c')   # 鬼王在義莊出現，要打得起來
+    assert 'no_fight' not in read(L / 'ruined_temple.c')   # 鬼王在破廟出現，要打得起來
 
 
 def test_explore_actions_hint_only_in_details():
@@ -184,3 +184,12 @@ def test_static_map():
         if base not in vec:
             continue
         assert (b['x'] - a['x'], b['y'] - a['y']) == vec[base], (e['from'], d)
+
+
+def test_ruined_temple_town_god():
+    """破廟有城隍爺讓鬼魂還陽（使用者指示，2026-12-29）；城隍爺不給收魂傘收。"""
+    room = read(L / 'ruined_temple.c')
+    assert 'npc/town_god' in room and '"破廟"' in room
+    god = read(L / 'npc/town_god.c')
+    assert 'do_register' in god and 'no_capture' in god
+    assert 'small_waterskin' in read(L / 'npc/innkeeper.c')
