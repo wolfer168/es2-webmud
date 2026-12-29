@@ -1,9 +1,9 @@
 // /d/luocheng/npc/san_yang.c — 羅城：鬼王散殃。收魂傘裡收了 81 隻以上的孤魂野鬼交給法壇小院的一僧一道，
 // 兩人開壇超度時地府裂開，他從地縫裡爬出來（d/luocheng/npc/soul_umbrella.h 的 TALK_BOSS）。
 // 設計見 docs/AREA_LUOCHENG.md「鬼王散殃」（使用者定案，2026-12-28）：
-//   - 70 級、S 級、軍人；精／氣／神 2500／2500／1200；名字用紅色、鬼將用暗藍。
+//   - 70 級、S 級、軍人；精／氣／神 2500／4000／1200、根骨 80（2026-12-29）；名字用紅色、鬼將用暗藍。
 //   - 出場先不動手，大笑一僧一道好心做壞事；說完（start_battle）對在場的玩家與一僧一道出手，
-//     叫出第一名鬼將，之後每隔 2 tick 再叫一名，共四名，一登場就對在場所有人出手。
+//     四名鬼將一次全部叫出來，一登場就對在場所有人出手（2026-12-29 改：原本每隔 2 tick 一名）。
 //   - 瀕死時先吞鬼將的屍體（兵器裝備留在地上），沒有屍體才抓活著的鬼將吞下（裝備跟著消失），吞了就補滿（2026-12-29）。
 //   - 施展狂擊（berserk）不扣氣，扣精照舊。
 //   - 身上的千冤甲、斷輪斧、踏冥護腿、縛魂索都不是唯一物品。
@@ -13,7 +13,7 @@
 #include <npc.h>
 
 #define SAN_GIN     2500
-#define SAN_KEE     2500
+#define SAN_KEE     4000    // 使用者指示，2026-12-29（原 2500）
 #define SAN_SEN     1200
 #define OBJ         "/d/luocheng/npc/obj/"
 #define NPCDIR      "/d/luocheng/npc/"
@@ -55,6 +55,7 @@ void create()
     set_stat_maximum("sen", SAN_SEN);
     set_power("S");
     setup();
+    set_attr("con", 80);   // 根骨 80（使用者指示，2026-12-29）
     foreach( string st, int v in ([ "gin": SAN_GIN, "kee": SAN_KEE, "sen": SAN_SEN ]) ) {
         set_stat_effective(st, v);
         set_stat_current(st, v);
@@ -111,8 +112,12 @@ void summon_general(int i)
     g->move(environment());
     message_vision(CYN "散殃一揮手﹐地縫裡爬出一名披著殘甲的鬼將﹐正是$N。\n" NOR, g);
     attack_all(g);
-    if( i + 1 < sizeof(GENERALS) )
-        call_out("summon_general", 2 * 2, i + 1);   // 每隔 2 tick（1 tick = 2 秒）
+}
+
+// 四名鬼將一次全部叫出來（使用者指示，2026-12-29；原本每隔 2 tick 一名）。
+void summon_all()
+{
+    for( int i = 0; i < sizeof(GENERALS); i++ ) summon_general(i);
 }
 
 void start_battle(object me)
@@ -121,8 +126,8 @@ void start_battle(object me)
     battle = 1;
     environment()->set_temp("luocheng_boss", 1);
     set("attitude", "aggressive");
+    summon_all();
     attack_all(this_object());
-    summon_general(0);
 }
 
 /* ------------------------------------------------------------------
@@ -133,9 +138,9 @@ int near_death()
 {
     mapping ex = query_exhausted(), de = query_destroyed();
 
-    foreach( string st in ({ "gin", "kee", "sen" }) ) {
+    foreach( string st in ({ "gin", "kee", "sen", "HP" }) ) {
         if( (mapp(ex) && ex[st]) || (mapp(de) && de[st]) ) return 1;
-        if( query_stat(st) * 10 < query_stat_maximum(st) ) return 1;
+        if( query_stat_maximum(st) > 0 && query_stat(st) * 10 < query_stat_maximum(st) ) return 1;
     }
     return 0;
 }
@@ -165,7 +170,7 @@ int devour()
         return 1;
     }
     foreach( object ob in all_inventory(env) ) {
-        if( ob->query("luocheng_general") && living(ob) ) {
+        if( ob->query("luocheng_general") && !ob->is_corpse() ) {   // 昏倒的鬼將也算
             message_vision(CYN "$N一把抓住$n﹐張口就吞了下去﹐身上的傷口一下子合攏了。\n" NOR, this_object(), ob);
             foreach( object it in all_inventory(ob) ) destruct(it);   // 連人帶兵器一起吞下，什麼也不留
             destruct(ob);
@@ -193,10 +198,18 @@ static void heart_beat()
 {
     object env = environment();
 
-    // 吞鬼將要趕在系統處理昏倒、死亡（::heart_beat）之前。
-    if( battle && env && living(this_object()) && near_death() ) devour();
+    // 吞鬼將要趕在系統處理昏倒、死亡（::heart_beat）之前；形體（HP）被打爆也算瀕死（2026-12-29 補上）。
+    // 不限任務叫出來的（巫師直接複製的也算），也不限打鬥中（2026-12-29 修正）。
+    if( env && living(this_object()) && near_death() ) devour();
     ::heart_beat();
     if( !this_object() || !(env = environment()) ) return;
+}
+
+// 不在心跳裡被打昏時也先吞；斷氣都在心跳裡處理，心跳一開頭已先吞過（2026-12-29 修正）。
+varargs void unconcious(string reason)
+{
+    if( environment() && devour() ) return;
+    ::unconcious(reason);
 }
 
 void die()

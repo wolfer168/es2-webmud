@@ -135,8 +135,8 @@ def test_umbrella_capture_rule():
 def test_boss_and_generals():
     s = read(L / 'npc/san_yang.c')
     assert 'set_level(70)' in s and 'set_power("S")' in s and 'set_class("soldier")' in s
-    assert '#define SAN_GIN     2500' in s and '#define SAN_KEE     2500' in s and '#define SAN_SEN     1200' in s
-    assert 'call_out("summon_general", 2 * 2' in s and 'GENERAL_NAMES' in s and 'victim_name' in s
+    assert '#define SAN_GIN     2500' in s and '#define SAN_KEE     4000' in s and 'set_attr("con", 80)' in s and '#define SAN_SEN     1200' in s
+    assert 'summon_all' in s and 'GENERAL_NAMES' in s and 'victim_name' in s
     g = read(L / 'npc/ghost_general.h')
     assert 'set_level(60)' in g and 'set_recovery(1)' in g and 'start_busy(2)' in g
     assert '#define GENERAL_GIN     1500' in g and '#define GENERAL_KEE     2000' in g and '#define GENERAL_SEN     1000' in g
@@ -209,8 +209,14 @@ def test_oolong_pill():
 def test_boss_devour_order_and_last_words():
     """散殃先吞屍體再吞活鬼將、只在房間重置時退場；一僧一道臨死互相調侃（使用者指示，2026-12-29）。"""
     boss = read(L / 'npc/san_yang.c')
-    assert boss.index('victim_name') < boss.index('luocheng_general") && living(ob)')
+    assert boss.index('victim_name') < boss.index('luocheng_general") && !ob->is_corpse()')
     assert 'idle_check' not in boss
     assert 'retreat()' in read(L / 'altar_yard.c')
     h = read(L / 'npc/soul_umbrella.h')
     assert 'LAST_WORDS' in h and 'unconcious' in h and ' ... ' in h
+    # 一下子被打到昏倒、斷氣或爆形體，只要場上還有鬼將（含屍體）就先吞（2026-12-29）
+    assert 'varargs void unconcious' in boss and 'devour() ) return;' in boss and '"HP"' in boss
+    # 出場：四名鬼將一次叫出來，舔嘴唇那句拿掉
+    assert 'summon_all' in boss and '舔了舔嘴唇' not in h and '一個也別想走！' in h
+    g = read(L / 'npc/ghost_general.h')
+    assert 'set_attr("con", 60)' in g and 'general_eat_pill' in g and 'yin_burst();' in g
