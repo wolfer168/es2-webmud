@@ -193,3 +193,11 @@ def test_ruined_temple_town_god():
     god = read(L / 'npc/town_god.c')
     assert 'do_register' in god and 'no_capture' in god
     assert 'small_waterskin' in read(L / 'npc/innkeeper.c')
+
+
+def test_oolong_pill():
+    """烏龍丸：比烏心丹強一倍（精氣各 30）、飲水食物減半（水 15、食物 3）（使用者指示，2026-12-29）。"""
+    p = read(L / 'npc/obj/oolong_pill.c')
+    for s in ('"gin", 30', '"kee", 30', '"water", 15', '"food", 3'):
+        assert s in p
+    assert 'npc/obj/oolong_pill' in read(L / 'npc/old_huang.c')
