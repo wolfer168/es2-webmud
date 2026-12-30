@@ -124,6 +124,8 @@ def test_quest_npcs():
 def test_umbrella_capture_rule():
     u = read(L / 'npc/obj/soul_umbrella.c')
     assert 'add_action("do_capture", "capture")' in u and '(capture)' in u
+    # inherits() 要共用檔在記憶體裡才準，比對前一定要先載入
+    assert 0 < u.find('load_object(GHOST_BASE);') < u.find('inherits(GHOST_BASE, ob)')
     assert 'inherits(GHOST_BASE, ob)' in u and 'no_capture' in u and '"life_form") == "ghost"' in u
     assert 'apply/vision_of_ghost' in u and 'no_fight' not in u.split('int do_capture')[1]
     assert '收魂傘內共有 " + ghosts + " 隻孤魂野鬼。' in u

@@ -55,6 +55,9 @@ void init()
 
 int capturable(object ob)
 {
+    // inherits() 要鬼魂共用檔正在記憶體裡才準；它閒置會被 clean_up 清掉，
+    // 那時所有的鬼都會被當成不是鬼，所以比對前先載入。
+    load_object(GHOST_BASE);
     return objectp(ob) && !userp(ob) && ob->query("life_form") == "ghost"
         && inherits(GHOST_BASE, ob) && !ob->query("no_capture");
 }
