@@ -276,14 +276,17 @@ int accept_object(object player, object ob)
 			command("say 這梳子哪來的﹖婆婆可不收來路不明的東西。");
 			return notify_fail("");
 		}
-		command("say 咦﹖這 ... 這是 ... 我的梳子﹗");
+		// 等「交給」那行先出現，再開口（使用者指示，2026-12-30）。
 		call_out("drop_item", 1, ob);
 		if( player->query_temp(GAVE_MARK) ) {
-			do_chat((: command, "say 唉 ... 人老了﹐連隨身的梳子都常常丟掉。" :));
+			do_chat(({
+				(: command, "say 咦﹖這 ... 這是 ... 我的梳子﹗" :),
+				(: command, "say 唉 ... 人老了﹐連隨身的梳子都常常丟掉。" :),
+			}));
 			return 1;
 		}
 		player->set_temp(GAVE_MARK, 1);
-		do_chat((: ask_join, player :));
+		do_chat(({ (: command, "say 咦﹖這 ... 這是 ... 我的梳子﹗" :), (: ask_join, player :) }));
 		return 1;
 	}
 	if( ob->id("__ID_CHALLIE__") )	{

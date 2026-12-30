@@ -267,7 +267,7 @@ int accept_object(object who, object ob)
     foreach(string k in values(HERBS))
         if( who->query(GOT + k) ) n++;
     if( n < sizeof(HERBS) ) {
-        message_vision(CYN "$N接過" + ob->name() + "湊近聞了聞﹐收進袖裡。\n" NOR, this_object());
+        call_out("smell_herb", 0, ob->name());   // 等「交給」那行先出現，再聞（使用者指示，2026-12-30）
         return 1;
     }
     adv_set_stage(who, ADV_SKILL, 2);
@@ -277,6 +277,11 @@ int accept_object(object who, object ob)
         ({ "say", "捧到正殿去﹐對著菩薩祝禱 (pray) 一遍﹐中途不能停。", 0 }),
     }));
     return 1;
+}
+
+void smell_herb(string herb)
+{
+    message_vision(CYN "$N接過" + herb + "湊近聞了聞﹐收進袖裡。\n" NOR, this_object());
 }
 
 void drop_item(object ob)

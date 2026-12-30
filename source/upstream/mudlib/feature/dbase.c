@@ -48,8 +48,13 @@ varargs mixed query (string prop, int raw) {
 
     if( raw ) return data;
 
-    if( undefinedp(data) && default_ob )
+    if( undefinedp(data) && default_ob ) {
+        // 原型已被清掉、要重新載入時，檔案可能已經搬家（沒重開就更新）：先換成新路徑，
+        // 否則載不到檔案就出錯，裝著這件物品的箱子、當鋪整份清單都出不來（docs/NPC_ITEM_PLACEMENT.md）。
+        if( stringp(default_ob) && !find_object(default_ob) )
+            default_ob = MOVED_PATH_D->resolve(default_ob);
         data = default_ob->query(prop, 1);
+    }
 
     if( (fp = functionp(data)) & FP_OWNER_DESTED ) {
         if( fp & FP_NOT_BINDABLE ) {

@@ -67,6 +67,7 @@ NPC 與道具檔案**照它出現的位置、和誰帶著它來擺放**，比照
 1. 要搬的檔案裡用 `__DIR__` 寫的路徑先改成完整路徑（`__DIR__` 是「檔案所在的資料夾」，搬家後意思會變）。
 2. 用 `git mv` 搬檔，再把所有寫到舊路徑的地方改成新路徑：房間、NPC、道具、`docs/`、`tests/`、`catalog/`。
 3. 把「舊路徑 新路徑」加到 `source/upstream/mudlib/adm/etc/moved_paths` 最後面（舊的不要刪）。
+   放在箱子、當鋪裡的舊物品也靠這份表找到新檔案（`feature/dbase.c`，2026-12-30），對照表更新後會自動重讀。
    玩家私人儲物箱、自動載入的物品存的是物品檔路徑；取出時 `/adm/daemons/moved_pathd.c` 會照這張表換成新路徑，玩家的東西不會不見。
 4. 測試要找搬走的檔案，用 `tests/placement.py` 的 `resolve()`、`current()`、`LibDir`（它們讀同一張對照表）。
 5. 跑 `python3 tools/check_item_placement.py`、`pytest tests/`、`python3 tools/check_big5_text.py`。

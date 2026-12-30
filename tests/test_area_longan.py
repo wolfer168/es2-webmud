@@ -157,6 +157,10 @@ def test_dragon_and_pearl():
     d = read(L / 'npc/black_dragon.c')
     assert 'set_beast(10);' in d and 'pearl_in_world()' in d and 'set("attitude", "aggressive");' in d
     assert d.index('set_attr("con", 80)') < d.index('setup();')
+    # 加強（使用者同意，2026-12-30）：野獸技能 150（要在 setup() 之後才不會被 set_beast 蓋掉）、臂力 50、法術 30%、回氣兩次
+    assert d.index('setup();') < d.index('set_skill("beast", 150);')
+    assert d.index('set_attr("str", 50);') < d.index('setup();')
+    assert 'set("chat_chance_combat", 30);' in d and 'set_recovery(2);' in d and 'recovery_msg' in d
     p = read(MUD / 'd/npc/obj/dragon_pearl.c')   # 龍安、水月村兩區都用，2026-12-30 搬到 /d/npc/obj/
     assert '"dragon pearl", "pearl"' in p and 'add_action("do_roll", "roll")' in p and '/d/longan/lakeshore' in p
     assert '/d/longan/lake_cave' in p and '/d/longan/cave_bottom' in p
