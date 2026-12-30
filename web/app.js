@@ -1331,12 +1331,15 @@ function renderLocalMap(){
   const xy=(id)=>{const p=visible.get(id);return p?[cx+p[0]*sx,cy+p[1]*sy]:null;};
   const edgeSeen=new Map();
   for(const [from] of visible)for(const e of adjacency.get(from)||[]){
-    const slope=isSlopeExit(e.direction);
-    if(!visible.has(e.to)||!(vec[e.direction]||slope)||!sameMapLayer(currentRoomId,e.to))continue;const a=xy(from),b=xy(e.to);if(!a||!b)continue;
+    const slope=isSlopeExit(e.direction),hidden=!!e.hidden;
+    // 隱藏通道（要解謎或 climb、push、enter 這類動作才過得去，見 tools/mark_hidden_map_exits.py）不論方向名稱，
+    // 兩間房在同一層、都看得到時就連線；同一格的（例如崖下崖頂）不畫。
+    if(!visible.has(e.to)||!(vec[e.direction]||slope||hidden)||!sameMapLayer(currentRoomId,e.to))continue;const a=xy(from),b=xy(e.to);if(!a||!b||(a[0]===b[0]&&a[1]===b[1]))continue;
     // 同一對房間只畫一條線；平面出口優先，若兩邊都是上下坡出口（westup / eastdown 這類）才畫成虛線。
-    const key=[from,e.to].sort().join('↔');const prev=edgeSeen.get(key);if(prev){if(!slope)prev.classList.remove('slope');continue;}
+    // 任一個方向是隱藏通道，整條線畫成隱藏通道的點狀虛線（使用者指示，2026-12-30）。
+    const key=[from,e.to].sort().join('↔');const prev=edgeSeen.get(key);if(prev){if(!slope)prev.classList.remove('slope');if(hidden)prev.classList.add('hidden');continue;}
     const line=document.createElementNS(NS,'line');edgeSeen.set(key,line);
-    line.setAttribute('x1',a[0]);line.setAttribute('y1',a[1]);line.setAttribute('x2',b[0]);line.setAttribute('y2',b[1]);line.setAttribute('class','map-edge'+((a[0]!==b[0]&&a[1]!==b[1])?' diagonal':'')+(slope?' slope':''));svg.appendChild(line);
+    line.setAttribute('x1',a[0]);line.setAttribute('y1',a[1]);line.setAttribute('x2',b[0]);line.setAttribute('y2',b[1]);line.setAttribute('class','map-edge'+((a[0]!==b[0]&&a[1]!==b[1])?' diagonal':'')+(slope&&!hidden?' slope':'')+(hidden?' hidden':''));svg.appendChild(line);
   }
   for(const [id] of visible){
     const [x,y]=xy(id),raw=nodeById.get(id)?.label||'',lines=mapLabelLines(raw),g=document.createElementNS(NS,'g');
@@ -1367,7 +1370,8 @@ function movementDirection(command){
 function optimisticMapMove(command){
   if(!currentRoomId)return false;
   const dir=movementDirection(command);if(!dir)return false;
-  const edge=(adjacency.get(currentRoomId)||[]).find(e=>String(e.direction||'').toLowerCase()===dir);
+  // 隱藏通道（climb、push 這類要動作或解謎才過得去的）不先移動標記：動作不一定成功，等伺服器回報所在房間再移。
+  const edge=(adjacency.get(currentRoomId)||[]).find(e=>!e.hidden&&String(e.direction||'').toLowerCase()===dir);
   if(!edge?.to||!nodeById.has(edge.to))return false;
   predictedRoomId=edge.to;currentRoomId=edge.to;exploredRooms.add(edge.to);scheduleTopologyCacheSave();renderLocalMap();
   const crt=document.querySelector('#consoleRoomTitle'),label=safeMapLabel(nodeById.get(edge.to)?.label||'');if(crt&&label)crt.textContent=label;

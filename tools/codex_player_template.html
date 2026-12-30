@@ -684,13 +684,16 @@ html.embed .tools { padding-top: 10px; }
       rs.forEach(r => inLayer[r.id] = r);
       let lines = '';
       const seen = new Set();
-      rs.forEach(r => Object.values(r.exits).forEach(t => {
+      // 隱藏通道（要解謎或特殊動作才過得去）：兩間房之間任一個方向是隱藏通道，連線畫成虛線，比照網頁版地圖
+      const hid = new Set();
+      rs.forEach(r => (r.hidden || []).forEach(t => hid.add([r.id, t].sort().join('|'))));
+      rs.forEach(r => [...Object.values(r.exits), ...(r.hidden || [])].forEach(t => {
         const o = inLayer[t];
-        if (!o) return;
+        if (!o || (o.pos[0] === r.pos[0] && o.pos[1] === r.pos[1])) return;
         const k = [r.id, t].sort().join('|');
         if (seen.has(k)) return;
         seen.add(k);
-        lines += `<line x1="${px(r) + CW / 2}" y1="${py(r) + CH / 2}" x2="${px(o) + CW / 2}" y2="${py(o) + CH / 2}"/>`;
+        lines += `<line${hid.has(k) ? ' class="cmd"' : ''} x1="${px(r) + CW / 2}" y1="${py(r) + CH / 2}" x2="${px(o) + CW / 2}" y2="${py(o) + CH / 2}"/>`;
       }));
       // 同一格疊了好幾間（例如迷宮）時，比照網頁版只畫一格
       const cells = rs.filter(r => !r.stacked).map(r => {
@@ -705,7 +708,7 @@ html.embed .tools { padding-top: 10px; }
       const title = zs.length > 1 ? `<div class="layer-title">${lnames.length ? esc(lnames.join('／')) : `樓層 ${z >= 0 ? '+' : ''}${z}`}</div>` : '';
       return `${title}<div class="map-scroll"><svg class="map" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(area.name)} 地圖">${lines}${cells}</svg></div>`;
     }).join('');
-    const legend = `<div class="map-legend"><span>● 有人物</span><span>↑↓ 上下樓</span><span>⇢ 通往其他區域</span><span>沒有連線的格子，入口得靠自己找</span></div>`;
+    const legend = `<div class="map-legend"><span>● 有人物</span><span>↑↓ 上下樓</span><span>⇢ 通往其他區域</span><span>虛線：隱藏通道</span><span>沒有連線的格子，入口得靠自己找</span></div>`;
     const room = state.room && D.rooms[state.room] && areaOfRoom[state.room] === area.key ? D.rooms[state.room] : null;
     const roomPanel = room ? `<div class="panel"><h3>${esc(room.short)}</h3>` +
       (room.long ? `<p class="long" style="font-size:0.92rem">${ansi(room.long)}</p>` : '') +

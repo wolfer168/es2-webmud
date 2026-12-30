@@ -7960,7 +7960,8 @@
       "from": "/d/wutang/temple",
       "to": "/d/wutang/temple_yard",
       "direction": "enter",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/wutang/temple_yard",
@@ -7990,7 +7991,8 @@
       "from": "/d/wutang/temple_road_n",
       "to": "/d/wutang/yan_gate",
       "direction": "enter",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/wutang/path_e",
@@ -8026,7 +8028,8 @@
       "from": "/d/wutang/temple_road_s",
       "to": "/d/wutang/dark_alley_e",
       "direction": "enter",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/wutang/market_square",
@@ -8188,7 +8191,8 @@
       "from": "/d/wutang/gravel_road_n",
       "to": "/d/wutang/bamboo_grove",
       "direction": "pass",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/wutang/west_street2",
@@ -8356,7 +8360,8 @@
       "from": "/d/wutang/riverside",
       "to": "/d/wutang/boat",
       "direction": "swim",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/wutang/south_street1",
@@ -8386,7 +8391,8 @@
       "from": "/d/wutang/boat",
       "to": "/d/wutang/riverside",
       "direction": "swim",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/wutang/bamboo_grove",
@@ -8398,7 +8404,8 @@
       "from": "/d/wutang/bamboo_grove",
       "to": "/d/wutang/gravel_road_n",
       "direction": "pass",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/wutang/south_street2",
@@ -8806,7 +8813,8 @@
       "from": "/d/oldpine/grass2",
       "to": "/d/oldpine/bear_cave",
       "direction": "cave",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/oldpine/hideout",
@@ -9040,7 +9048,8 @@
       "from": "/d/oldpine/cave_mouth",
       "to": "/d/oldpine/cave1",
       "direction": "enter",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/oldpine/cave1",
@@ -9100,7 +9109,8 @@
       "from": "/d/oldpine/cave_deep",
       "to": "/d/oldpine/ledge",
       "direction": "climb",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/oldpine/ledge",
@@ -10006,13 +10016,15 @@
       "from": "/d/baihua/hillside",
       "to": "/d/baihua/trail",
       "direction": "search",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/baihua/cliff",
       "to": "/d/baihua/platform",
       "direction": "climb",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/swaylan/ferry",
@@ -10036,7 +10048,8 @@
       "from": "/d/swaylan/north_gate",
       "to": "/d/swaylan/old_ferry",
       "direction": "enter",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/swaylan/old_ferry",
@@ -11122,7 +11135,8 @@
       "from": "/d/ziyan/narrow_street",
       "to": "/d/ziyan/hut",
       "direction": "enter",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/swaylan/west_gate",
@@ -11206,19 +11220,22 @@
       "from": "/d/swaylan/forest_edge",
       "to": "/d/swaylan/forest/entrance",
       "direction": "enter",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/swaylan/forest/hideout",
       "to": "/d/swaylan/forest/chamber",
       "direction": "enter",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/swaylan/forest/stele",
       "to": "/d/swaylan/forest/clearing",
       "direction": "down",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/swaylan/forest/clearing",
@@ -12154,25 +12171,29 @@
       "from": "/d/shuiyue/waterfall",
       "to": "/d/shuiyue/cave",
       "direction": "enter",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/shuiyue/cave",
       "to": "/d/shuiyue/stone_house",
       "direction": "enter",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/shuiyue/sky_tree",
       "to": "/d/shuiyue/tree_top",
       "direction": "climb",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/shuiyue/tree_top",
       "to": "/d/shuiyue/tree_hollow",
       "direction": "enter",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/fengcheng/qingyun_temple",
@@ -12556,13 +12577,15 @@
       "from": "/d/mengjia/inn2",
       "to": "/d/mengjia/passage",
       "direction": "push",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/mengjia/graveyard",
       "to": "/d/mengjia/tomb",
       "direction": "roll",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/fengcheng/stone_road1",
@@ -12706,37 +12729,43 @@
       "from": "/d/tianshan/fog",
       "to": "/d/tianshan/spring",
       "direction": "search",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/tianshan/spring",
       "to": "/d/tianshan/cave1",
       "direction": "enter",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/tianshan/cave2",
       "to": "/d/tianshan/cave_mouth",
       "direction": "enter",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/tianshan/cave_mouth",
       "to": "/d/tianshan/dirt_road1",
       "direction": "search",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/tianshan/cabin",
       "to": "/d/tianshan/hall",
       "direction": "give",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/tianshan/hall",
       "to": "/d/tianshan/secret_room",
       "direction": "kneel",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/baobao/study",
@@ -13486,7 +13515,8 @@
       "from": "/d/chin/f16",
       "to": "/d/chin/f14",
       "direction": "north",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/chin/f16",
@@ -14608,13 +14638,15 @@
       "from": "/d/chin/h12",
       "to": "/d/chin/j12",
       "direction": "jump",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/chin/z14",
       "to": "/d/chin/z12",
       "direction": "enter",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/chin/f14",
@@ -15364,43 +15396,50 @@
       "from": "/d/qiaoyin_east/fork",
       "to": "/d/qiaoyin_east/thicket",
       "direction": "pass",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/blackwind/banyan2",
       "to": "/d/blackwind/great_hall",
       "direction": "enter",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/blackwind/east_corridor",
       "to": "/d/blackwind/east_chamber",
       "direction": "push",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/blackwind/east_corridor",
       "to": "/d/blackwind/west_chamber",
       "direction": "push",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/blackwind/rock_pile",
       "to": "/d/blackwind/valley",
       "direction": "climb",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/blackwind/foothill",
       "to": "/d/blackwind/weed_pile",
       "direction": "pass",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/blackwind/banyan2",
       "to": "/d/blackwind/side_yard",
       "direction": "northeast",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/blackwind/banyan1",
@@ -15532,7 +15571,8 @@
       "from": "/d/goat/hut2",
       "to": "/d/goat/closet",
       "direction": "enter",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/goat/closet",
@@ -16360,13 +16400,15 @@
       "from": "/d/pingyang/cliff_foot",
       "to": "/d/pingyang/cliff_top",
       "direction": "climb",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/pingyang/cliff_top",
       "to": "/d/pingyang/cliff_foot",
       "direction": "climb",
-      "resolved": true
+      "resolved": true,
+      "hidden": true
     },
     {
       "from": "/d/wuwei/road8",
@@ -18425,6 +18467,146 @@
       "to": "/d/longan/road",
       "direction": "east",
       "resolved": true
+    },
+    {
+      "from": "/d/graveyard/grave5",
+      "to": "/d/graveyard/shrine",
+      "direction": "enter",
+      "resolved": true,
+      "hidden": true
+    },
+    {
+      "from": "/d/graveyard/grave8",
+      "to": "/d/graveyard/weeds",
+      "direction": "pass",
+      "resolved": true,
+      "hidden": true
+    },
+    {
+      "from": "/d/longan/dragon_slayer_study",
+      "to": "/d/longan/secret_room",
+      "direction": "pull",
+      "resolved": true,
+      "hidden": true
+    },
+    {
+      "from": "/d/longan/lake_cave",
+      "to": "/d/longan/lakeshore",
+      "direction": "swim",
+      "resolved": true,
+      "hidden": true
+    },
+    {
+      "from": "/d/longan/tower/f1_pool",
+      "to": "/d/longan/lake_cave",
+      "direction": "jump",
+      "resolved": true,
+      "hidden": true
+    },
+    {
+      "from": "/d/luocheng/peak_wu",
+      "to": "/d/luocheng/peak_yin",
+      "direction": "jump",
+      "resolved": true,
+      "hidden": true
+    },
+    {
+      "from": "/d/luocheng/peak_yin",
+      "to": "/d/luocheng/peak_wu",
+      "direction": "climb",
+      "resolved": true,
+      "hidden": true
+    },
+    {
+      "from": "/d/snow/epath",
+      "to": "/d/snow/kitchen",
+      "direction": "climb",
+      "resolved": true,
+      "hidden": true
+    },
+    {
+      "from": "/d/snow/inn_kitchen",
+      "to": "/d/snow/fireplace",
+      "direction": "enter",
+      "resolved": true,
+      "hidden": true
+    },
+    {
+      "from": "/d/snow/kitchen",
+      "to": "/d/snow/epath",
+      "direction": "climb",
+      "resolved": true,
+      "hidden": true
+    },
+    {
+      "from": "/d/snow/lane2",
+      "to": "/d/snow/mill",
+      "direction": "enter",
+      "resolved": true,
+      "hidden": true
+    },
+    {
+      "from": "/d/snow/ruin1",
+      "to": "/d/snow/ruin2",
+      "direction": "climb",
+      "resolved": true,
+      "hidden": true
+    },
+    {
+      "from": "/d/snow/ruin2",
+      "to": "/d/snow/ruin1",
+      "direction": "climb",
+      "resolved": true,
+      "hidden": true
+    },
+    {
+      "from": "/d/snow/square",
+      "to": "/d/snow/tree",
+      "direction": "climb",
+      "resolved": true,
+      "hidden": true
+    },
+    {
+      "from": "/d/swaylan/buxuan/cliff",
+      "to": "/d/swaylan/buxuan/cliff_top",
+      "direction": "climb",
+      "resolved": true,
+      "hidden": true
+    },
+    {
+      "from": "/d/swaylan/buxuan/cliff_top",
+      "to": "/d/swaylan/buxuan/cliff",
+      "direction": "climb",
+      "resolved": true,
+      "hidden": true
+    },
+    {
+      "from": "/d/taiyi/well",
+      "to": "/d/taiyi/yard",
+      "direction": "climb",
+      "resolved": true,
+      "hidden": true
+    },
+    {
+      "from": "/d/taiyi/well",
+      "to": "/d/taiyi/passage1",
+      "direction": "push",
+      "resolved": true,
+      "hidden": true
+    },
+    {
+      "from": "/d/taiyi/yard",
+      "to": "/d/taiyi/well",
+      "direction": "climb",
+      "resolved": true,
+      "hidden": true
+    },
+    {
+      "from": "/d/ziyan/yamen_gate",
+      "to": "/d/ziyan/yamen_hall",
+      "direction": "knock",
+      "resolved": true,
+      "hidden": true
     }
   ],
   "coordinate_policy": "precomputed at build time from LPC exits; browser must never recalculate or mutate coordinates"
