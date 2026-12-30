@@ -12,6 +12,8 @@
 
 inherit F_SAVE;
 
+#define WAR_LOG_D "/daemon/misc/war_log_d"   // 戰事紀錄（巫師指令 warlog）
+
 #define ST_IDLE      0
 #define ST_WAIT_PAY  1
 #define ST_SIGNAL    2
@@ -48,6 +50,7 @@ static object scout;                  // 正在等錢的探子
 static object *invaders = ({});
 static int signaled = 0;              // 這一場的煙火放了沒
 static int event_id = 0;              // 每一場不同，給村民記「這場我決定過了」用
+static int log_no;                    // 這一場在戰事紀錄裡的編號
 static string reward_who = "";        // 剛結束那一場的開啟者，收尾廣播完再發戰場功勳
 
 void finish();
@@ -146,6 +149,7 @@ void paid(object who)
         streak = 1;
     }
     save();
+    catch(log_no = WAR_LOG_D->war_start("lee", "", who));
     state = ST_SIGNAL;
     event_id = time();
     scout = 0;
@@ -258,6 +262,8 @@ void finish()
     cur_who = "";
     invaders = ({});
     remove_call_out("watch");
+    catch(WAR_LOG_D->war_end(log_no, "入侵的山賊全數倒下"));
+    log_no = 0;
     // 全頻廣播（沒有頻道標籤、玩家無法關掉），分三段、每段隔 1 tick（2 秒）（使用者指示，2026-12-04）。
     remove_call_out("finish_2");
     remove_call_out("finish_3");

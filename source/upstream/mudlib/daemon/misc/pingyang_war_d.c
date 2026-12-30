@@ -28,6 +28,8 @@
 #define FOUND_CHANCE    67      // get 密函被發現的機率（%）
 #define STARTER_REWARD  2500    // 開啟者的獎勵：軍人得戰場功勳，其他人得聲望
 
+#define WAR_LOG_D "/daemon/misc/war_log_d"   // 戰事紀錄（巫師指令 warlog）
+
 #define HOLD    "/d/pingyang/hold"
 #define PY      "/d/pingyang/"
 #define PYN     "/d/pingyang/npc/"
@@ -95,6 +97,7 @@ static mixed *held = ({});      // 收進後台的原本 NPC：({ 物件, 原本
 static mixed *groups = ({});    // 武威編隊：乙線每格四人一組、丙線三人一組
 static object neutral;          // 丙線隨軍上山、兩邊都不打的姜長纓
 static mapping pending;         // 正要生出來的分身要套用的等級與強度
+static int log_no;              // 這一場在戰事紀錄裡的編號
 static function *jobs = ({});   // 排隊中的生人工作：一次生太多人會超過單次執行量上限，分批做
 
 void tick();
@@ -493,6 +496,7 @@ private void begin_war(string which, object who)
     phase = which;
     line = which;
     if( objectp(who) ) starter = who->query("id");
+    catch(log_no = WAR_LOG_D->war_start("pingyang", which, starter));
     remove_call_out("tick");
     remove_call_out("war_timeout");
     call_out("tick", TICK);
@@ -901,6 +905,17 @@ void finish(string result)
     remove_call_out("work");
     jobs = ({});
     restore_all();
+    catch(WAR_LOG_D->war_end(log_no, ([
+        "jia_py_down":  "平陽寨守軍全數倒下",
+        "jia_timeout":  "時限到，平陽寨收兵",
+        "yi_py_down":   "武威軍營守住，平陽寨敗退",
+        "yi_ww_down":   "平陽寨攻破武威軍營",
+        "yi_timeout":   "時限到，平陽寨收兵",
+        "bing_py_down": "武威軍營掃平平陽寨",
+        "bing_ww_down": "武威軍營敗退下山",
+        "bing_timeout": "時限到，武威軍營收兵",
+    ])[result] || result));
+    log_no = 0;
     switch( result ) {
     case "jia_py_down":
         shout(HIY, "廝殺聲漸漸停歇，平陽寨上經此一役元氣大傷。");
