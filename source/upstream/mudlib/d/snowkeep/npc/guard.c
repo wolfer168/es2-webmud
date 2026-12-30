@@ -41,8 +41,11 @@ int accept_object(object who, object ob)
 {
     if( !ob->id("invitation") ) return 0;
 
-    command("say 小人失敬﹗敝莊主已經恭候多時了。\n");
-    do_chat((: greet_visitor, who, ob :));
+    // 等「交給」那行先出現，再開口（使用者指示，2026-12-30）。
+    do_chat(({
+        (: command, "say 小人失敬﹗敝莊主已經恭候多時了。\n" :),
+        (: greet_visitor, who, ob :),
+    }));
     return 1;
 }
 

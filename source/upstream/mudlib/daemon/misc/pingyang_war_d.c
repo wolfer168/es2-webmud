@@ -401,6 +401,43 @@ void letter_expire()
     if( phase == "letter" ) phase = "idle";
 }
 
+// NPC 收下密函後的反應：等「交給」那行先出現才演（使用者指示，2026-12-30）。
+void letter_react(object npc, object who, string what)
+{
+    if( !objectp(npc) || !objectp(who) ) {
+        if( what == "tsung" ) phase = "idle";   // 戰鼓還沒擺出來，這次不算
+        if( what == "gong_sun" ) call_out("start_jia", 1, who);
+        return;
+    }
+    switch( what ) {
+    case "gong_sun_old":
+        message_vision("$N瞥了一眼，隨手把信湊到燭火上燒了。\n", npc);
+        npc_say(npc, "過了時的東西，還拿來做什麼。");
+        break;
+    case "jiang_old":
+        message_vision("$N看著信，眼神一沉，把它揉成一團塞進懷裡，一句話也沒說。\n", npc);
+        break;
+    case "gong_sun":
+        message_vision("$N看完密函，慢慢把信折好。\n", npc);
+        npc_say(npc, "既然你發現了這個秘密，就不能讓你活著離開。");
+        call_out("start_jia", 1, who);     // 說完才吹號角
+        break;
+    case "jiang":
+        message_vision("姜長纓瞧見$N手上的密函，立即奪門而出。\n", who);
+        stash(npc, base_name(environment(npc)));
+        break;
+    case "tsung":
+        message_vision("$N讀完密函，沉默良久，才把信湊到燭火上燒了。\n", npc);
+        npc_say(npc, "與其等他們打上門來，不如本帥先聲奪人。");
+        if( who->query_class() == "soldier" )
+            npc_say(npc, "你先到平陽山下的碎石坡候著，等大軍一到，咱們一起建功。");
+        else
+            npc_say(npc, "這事你幫本帥一把，平陽寨的財寶，事後任你挑選。你先到平陽山下的碎石坡候著。");
+        start_drum(who);
+        break;
+    }
+}
+
 // 密函（或過時的密函）交給 NPC：公孫一笑、姜長纓、宗定遠的 accept_object() 呼叫。
 int letter_given(object npc, object who, object ob)
 {
@@ -410,12 +447,11 @@ int letter_given(object npc, object who, object ob)
     if( ob->query_expired() || ob != letter || phase != "letter" ) {
         switch( f ) {
         case "gong_sun_yi_xiao":
-            message_vision("$N瞥了一眼，隨手把信湊到燭火上燒了。\n", npc);
-            npc_say(npc, "過了時的東西，還拿來做什麼。");
+            call_out("letter_react", 0, npc, who, "gong_sun_old");
             call_out("destruct_later", 0, ob);
             return 1;
         case "jiang_changying":
-            message_vision("$N看著信，眼神一沉，把它揉成一團塞進懷裡，一句話也沒說。\n", npc);
+            call_out("letter_react", 0, npc, who, "jiang_old");
             call_out("destruct_later", 0, ob);
             return 1;
         case "tsung_dingyuan":
@@ -430,27 +466,19 @@ int letter_given(object npc, object who, object ob)
     call_out("destruct_later", 0, ob);
     switch( f ) {
     case "gong_sun_yi_xiao":
-        message_vision("$N看完密函，慢慢把信折好。\n", npc);
-        npc_say(npc, "既然你發現了這個秘密，就不能讓你活著離開。");
         phase = "starting";
-        call_out("start_jia", 1, who);
+        call_out("letter_react", 0, npc, who, "gong_sun");
         return 1;
     case "jiang_changying":
-        message_vision("姜長纓瞧見$N手上的密函，立即奪門而出。\n", who);
         phase = "signal";
         starter = who->query("id");
         line = "";
-        stash(npc, base_name(environment(npc)));
+        call_out("letter_react", 0, npc, who, "jiang");
         call_out("yi_signal", TICK, 0);
         return 1;
     case "tsung_dingyuan":
-        message_vision("$N讀完密函，沉默良久，才把信湊到燭火上燒了。\n", npc);
-        npc_say(npc, "與其等他們打上門來，不如本帥先聲奪人。");
-        if( who->query_class() == "soldier" )
-            npc_say(npc, "你先到平陽山下的碎石坡候著，等大軍一到，咱們一起建功。");
-        else
-            npc_say(npc, "這事你幫本帥一把，平陽寨的財寶，事後任你挑選。你先到平陽山下的碎石坡候著。");
-        start_drum(who);
+        phase = "starting";
+        call_out("letter_react", 0, npc, who, "tsung");
         return 1;
     }
     return 0;

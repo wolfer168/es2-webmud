@@ -65,13 +65,13 @@ void listen_request(object ob)
 int accept_object(object who, object ob)
 {
     if( ob->id("bronze hairpin") ) {
-        command("say 這 ... 這是我的髮簪﹗還給我﹗");
         dest -= ({ who });
         if( is_fighting(who) ) {
             remove_killer(who);
             who->remove_killer(this_object());
         }
-        do_chat( (: listen_request, who :) );
+        // 等「交給」那行先出現，再開口（使用者指示，2026-12-30）。
+        do_chat(({ (: command, "say 這 ... 這是我的髮簪﹗還給我﹗" :), (: listen_request, who :) }));
         call_out("drop_item", 1, ob);
         return 1;
     } else {

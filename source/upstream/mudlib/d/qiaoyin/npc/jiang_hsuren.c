@@ -54,6 +54,19 @@ void say_to(object who, string text)
 {
     command("say " + replace_string(text, "你", gender_self(who)));
 }
+
+// 收下柴火錢後的招呼。
+void welcome(object who)
+{
+    if( !objectp(who) || environment(who) != environment() ) return;
+    if( SKILL_D("zushang")->is_longtu_disciple(who) )
+        command("say 嘿嘿，好說好說，丹房就在後頭，請便；如果還不會丹道之術的話，也可以跟我學習。");
+    else if( who->query("custom_faction") == "alchemist.wu" )
+        command("say 嘿嘿，好說好說，丹房就在後頭，請便；如果還不會神農之術的話，也可以跟我學習。");
+    else
+        command("say 嘿嘿，好說好說，丹房就在後頭，請便。");
+}
+
 int accept_object(object who, object ob)
 {
     if( !ob->query("money_id") ) return 0;
@@ -70,12 +83,7 @@ int accept_object(object who, object ob)
         return 0;
     }
     who->set_temp("qiaoyin/alchemy_paid", 1);
-    if( SKILL_D("zushang")->is_longtu_disciple(who) )
-        command("say 嘿嘿，好說好說，丹房就在後頭，請便；如果還不會丹道之術的話，也可以跟我學習。");
-    else if( who->query("custom_faction") == "alchemist.wu" )
-        command("say 嘿嘿，好說好說，丹房就在後頭，請便；如果還不會神農之術的話，也可以跟我學習。");
-    else
-        command("say 嘿嘿，好說好說，丹房就在後頭，請便。");
+    call_out("welcome", 0, who);   // 等「交給」那行先出現，再開口（使用者指示，2026-12-30）
     return 1;
 }
 

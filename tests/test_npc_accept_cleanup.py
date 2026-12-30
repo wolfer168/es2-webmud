@@ -57,3 +57,25 @@ def test_jeweller_prize_message_uses_vision():
     for line in emotes.splitlines()[1:]:
         if line.strip().startswith('"'):
             assert line.strip().startswith('"$n') and '$N' in line
+
+
+def test_npcs_react_after_give_message():
+    # 收下東西的反應要等「交給」那行先出現，不能在 accept_object 裡當場演（使用者指示，2026-12-30）。
+    cases = {
+        'd/swaylan/temple/npc/abbot.c': ('湊近聞了聞', 'call_out("smell_herb", 0,'),
+        'd/qiaoyin/npc/jiang_hsuren.c': ('好說好說', 'call_out("welcome", 0, who);'),
+        'd/wuwei/npc/fan_tieshan.c': ('這一仗打得漂亮', 'call_out("praise", 0, who);'),
+        'd/snow/npc/child.c': ('真謝謝你', 'do_chat(({ (: thank_food :)'),
+        'd/snow/npc/girl.c': ('        command("say 這 ... 這是我的髮簪', 'do_chat(({ (: command, "say 這 ... 這是我的髮簪'),
+        'd/snow/npc/gammer.c': ('\tcommand("say 咦﹖這', 'do_chat(({ (: command, "say 咦﹖這'),
+        'd/snowkeep/npc/guard.c': ('    command("say 小人失敬', '(: command, "say 小人失敬'),
+    }
+    for f, (inline, delayed) in cases.items():
+        body = _accept_body((MUD / f).read_text(encoding='utf-8'))
+        assert inline not in body, f
+        assert delayed in body, f
+    s = (MUD / 'daemon/misc/pingyang_war_d.c').read_text(encoding='utf-8')
+    given = s[s.index('int letter_given('):]
+    given = given[:given.index('\n}\n')]
+    assert '看完密函' not in given and '讀完密函' not in given and '奪門而出' not in given
+    assert given.count('call_out("letter_react", 0,') == 5

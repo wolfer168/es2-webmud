@@ -128,16 +128,24 @@ int accept_object(object who, object ob)
 
     if( who->query_class() == "soldier" ) {
         who->gain_score("military service", merit);
-        command("say 好，這一仗打得漂亮，功勞我給你記下了。");
     } else {
         money = new("/obj/money/silver");
         money->set_amount(merit / 10);
         if( !money->move(who) ) money->move(environment(who));
-        command("say 好，這一仗打得漂亮，你不是軍中的人，這些銀兩是營裡的一點心意。");
     }
+    call_out("praise", 0, who);   // 等「交給」那行先出現，再開口（使用者指示，2026-12-30）
+    return 1;
+}
+
+void praise(object who)
+{
+    if( !objectp(who) || environment(who) != environment() ) return;
+    if( who->query_class() == "soldier" )
+        command("say 好，這一仗打得漂亮，功勞我給你記下了。");
+    else
+        command("say 好，這一仗打得漂亮，你不是軍中的人，這些銀兩是營裡的一點心意。");
     if( who->query("wuwei/task/count") == TALLY_COUNT )
         command("say 辦了這麼多差事，營裡都看在眼裡，想領腰牌就來問我。");
-    return 1;
 }
 
 void destroy_item(object ob)

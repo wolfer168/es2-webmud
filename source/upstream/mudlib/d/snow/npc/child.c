@@ -102,6 +102,12 @@ private void give_comb(object player)
 	}
 }
 
+private void thank_food()
+{
+	command("smile");
+	command("say 啊 .. 太好了﹗真謝謝你﹗ ...");
+}
+
 private void exchange(string food_name, object player)
 {
 	set_stat_current("food", 0);
@@ -127,9 +133,8 @@ int accept_object(object me, object ob)
 			return 0;
 		}
 
-		command("smile");
-		command("say 啊 .. 太好了﹗真謝謝你﹗ ...");
-		do_chat(({ (: exchange, ob->query("id"), me :), (: give_comb, me :) }));
+		// 等「交給」那行先出現，再開口（使用者指示，2026-12-30）。
+		do_chat(({ (: thank_food :), (: exchange, ob->query("id"), me :), (: give_comb, me :) }));
 		return 1;
 	}
 	if(ob->id("__ID_CHALLIE__")){
