@@ -12,13 +12,13 @@ inherit F_SAVE;
 #define MAX_RECORDS 20
 
 // 每一筆：([ "no": 編號, "event": 事件代號, "line": 戰線, "id": 開啟者 ID, "name": 開啟者名稱,
-//           "start": 開啟時間, "end": 終結時間（0 表示還在進行）, "result": 結果 ])
+//           "start": 開啟時間, "end": 終結時間（0 表示還在進行）, "interrupted": 1 表示中斷 ])
 mixed *records = ({});
 int serial = 0;
 
 // 事件代號與戰線的中文名稱。
 #define EVENT_NAME ([ "pingyang": "平陽密函", "lee": "李家村洗劫" ])
-#define LINE_NAME ([ "jia": "甲線 寨中突圍", "yi": "乙線 平陽來襲", "bing": "丙線 掃蕩平陽山" ])
+#define LINE_NAME ([ "jia": "甲線", "yi": "乙線", "bing": "丙線" ])
 
 void create()
 {
@@ -32,7 +32,7 @@ void create()
     foreach(mapping r in records)
         if( !r["end"] && r["start"] < boot ) {
             r["end"] = boot;
-            r["result"] = "遊戲重開，事件中斷";
+            r["interrupted"] = 1;
             dirty = 1;
         }
     if( dirty ) save();
@@ -61,24 +61,23 @@ int war_start(string event, string line, mixed who)
     foreach(mapping r in records)
         if( r["event"] == event && !r["end"] ) {
             r["end"] = time();
-            r["result"] = "沒有正常收尾（事件中斷）";
+            r["interrupted"] = 1;
         }
     serial++;
     records += ({ ([ "no": serial, "event": event, "line": line || "", "id": id, "name": name,
-        "start": time(), "end": 0, "result": "" ]) });
+        "start": time(), "end": 0 ]) });
     if( sizeof(records) > MAX_RECORDS ) records = records[sizeof(records) - MAX_RECORDS..];
     save();
     return serial;
 }
 
-// 收尾：記下終結時間與結果。
-void war_end(int no, string result)
+// 收尾：記下終結時間。
+void war_end(int no)
 {
     if( !no ) return;
     foreach(mapping r in records)
         if( r["no"] == no && !r["end"] ) {
             r["end"] = time();
-            r["result"] = stringp(result) && result != "" ? result : "結束";
             save();
             return;
         }
@@ -88,7 +87,7 @@ string event_name(mapping r)
 {
     string s = EVENT_NAME[r["event"]] || r["event"];
 
-    if( r["line"] != "" ) s += "．" + (LINE_NAME[r["line"]] || r["line"]);
+    if( r["line"] != "" ) s += (LINE_NAME[r["line"]] || r["line"]);
     return s;
 }
 

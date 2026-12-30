@@ -905,16 +905,7 @@ void finish(string result)
     remove_call_out("work");
     jobs = ({});
     restore_all();
-    catch(WAR_LOG_D->war_end(log_no, ([
-        "jia_py_down":  "平陽寨守軍全數倒下",
-        "jia_timeout":  "時限到，平陽寨收兵",
-        "yi_py_down":   "武威軍營守住，平陽寨敗退",
-        "yi_ww_down":   "平陽寨攻破武威軍營",
-        "yi_timeout":   "時限到，平陽寨收兵",
-        "bing_py_down": "武威軍營掃平平陽寨",
-        "bing_ww_down": "武威軍營敗退下山",
-        "bing_timeout": "時限到，武威軍營收兵",
-    ])[result] || result));
+    catch(WAR_LOG_D->war_end(log_no));
     log_no = 0;
     switch( result ) {
     case "jia_py_down":

@@ -262,7 +262,7 @@ void finish()
     cur_who = "";
     invaders = ({});
     remove_call_out("watch");
-    catch(WAR_LOG_D->war_end(log_no, "入侵的山賊全數倒下"));
+    catch(WAR_LOG_D->war_end(log_no));
     log_no = 0;
     // 全頻廣播（沒有頻道標籤、玩家無法關掉），分三段、每段隔 1 tick（2 秒）（使用者指示，2026-12-04）。
     remove_call_out("finish_2");
