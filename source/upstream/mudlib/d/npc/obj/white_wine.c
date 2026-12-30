@@ -1,4 +1,4 @@
-// /d/ziyan/npc/obj/white_wine.c — 白干酒（紫煙小棧販售）：一只酒瓶，買到時裝 1 公升白干。
+// /d/npc/obj/white_wine.c — 白干酒（紫煙小棧販售）：一只酒瓶，買到時裝 1 公升白干。
 
 inherit CONTAINER_ITEM;
 
@@ -18,7 +18,7 @@ void create()
     }
     setup();
     if( clonep() ) {
-        object w = new("/d/ziyan/npc/obj/baijiu");
+        object w = new("/d/npc/obj/baijiu");
         w->set_volume(BOTTLE_CAPACITY);
         w->move(this_object());
     }

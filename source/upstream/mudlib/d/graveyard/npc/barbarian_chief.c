@@ -22,5 +22,5 @@ void create()
     set("attitude", "aggressive");   // 看到玩家就下殺手
     set_power("A");
     setup();
-    carry_object("/d/graveyard/npc/obj/bone_staff")->wield();   // 白骨杖
+    carry_object("/d/npc/obj/bone_staff")->wield();   // 白骨杖
 }

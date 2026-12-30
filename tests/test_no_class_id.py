@@ -29,8 +29,8 @@ custom/weapon/pike/golden_beast_lance.c
 custom/weapon/pike/huge_halberd.c
 custom/weapon/pike/hydra_lance.c
 custom/weapon/pike/iron_fork.c
-custom/weapon/pike/spear_of_slaying.c
-custom/weapon/pike/steel_short_spear.c
+d/longan/npc/obj/spear_of_slaying.c
+d/longan/npc/obj/steel_short_spear.c
 custom/weapon/pike/wraith_of_warlord.c
 custom/weapon/staff/serpent_cane.c
 custom/weapon/sword/black_shortsword.c

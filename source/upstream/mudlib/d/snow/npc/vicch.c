@@ -30,8 +30,8 @@ private string *weapons = ({
     "/d/snow/npc/obj/charm_sword",            // 追月流星劍
     "/d/snow/npc/obj/sword_of_dragon_tears",  // 泣龍怨
     "/d/npc/obj/warlord_blade",             // 戰神劈天刀
-    "/d/snow/npc/obj/whirlwind_blunt",        // 旋風流星槌
-    "/d/snow/npc/obj/dragon_killer_axe",        // 斬龍斧
+    "/d/npc/obj/whirlwind_blunt",        // 旋風流星槌
+    "/d/npc/obj/dragon_killer_axe",        // 斬龍斧
 });
 
 private void carry_amount(string file, int amount)

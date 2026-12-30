@@ -31,6 +31,6 @@ void create()
     setup();
     carry_object("/d/npc/obj/iron_cloth")->wear();   // 鐵布衫
     carry_object("/d/npc/obj/lion_belt")->wear();   // 獅蠻帶
-    carry_object("/d/mengjia/npc/obj/red_dust_legs")->wear();   // 風塵腿護
+    carry_object("/d/npc/obj/red_dust_legs")->wear();   // 風塵腿護
     carry_object("/d/npc/obj/ghosts_blade")->wield();   // 百鬼刀
 }

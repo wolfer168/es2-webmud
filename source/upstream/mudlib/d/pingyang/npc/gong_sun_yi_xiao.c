@@ -38,7 +38,7 @@ void create()
     set_skill("heavy_parry", sk);
     set_learn("heavy_parry", 1);
     setup();
-    carry_object("/d/pingyang/npc/obj/hell_dragon_armor")->wear();
+    carry_object("/d/npc/obj/hell_dragon_armor")->wear();
     carry_object("/d/npc/obj/steel_boots")->wear();
     carry_object("/custom/zhenwu/npc/obj/qiyong_military_manual");
     carry_object("/d/pingyang/npc/obj/golden_dragon_cane")->wield("twohanded staff");

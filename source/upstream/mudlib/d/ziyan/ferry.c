@@ -17,6 +17,7 @@ LONG
     // 兩岸各自產生一位船夫：小黃在這裡，老駱在對岸的五堂鎮河邊（使用者指示，2026-11-19）。
     set("objects", ([
         "/d/ziyan/npc/huang" : 1,
+        "/d/longan/npc/da_he" : 1,   // 往龍安的快車伕（docs/AREA_LONGAN.md）
     ]));
     set("no_fight", 1);
     set("map/area", "水嵐縣");

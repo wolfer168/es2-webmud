@@ -26,6 +26,6 @@ void create()
     carry_object("/d/npc/obj/lion_belt")->wear();   // 獅蠻帶
     carry_object("/d/npc/obj/iron_armor")->wear();   // 鐵戰甲
     carry_object("/custom/armor/finger/beast_ring")->wear();   // 獸面玉戒
-    carry_object("/d/mengjia/npc/obj/red_dust_legs")->wear();   // 風塵腿護
+    carry_object("/d/npc/obj/red_dust_legs")->wear();   // 風塵腿護
     carry_object("/custom/weapon/blade/ceremonial_moon")->wield();   // 井中月
 }

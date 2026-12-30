@@ -24,6 +24,6 @@ void create()
         "丹 ...。\n");
     set_power("A");
     setup();
-    carry_object("/d/goat/npc/obj/white_dragon_plate")->wear();   // 混天白龍
+    carry_object("/d/npc/obj/white_dragon_plate")->wear();   // 混天白龍
     carry_object("/custom/weapon/sword/iron_sword")->wield();   // 青鋼短劍
 }

@@ -30,7 +30,7 @@ void create()
     }));
     set("merchandise", ([
         "/obj/food/manto" : 30,
-        "/d/luocheng/npc/obj/small_waterskin" : 20,
+        "/d/npc/obj/small_waterskin" : 20,
     ]));
     set_power("C");
     setup();

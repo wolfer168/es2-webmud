@@ -37,7 +37,7 @@ void create()
     setup();
     carry_object("/obj/area/obj/dagger")->wield();   // 匕首
     carry_object("/d/graveyard/npc/obj/ghost_mask")->wear();   // 鬼面
-    carry_object("/d/graveyard/npc/obj/black_suit")->wear();   // 黑獄服
+    carry_object("/d/npc/obj/black_suit")->wear();   // 黑獄服
 }
 
 // ------------------------------------------------------------------

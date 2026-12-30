@@ -27,7 +27,7 @@ void create()
     set_power("B");
     setup();
     carry_object("/d/blackwind/npc/obj/snake_sword")->wield();   // 金蛇劍
-    carry_object("/d/blackwind/npc/obj/black_gauntlets")->wear();   // 黑鐵護手
+    carry_object("/d/npc/obj/black_gauntlets")->wear();   // 黑鐵護手
     carry_object("/d/npc/obj/iron_armor")->wear();   // 鐵戰甲
     carry_object("/d/npc/obj/iron_cloth")->wear();   // 鐵布衫
     carry_object("/d/blackwind/npc/obj/stone_key");   // 石鑰匙

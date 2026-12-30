@@ -1,4 +1,4 @@
-// /d/luocheng/npc/obj/small_waterskin.c — 羅城：小水袋（羅城客棧掌櫃販售）。
+// /d/npc/obj/small_waterskin.c — 羅城：小水袋（羅城客棧掌櫃販售）。
 // 舊站各地客棧賣的「小水袋(Skin)」，五十文錢（reference/es2_records/es2tips/2014-03-15-小店-平陽山山腳.txt 等）。
 // 純容器，買到手時已裝滿清水，喝完可以用 fill 從其他水源裝；寫法照 /d/npc/obj/waterskin.c，容量小一半。
 // 2026-12-29 使用者指示：羅城客棧賣小水袋（原設計的菊花露袋不用）。

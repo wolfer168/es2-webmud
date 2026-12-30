@@ -65,7 +65,7 @@ void create()
     carry_object("/d/npc/obj/silk_cloth")->wear();   // 天蠶寶衣
     carry_object("/d/npc/obj/silver_girth")->wear();   // 銀彎束腰
     carry_object("/d/goat/npc/obj/silk_gloves")->wear();   // 蠶絲手套
-    carry_object("/d/goat/npc/obj/white_dragon_plate")->wear();   // 混天白龍
+    carry_object("/d/npc/obj/white_dragon_plate")->wear();   // 混天白龍
     carry_object("/d/npc/obj/white_ring")->wear();   // 白玉戒指
     if( clonep() ) {
         hide();

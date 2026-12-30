@@ -21,7 +21,7 @@ void create()
         "的精芒看來，你還是不要隨便惹他的好。\n");
     set_power("B");
     setup();
-    carry_object("/custom/armor/feet/buskins")->wear();   // 短靴
+    carry_object("/d/longan/npc/obj/buskins")->wear();   // 短靴
     carry_object("/d/npc/obj/iron_girth")->wear();   // 精鐵環扣
     carry_object("/custom/weapon/pike/huge_halberd")->wield();   // 方天畫戟
     carry_object("/d/npc/obj/iron_helmet")->wear();   // 鐵盔

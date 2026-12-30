@@ -33,7 +33,7 @@ LONG
     set_power("A");
     setup();
     carry_object("/d/fengcheng/npc/obj/sword_of_falling_maple")->wield();   // 落楓劍
-    carry_object("/d/fengcheng/npc/obj/cruel_dagger")->wield();   // 血刃（左手），施展傲梅暗劍訣
+    carry_object("/d/npc/obj/cruel_dagger")->wield();   // 血刃（左手），施展傲梅暗劍訣
     carry_object("/d/fengcheng/npc/obj/cast_iron_armor")->wear();   // 生鐵護甲
     carry_object("/d/npc/obj/force_cloth")->wear();   // 真元戰袍
 }

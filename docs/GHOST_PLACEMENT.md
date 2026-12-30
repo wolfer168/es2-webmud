@@ -45,3 +45,29 @@
 | 百花村 | 淘氣鬼 | `/d/baihua/school` | 村裡的學堂，不知道自己死了的小男孩還想來上學。 |
 
 合計 33 隻。設計頁（給使用者看）：專案檔案 `ghosts/design/index.html`。
+
+## 龍安鎮與妖塔（2026-12-30）
+
+龍安鎮（含龍安官道）65 間放 4 隻，照每 15 間一隻：
+
+| 區域 | 鬼 | 出生房間 | 為什麼 |
+|---|---|---|---|
+| 龍安鎮 | 魍魎 | `/d/longan/lakeside_path5` | 寧波湖邊的爛泥灘，學人聲引人下水。 |
+| 龍安鎮 | 枉死鬼 | `/d/longan/lakeside_path3` | 湖畔的廢漁寮，落水死在湖裡的漁人。 |
+| 龍安鎮 | 遊魂 | `/d/longan/southeast_road2` | 往妖塔的黃土路，過路的孤魂。 |
+| 龍安鎮 | 餓鬼 | `/d/longan/alley3` | 陋巷，窮人家討不到一口飯。 |
+
+妖塔不照每 15 間的算法，照使用者指示（2026-12-30）每層放 1～2 隻舊站〈各種鬼魂〉的鬼；塔裡的鬼不會上下樓、不出塔（`d/longan/tower/tower.h`）。
+赤舌、狂骨、髮鬼、長壁是這次新做的（`akasita`、`kyoukotu`、`kamioni`、`osakabe`）。
+
+| 層 | 鬼 | 出生房間 |
+|---|---|---|
+| 一 | 赤舌 | `/d/longan/tower/f1_pool` |
+| 二 | 小雨坊、淘氣鬼 | `/d/longan/tower/f2_red_water_hall`、`f2_child_niche` |
+| 三 | 狂骨 | `/d/longan/tower/f3_drag_marks` |
+| 四 | 火消婆、髮鬼 | `/d/longan/tower/f4_scorched_hall`、`f4_weapon_heap` |
+| 五 | 雲外鏡、否哉 | `/d/longan/tower/f5_mirror_room`、`f5_carved_wall` |
+| 六 | 天井嘗 | `/d/longan/tower/f6_bitten_loft` |
+| 七 | 長壁 | `/d/longan/tower/f7_top_chamber` |
+
+塔裡的食人鬼、冤魂、勾魂鬼是人形 NPC，只是名字帶鬼，不是鬼魂，收魂傘收不走。

@@ -1,0 +1,42 @@
+// /d/longan/npc/obj/dragon_pearl.c — 九轉異龍珠（舊站，黑龍體內的寶珠）。
+// 在湖底洞或洞底把珠子一滾 (roll)，就會被送回湖邊（舊站）。
+// 交給余天山換獸骨盔、交給衛國珠寶商人換龍吟指環：等雍和任務、衛國鎮做好再接。
+// 區域文件見 docs/AREA_LONGAN.md。
+
+inherit ITEM;
+
+void init()
+{
+    add_action("do_roll", "roll");
+}
+
+void create()
+{
+    set_name("九轉異龍珠", ({ "dragon pearl", "pearl" }));
+    set_weight(100);
+    if( !clonep() ) {
+        set("unit", "顆");
+        set("value", 0);
+        set("long", "一顆鴿蛋大小的珠子，通體烏黑，裡頭卻像有一縷光在打轉，轉了一圈又一圈，看久了頭都暈了。捧在掌心沉甸甸的，隱隱還帶著一股魚腥味。據說只要在湖底把它一滾 (roll)，便能出得去。\n");
+    }
+    setup();
+}
+
+int do_roll(string arg)
+{
+    object me = this_player();
+    string here;
+
+    if( !arg || !id(arg) ) return 0;
+    if( environment() != me ) return notify_fail("你得先把珠子拿在手上。\n");
+    here = base_name(environment(me));
+    if( here != "/d/longan/lake_cave" && here != "/d/longan/cave_bottom" ) {
+        message_vision("$N把九轉異龍珠放在掌心滾了滾，珠子裡的光轉了幾圈，又暗了下去。\n", me);
+        return 1;
+    }
+    if( me->is_busy() || me->is_fighting() ) return notify_fail("你現在沒空。\n");
+    message_vision("$N把九轉異龍珠放在掌心一滾，珠子忽然大放光明，四周的湖水向兩旁分開，$N被一股水流托著直往上升。\n", me);
+    me->move("/d/longan/lakeshore");
+    message("vision", "湖面上嘩啦一聲水花四濺，" + me->name() + "被一道水柱托上了岸。\n", environment(me), me);
+    return 1;
+}

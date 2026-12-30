@@ -34,7 +34,7 @@ LONG
         "/obj/food/manto" : 50,
         "/d/npc/obj/bait" : 300,
         "/d/swaylan/npc/obj/noodle" : 20,
-        "/d/swaylan/npc/obj/white_wine" : 30,
+        "/d/npc/obj/sweet_chrysanthemum_wine" : 30,
     ]));
     set_power("C");
     setup();

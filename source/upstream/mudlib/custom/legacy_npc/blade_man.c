@@ -29,5 +29,5 @@ void create()
     carry_object("/custom/weapon/blade/blood_blade")->wield();   // 靈刀祭血
     carry_object("/d/npc/obj/flying_boots")->wear();   // 飛天靴
     carry_object("/d/chin/npc/obj/red_cloth")->wear();   // 紅色武道衣
-    carry_object("/custom/armor/armor/raw_iron_armor")->wear();   // 生鐵戰甲
+    carry_object("/d/longan/npc/obj/raw_iron_armor")->wear();   // 生鐵戰甲
 }

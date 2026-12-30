@@ -31,6 +31,6 @@ void create()
     carry_object("/d/qiaoyin_east/npc/obj/boots_of_cleanse")->wear();   // 塵不沾
     carry_object("/custom/armor/cloth/silver_cloth")->wear();   // 銀絲戰袍
     carry_object("/d/npc/obj/silver_girth")->wear();   // 銀彎束腰
-    carry_object("/d/goat/npc/obj/white_dragon_plate")->wear();   // 混天白龍
+    carry_object("/d/npc/obj/white_dragon_plate")->wear();   // 混天白龍
     carry_object("/custom/weapon/sword/flurry_sword")->wield();   // 古岳風刃
 }

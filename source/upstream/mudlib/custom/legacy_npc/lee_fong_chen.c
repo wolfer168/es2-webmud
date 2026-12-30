@@ -25,7 +25,7 @@ void create()
     set_power("B");
     setup();
     carry_object("/custom/weapon/blade/wing_blade")->wield();   // 蟬翼刀
-    carry_object("/custom/armor/armor/raw_iron_armor")->wear();   // 生鐵戰甲
+    carry_object("/d/longan/npc/obj/raw_iron_armor")->wear();   // 生鐵戰甲
     carry_object("/custom/armor/finger/beast_ring")->wear();   // 獸面玉戒
-    carry_object("/d/blackwind/npc/obj/black_gauntlets")->wear();   // 黑鐵護手
+    carry_object("/d/npc/obj/black_gauntlets")->wear();   // 黑鐵護手
 }

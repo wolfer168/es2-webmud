@@ -1,6 +1,6 @@
 # 舊站 NPC 清單
 
-> 依使用者提供的「舊有 NPC 待製作清單」（2026-10-15）製作，共 127 位。其中 48 位已放進地圖，檔案搬到所在區域的 npc 資料夾（「檔案」欄是現在的位置，2026-11-23，見 `NPC_ITEM_PLACEMENT.md`）；
+> 依使用者提供的「舊有 NPC 待製作清單」（2026-10-15）製作，共 127 位。其中 49 位已放進地圖，檔案搬到所在區域的 npc 資料夾（「檔案」欄是現在的位置，2026-11-23，見 `NPC_ITEM_PLACEMENT.md`）；
 > 其餘還沒放進地圖的留在 `custom/legacy_npc/`。
 > 名稱、英文 ID、敘述、年紀、性別、種族、裝備取自舊站畫面紀錄（`docs/LEGACY_ROOM_NPC_COMPENDIUM.md`，DOCUMENTED）；
 > 中文名稱與英文 ID 已依 Google 試算表 ES2-new「ID」分頁更新（2026-12-01）；舊站原始 ID 見 `docs/LEGACY_ROOM_NPC_COMPENDIUM.md`。
@@ -35,7 +35,7 @@
 | 9 | 軒轅劍月 | Xun-yuan jian yue | `d/baobao/npc/xun_yuan_jian_yue.c` | 八寶樓／頂樓 | 人類 | 武者 | 65 | S | 雪吟莊（`fighter.snow`） | — |
 | 10 | 馬鍾聖 | Ma zhong shen | `d/baobao/npc/ma_zhong_shen.c` | 八寶樓／拳屋 | 黑齒族 | 武者 | 30 | B | 風嘯拳法 200 | 主動攻擊 |
 | 11 | 冷吟月 | Leng yin yue | `custom/legacy_npc/leng_yin_yue.c` | 冷府／閨房、密室 | 人類 | 平民 | 1 | C | — | — |
-| 12 | 應曉天 | Ying xiao tian | `custom/legacy_npc/ying_xiao_tian.c` | 冷梅莊／客房 | 人類 | 武者 | 40 | A | 封山派（`fighter.fonxan`） | — |
+| 12 | 應曉天 | Ying xiao tian | `d/longan/npc/ying_xiao_tian.c` | 冷梅莊／客房（實際放在龍安聽湖別院客房，2026-12-30） | 人類 | 武者 | 40 | A | 封山派（`fighter.fonxan`） | — |
 | 13 | 梅嵐武 | May lan-wu | `d/swaylan/lunmay/npc/may_lan_wu.c` | 冷梅莊、文國縣／冷梅莊前院、清水鄉 | 人類 | 武者 | 30 | B | 冷梅莊（`fighter.lunmay`） | — |
 | 14 | 景愈濤 | Jing yu tao | `custom/legacy_npc/jing_yu_tao.c` | 古劍門／書房 | 夜叉族 | 武者 | 70 | S | 古劍門（`fighter.au-chan`） | — |
 | 15 | 夜羅剎 | Yaksa | `custom/legacy_npc/yaksa.c` | 古墓場／— | 夜叉族 | 武者 | 30 | B | — | 巡邏 |

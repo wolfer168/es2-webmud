@@ -20,7 +20,7 @@ void create()
     set("attitude", "peaceful");   // 不主動攻擊
     set_power("B");
     setup();
-    carry_object("/d/baobao/npc/obj/hundreds_poison_sword")->wield();   // 百鬒寒鳩劍
+    carry_object("/d/npc/obj/hundreds_poison_sword")->wield();   // 百鬒寒鳩劍
     carry_object("/d/npc/obj/padded_armor")->wear();   // 軟襯甲
     carry_object("/d/npc/obj/cloud_boots")->wear();   // 流雲靴
 }

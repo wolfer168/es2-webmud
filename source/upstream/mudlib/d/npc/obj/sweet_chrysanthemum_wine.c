@@ -1,4 +1,4 @@
-// /d/swaylan/npc/obj/white_wine.c — 甜菊花釀（五陵客棧店小二販售）：一只酒瓶，買到時裝 1 公升甜菊花釀。
+// /d/npc/obj/sweet_chrysanthemum_wine.c — 甜菊花釀（五陵客棧店小二販售）：一只酒瓶，買到時裝 1 公升甜菊花釀。
 
 inherit CONTAINER_ITEM;
 
@@ -18,7 +18,7 @@ void create()
     }
     setup();
     if( clonep() ) {
-        object w = new("/d/swaylan/npc/obj/chrysanthemum_wine");
+        object w = new("/d/npc/obj/chrysanthemum_wine");
         w->set_volume(BOTTLE_CAPACITY);
         w->move(this_object());
     }

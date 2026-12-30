@@ -1,4 +1,4 @@
-// /d/swaylan/npc/obj/chrysanthemum_wine.c — 甜菊花釀（裝在酒瓶裡）。
+// /d/npc/obj/chrysanthemum_wine.c — 甜菊花釀（裝在酒瓶裡）。
 
 inherit LIQUID_ITEM;
 inherit F_DRINK;

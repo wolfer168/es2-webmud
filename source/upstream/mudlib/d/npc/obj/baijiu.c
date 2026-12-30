@@ -1,4 +1,4 @@
-// /d/ziyan/npc/obj/baijiu.c — 白干（裝在白干酒瓶裡）。
+// /d/npc/obj/baijiu.c — 白干（裝在白干酒瓶裡）。
 
 inherit LIQUID_ITEM;
 inherit F_DRINK;

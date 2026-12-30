@@ -90,7 +90,7 @@ def test_npcs():
     assert 'set("age", 65);' in shi and 'set_level(30);' in shi and 'set_power("B");' in shi
     for p in ('hundreds_poison_sword', 'padded_armor', 'cloud_boots'):
         assert p in shi
-    assert (MUD / 'd/baobao/npc/obj/hundreds_poison_sword.c').exists()
+    assert (MUD / 'd/npc/obj/hundreds_poison_sword.c').exists()
     assert (MUD / 'd/npc/obj/padded_armor.c').exists() and (MUD / 'd/npc/obj/cloud_boots.c').exists()
     objs = read(B / 'ghost_realm.c')
     assert 'obj/skeleton' in objs and 'obj/corpse' in objs and 'npc' not in read(B / 'obj' / 'skeleton.c')
