@@ -128,6 +128,11 @@ def test_umbrella_capture_rule():
     assert 'apply/vision_of_ghost' in u and 'no_fight' not in u.split('int do_capture')[1]
     assert '收魂傘內共有 " + ghosts + " 隻孤魂野鬼。' in u
     assert 'query_autoload' in u and 'query_autoload' in read(L / 'npc/obj/grey_umbrella.c')
+    # 最多 81 隻，滿了就收不進去：檢查要在鬼被收走之前（使用者指示，2026-12-30）
+    cap = u.split('int do_capture')[1]
+    assert '#define MAX_GHOSTS 81' in u
+    assert cap.index('ghosts >= MAX_GHOSTS') < cap.index('destruct(ob)')
+    assert '收魂傘微微顫動著﹐似乎已經無法再容納更多的鬼魂了。' in cap
     assert 'set("no_capture", 1)' in read(MUD / 'd/npc/ghost/ghost_child.c')
     assert 'add_action("do_recall", "recall")' in read(L / 'npc/obj/hearth_scroll.c')
 

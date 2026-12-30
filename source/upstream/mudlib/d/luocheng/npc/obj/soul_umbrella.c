@@ -5,12 +5,14 @@
  *（和「擴充全地圖各區域鬼魂」那邊講好的規則；城隍爺、羅城荒宅的小女孩設了 no_capture）。
  * 收鬼的人當下要看得見鬼（陰陽眼 apply/vision_of_ghost，天生或法術開的都算）。
  * 不受 no_fight 影響（收鬼不是打鬥），所以安全區裡的鬼也收得到。
+ * 最多收 81 隻，滿了就收不進去（使用者指示，2026-12-30）。
  * look 傘只多一行「收魂傘內共有 n 隻孤魂野鬼。」；下線後傘與鬼數都留在身上（autoload）。 */
 #include <ansi.h>
 
 inherit ITEM;
 
 #define GHOST_BASE "/d/npc/ghost/std_ghost"
+#define MAX_GHOSTS 81
 
 int ghosts;
 
@@ -30,7 +32,7 @@ void create()
 }
 
 int query_ghosts() { return ghosts; }
-void set_ghosts(int n) { ghosts = n > 0 ? n : 0; }
+void set_ghosts(int n) { ghosts = n < 0 ? 0 : (n > MAX_GHOSTS ? MAX_GHOSTS : n); }
 
 varargs string long(int raw)
 {
@@ -38,7 +40,12 @@ varargs string long(int raw)
 }
 
 string query_autoload() { return "" + ghosts; }
-void autoload(string param) { if( stringp(param) ) sscanf(param, "%d", ghosts); }
+void autoload(string param)
+{
+    int n;
+
+    if( stringp(param) && sscanf(param, "%d", n) == 1 ) set_ghosts(n);
+}
 
 void init()
 {
@@ -65,6 +72,8 @@ int do_capture(string arg)
         return notify_fail("這裡沒有這個孤魂野鬼。\n");
     if( !capturable(ob) )
         return notify_fail("收魂傘只收得了孤魂野鬼。\n");
+    if( ghosts >= MAX_GHOSTS )
+        return notify_fail("收魂傘微微顫動著﹐似乎已經無法再容納更多的鬼魂了。\n");
     message_vision(HIY "$N撐開收魂傘﹐傘面上的符字一亮﹐$n" HIY "化成一縷青煙﹐打著旋兒被吸進了傘裡。\n" NOR, me, ob);
     destruct(ob);
     ghosts++;
