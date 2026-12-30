@@ -5,7 +5,7 @@
 
 #include <npc.h>
 
-#define PEARL       "/d/longan/npc/obj/dragon_pearl"
+#define PEARL       "/d/npc/obj/dragon_pearl"
 #define DRAGON_GIN  1500
 #define DRAGON_KEE  3000
 #define DRAGON_SEN  800
@@ -54,14 +54,14 @@ void dragon_spell()
         foreach( ob in enemy )
             if( environment(ob) == environment(me) ) {
                 tell_object(ob, "你被黑霧裹住，只覺得頭昏腦脹，眼前一陣發黑。\n");
-                ob->receive_damage("sen", 30 + random(40), me);
+                ob->consume_stat("sen", 30 + random(40), me);
             }
     } else {
         message_vision("$N張口吐出一股腥臭的黑水，像一條鞭子似地橫掃過來！\n", me);
         foreach( ob in enemy )
             if( environment(ob) == environment(me) ) {
                 tell_object(ob, "黑水打在你身上，又冰又辣，皮肉像被刀子刮過一樣。\n");
-                ob->receive_damage("kee", 60 + random(90), me);
+                ob->consume_stat("kee", 60 + random(90), me);
             }
     }
 }

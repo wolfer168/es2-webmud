@@ -1,4 +1,5 @@
-/* 雍和尾 — ES2 原始護具資料。所屬 NPC 另行設定。 */
+// /d/luocheng/npc/obj/brutal_beasts_tail.c — 雍和尾（舊站腰帶）：羅城雍和死後一半機率掉落（d/luocheng/npc/yonghe.c）。
+// 由 custom/armor/waist/ 搬來（2026-12-30，雍和任務）；數值同舊站。
 #include <ansi.h>
 #include <armor.h>
 

@@ -157,7 +157,7 @@ def test_dragon_and_pearl():
     d = read(L / 'npc/black_dragon.c')
     assert 'set_beast(10);' in d and 'pearl_in_world()' in d and 'set("attitude", "aggressive");' in d
     assert d.index('set_attr("con", 80)') < d.index('setup();')
-    p = read(L / 'npc/obj/dragon_pearl.c')
+    p = read(MUD / 'd/npc/obj/dragon_pearl.c')   # 龍安、水月村兩區都用，2026-12-30 搬到 /d/npc/obj/
     assert '"dragon pearl", "pearl"' in p and 'add_action("do_roll", "roll")' in p and '/d/longan/lakeshore' in p
     assert '/d/longan/lake_cave' in p and '/d/longan/cave_bottom' in p
 

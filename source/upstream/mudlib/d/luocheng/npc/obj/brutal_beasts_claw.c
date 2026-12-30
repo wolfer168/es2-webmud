@@ -1,4 +1,5 @@
-/* 雍和爪 — ES2 原始護具資料。所屬 NPC 另行設定。 */
+// /d/luocheng/npc/obj/brutal_beasts_claw.c — 雍和爪（舊站護手）：羅城雍和死後一半機率掉落（d/luocheng/npc/yonghe.c）。
+// 由 custom/armor/hand/ 搬來（2026-12-30，雍和任務）；數值同舊站。
 #include <ansi.h>
 #include <armor.h>
 
