@@ -5,11 +5,14 @@ note: - 對照表在 /adm/etc/moved_paths，一行「舊路徑 新路徑」，# 
       - 玩家私人儲物箱、自動載入的物品存的是物品檔的路徑；檔案搬走後舊路徑載不到，
         取出時先經過 resolve() 換成新路徑。
       - 搬過不只一次的會一路換到最後的位置。
+      - 還放在箱子、當鋪裡的舊物品要重新載入原型時，feature/dbase.c 也經過 resolve() 找新路徑。
+      - 對照表更新後（檔案大小變了）自動重讀，不必重開或 update 本檔。
 ---*/
 
 #define TABLE_FILE "/adm/etc/moved_paths"
 
 static mapping moved;
+static int table_size;
 
 void load_table()
 {
@@ -17,6 +20,7 @@ void load_table()
     int i;
 
     moved = ([]);
+    table_size = file_size(TABLE_FILE);
     if( !stringp(s = read_file(TABLE_FILE)) ) return;
     line = explode(s, "\n");
     for(i=0; i<sizeof(line); i++) {
@@ -39,7 +43,7 @@ string resolve(string file)
     int n;
 
     if( !stringp(file) ) return file;
-    if( !mapp(moved) ) load_table();
+    if( !mapp(moved) || file_size(TABLE_FILE) != table_size ) load_table();
     key = file;
     if( strlen(key) > 2 && key[<2..<1] == ".c" ) key = key[0..<3];
     // 一路換到最後的位置；最多換 10 次，避免對照表寫成循環時卡住。
