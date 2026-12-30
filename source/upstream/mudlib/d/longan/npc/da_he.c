@@ -15,7 +15,7 @@ void create()
     PLACES = ({ "紫煙鎮", "龍安" });
     FARES  = ({ 1000, 1000 });
     PRICES = ({ "十兩碎銀", "十兩碎銀" });
-    set_name("大何", ({ "da he", "he" }));
+    set_name("大何", ({ "da her", "her" }));
     set_race("human");
     set_class("commoner");
     set_level(1);
