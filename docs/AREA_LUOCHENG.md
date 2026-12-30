@@ -112,7 +112,7 @@ es2_pal〈ES2-Quest〉的雍和 Quest。王秀才、余天山、掌櫃最後兩�
    死後掉雍和首（`npc/obj/yonghe_head.c`，不能穿戴），另一半機率雍和爪、一半雍和尾。
 6. **水月村余天山**（`/d/shuiyue/npc/yu_tian_shan.c`）：進門就問；說「願意」後收雍和首與九轉異龍珠（先後不拘），到齊給獸骨盔
    （`/d/shuiyue/npc/obj/skull_helmet.c`：火焰、冰寒傷害防禦力各 100、防禦力 45、悟性 +2，照 es2tips，使用者定案）。做完可以再做。
-   舊站是 `give head to san`；現在余天山的 ID 沒有 `san`，要打 `yu` 或 `shan`。
+   余天山的 ID 照舊站念法改成 `yu tian san`（使用者指示，2026-12-30），舊站的 `give head to san` 照樣打得到。
 
 雍和爪、雍和尾、獸骨盔由 `custom/armor/` 搬來；九轉異龍珠兩區都用到，搬到 `/d/npc/obj/dragon_pearl.c`；都記在 `adm/etc/moved_paths`。
 

@@ -23,7 +23,7 @@ void init()
 void create()
 {
     seteuid(getuid());
-    set_name("余天山", ({ "yu tian-shan", "yu", "tian-shan", "tian", "shan", "tian shan" }));
+    set_name("余天山", ({ "yu tian san", "yu", "tian san", "tian", "san" }));   // ID 照舊站 Wu tean san 的念法改 yu tian san（使用者指示，2026-12-30）
     set("title", "百步穿楊");
     set_race("human");
     set_class("fighter");
