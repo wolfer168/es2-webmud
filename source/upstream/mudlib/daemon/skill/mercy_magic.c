@@ -71,6 +71,15 @@ void magic_gain(object me)
         ((random(wis) + 1) * (random(spi) + 1) + random(spi)) * (random(2) + 1));
 }
 
+/* 恢復時也補回受損的上限：上限恢復量＝現在值恢復量的 1/4（至少 1），
+ * 先補上限再補現在值，現在值才補得到新的上限。 */
+private void restore_stat(object who, string stat, int n)
+{
+    if( n <= 0 ) return;
+    who->heal_stat(stat, n / 4 > 0 ? n / 4 : 1);
+    who->supplement_stat(stat, n);
+}
+
 int do_mercy(object me, object target)
 {
     object env;
@@ -89,7 +98,7 @@ int do_mercy(object me, object target)
     me->gain_score("cultivation", -cost);
 
     foreach(string stat in ({ "gin", "kee", "sen", "HP" }))
-        target->supplement_stat(stat, mercy_amount(me, stat));
+        restore_stat(target, stat, mercy_amount(me, stat));
 
     // 戰鬥中會連續施展，敘述只用一句。
     if( target == me )

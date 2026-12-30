@@ -114,12 +114,21 @@ int heal_amount(object me, string spell)
     return sk + ab / 4;
 }
 
+/* 恢復時也補回受損的上限：上限恢復量＝現在值恢復量的 1/4（至少 1），
+ * 先補上限再補現在值，現在值才補得到新的上限。 */
+private void restore_stat(object who, string stat, int n)
+{
+    if( n <= 0 ) return;
+    who->heal_stat(stat, n / 4 > 0 ? n / 4 : 1);
+    who->supplement_stat(stat, n);
+}
+
 private void heal_one(object who, string spell, int n)
 {
-    if( spell == "renew" ) who->supplement_stat("sen", n);
+    if( spell == "renew" ) restore_stat(who, "sen", n);
     else {
-        who->supplement_stat("gin", n);
-        who->supplement_stat("kee", n);
+        restore_stat(who, "gin", n);
+        restore_stat(who, "kee", n);
     }
 }
 

@@ -188,6 +188,15 @@ int light_incense(object me, object ob)
     return 1;
 }
 
+/* 恢復時也補回受損的上限：上限恢復量＝現在值恢復量的 1/4（至少 1），
+ * 先補上限再補現在值，現在值才補得到新的上限。 */
+private void restore_stat(object who, string stat, int n)
+{
+    if( n <= 0 ) return;
+    who->heal_stat(stat, n / 4 > 0 ? n / 4 : 1);
+    who->supplement_stat(stat, n);
+}
+
 /* 每次恢復：房間裡的玩家都補，NPC 不補。 */
 void incense_pulse(object ob, int heal, int relief)
 {
@@ -197,9 +206,9 @@ void incense_pulse(object ob, int heal, int relief)
     if( !objectp(env) ) return;
     foreach(object who in all_inventory(env)) {
         if( !userp(who) || !living(who) ) continue;
-        who->supplement_stat("gin", heal);
-        who->supplement_stat("kee", heal);
-        who->supplement_stat("sen", heal);
+        restore_stat(who, "gin", heal);
+        restore_stat(who, "kee", heal);
+        restore_stat(who, "sen", heal);
         if( relief > 0 ) {
             f = who->query_stat("fatigue") - relief;
             who->set_stat_current("fatigue", f < 0 ? 0 : f);
