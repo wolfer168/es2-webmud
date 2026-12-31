@@ -1267,6 +1267,20 @@ function renderWorldMap(){
   if(svg){svg.setAttribute('width',String(Number(svg.getAttribute('width'))*worldZoom));svg.setAttribute('height',String(Number(svg.getAttribute('height'))*worldZoom));}
   if(first)requestAnimationFrame(centerWorldMap);
 }
+// 提示超出那一排時，右邊亮出 ▶（按一下往右捲）、右緣淡出，看得出後面還有；往右捲過之後左邊亮出 ◀ 可以捲回來。
+function updateMapTransMore(){
+  const t=document.querySelector('#mapTransitions'),m=document.querySelector('#mapTransMore'),l=document.querySelector('#mapTransLess');if(!t||!m)return;
+  const more=!t.hidden&&t.scrollLeft+t.clientWidth<t.scrollWidth-2,less=!t.hidden&&t.scrollLeft>2;
+  m.hidden=!more;if(l)l.hidden=!less;t.classList.toggle('more',more);t.classList.toggle('less',less);
+}
+{
+  const t=document.querySelector('#mapTransitions'),m=document.querySelector('#mapTransMore'),l=document.querySelector('#mapTransLess');
+  l?.addEventListener('click',e=>{e.stopPropagation();t?.scrollBy({left:-Math.max(60,t.clientWidth*0.8),behavior:'smooth'});});
+  t?.addEventListener('scroll',updateMapTransMore);
+  t?.addEventListener('wheel',e=>{if(t.scrollWidth>t.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){t.scrollLeft+=e.deltaY;e.preventDefault();}},{passive:false});
+  m?.addEventListener('click',e=>{e.stopPropagation();t?.scrollBy({left:Math.max(60,t.clientWidth*0.8),behavior:'smooth'});});
+  if(t&&typeof ResizeObserver!=='undefined')new ResizeObserver(updateMapTransMore).observe(t);
+}
 function renderLocalMap(){
   if(mapMode==='world'){renderWorldMap();return;}
   const el=document.querySelector('#localMap');if(!el)return;
@@ -1345,7 +1359,7 @@ function renderLocalMap(){
   // 那一排高度固定、提示不換行，有沒有提示、提示多寡，地圖顯示的範圍都不變，移動時才不會一閃一閃。
   // 指令移動的隱藏通道寫完整指令（climb 樑柱，不是只寫 climb），由 tools/mark_hidden_map_exits.py 標在出口的 cmd；
   // 沒有固定指令、要解謎才會被送過去的寫「解謎」。
-  if(trans){trans.replaceChildren();const seen=new Set();for(const e of vertical){const how=e.cmd||(e.hidden&&!vec[e.direction]&&!verticalDirs.has(e.direction)?'解謎':e.direction);if(!how||seen.has(how))continue;seen.add(how);const box=document.createElement('span');box.className='map-transition';box.textContent=how;box.title=how;trans.appendChild(box);}trans.hidden=!trans.children.length;}
+  if(trans){trans.replaceChildren();const seen=new Set();for(const e of vertical){const how=e.cmd||(e.hidden&&!vec[e.direction]&&!verticalDirs.has(e.direction)?'解謎':e.direction);if(!how||seen.has(how))continue;seen.add(how);const box=document.createElement('span');box.className='map-transition';box.textContent=how;box.title=how;trans.appendChild(box);}trans.hidden=!trans.children.length;trans.scrollLeft=0;updateMapTransMore();}
 }
 
 

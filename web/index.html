@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- 終端機中文字型：Noto Sans TC（思源黑體繁體），英文與符號用網站自帶的 ES2 Mono（更紗黑體） -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=post-1231n">
+  <link rel="stylesheet" href="/styles.css?v=post-1231p">
 </head>
 <body class="game-body">
   <div id="gameApp" class="game-app">
@@ -85,7 +85,9 @@
         </div>
         <div id="worldMap" class="world-map" aria-label="各區域相對位置圖" hidden></div>
         <div class="map-toolbar" aria-label="地圖控制">
+          <button type="button" id="mapTransLess" class="map-trans-more" title="按一下往左看" hidden>◀</button>
           <div id="mapTransitions" class="map-transitions" hidden></div>
+          <button type="button" id="mapTransMore" class="map-trans-more" title="還有其他提示，按一下往右看" hidden>▶</button>
           <button type="button" data-map-action="out" title="縮小">−</button>
           <span id="mapZoomLabel">100%</span>
           <button type="button" data-map-action="in" title="放大">＋</button>
@@ -329,6 +331,6 @@
     </section>
   </div>
 
-  <script type="module" src="/app.js?v=post-1231n"></script>
+  <script type="module" src="/app.js?v=post-1231p"></script>
 </body>
 </html>
