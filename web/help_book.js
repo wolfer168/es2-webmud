@@ -1,48 +1,30 @@
 // 「說明」書本（使用者指示，2026-12-31；設計文件：docs/WEB_HELP_BOOK.md）。
-//   - 視窗本身透明沒有底色，看得到的只有書；書微微斜放，有厚度、圓弧書背與一層層的紙緣。
+//   - 視窗本身透明沒有底色，看得到的只有書；書畫在 WebGL 畫布上，形狀見 help_book_shape.js、畫法見 help_book_gl.js。
 //   - 拉書的邊框調整大小：四邊拉直或拉橫，四個角落一起拉。
 //   - 點左邊那頁往前翻，點右邊那頁往後翻，書頁會彎起來翻過去；按住書頁移動則是拖著整本走。
-//   - 「回首頁」與「關閉」書籤夾在書的右上側邊；按 Esc 也能關書。
+//   - 「回首頁」與「關閉」書籤只在內頁，夾在書的右上側邊；按 Esc 或再按一次「說明」都能關書。
 //   - 開關、位置、大小與翻到的地方存在 sessionStorage：重新整理還在，關閉網頁就清掉。
 // 目前只有三頁框架，內容之後再放。
 import {bringToFront} from './float_window.js';
+import {createBook} from './help_book_gl.js';
+import {clamp,mix} from './help_book_shape.js';
 
 const SHEETS=['第一頁','第二頁','第三頁'];
 const MARK=36;                                // 右側書籤凸出的寬度
 const SPREAD_MIN=640,MIN_PAGE_W=230,MIN_H=300; // 書寬不到 SPREAD_MIN 時一次只顯示一頁
-// 立體書的尺寸（像素）：書頁總厚、封面紙板厚、書背圓弧凸出、書皮比書頁多出的邊、攤開時紙緣斜開的寬度、書頁靠中縫凹下去的深度
-const PAGES=120,BOARD=11,BULGE=36,LIP=4,FAN=26,DIP=20;
-const TILT_OPEN=30,TILT_CLOSED=35,YAW=24;      // 書斜放的角度
-const STRIPS=32,SPINE_STRIPS=12,TURN_MS=1000,COVER_MS=1000,TUMBLE_MS=1200,LEAD=.55;
-const clamp=(v,lo,hi)=>Math.min(Math.max(v,lo),Math.max(lo,hi));
-const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const TILT_OPEN=22,TILT_CLOSED=23,YAW=6;       // 書斜放的角度：後仰、左右轉
+const TURN_MS=950,COVER_MS=1150,TUMBLE_MS=1200;
+const EDGE=16,CORNER=34;                       // 離書緣多近算拉邊框、離角落多近算一起拉
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
 
-// 攤開的書頁靠近中縫時往下凹；s 是離中縫的距離。
-export const dip=s=>DIP*Math.exp(-s/26);
-
-// 書頁翻到一半的形狀：把頁面切成直條，外緣先被掀起，靠書背的地方跟在後面，整張紙就彎起來。
-// t 是翻頁進度 0～1；回傳每一條的位置與角度（0 度平躺在右邊，180 度平躺在左邊）。
-export function curl(t,width,forward,{strips=STRIPS,lead=LEAD}={}){
-  const w=width/strips,out=[];
-  let x=0,z=0;
-  for(let i=0;i<strips;i++){
-    const s=(i+.5)/strips;
-    const a=ease(clamp(t*(1+lead)-lead*(1-s),0,1));
-    const deg=180*(forward?a:1-a),rad=deg*Math.PI/180;
-    out.push({x,z,deg});
-    x+=Math.cos(rad)*w;z+=Math.sin(rad)*w;
-  }
-  return out;
-}
-
-export function setupHelpBook({root,openButton,storageKey}){
+export function setupHelpBook({root,openButton,storageKey,onUnsupported=()=>{}}){
   if(!root)return {open(){},close(){}};
-  root.innerHTML='<div class="hb-stage"></div>';
-  const stage=root.querySelector('.hb-stage');       // 立體場景，原點在書的中縫
-  const grips=document.createElement('div');grips.className='hb-grips';stage.append(grips);
-  let geometry=null,isOpen=false,spread=true,view=0,turning=null;
-  let pages=PAGES,board=BOARD,bulge=BULGE,fan=FAN,scale=1;       // 厚度跟著書的大小縮，小書不會變成磚頭
-  const sag=s=>dip(s)*scale;
+  root.innerHTML='<canvas class="hb-canvas" aria-hidden="true"></canvas><div class="hb-hit"></div>'
+    +'<button type="button" class="hb-tab" data-hb-home title="回到第一頁" aria-label="回首頁"></button>'
+    +'<button type="button" class="hb-tab" data-hb-close title="關閉說明書（Esc）" aria-label="關閉說明書"></button><p class="hb-live" aria-live="polite"></p>';
+  const canvas=root.querySelector('canvas'),stage=root.querySelector('.hb-hit'),live=root.querySelector('.hb-live');
+  const tabs=[...root.querySelectorAll('.hb-tab')];
+  let geometry=null,isOpen=false,spread=true,view=0,turning=null,book=null,pose=null,seen=null,hull=[];
   let place='cover';                 // 翻到哪裡：cover、back，或第幾頁（從 0 起算）
 
   try{
@@ -62,229 +44,155 @@ export function setupHelpBook({root,openButton,storageKey}){
   const closed=v=>v<=0||v>=lastView();
 
   // ---------- 畫書 ----------
-  // 書由左右兩半組成，每一半是一塊封面紙板加上一疊書頁。闔起來就是把其中一半折到另一半上面。
-  const div=(cls,html='')=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;return d;};
-  const put=(el,css)=>Object.assign(el.style,css);
-  function paperHTML(v,side){
-    const s=side==='R'&&SHEETS[v-1];
-    if(!s)return `<div class="hb-paper hb-paper${side}"></div>`;
-    return `<div class="hb-paper hb-paper${side}"><header>${s}</header><div class="hb-body"></div><footer>${v}</footer></div>`;
+  const pageW=()=>root.offsetWidth/(spread?2:1);
+  const share=v=>.2+.6*clamp(v,1,SHEETS.length)/lastView();     // 左邊那疊佔多少：翻到越後面，左邊越厚
+  // 每一面的樣子：side 哪面朝上、o 攤開的程度、cx 看得到的部分的中心、left 左半看不看得到（一次一頁時攤開就收掉）。
+  function poseOf(v,w=pageW()){
+    if(v<=0)return {side:'cover',o:0,f:share(1),cx:w/2,yaw:YAW,tilt:TILT_CLOSED,left:1,page:0};
+    if(v>=lastView())return {side:'back',o:0,f:share(SHEETS.length),cx:-w/2,yaw:-YAW,tilt:TILT_CLOSED,left:1,page:SHEETS.length-1};
+    return {side:'cover',o:1,f:share(v),cx:spread?0:w/2,yaw:0,tilt:TILT_OPEN,left:spread?1:0,page:v-1};
   }
-  const COVER='<div class="hb-cover"><div class="hb-seam"></div><div class="hb-frame"><div class="hb-art"></div><div class="hb-name"><strong>東方故事 <i>II</i> 天朝帝國</strong><em>Celestial Empire</em><span>遊戲說明</span></div></div></div>';
-  const BACK='<div class="hb-back"></div>';
-  let W=0,H=0,sheetW=0,parts={},pose=null;
-
-  // 一半的書：outer 是封面朝外那一面。sign 是往外的方向（右半 +1、左半 -1），座標從中縫算起。
-  function buildHalf(side,outer){
-    const sign=side==='R'?1:-1,el=div(`hb-asm hb-asm${side}`),at=(w,x=0)=>({width:w+'px',left:(sign>0?x:-x-w)+'px'});
-    const origin=sign>0?'0 0':'100% 0';
-    const add=(cls,css,html)=>{const f=div('hb-f '+cls,html);put(f,css);el.append(f);return f;};
-    add('hb-outer',{...at(W),transform:`rotateY(180deg) translateZ(${board}px)`},outer);
-    const inner=add('hb-inner',at(W));
-    add('hb-boardTail',{...at(W),top:H+'px',height:board+'px',transformOrigin:'0 0',transform:'rotateX(-90deg)'});
-    add('hb-boardSide',{...at(board,W),transformOrigin:origin,transform:`rotateY(${sign*90}deg)`});
-    const tail=add('hb-tail',{...at(W-LIP),top:H+'px',transformOrigin:'0 0'});   // 下緣與書皮切齊：面與面互相穿過時，瀏覽器會漏畫
-    const fore=add('hb-fore',{top:LIP+'px',height:H-LIP+'px',transformOrigin:origin});
-    const surface=div('hb-surface');el.append(surface);
-    // 書頁表面：靠中縫切幾條窄的彎下去，其餘是一整片平的。
-    const cuts=[0,6,13,21,31,44,62,90,sheetW],strips=[];
-    for(let i=0;i<cuts.length-1;i++){
-      const a=cuts[i],b=cuts[i+1],w=b-a,rise=sag(a)-sag(b);
-      const f=div('hb-f hb-sheet');
-      put(f,{...at(w+(i<cuts.length-2?2:0),0),top:LIP+'px',height:H-LIP+'px',transformOrigin:origin,
-        transform:`translate3d(${sign*a}px,0,${-sag(a)}px) rotateY(${-sign*Math.atan2(rise,w)}rad)`});
-      f.innerHTML=`<div style="width:${sheetW}px;${sign>0?'left':'right'}:${-a}px"></div>`;
-      surface.append(f);strips.push(f.firstChild);
-    }
-    return {side,sign,el,inner,tail,fore,surface,strips};
-  }
-  const setPaper=(half,html)=>half.strips.forEach(x=>{x.innerHTML=html;});
-
-  function build(){
-    W=root.offsetWidth/(spread?2:1);H=root.offsetHeight;
-    scale=clamp(Math.min(W/540,H/660),.45,1);
-    pages=PAGES*scale;board=BOARD*scale;bulge=BULGE*scale;fan=FAN*scale;sheetW=W-LIP-fan;
-    for(const c of [...stage.children])if(c!==grips)c.remove();   // 把手留在原處：正在拉的時候拿掉它，就會斷手
-    const ground=div('hb-ground'),L=buildHalf('L',COVER),R=buildHalf('R',BACK);
-    const spine=[...Array(SPINE_STRIPS)].map((_,i)=>{
-      const f=div('hb-f hb-spine');f.style.setProperty('--dark',.08+.5*((i+.5)/SPINE_STRIPS-.38)**2*4);return f;
-    });
-    const cap=div('hb-f hb-cap'),tabs=div('hb-tabs');   // cap：書背裡那一段圓弧的紙緣
-    grips.before(ground,L.el,R.el,...spine,cap,tabs);
-    parts={ground,L,R,spine,cap,tabs};
-  }
-
-  // 每一面的樣子：fl／fr 左半、右半折起來的程度，tl／tr 兩疊書頁的厚度，cx 看得到的部分的中心，open 攤開的程度。
-  function stateOf(v){
-    if(v<=0)return {fl:1,fr:0,tl:0,tr:pages,cx:W/2,yaw:YAW,tilt:TILT_CLOSED,open:0,left:1};
-    if(v>=lastView())return {fl:0,fr:1,tl:pages,tr:0,cx:-W/2,yaw:-YAW,tilt:TILT_CLOSED,open:0,left:1};
-    const tl=pages*v/(SHEETS.length+1);
-    return {fl:0,fr:0,tl,tr:pages-tl,cx:spread?0:W/2,yaw:0,tilt:TILT_OPEN,open:1,left:spread?1:0};
-  }
-  const mix=(a,b,t)=>Object.fromEntries(Object.keys(a).map(k=>[k,a[k]+(b[k]-a[k])*t]));
-  function setBlock({sign,tail,fore,surface},t,open){
-    const none=t<.5;
-    for(const x of [tail,fore,surface])x.style.display=none?'none':'';
-    if(none)return;
-    if(open<.02)surface.style.display='none';                  // 闔著時書頁夾在裡面，不用畫
-    surface.style.transform=`translateZ(${t}px)`;
-    const outer=W-LIP,top=outer-fan*open,x=v=>(sign>0?v:outer-v).toFixed(1)+'px';
-    const curve=[0,6,13,21,31,44,62,90].map(v=>`${x(v)} ${Math.min(t,sag(v)*open).toFixed(1)}px`);
-    put(tail,{height:t+'px',transform:`translateZ(${t}px) rotateX(-90deg)`,
-      clipPath:`polygon(${[...curve,`${x(top)} 0px`,`${x(outer)} ${t}px`,`${x(0)} ${t}px`].join(',')})`});
-    const len=Math.hypot(fan*open,t);
-    put(fore,{width:len+'px',left:(sign>0?top:-top-len)+'px',transform:`translateZ(${t}px) rotateY(${sign*Math.atan2(t,fan*open)}rad)`});
-  }
+  const blend=(a,b,t)=>{
+    const p={...b};
+    for(const k of ['o','f','cx','yaw','tilt','left'])p[k]=mix(a[k],b[k],t);
+    p.side=a.side==='back'||b.side==='back'?'back':'cover';     // 攤開時兩種算法結果相同，往書背走就全程用書背那種
+    return p;
+  };
   function setPose(p){
     pose=p;
-    stage.style.transform=`rotateX(${p.tilt}deg) rotateY(${p.yaw}deg) translate3d(${-p.cx}px,0,${-(board+pages/2)}px)`;
-    const {L,R,spine,ground}=parts;
-    L.el.style.transform=`translateZ(${board+p.fl*pages}px) rotateY(${180*p.fl}deg)`;
-    R.el.style.transform=`translateZ(${board+p.fr*pages}px) rotateY(${-180*p.fr}deg)`;
-    L.el.style.display=p.left<.01?'none':'';L.el.style.setProperty('--fade',p.left);
-    L.inner.style.display=R.inner.style.display=p.open<.02?'none':'';
-    setBlock(L,p.tl,p.open);setBlock(R,p.tr,p.open);
-    // 書背：從下面的封面繞到上面的封面，一段圓弧；書攤開時跟著壓平不見。
-    const f=Math.max(p.fl,p.fr),dir=p.fl>=p.fr?-1:1,tall=(2*board+pages)*f;
-    const pt=i=>{const a=Math.PI*i/SPINE_STRIPS;return [dir*bulge*f*Math.sin(a),tall*(1-Math.cos(a))/2];};
-    let run=0;
-    spine.forEach((el,i)=>{
-      if(f<.03){el.style.display='none';return;}
-      const [x0,z0]=pt(i),[x1,z1]=pt(i+1),len=Math.hypot(x1-x0,z1-z0);
-      put(el,{display:'',width:len+.8+'px',backgroundPosition:`${-run}px 0`,transform:`translate3d(${x0}px,0,${z0}px) rotateY(${-Math.atan2(z1-z0,x1-x0)}rad)`});
-      run+=len;
-    });
-    const cap=parts.cap,deep=(bulge-2)*f,high=Math.max(0,tall-2);
-    // 紙層的紋路接著書頁那一段畫，看起來才是同一疊紙；上下兩端是封面紙板的厚度。
-    cap.style.background=`linear-gradient(180deg,#4a260f ${board-1}px,rgba(35,15,3,.6) ${board}px,transparent ${board+pages*.12}px ${board+pages*.78}px,rgba(35,15,3,.5) ${board+pages}px,#4a260f ${board+pages}px),url('/help_edge.jpg') ${dir<0?deep:-(W-LIP)}px ${board-1}px/640px 128px`;
-    put(cap,{display:f<.03?'none':'',left:(dir<0?-deep:0)+'px',top:H+'px',width:deep+'px',height:high+'px',transform:`translateZ(${high+1}px) rotateX(-90deg)`,
-      borderRadius:dir<0?'100% 0 0 100% / 50% 0 0 50%':'0 100% 100% 0 / 0 50% 50% 0'});
-    const x0=-W*(1-p.fl)*p.left,x1=W*(1-p.fr);
-    put(ground,{left:x0+'px',width:x1-x0+'px'});
+    const W=pageW(),H=root.offsetHeight;
+    if(!W||!H)return;
+    seen=book.draw(p,{W,H,k:clamp(Math.min(W/540,H/660),.45,1),x:root.offsetLeft+root.offsetWidth/2,y:root.offsetTop+H/2,tabs:true});
+    hull=hullOf(seen.points);
+    if(turning)return;
+    stage.style.clipPath=poly(grow(hull,6));
+    tabs.forEach((b,i)=>{b.hidden=!seen.tabs[i];if(seen.tabs[i])b.style.clipPath=poly(seen.tabs[i]);});
   }
-  // 書籤與拉大小的範圍放在看得到的書的邊上。
-  function dress(){
-    const back=view>=lastView(),{tabs}=parts;
-    const x0=view<=0||(!spread&&!back)?0:-W,x1=back?0:W;
-    tabs.innerHTML=(back?'':'<button type="button" class="hb-mark" data-hb-home title="回到第一頁" aria-label="回首頁"><span>回</span><span>首</span><span>頁</span></button>')
-      +'<button type="button" class="hb-mark hb-close" data-hb-close title="關閉說明書（Esc）" aria-label="關閉說明書"><span>關</span><span>閉</span></button>';
-    const z=board+(back?pages*.5:closed(view)?pages-3:Math.max(4,stateOf(view).tr*.5));
-    put(tabs,{left:(back?bulge-12:view<=0?W+2:W-LIP-11)+'px',transform:`translateZ(${z}px)`,display:''});
-    const s=stateOf(view),top=closed(view)?2*board+pages:board+Math.max(s.tl,s.tr);
-    put(grips,{left:x0+'px',width:x1-x0+'px',transform:`translateZ(${top+1}px)`});   // 蓋在最上面，才不會被書皮擋住
-    grips.dataset.side=view<=0?'cover':back?'back':'';
+  const redraw=()=>{if(pose&&!root.hidden)setPose(pose);};
+  const poly=pts=>`polygon(${pts.map(([x,y])=>`${x.toFixed(1)}px ${y.toFixed(1)}px`).join(',')})`;
+  function hullOf(pts){
+    const s=[...pts].sort((a,b)=>a[0]-b[0]||a[1]-b[1]),half=list=>{
+      const out=[];
+      for(const p of list){
+        while(out.length>1){const [a,b]=out.slice(-2);if((b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])>0)break;out.pop();}
+        out.push(p);
+      }
+      return out.slice(0,-1);
+    };
+    return [...half(s),...half(s.reverse())];
   }
-  function paint(){
-    root.classList.toggle('is-single',!spread);
-    setPaper(parts.L,paperHTML(view,'L'));setPaper(parts.R,paperHTML(clamp(view,1,SHEETS.length),'R'));
-    setPose(stateOf(view));dress();
+  const middle=pts=>[0,1].map(i=>(Math.min(...pts.map(p=>p[i]))+Math.max(...pts.map(p=>p[i])))/2);
+  const grow=(pts,d)=>{const m=middle(pts);return pts.map(p=>{const x=p[0]-m[0],y=p[1]-m[1],l=Math.hypot(x,y)||1;return [p[0]+x/l*d,p[1]+y/l*d];});};
+  function paint(){setPose(poseOf(view));live.textContent=closed(view)?(view<=0?'封面':'書背'):SHEETS[view-1];}
+  let dressed='',dressTimer=0;
+  function dress(){                                             // 封面與書頁的貼圖照書的大小重畫；拉的途中先沿用舊的
+    const W=pageW(),H=root.offsetHeight,now=`${W}x${H}`;
+    if(now===dressed)return;
+    dressed=now;book.dress(W,H,SHEETS);
   }
   function render(){
     endTurn();
     spread=root.offsetWidth>=SPREAD_MIN;
-    root.style.setProperty('--hb-font',clamp(root.offsetWidth/(spread?2:1)/30,13,20)+'px');
-    view=viewOf(place);build();paint();
+    view=viewOf(place);
+    clearTimeout(dressTimer);
+    if(!dressed)dress();else dressTimer=setTimeout(()=>{if(!root.hidden){dress();redraw();}},120);
+    paint();
   }
 
   // ---------- 翻頁 ----------
   function endTurn(){if(turning){const t=turning;turning=null;t.finish();}}
   // 播放一段動畫；中途被打斷（連點、拉大小、關書）時由 endTurn() 直接收尾。
   function animate(ms,step,done){
-    step(0);
-    const start=performance.now();
-    let frame=requestAnimationFrame(function tick(now){
+    let start=0,frame=0;
+    const timer=setTimeout(endTurn,ms+600);                     // 分頁在背景時不會跑動畫，仍要收尾
+    turning={finish(){cancelAnimationFrame(frame);clearTimeout(timer);done();}};
+    for(const b of tabs)b.hidden=true;
+    const tick=now=>{
+      start||=now;                                              // 從第一格真正畫出來才開始計時，開頭才不會跳一截
       const t=clamp((now-start)/ms,0,1);
       step(t);
       if(t<1)frame=requestAnimationFrame(tick);else endTurn();
-    });
-    const timer=setTimeout(endTurn,ms+400);                     // 分頁在背景時不會跑動畫，仍要收尾
-    turning={finish(){cancelAnimationFrame(frame);clearTimeout(timer);done();}};
+    };
+    frame=requestAnimationFrame(tick);
   }
   function show(to){
     to=clamp(to,0,lastView());
     if(to===view)return;
     endTurn();
-    const from=view,forward=to>from,a=stateOf(from),b=stateOf(to);
+    const from=view,a=poseOf(from),b=poseOf(to);
     view=to;place=placeOf(to);persist();
     if(closed(from)||closed(to)){                               // 打開或闔上：封面紙板連著書頁一起轉
-      const page=clamp(closed(to)?from:to,1,SHEETS.length);
-      setPaper(parts.R,paperHTML(page,'R'));parts.tabs.style.display='none';
-      animate(COVER_MS,t=>setPose(mix(a,b,ease(t))),paint);
+      const inner=closed(to)?a:b;                               // 中間看得到的都是攤開那一面的頁
+      const p=closed(from)?{...a,f:b.f}:a,q=closed(to)?{...b,f:a.f}:b;
+      animate(COVER_MS,t=>setPose({...blend(p,q,ease(t)),page:inner.page}),paint);
       return;
     }
-    // 翻一張：正面是右頁，背面是空白的左頁；底下先換成翻完之後看得到的那一頁。
-    const right=forward?from:to;
-    setPaper(parts.R,paperHTML(forward?to:from,'R'));
-    const w=sheetW/STRIPS,leaf=div('hb-leaf');
-    leaf.setAttribute('aria-hidden','true');
-    const front=paperHTML(right,'R'),back=paperHTML(0,'L');
-    put(leaf,{top:LIP+'px',height:H-LIP+'px'});
-    const pieces=[...Array(STRIPS)].map((_,i)=>{
-      const el=div('hb-strip',`<div class="hb-face"><div style="width:${sheetW}px;left:${-i*w}px">${front}</div><b></b></div>`
-        +`<div class="hb-face hb-reverse"><div style="width:${sheetW}px;right:${-i*w}px">${back}</div><b></b></div>`);
-      el.style.width=w+(i<STRIPS-1?.8:0)+'px';                  // 多一點點重疊，不露縫
-      leaf.append(el);
-      return {el,faces:el.children,shades:el.querySelectorAll('.hb-face>b')};
-    });
-    stage.append(leaf);
-    const z0=board+(forward?a.tr:a.tl),z1=board+(forward?b.tl:b.tr);   // 從這一疊的表面，落到另一疊的表面
+    // 翻一張：正面是右頁，背面是空白的左頁；往前翻就是倒著放。
+    const forward=to>from,lo=forward?a:b,hi=forward?b:a;
     animate(TURN_MS,t=>{
-      setPose(mix(a,b,t));
-      const base=z0+(z1-z0)*t+1.2,fade=spread?1:clamp((forward?1-t:t)*4,0,1);
-      curl(t,sheetW,forward).forEach((q,i)=>{
-        const {el,faces,shades}=pieces[i];
-        el.style.transform=`translate3d(${q.x}px,0,${base+q.z-sag(i*w)}px) rotateY(${-q.deg}deg)`;
-        shades[0].style.opacity=clamp(q.deg/90,0,1)*.42;        // 紙面越立起來越暗
-        shades[1].style.opacity=clamp((180-q.deg)/90,0,1)*.42;
-        if(!spread)faces[0].style.opacity=faces[1].style.opacity=fade;
-      });
-      stage.style.setProperty('--shade',Math.sin(Math.PI*t)*.9);   // 掀起的書頁落在下面的影子
-    },()=>{leaf.remove();stage.style.setProperty('--shade',0);paint();});
+      const u=forward?t:1-t;                                    // 快慢已經算在紙的彎法裡，這裡用等速
+      setPose({...blend(lo,hi,u),page:hi.page,leaf:{t:u,from:lo.f,to:hi.f,page:lo.page,fade:spread?1:clamp((1-u)*3,0,1)}});
+    },paint);
   }
-  // 闔著的書整本翻面：封面 ⇄ 書背。封面朝上的書轉半圈，就是書背朝上的書。
+  // 闔著的書整本翻面：封面 ⇄ 書背。封面朝上的書轉半圈，剛好就是書背朝上的書。
   function tumble(to){
     endTurn();
-    const toBack=to>0,p=stateOf(0);
+    const back=to>0,p=poseOf(0);
     view=to;place=placeOf(to);persist();
-    parts.tabs.style.display='none';
-    animate(TUMBLE_MS,t=>{const e=ease(t);setPose({...p,yaw:YAW+(180-2*YAW)*(toBack?e:1-e)});},paint);
+    animate(TUMBLE_MS,t=>{const e=ease(t),u=back?e:1-e;setPose({...p,yaw:mix(YAW,180-YAW,u)});},paint);
   }
 
   // ---------- 點擊與拖曳 ----------
   let drag=null,moved=false;
   stage.addEventListener('click',e=>{
-    const t=e.target instanceof Element?e.target:null;
-    if(!t)return;
     if(moved){moved=false;return;}                              // 剛剛是拖著書走，不翻頁
-    if(t.closest('[data-hb-close]'))close();
-    else if(t.closest('[data-hb-home]'))show(viewOf(0));
-    else if(t.closest('.hb-f')){
-      const r=root.getBoundingClientRect();
-      if(view<=0)show(1);                                       // 封面、書背點哪裡都一樣
-      else if(view>=lastView())show(view-1);
-      else show(view+(e.clientX<r.left+r.width/2?-1:1));
+    if(view<=0)show(1);                                         // 封面、書背點哪裡都一樣
+    else if(view>=lastView())show(view-1);
+    else{
+      const [p,q]=seen.gutter,t=(e.clientY-p[1])/((q[1]-p[1])||1);
+      const mid=spread?p[0]+(q[0]-p[0])*t:root.offsetLeft+root.offsetWidth/2;
+      show(view+(e.clientX<mid?-1:1));
     }
+  });
+  tabs[0].addEventListener('click',()=>show(viewOf(0)));
+  tabs[1].addEventListener('click',()=>close());
+  // 滑鼠在書的哪一邊：靠近邊緣就是拉大小，回傳 n、s、e、w 的組合；其他地方是空字串。
+  function edgeAt(x,y){
+    const by=f=>hull.reduce((a,b)=>f(b)>f(a)?b:a),tl=by(p=>-p[0]-p[1]),tr=by(p=>p[0]-p[1]),br=by(p=>p[0]+p[1]),bl=by(p=>p[1]-p[0]);
+    for(const [d,c] of [['nw',tl],['ne',tr],['se',br],['sw',bl]])if(Math.hypot(x-c[0],y-c[1])<CORNER)return d;
+    const far=(a,b)=>{const u=b[0]-a[0],v=b[1]-a[1],l=u*u+v*v||1,t=clamp(((x-a[0])*u+(y-a[1])*v)/l,0,1);return Math.hypot(x-a[0]-u*t,y-a[1]-v*t);};
+    const [best]=[['n',far(tl,tr)],['s',far(bl,br)],['w',far(tl,bl)],['e',far(tr,br)]].sort((a,b)=>a[1]-b[1]);
+    return best[1]<EDGE?best[0]:'';
+  }
+  const CURSOR={n:'ns',s:'ns',e:'ew',w:'ew',nw:'nwse',se:'nwse',ne:'nesw',sw:'nesw'};
+  let rs=null;
+  stage.addEventListener('pointermove',e=>{
+    if(drag||rs||turning)return;
+    const d=edgeAt(e.clientX,e.clientY);stage.style.cursor=d?CURSOR[d]+'-resize':'';
   });
   stage.addEventListener('pointerdown',e=>{
     bringToFront(root);moved=false;
-    if(e.button!==0||!(e.target instanceof Element)||e.target.closest('button,.hb-grip'))return;
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:root.offsetLeft,top:root.offsetTop};
+    if(e.button!==0)return;
+    const dir=turning?'':edgeAt(e.clientX,e.clientY);
+    if(dir)rs={id:e.pointerId,dir,x:e.clientX,y:e.clientY,...visible(),top:root.offsetTop,height:root.offsetHeight};
+    else drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:root.offsetLeft,top:root.offsetTop};
+    try{stage.setPointerCapture(e.pointerId);}catch(_){}
   });
   stage.addEventListener('dragstart',e=>e.preventDefault());
-  window.addEventListener('pointermove',e=>{
+  stage.addEventListener('pointermove',e=>{
     if(!drag||e.pointerId!==drag.id)return;
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     if(!moved&&Math.hypot(dx,dy)<6)return;
     moved=true;root.classList.add('is-dragging');
-    moveTo(drag.left+dx,drag.top+dy);
+    moveTo(drag.left+dx,drag.top+dy);redraw();
   });
   const endDrag=e=>{
     if(!drag||e.pointerId!==drag.id)return;
     drag=null;root.classList.remove('is-dragging');
     if(moved)saveGeometry();
   };
-  window.addEventListener('pointerup',endDrag);
-  window.addEventListener('pointercancel',endDrag);
+  stage.addEventListener('pointerup',endDrag);
+  stage.addEventListener('pointercancel',endDrag);
   root.addEventListener('keydown',e=>{
     if(e.altKey||e.ctrlKey||e.metaKey)return;
     const step={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];
@@ -299,8 +207,8 @@ export function setupHelpBook({root,openButton,storageKey}){
   const BUSY='#helpBook,button,a,input,textarea,select,label,summary,dialog,form,iframe,[role],[tabindex],[contenteditable],.aov-area,.float-resize';
   function onPaper(e){
     if(root.hidden||!closed(view)||!(e.target instanceof Element)||e.target.closest(BUSY)||document.querySelector('dialog:modal'))return false;
-    const v=visible();
-    return view<=0?e.clientX<v.left:e.clientX>v.left+v.width;
+    const xs=hull.map(p=>p[0]);
+    return view<=0?e.clientX<Math.min(...xs):e.clientX>Math.max(...xs);
   }
   let press=null;
   window.addEventListener('pointerdown',e=>{press={x:e.clientX,y:e.clientY};},true);
@@ -343,52 +251,44 @@ export function setupHelpBook({root,openButton,storageKey}){
     geometry={left:root.offsetLeft,top:root.offsetTop,width:root.offsetWidth,height:root.offsetHeight};
     persist();
   }
-  for(const dir of ['n','s','e','w','nw','ne','sw','se']){
-    const grip=document.createElement('div');
-    grip.className=`hb-grip hb-grip-${dir}`;grips.append(grip);
-    let rs=null;
-    grip.addEventListener('pointerdown',e=>{
-      if(e.button!==0)return;
-      endTurn();bringToFront(root);
-      rs={id:e.pointerId,x:e.clientX,y:e.clientY,...visible(),top:root.offsetTop,height:root.offsetHeight};
-      grip.setPointerCapture(e.pointerId);root.classList.add('is-resizing');
-      e.preventDefault();e.stopPropagation();
-    });
-    grip.addEventListener('pointermove',e=>{
-      if(!rs||e.pointerId!==rs.id)return;
-      const dx=e.clientX-rs.x,dy=e.clientY-rs.y,right=rs.left+rs.width,bottom=rs.top+rs.height;
-      const minW=half()?Math.max(MIN_PAGE_W,SPREAD_MIN/2):MIN_PAGE_W,maxW=(window.innerWidth-MARK)/(half()?2:1);
-      if(dir.includes('e'))setVisible(rs.left,clamp(rs.width+dx,minW,Math.min(maxW,window.innerWidth-MARK-rs.left)));
-      if(dir.includes('w')){const w=clamp(rs.width-dx,minW,Math.min(maxW,right));setVisible(right-w,w);}
-      if(dir.includes('s'))root.style.height=clamp(rs.height+dy,MIN_H,window.innerHeight-rs.top)+'px';
-      if(dir.includes('n')){const h=clamp(rs.height-dy,MIN_H,bottom);root.style.height=h+'px';root.style.top=bottom-h+'px';}
-    });
-    const end=e=>{
-      if(!rs||e.pointerId!==rs.id)return;
-      rs=null;root.classList.remove('is-resizing');saveGeometry();
-    };
-    grip.addEventListener('pointerup',end);
-    grip.addEventListener('pointercancel',end);
-  }
+  stage.addEventListener('pointermove',e=>{
+    if(!rs||e.pointerId!==rs.id)return;
+    const {dir}=rs,dx=e.clientX-rs.x,dy=e.clientY-rs.y,right=rs.left+rs.width,bottom=rs.top+rs.height;
+    if(!moved&&Math.hypot(dx,dy)<4)return;
+    moved=true;root.classList.add('is-resizing');
+    const minW=half()?Math.max(MIN_PAGE_W,SPREAD_MIN/2):MIN_PAGE_W,maxW=(window.innerWidth-MARK)/(half()?2:1);
+    if(dir.includes('e'))setVisible(rs.left,clamp(rs.width+dx,minW,Math.min(maxW,window.innerWidth-MARK-rs.left)));
+    if(dir.includes('w')){const w=clamp(rs.width-dx,minW,Math.min(maxW,right));setVisible(right-w,w);}
+    if(dir.includes('s'))root.style.height=clamp(rs.height+dy,MIN_H,window.innerHeight-rs.top)+'px';
+    if(dir.includes('n')){const h=clamp(rs.height-dy,MIN_H,bottom);root.style.height=h+'px';root.style.top=bottom-h+'px';}
+  });
+  const endResize=e=>{
+    if(!rs||e.pointerId!==rs.id)return;
+    rs=null;root.classList.remove('is-resizing');if(moved)saveGeometry();
+  };
+  stage.addEventListener('pointerup',endResize);
+  stage.addEventListener('pointercancel',endResize);
   let size='';
   new ResizeObserver(()=>{
     const now=`${root.offsetWidth}x${root.offsetHeight}`;
     if(root.hidden||!root.offsetWidth||now===size)return;
     size=now;render();
   }).observe(root);
-  window.addEventListener('resize',()=>{if(!root.hidden&&root.offsetWidth)applyGeometry();});
+  window.addEventListener('resize',()=>{if(!root.hidden&&root.offsetWidth){applyGeometry();redraw();}});
 
   // ---------- 開關 ----------
   function setButton(on){openButton?.classList.toggle('active',on);openButton?.setAttribute('aria-pressed',String(on));}
   function open(){
+    book??=createBook(canvas,redraw);
+    if(!book){onUnsupported();return;}                          // 瀏覽器不能畫立體圖時，照舊在遊戲裡顯示說明
     root.hidden=false;
     const g=geometry||defaultGeometry();
     root.style.width=g.width+'px';root.style.height=g.height+'px';
-    render();applyGeometry();
+    applyGeometry();render();
     bringToFront(root);setButton(true);persist();
   }
   function close(){endTurn();root.hidden=true;document.documentElement.classList.remove('hb-on-paper');setButton(false);persist();}
-  openButton?.addEventListener('click',()=>{if(root.hidden){open();root.focus({preventScroll:true});}else close();});
+  openButton?.addEventListener('click',()=>{if(root.hidden){open();if(!root.hidden)root.focus({preventScroll:true});}else close();});
   if(isOpen)open();
   return {open,close};
 }
