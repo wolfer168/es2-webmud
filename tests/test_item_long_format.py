@@ -1,7 +1,8 @@
 """物品敘述的排版與房間一致（使用者指示，2026-12-31）。
 
 look 物品（裝備、武器、道具）時，cmds/std/look.c 的 format_item_long() 把敘述照房間的排版重排：
-一整段、每行寬 70、段首空四格、收尾標點不放行首；原本手動斷的行接回去。
+一整段、每行寬 70、收尾標點不放行首；原本手動斷的行接回去。
+段首不空格（使用者指示，2026-12-31，與房間的段首空四格不同）。
 書信、地圖、詩句、指令表、留言板這類要保留原排版的物品設 preformatted_long，照原文顯示。
 """
 from pathlib import Path
@@ -35,9 +36,9 @@ def test_look_formats_item_long_like_room():
     s = LOOK.read_text(encoding='utf-8')
     assert 'string format_item_long' in s
     assert 'start_more_if_needed (format_item_long (obj))' in s
-    # 與房間（std/room.c 的 cjk_wrap(long, 70, 0, 4)）同一套：寬 70、段首空四格
+    # 寬度與房間同為 70，段首不空格
     assert 'item_desc_wrap_width = 70' in s
-    assert '"    " + cjk_wrap ($1, item_desc_wrap_width, 0, 4)' in s
+    assert '(: cjk_wrap ($1, item_desc_wrap_width) :)' in s
     assert 'query ("preformatted_long")' in s
     # 留言板認共用程式，不靠標記（不必重開遊戲重載留言板）
     assert 'is_board (obj)' in s

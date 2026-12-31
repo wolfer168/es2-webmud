@@ -60,8 +60,9 @@ int look_item (object me, object obj) {
 }
 
 // 物品（裝備、武器、道具）的敘述照房間敘述的排版顯示（使用者指示，2026-12-31）：
-// 寫成一整段，每行寬 70，段首空四格，收尾標點不放行首；原本手動斷的行接回去重排。
-// 下一行以空白（半形或全形）開頭、或中間空一行，視為新的一段，同樣段首空四格。
+// 寫成一整段，每行寬 70，收尾標點不放行首；原本手動斷的行接回去重排。
+// 段首不空格（使用者指示，2026-12-31；房間敘述照舊空四格）。
+// 下一行以空白（半形或全形）開頭、或中間空一行，視為新的一段，另起一行。
 // 例外：設了 preformatted_long 的物品與留言板照原文顯示（書信、地圖、詩句、指令表、
 // 儲物箱、賭桌這類要保留排版或會列表格的）。
 // 要不要照原文顯示。留言板一律照原文（認共用程式 std/bboard，不必重載留言板）。
@@ -132,7 +133,7 @@ string format_item_long (object obj) {
     if (para) paras += ({ para });
 
     return implode (map_array (paras,
-        (: "    " + cjk_wrap ($1, item_desc_wrap_width, 0, 4) :)), "\n") + "\n";
+        (: cjk_wrap ($1, item_desc_wrap_width) :)), "\n") + "\n";
 }
 
 int look_living (object me, object obj) {

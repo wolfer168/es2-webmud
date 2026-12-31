@@ -55,7 +55,7 @@ int main(object me, string arg)
         me->consume_stat("sen", 10);
     }
 
-    // 敘述照 look 的排版（與房間一致：段首空四格、每行 70 寬）。
+    // 敘述照 look 的排版（每行 70 寬、段首不空格）。
     write("/cmds/std/look"->format_item_long(ob) + "\n");
     if( type=="weapon" ) {
         string s;
