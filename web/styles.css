@@ -697,20 +697,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* 書背旁的編織縫線 */
 .hb-seam{position:absolute;top:22px;bottom:22px;left:26px;width:9px;border-radius:5px;background:repeating-linear-gradient(152deg,#dca567 0 4px,#8a5226 5px 6px,#3f200d 7px 8px);box-shadow:0 0 0 2px rgba(35,16,6,.45),1px 2px 4px rgba(0,0,0,.6)}
 /* 封面中央壓平的一塊，邊上壓一圈框線，插圖像烙在皮上 */
-.hb-frame{position:absolute;inset:44px 38px 44px 62px;display:flex;flex-direction:column;border-radius:6px;padding:24px 22px 16px;background:radial-gradient(110% 90% at 42% 36%,#c17e43,#95572a 62%,#6b3a19);box-shadow:inset 0 3px 9px rgba(30,12,3,.75),inset 0 0 0 7px rgba(110,60,27,.55),inset 0 0 0 9px rgba(48,22,8,.8),inset 0 0 0 10px rgba(235,180,115,.45),0 1px 0 rgba(245,195,135,.55)}
+.hb-frame{container-type:inline-size;position:absolute;inset:44px 38px 44px 62px;display:flex;flex-direction:column;border-radius:6px;padding:24px 22px 16px;background:radial-gradient(110% 90% at 42% 36%,#c17e43,#95572a 62%,#6b3a19);box-shadow:inset 0 3px 9px rgba(30,12,3,.75),inset 0 0 0 7px rgba(110,60,27,.55),inset 0 0 0 9px rgba(48,22,8,.8),inset 0 0 0 10px rgba(235,180,115,.45),0 1px 0 rgba(245,195,135,.55)}
 .hb-art{flex:1;min-height:0;background:url('/help_cover.png') center/contain no-repeat;filter:drop-shadow(0 1px 0 rgba(255,214,160,.55))}
-.hb-name{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0 6px;font-family:"DFKai-SB","BiauKai","Noto Serif TC","PMingLiU",serif;color:#2e1406;text-shadow:0 1px 0 rgba(255,214,160,.6)}
-.hb-name strong{font-size:34px;letter-spacing:.22em;margin-right:-.22em;font-weight:700}
-.hb-name span{font-size:18px;letter-spacing:.4em;margin-right:-.4em}
-/* 翻頁：書頁切成直條各自轉角度，合起來就是一張彎著翻過去的紙（角度由 help_book.js 每一格計算） */
-.hb-leaf{position:absolute;z-index:4;transform-style:preserve-3d;pointer-events:none}
-.hb-strip{position:absolute;left:0;top:0;bottom:0;transform-origin:0 50%;transform-style:preserve-3d}
-.hb-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden}
-.hb-face>div{position:absolute;top:0;bottom:0}
-.hb-face>b{position:absolute;inset:0;background:#2a1405;opacity:0}
-.hb-reverse{transform:rotateY(180deg)}
-.hb-leaf .hb-half{pointer-events:none}
-.hb-shade{position:absolute;z-index:3;inset:14px;pointer-events:none;opacity:0;background:radial-gradient(60% 75% at 50% 50%,rgba(30,12,2,.75),transparent)}
+/* 書名：深色皮牌上燙金，字的大小跟著書寬變 */
+.hb-name{flex:none;display:flex;flex-direction:column;align-items:center;gap:1.6cqw;margin-top:2cqw;padding:3.4cqw 2cqw 3.2cqw;border-radius:4px;background:radial-gradient(90% 120% at 50% 40%,#4a2411,#2b1207);box-shadow:inset 0 2px 7px rgba(0,0,0,.8),inset 0 0 0 4px #2b1207,inset 0 0 0 5px rgba(222,174,88,.7),0 1px 0 rgba(245,195,135,.5);color:#e6bd68;white-space:nowrap}
+.hb-name>*{line-height:1.25;background:linear-gradient(180deg,#fbe9b4,#e3b659 48%,#b98230 56%,#efcf83);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.75))}
+.hb-name strong{font-family:"DFKai-SB","BiauKai","Noto Serif TC","PMingLiU",serif;font-size:7.2cqw;font-weight:700;letter-spacing:.06em;margin-right:-.06em}
+.hb-name strong i{font-family:Georgia,"Times New Roman",serif;font-style:normal}
+.hb-name em{font-family:Georgia,"Times New Roman",serif;font-size:4cqw;font-style:italic;letter-spacing:.16em;margin-right:-.16em}
+.hb-name span{font-family:"DFKai-SB","BiauKai","Noto Serif TC","PMingLiU",serif;font-size:5cqw;letter-spacing:.5em;margin-right:-.5em}
 /* 滑鼠在封面左側、書背右側的空白處（點了整本翻面） */
 .hb-on-paper *{cursor:pointer!important}
 /* 闔著的書整本翻面（封面 ⇄ 書背） */

@@ -58,7 +58,7 @@ export function setupHelpBook({root,openButton,storageKey}){
     if(!s)return `<div class="hb-paper hb-paper${side}"></div>`;
     return `<div class="hb-paper hb-paper${side}"><header>${s}</header><div class="hb-body"></div><footer>${v}</footer></div>`;
   }
-  const coverHTML=()=>`<div class="hb-half hb-cover"><div class="hb-seam"></div><div class="hb-frame"><div class="hb-art"></div><div class="hb-name"><strong>東方故事</strong><span>遊戲說明</span></div></div></div>`;
+  const coverHTML=()=>`<div class="hb-half hb-cover"><div class="hb-seam"></div><div class="hb-frame"><div class="hb-art"></div><div class="hb-name"><strong>東方故事 <i>II</i> 天朝帝國</strong><em>Celestial Empire</em><span>遊戲說明</span></div></div></div>`;
   const backHTML=()=>'<div class="hb-half hb-back"></div>';
   function halfHTML(v,side){
     if(!spread&&side==='L')return '';
