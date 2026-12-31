@@ -642,3 +642,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .aov .aov-cur text{fill:#ffd95f}
 .aov .aov-here{fill:#f4c642;font-size:11px}
 .local-map[hidden]{display:none!important}
+
+/* 一頁多開的角色分頁（pane_tabs.js）：放在訊息欄上方原本顯示所在位置的地方，作用中的分頁比較大。 */
+.console-heading>.pane-tabs{display:flex;align-items:flex-end;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:thin}
+.pane-tab{position:relative;display:flex;align-items:center;gap:6px;flex:none;height:28px;min-width:76px;padding:0 10px;border:1px solid #31564a;border-radius:7px;background:#0d1a15;color:#a9c7b1;font-size:13px;cursor:pointer;user-select:none;white-space:nowrap}
+.pane-tab:hover{border-color:#5d8a72;color:#d7e4da}
+.pane-tab.active{height:38px;min-width:112px;padding:0 14px;border:2px solid #c9a24a;background:linear-gradient(180deg,rgba(71,54,20,.45),rgba(13,26,21,.9));color:#e2c46f;font-family:"Noto Serif TC","PMingLiU",serif;font-size:17px;font-weight:700;letter-spacing:.05em;cursor:default}
+.pane-tab.new>span{font-style:italic;opacity:.85}
+.pane-tab.offline:not(.new)>span{opacity:.6}
+.pane-dot{display:none;width:7px;height:7px;border-radius:50%;background:#e0524f;flex:none}
+.pane-tab.unread .pane-dot{display:inline-block}
+.pane-tab.unread{color:#efd89b;border-color:#8a7236}
+.pane-close{display:none;margin-left:2px;padding:0 2px;font-size:13px;font-weight:400;color:#7c9a88;cursor:pointer}
+.pane-tab:hover .pane-close,.pane-tab.active .pane-close{display:inline}
+.pane-close:hover{color:#e0524f}
+.pane-add{flex:none;width:34px;height:28px;padding:0;border:1px dashed #5d8a72;border-radius:7px;background:transparent;color:#e0524f;font-size:20px;font-weight:700;line-height:1;cursor:pointer}
+.pane-add:hover{border-color:#e0524f;background:rgba(224,82,79,.08)}

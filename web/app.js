@@ -7,6 +7,7 @@ import {setupBoard} from './board.js';
 import {setupPostEditor} from './post_editor.js';
 import {bgTimeout,clearBg,keepPageAlive} from './bg_timer.js';
 import './area_overview.js';
+import {setupPaneTabs,inMulti} from './pane_tabs.js';
 
 // 畫面紀錄器已關閉（使用者指示 #33，2026-11-04）：原本把最近 200 筆指令與回應整份寫進
 // 分頁暫存，熱鬧時約每秒重寫一次，長時間掛機很吃資源。只有開發用的 Session 匯出頁會讀它。
@@ -24,6 +25,7 @@ const gameApp = document.querySelector('#gameApp');
 
 let ws = null;
 let started = false;
+let paneTabs = null;   // 上方的角色分頁（見 pane_tabs.js），檔案最後才建立
 // 指令紀錄：只保存超過 3 個字元的指令、最新 100 個，存在瀏覽器（localStorage），
 // 重新整理或下次開啟仍在。重複的指令會移到最新，不會重複佔位。
 const HISTORY_KEY = 'es2-cmd-history';
@@ -46,6 +48,14 @@ function rememberCommand(c){
   if (history.length > HISTORY_MAX) history = history.slice(-HISTORY_MAX);
   try { localStorage.setItem(HISTORY_KEY, JSON.stringify(history)); } catch (_) {}
 }
+// 多開時每個分頁共用同一份指令紀錄：別的分頁送出指令後，這裡跟著更新。
+window.addEventListener('storage', e => {
+  if (e.key !== HISTORY_KEY) return;
+  try {
+    const saved = JSON.parse(e.newValue || '[]');
+    if (Array.isArray(saved)) { history = saved.filter(x => typeof x === 'string').slice(-HISTORY_MAX); hi = history.length; historyPrefix = null; }
+  } catch (_) {}
+});
 let retry = 0;
 // 斷線重連：等待時間逐次拉長（1、2、4、8、16、30 秒），再加一點隨機延遲，避免伺服器出狀況時
 // 所有玩家每秒同時重連、把伺服器壓垮。連線穩定 30 秒以上才把等待時間歸零。
@@ -329,7 +339,7 @@ function parseWebHud(raw){
     if(a.length<12)continue;
     const side={name:a[2],hp:+a[4],hpmax:+a[5],gin:+a[6],ginmax:+a[7],kee:+a[8],keemax:+a[9],sen:+a[10],senmax:+a[11]};
     if(a[1]==='SELF'){
-      if(pendingLoginId){automation.useProfile(pendingLoginId);pendingLoginId='';}
+      if(pendingLoginId){automation.useProfile(pendingLoginId);paneTabs?.setName(pendingLoginId);pendingLoginId='';}
       // The silent LPC HUD feed is also the browser side-panel source, so the
       // role status no longer waits for the player to type hp/score manually.
       // a[19..22] 是最大值（score 的分母）；舊版伺服器沒有這四欄時退回用有效上限。
@@ -852,7 +862,7 @@ function renderVisible(shown,system,stick){
     if(strippedRendered.trim()){rendered=strippedRendered;pendingTrimLeadingBlank=false;}
     else rendered='';
   }
-  if(rendered)appendTerminalHtml(`<span class="${system?'sys':''}">${rendered}</span>`,rendered.endsWith('<br>'));
+  if(rendered){appendTerminalHtml(`<span class="${system?'sys':''}">${rendered}</span>`,rendered.endsWith('<br>'));if(!system)paneTabs?.noteOutput();}
   trimTerminal(stick);
   if(stick)scheduleStickScroll();
 }
@@ -1152,7 +1162,6 @@ function setExactRoom(id,label){
   }
   exactRoomTrackingReady=true;lastMissingMapRoomId='';
   if(id!==currentRoomId){currentRoomId=id;exploredRooms.add(id);scheduleTopologyCacheSave();renderLocalMap();}
-  const crt=document.querySelector('#consoleRoomTitle');if(crt)crt.textContent=safeMapLabel(label||nodeById.get(id)?.label||'')||'東方故事 II';
 }
 function looksLikeWorldRoomOutput(chunk){
   const text=cleanText(String(chunk||''));
@@ -1378,7 +1387,6 @@ function optimisticMapMove(command){
   const edge=(adjacency.get(currentRoomId)||[]).find(e=>!e.hidden&&String(e.direction||'').toLowerCase()===dir);
   if(!edge?.to||!nodeById.has(edge.to))return false;
   predictedRoomId=edge.to;currentRoomId=edge.to;exploredRooms.add(edge.to);scheduleTopologyCacheSave();renderLocalMap();
-  const crt=document.querySelector('#consoleRoomTitle'),label=safeMapLabel(nodeById.get(edge.to)?.label||'');if(crt&&label)crt.textContent=label;
   return true;
 }
 
@@ -1398,7 +1406,8 @@ let resumeInGame=false;
 let pendingLoginId='';
 // 連線中重整或關閉網頁前，先跳離開確認，避免誤關（使用者指示，2026-12-31）。
 // 視窗文字由瀏覽器決定，不能自訂；玩家要先在頁面上點過或打過字才會跳，手機瀏覽器常常不跳。
-window.addEventListener('beforeunload',e=>{if(ws?.readyState===WebSocket.OPEN){e.preventDefault();e.returnValue='';}});
+// 多開時由外框（multi_host.js）統一確認，這裡不重複跳。
+window.addEventListener('beforeunload',e=>{if(!inMulti&&ws?.readyState===WebSocket.OPEN){e.preventDefault();e.returnValue='';}});
 const resumeToken={
   get(){if(!RESUME_ENABLED)return '';try{return sessionStorage.getItem(RESUME_KEY)||'';}catch(_){return '';}},
   set(v){try{v?sessionStorage.setItem(RESUME_KEY,v):sessionStorage.removeItem(RESUME_KEY);}catch(_){}},
@@ -1441,7 +1450,7 @@ function connect(){
     pendingUserCommands=[];
     mapRefreshPending=false;hudBootstrapInFlight=false;hudBootstrapAttempts=0;
     clearBg(retryResetTimer);retryResetTimer=bgTimeout(()=>{retryResetTimer=null;retry=0;},RECONNECT_STABLE_MS);
-    conn.textContent='LIVE';sessionRecorder.markTransportOpen();
+    conn.textContent='LIVE';sessionRecorder.markTransportOpen();paneTabs?.setConnected(true);
   };
   ws.onmessage=e=>{
     if(sock!==ws)return;
@@ -1461,7 +1470,7 @@ function connect(){
     }
   };
   // 關閉代碼 4001：同一條連線在另一個分頁接回了，這個分頁不再自動重連，免得兩邊互搶。
-  ws.onclose=e=>{if(sock!==ws)return;resumeInGame=!!(currentRoomId||exactRoomTrackingReady);stopHudPolling();editorActive=false;postEditor.onEditorEnd();serverInputWait=false;if(e?.code===4001){currentRoomId=null;runtimeSnapshot=null;resumeToken.set('');manualDisconnect=true;conn.textContent='DISCONNECTED';print('\n[這個連線已在另一個分頁接回；輸入 #con 可在這裡重新連線]\n',true);return;}editorActive=false;serverInputWait=false;if(mapBootstrapRetryTimer){clearTimeout(mapBootstrapRetryTimer);mapBootstrapRetryTimer=null;}pendingUserCommands=[];mapRefreshPending=false;hudBootstrapInFlight=false;hudBootstrapAttempts=0;currentRoomId=null;runtimeSnapshot=null;tail='';sessionRecorder.finishResponse();sessionRecorder.markTransportClose(e?.code??null,e?.reason||'');sessionRecorder.markReconnect();conn.textContent='DISCONNECTED';if(manualDisconnect){print('\n[已中斷連線，輸入 #con 重新連線]\n',true);return;}automation.cancelPending();if(!started)return;clearBg(retryResetTimer);retryResetTimer=null;const wait=reconnectDelay();print(`\n[${Math.round(wait/1000)} 秒後重新連線]\n`,true);reconnectTimer=bgTimeout(()=>{reconnectTimer=null;connect();},wait);};
+  ws.onclose=e=>{if(sock!==ws)return;paneTabs?.setConnected(false);resumeInGame=!!(currentRoomId||exactRoomTrackingReady);stopHudPolling();editorActive=false;postEditor.onEditorEnd();serverInputWait=false;if(e?.code===4001){currentRoomId=null;runtimeSnapshot=null;resumeToken.set('');manualDisconnect=true;conn.textContent='DISCONNECTED';print('\n[這個連線已在另一個分頁接回；輸入 #con 可在這裡重新連線]\n',true);return;}editorActive=false;serverInputWait=false;if(mapBootstrapRetryTimer){clearTimeout(mapBootstrapRetryTimer);mapBootstrapRetryTimer=null;}pendingUserCommands=[];mapRefreshPending=false;hudBootstrapInFlight=false;hudBootstrapAttempts=0;currentRoomId=null;runtimeSnapshot=null;tail='';sessionRecorder.finishResponse();sessionRecorder.markTransportClose(e?.code??null,e?.reason||'');sessionRecorder.markReconnect();conn.textContent='DISCONNECTED';if(manualDisconnect){print('\n[已中斷連線，輸入 #con 重新連線]\n',true);return;}automation.cancelPending();if(!started)return;clearBg(retryResetTimer);retryResetTimer=null;const wait=reconnectDelay();print(`\n[${Math.round(wait/1000)} 秒後重新連線]\n`,true);reconnectTimer=bgTimeout(()=>{reconnectTimer=null;connect();},wait);};
   ws.onerror=()=>conn.textContent='ERROR';
 }
 // Echo the player's own command into the transcript as its own line, the
@@ -1829,3 +1838,13 @@ document.querySelector('#worldMap')?.addEventListener('click',e=>{
 });
 applyMapMode();
 if(mapMode==='world')loadAreaOverview();
+
+// 上方的角色分頁（一頁多開，使用者指示 2026-12-31；原本顯示所在位置的標題已移除）。
+paneTabs=setupPaneTabs({
+  container:document.querySelector('#paneTabs'),
+  input,
+  // 密碼、剛送出還反白留著的指令不帶到別的分頁。
+  canCarryDraft:()=>input.type!=='password'&&!repeatArmed,
+  clearDraft:()=>{input.value='';historyPrefix=null;},
+});
+if(!inMulti&&RESUME_ENABLED&&automation.profile)paneTabs.setName(automation.profile);

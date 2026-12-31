@@ -4,11 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>東方故事二 · 天朝帝國</title>
+  <script>
+    // 一頁多開（使用者指示，2026-12-31）：電腦版直接打開時轉到多開外框 multi.html，
+    // 它的每個分頁再各載一份這個畫面（index.html?pane=N）。手機不提供多開；網址加 ?single=1 維持單頁。
+    (function(){try{if(window.top===window&&!/[?&](pane|single|preview)\b/.test(location.search)&&!matchMedia('(hover: none) and (pointer: coarse)').matches)location.replace('/multi.html'+location.hash);}catch(e){}})();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- 終端機中文字型：Noto Sans TC（思源黑體繁體），英文與符號用網站自帶的 ES2 Mono（更紗黑體） -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=post-1231s">
+  <link rel="stylesheet" href="/styles.css?v=post-1231t">
 </head>
 <body class="game-body">
   <div id="gameApp" class="game-app">
@@ -47,7 +52,7 @@
       <div class="center-stack">
         <main class="console-panel">
           <div class="console-heading">
-            <div><small>江湖紀錄</small><strong id="consoleRoomTitle">東方故事 II</strong></div>
+            <div class="pane-tabs" id="paneTabs" role="tablist" aria-label="角色分頁"></div>
             <span>原生 ES2 指令輸出</span>
           </div>
           <div id="terminal" aria-live="polite"></div>
@@ -334,6 +339,6 @@
     </section>
   </div>
 
-  <script type="module" src="/app.js?v=post-1231s"></script>
+  <script type="module" src="/app.js?v=post-1231t"></script>
 </body>
 </html>

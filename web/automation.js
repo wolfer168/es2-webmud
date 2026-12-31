@@ -210,7 +210,8 @@ export class Automation{
     this.beep=beep||defaultBeep;
     this.ctx={getVar:n=>this.getVar(n),hasVar:n=>this.hasVar(n)};
     this.profile='';
-    try{this.profile=sessionStorage.getItem(PROFILE_SESSION_KEY)||'';}catch(_){}
+    // 多開的分頁（iframe）共用同一份 sessionStorage，所以只有單頁時才沿用上次的角色。
+    try{if(globalThis.window===undefined||window.top===window)this.profile=sessionStorage.getItem(PROFILE_SESSION_KEY)||'';}catch(_){}
     this.state=this.load();
     this.sharedText=JSON.stringify(splitShared(this.state).shared);
     this.compiled=new Map();
@@ -239,7 +240,7 @@ export class Automation{
       }catch(_){}
     }
     this.profile=id;
-    try{id?sessionStorage.setItem(PROFILE_SESSION_KEY,id):sessionStorage.removeItem(PROFILE_SESSION_KEY);}catch(_){}
+    try{if(globalThis.window===undefined||window.top===window)id?sessionStorage.setItem(PROFILE_SESSION_KEY,id):sessionStorage.removeItem(PROFILE_SESSION_KEY);}catch(_){}
     this.state=this.load();
     this.sharedText=JSON.stringify(splitShared(this.state).shared);
     this.compiled.clear();this.lineBuffer='';this.promptFired.clear();
