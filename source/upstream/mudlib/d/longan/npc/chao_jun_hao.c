@@ -24,6 +24,7 @@ void create()
         (: command, "say 麒麟、鳳凰都到手了 ... 卻困死在這裡，可笑，可笑。" :),
         (: command, "say 林清雲那小子，還在樓下等著我麼？" :),
     }));
+    set("custom_faction", "fighter.lunmay");   // 冷梅莊弟子（使用者指示，2026-12-31；docs/martial_arts/門派武功對照表.md）
     set_power("S");
     setup();
     carry_object("/d/longan/npc/obj/pure_dragon_sword")->wield("sword");
