@@ -22,7 +22,7 @@ void create()
     set("chat_msg", ({
         (: command, "emote 用劍尖在石壁上又刻下一道痕，數了數，嘆了口氣。" :),
         (: command, "say 麒麟、鳳凰都到手了 ... 卻困死在這裡，可笑，可笑。" :),
-        (: command, "say 林清雲那小子，還在樓下等著我麼？" :),
+        (: command, "say 林清雲那小子，還在樓下等著我嗎？" :),
     }));
     set("custom_faction", "fighter.lunmay");   // 冷梅莊弟子（使用者指示，2026-12-31；docs/martial_arts/門派武功對照表.md）
     set_power("A");
