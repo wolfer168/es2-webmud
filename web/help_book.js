@@ -9,7 +9,7 @@ import {bringToFront} from './float_window.js';
 const SHEETS=['第一頁','第二頁','第三頁'];
 const RIM=14,MARK=32;                         // 書皮露出的寬度、右側書籤凸出的寬度
 const SPREAD_MIN=640,MIN_PAGE_W=230,MIN_H=300; // 書寬不到 SPREAD_MIN 時一次只顯示一頁
-const STRIPS=32,TURN_MS=950,COVER_MS=800,LEAD=.55;
+const STRIPS=32,TURN_MS=950,COVER_MS=800,TUMBLE_MS=1100,LEAD=.55;
 const clamp=(v,lo,hi)=>Math.min(Math.max(v,lo),Math.max(lo,hi));
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
 
@@ -69,7 +69,8 @@ export function setupHelpBook({root,openButton,storageKey}){
   function paint(){
     root.classList.toggle('is-single',!spread);
     root.dataset.shift=shiftOf(view);
-    stage.innerHTML=`<button type="button" class="hb-mark" data-hb-home title="回到第一頁" aria-label="回首頁"><span>回</span><span>首</span><span>頁</span></button>
+    const mark=view>=lastView()?'':'<button type="button" class="hb-mark" data-hb-home title="回到第一頁" aria-label="回首頁"><span>回</span><span>首</span><span>頁</span></button>';
+    stage.innerHTML=`${mark}
       <div class="hb-side hb-sideL">${halfHTML(view,'L')}</div><div class="hb-side hb-sideR">${halfHTML(view,'R')}</div>
       <button type="button" class="hb-close" data-hb-close aria-label="關閉說明書" title="關閉">×</button>`;
   }
@@ -77,7 +78,10 @@ export function setupHelpBook({root,openButton,storageKey}){
     endTurn();
     spread=root.offsetWidth>=SPREAD_MIN;
     root.style.setProperty('--hb-font',clamp(root.offsetWidth/(spread?2:1)/30,13,20)+'px');
-    view=viewOf(place);paint();
+    view=viewOf(place);
+    // 剛打開或重新排版時直接就定位，不要從旁邊滑進來。
+    root.classList.add('is-still');paint();void getComputedStyle(stage).transform;
+    root.classList.remove('is-still');
   }
 
   // ---------- 翻頁 ----------
@@ -126,6 +130,10 @@ export function setupHelpBook({root,openButton,storageKey}){
       shade.style.opacity=lift*.5;                              // 掀起的書頁落在下面那頁的影子
       if(!spread)leaf.style.opacity=clamp((forward?1-t:t)*4,0,1);
     }
+    animate(ms,pose,()=>{under.innerHTML=settled;leaf.remove();shade.remove();});
+  }
+  // 播放一段動畫；中途被打斷（連點、拉大小、關書）時由 endTurn() 直接收尾。
+  function animate(ms,pose,done){
     pose(0);
     const start=performance.now();
     let frame=requestAnimationFrame(function step(now){
@@ -134,7 +142,23 @@ export function setupHelpBook({root,openButton,storageKey}){
       if(t<1)frame=requestAnimationFrame(step);else endTurn();
     });
     const timer=setTimeout(endTurn,ms+400);                     // 分頁在背景時不會跑動畫，仍要收尾
-    turning={finish(){cancelAnimationFrame(frame);clearTimeout(timer);under.innerHTML=settled;leaf.remove();shade.remove();}};
+    turning={finish(){cancelAnimationFrame(frame);clearTimeout(timer);done();}};
+  }
+  // 闔著的書整本翻面：封面 ⇄ 書背。做成有厚度的一本書轉半圈，看得到書脊與紙緣。
+  function tumble(to){
+    endTurn();
+    const toBack=to>0;
+    view=to;place=placeOf(to);
+    root.classList.add('is-tumbling');persist();paint();
+    const box=document.createElement('div');
+    box.className='hb-tumble';box.setAttribute('aria-hidden','true');
+    box.innerHTML=`<div class="hb-solid"><div class="hb-plate hb-plate-front">${coverHTML()}</div><div class="hb-plate hb-plate-back">${backHTML()}</div><div class="hb-spine"></div><div class="hb-edge"></div></div>`;
+    grips.before(box);
+    const solid=box.firstElementChild,reach=box.offsetWidth/2;
+    solid.querySelector('.hb-spine').style.transform=`rotateY(-90deg) translateZ(${reach}px)`;
+    solid.querySelector('.hb-edge').style.transform=`rotateY(90deg) translateZ(${reach-4}px)`;
+    const pose=t=>{const a=ease(t);solid.style.transform=`translateZ(calc(var(--hb-thick)/-2)) rotateY(${180*(toBack?a:1-a)}deg)`;};
+    animate(TUMBLE_MS,pose,()=>{box.remove();root.classList.remove('is-tumbling');});
   }
 
   // ---------- 點擊與拖曳 ----------
@@ -145,11 +169,13 @@ export function setupHelpBook({root,openButton,storageKey}){
     if(moved){moved=false;return;}                              // 剛剛是拖著書走，不翻頁
     if(t.closest('[data-hb-close]'))close();
     else if(t.closest('[data-hb-home]'))show(viewOf(0));
-    else if(t.closest('.hb-cover'))show(1);
-    else if(t.closest('.hb-back'))show(lastView()-1);
-    else if(t.closest('.hb-half')){
-      const r=stage.getBoundingClientRect();
-      show(view+(e.clientX<r.left+r.width/2?-1:1));
+    else{
+      const page=t.closest('.hb-half');if(!page)return;
+      // 書頁看整本書的左右；封面、書背只有半本，看它自己的左右。
+      const r=(closed(view)?page:stage).getBoundingClientRect(),left=e.clientX<r.left+r.width/2;
+      if(view<=0&&left)tumble(lastView());                      // 封面點左側：整本翻到書背
+      else if(view>=lastView()&&!left)tumble(0);                // 書背點右側：整本翻回封面
+      else show(view+(left?-1:1));
     }
   });
   stage.addEventListener('pointerdown',e=>{

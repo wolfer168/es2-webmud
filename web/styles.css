@@ -666,7 +666,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .hb-stage{position:absolute;inset:0;display:flex;perspective:2600px;perspective-origin:50% 42%;transition:transform .8s ease}
 [data-shift=cover]>.hb-stage{transform:translateX(-25%)}
 [data-shift=back]>.hb-stage{transform:translateX(25%)}
-.is-resizing>.hb-stage{transition:none}
+.is-resizing>.hb-stage,.is-still>.hb-stage{transition:none}
 .hb-side{position:relative;flex:1 1 0;min-width:0}
 .is-single .hb-sideL{display:none}
 .hb-half{position:absolute;inset:0;box-sizing:border-box;pointer-events:auto;background:var(--leather);box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,220,170,.22);cursor:pointer;touch-action:none}
@@ -685,7 +685,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* 右上側邊的書籤，夾在書裡、從右緣凸出來 */
 .hb-mark{position:absolute;top:52px;left:calc(100% - 12px);width:44px;height:92px;box-sizing:border-box;padding:0 0 0 12px;border:0;border-radius:0 6px 6px 0;background:linear-gradient(90deg,#6d1f13 0 14px,#a83a24 22px,#8f2d1c);color:#f8e6c4;font:16px/1 "Noto Serif TC","PMingLiU",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;pointer-events:auto;box-shadow:3px 3px 8px rgba(0,0,0,.45);cursor:pointer}
 .hb-mark:hover{background:linear-gradient(90deg,#7d2618 0 14px,#c1492f 22px,#a23421)}
-[data-shift=back] .hb-mark{left:calc(50% - 12px)}
 .hb-close{position:absolute;z-index:6;top:-6px;right:-6px;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:#3b2111;color:#f0d9ad;font-size:17px;line-height:1;pointer-events:auto;box-shadow:0 1px 4px rgba(0,0,0,.6);cursor:pointer}
 .hb-close:hover{background:#83281a}
 [data-shift=back] .hb-close{right:calc(50% - 6px)}
@@ -712,6 +711,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .hb-reverse{transform:rotateY(180deg)}
 .hb-leaf .hb-half{pointer-events:none}
 .hb-shade{position:absolute;z-index:3;inset:14px;pointer-events:none;opacity:0;background:radial-gradient(60% 75% at 50% 50%,rgba(30,12,2,.75),transparent)}
+/* 闔著的書整本翻面（封面 ⇄ 書背） */
+.is-tumbling>.hb-stage{visibility:hidden;transition:none}
+.hb-tumble{--hb-thick:44px;position:absolute;inset:0;z-index:4;perspective:2600px;pointer-events:none}
+[data-shift=cover]>.hb-tumble,[data-shift=back]>.hb-tumble{left:25%;right:25%}
+.hb-solid{position:absolute;inset:0;transform-style:preserve-3d}
+.hb-plate{position:absolute;inset:0;backface-visibility:hidden}
+.hb-plate .hb-half{pointer-events:none}
+.hb-plate-front{transform:translateZ(calc(var(--hb-thick)/2))}
+.hb-plate-back{transform:rotateY(180deg) translateZ(calc(var(--hb-thick)/2))}
+.hb-spine,.hb-edge{position:absolute;top:0;bottom:0;left:50%;width:var(--hb-thick);margin-left:calc(var(--hb-thick)/-2);backface-visibility:hidden}
+.hb-spine{background:linear-gradient(90deg,rgba(30,12,3,.6),transparent 35% 65%,rgba(30,12,3,.6)),var(--leather)}
+.hb-edge{border:solid #6b3a19;border-width:0 5px;box-sizing:border-box;background:repeating-linear-gradient(90deg,#e6d5ae 0 2px,#c4b083 2px 3px)}
 /* 拉書的邊框調整大小：四邊與四角，不另外畫記號，游標會變 */
 .hb-grips{position:absolute;inset:0;z-index:5;pointer-events:none}
 [data-shift=cover]>.hb-grips,[data-shift=back]>.hb-grips{left:25%;right:25%}
