@@ -45,19 +45,18 @@ export function setupHelpBook({root,openButton,storageKey}){
   const persist=()=>{try{sessionStorage.setItem(storageKey,JSON.stringify({open:!root.hidden,geometry,place}));}catch(_){}};
 
   // ---------- 哪一面有哪幾頁 ----------
-  // 攤開時：0 封面、1 扉頁＋第一頁、2 第二頁＋第三頁…、最後封底；單頁時一面一頁。
-  const lastView=()=>(spread?Math.floor(SHEETS.length/2)+1:SHEETS.length)+1;
-  const sheetAt=(v,side)=>spread?(v-1)*2-(side==='L'?1:0):v-1;
-  const viewOf=p=>p==='cover'?0:p==='back'?lastView():spread?Math.floor((p+1)/2)+1:p+1;
-  const placeOf=v=>v<=0?'cover':v>=lastView()?'back':Math.max(0,sheetAt(v,'L'));
+  // 內容都在右頁，左頁一律空白：0 封面、1 第一頁、2 第二頁…、最後封底；一次一頁時也一樣。
+  const lastView=()=>SHEETS.length+1;
+  const viewOf=p=>p==='cover'?0:p==='back'?lastView():p+1;
+  const placeOf=v=>v<=0?'cover':v>=lastView()?'back':v-1;
   const closed=v=>v<=0||v>=lastView();
   const shiftOf=v=>!spread?'none':v<=0?'cover':v>=lastView()?'back':'none';
 
   // ---------- 畫書 ----------
-  function paperHTML(i,side){
-    const s=SHEETS[i];
+  function paperHTML(v,side){
+    const s=side==='R'&&SHEETS[v-1];
     if(!s)return `<div class="hb-paper hb-paper${side}"></div>`;
-    return `<div class="hb-paper hb-paper${side}"><header>${s}</header><div class="hb-body"></div><footer>${i+1}</footer></div>`;
+    return `<div class="hb-paper hb-paper${side}"><header>${s}</header><div class="hb-body"></div><footer>${v}</footer></div>`;
   }
   const coverHTML=()=>`<div class="hb-half hb-cover"><div class="hb-seam"></div><div class="hb-frame"><div class="hb-art"></div><div class="hb-name"><strong>東方故事</strong><span>遊戲說明</span></div></div></div>`;
   const backHTML=()=>'<div class="hb-half hb-back"></div>';
@@ -65,7 +64,7 @@ export function setupHelpBook({root,openButton,storageKey}){
     if(!spread&&side==='L')return '';
     if(v<=0)return side==='R'?coverHTML():'';
     if(v>=lastView())return side===(spread?'L':'R')?backHTML():'';
-    return `<div class="hb-half hb-${side}">${paperHTML(sheetAt(v,side),side)}</div>`;
+    return `<div class="hb-half hb-${side}">${paperHTML(v,side)}</div>`;
   }
   function paint(){
     root.classList.toggle('is-single',!spread);
@@ -93,11 +92,11 @@ export function setupHelpBook({root,openButton,storageKey}){
     const under=stage.querySelector(forward&&spread?'.hb-sideL':'.hb-sideR'),settled=under.innerHTML;
     if(spread||!forward)under.innerHTML=halfHTML(from,forward?'L':'R');
 
-    // 翻動的那一張：正面是右頁、背面是左頁。單頁時背面是空白紙。
+    // 翻動的那一張：正面是右頁，背面是空白的左頁。
     const right=forward?from:to,left=forward?to:from;
-    const blank=`<div class="hb-paper hb-paperL"></div>`;
-    const front=hard?halfHTML(right,'R'):paperHTML(sheetAt(right,'R'),'R');
-    const back=hard?(spread?halfHTML(left,'L'):`<div class="hb-half hb-L">${blank}</div>`):spread?paperHTML(sheetAt(left,'L'),'L'):blank;
+    const blank=paperHTML(left,'L');
+    const front=hard?halfHTML(right,'R'):paperHTML(right,'R');
+    const back=hard?(spread?halfHTML(left,'L'):`<div class="hb-half hb-L">${blank}</div>`):blank;
     const pageW=stage.offsetWidth/(spread?2:1),strips=hard?1:STRIPS;
     const inner=hard?0:RIM,width=pageW-(hard?0:spread?RIM:RIM*2),w=width/strips;
     const leaf=document.createElement('div');
