@@ -660,54 +660,42 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .pane-add:hover{border-color:#e0524f;background:rgba(224,82,79,.08)}
 
 /* 說明書（web/help_book.js；使用者指示，2026-12-31）：視窗透明沒有底色，只看得到書。
-   空白處不擋滑鼠，後面的遊戲畫面照常點得到。書皮是棕色仿皮，封面有框與山海經插圖，封底無框。 */
-.help-book{--leather:#8b4e22 url('/help_leather.jpg') 0 0/440px;--ink:#33241a;--cinnabar:#8f2f1c;position:fixed;z-index:40;min-width:320px;min-height:300px;max-width:100vw;max-height:100vh;background:none;border:0;outline:0;pointer-events:none;perspective:2400px;color:var(--ink)}
+   空白處不擋滑鼠，後面的遊戲畫面照常點得到。書皮是棕色壓花仿皮，封面有框與山海經插圖，封底無框。 */
+.help-book{--leather:#8b4e22 url('/help_leather.jpg') 0 0/440px;--paper:#eadbb8 radial-gradient(120% 90% at 50% 45%,rgba(255,248,226,.75),transparent 70%);--cinnabar:#8f2f1c;position:fixed;z-index:40;background:none;border:0;outline:0;pointer-events:none;color:#33241a;font-size:var(--hb-font,15px);user-select:none;-webkit-user-select:none}
 .help-book[hidden]{display:none}
-.help-book.is-dragging,.help-book.is-resizing{user-select:none}
-.hb-stage{position:absolute;inset:0;display:flex;transform-style:preserve-3d;transition:transform .52s ease}
-.hb-stage[data-shift=cover]{transform:translateX(-25%)}
-.hb-stage[data-shift=back]{transform:translateX(25%)}
-.is-resizing .hb-stage{transition:none}
+.hb-stage{position:absolute;inset:0;display:flex;perspective:2600px;perspective-origin:50% 42%;transition:transform .8s ease}
+[data-shift=cover]>.hb-stage{transform:translateX(-25%)}
+[data-shift=back]>.hb-stage{transform:translateX(25%)}
+.is-resizing>.hb-stage{transition:none}
 .hb-side{position:relative;flex:1 1 0;min-width:0}
 .is-single .hb-sideL{display:none}
-.hb-half{position:absolute;inset:34px 0 0;pointer-events:auto;background:var(--leather);box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,220,170,.22);cursor:move}
+.hb-half{position:absolute;inset:0;box-sizing:border-box;pointer-events:auto;background:var(--leather);box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,220,170,.22);cursor:pointer;touch-action:none}
+.is-dragging .hb-half{cursor:grabbing}
 .hb-L{padding:14px 0 14px 14px;border-radius:9px 0 0 9px}
 .hb-R{padding:14px 14px 14px 0;border-radius:0 9px 9px 0}
-.is-single .hb-R{padding:14px;border-radius:9px}
-.hb-paper{display:flex;flex-direction:column;box-sizing:border-box;width:100%;height:100%;padding:0 18px;background-color:#eadbb8;background-image:radial-gradient(120% 90% at 50% 45%,rgba(255,248,226,.75),transparent 70%)}
-.hb-L .hb-paper{border-radius:4px 0 0 4px;box-shadow:inset -34px 0 34px -26px rgba(70,40,15,.6),-2px 1px 0 #d3c094,-4px 2px 0 #b9a577}
-.hb-R .hb-paper{border-radius:0 4px 4px 0;box-shadow:inset 34px 0 34px -26px rgba(70,40,15,.6),2px 1px 0 #d3c094,4px 2px 0 #b9a577}
-.hb-paper header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;height:34px;box-sizing:border-box;border-bottom:1px solid rgba(110,70,35,.4);font:13px/1 "Noto Serif TC","PMingLiU",serif;white-space:nowrap;overflow:hidden}
-.hb-paper header b{color:var(--cinnabar);font-size:15px;letter-spacing:.08em}
-.hb-paper header span{color:#6d5236}
-.hb-body{flex:1;min-height:0;overflow:auto hidden;font-family:var(--term-font);font-size:var(--hb-font);line-height:1.62;font-variant-ligatures:none;cursor:text;scrollbar-width:thin}
-.hb-row{height:1.62em;white-space:pre}
-.hb-w2{display:inline-block;width:1em;text-align:center;font-style:normal}
-.hb-title{color:var(--cinnabar);font-weight:700}
-.hb-head{color:var(--cinnabar);font-weight:700;letter-spacing:.12em}
-.hb-items{display:grid;grid-template-columns:repeat(var(--per),minmax(0,1fr));gap:1em}
-.hb-items a{display:flex;justify-content:space-between;gap:.6em;min-width:0;overflow:hidden}
-.hb-items a b{font-weight:400;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
-.hb-items a span{overflow:hidden;text-overflow:ellipsis}
-.hb-body a{color:#7a3d12;text-decoration:underline;text-decoration-color:rgba(122,61,18,.35);text-underline-offset:.2em;cursor:pointer}
-.hb-items a{text-decoration:none}
-.hb-body a:hover,.hb-body a:hover b{color:#b3321a}
-.hb-paper footer{flex:none;display:flex;align-items:center;justify-content:space-between;height:32px;font:13px/1 "Noto Serif TC","PMingLiU",serif;color:#6d5236}
-.hb-paper footer button,.hb-paper footer i{width:52px;height:28px;padding:0;border:0;background:none;color:#7a3d12;font:24px/1 serif;cursor:pointer}
-.hb-paper footer button:hover{color:#b3321a}
-.hb-note{align-items:center;justify-content:center;gap:12px;font:16px/1.6 "Noto Serif TC","PMingLiU",serif}
-.hb-note button{border:1px solid #8a5a30;border-radius:4px;background:none;color:#7a3d12;padding:6px 14px;font:inherit;cursor:pointer}
-.hb-half:has(>.hb-end){cursor:pointer}
-/* 每一頁右上角凸出來的書籤 */
-.hb-mark{position:absolute;top:-26px;right:44px;width:74px;height:40px;padding:0 0 10px;border:0;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#a83a24,#83281a);color:#f8e6c4;font:14px/1 "Noto Serif TC","PMingLiU",serif;letter-spacing:.08em;box-shadow:0 -2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,220,190,.35);cursor:pointer;clip-path:inset(-8px -8px 14px -8px)}
-.hb-mark:hover{background:linear-gradient(180deg,#c1492f,#962f1e)}
-.hb-close{position:absolute;z-index:3;top:40px;right:-2px;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:#3b2111;color:#f0d9ad;font-size:17px;line-height:1;pointer-events:auto;box-shadow:0 1px 4px rgba(0,0,0,.6);cursor:pointer}
+.is-single .hb-half{padding:14px;border-radius:9px}
+.hb-paper{display:flex;flex-direction:column;box-sizing:border-box;width:100%;height:100%;padding:0 1.6em;background:var(--paper)}
+.hb-paperL{border-radius:4px 0 0 4px;box-shadow:inset -34px 0 34px -26px rgba(70,40,15,.6)}
+.hb-paperR{border-radius:0 4px 4px 0;box-shadow:inset 34px 0 34px -26px rgba(70,40,15,.6)}
+.hb-L>.hb-paper{box-shadow:inset -34px 0 34px -26px rgba(70,40,15,.6),-2px 1px 0 #d3c094,-4px 2px 0 #b9a577}
+.hb-R>.hb-paper{box-shadow:inset 34px 0 34px -26px rgba(70,40,15,.6),2px 1px 0 #d3c094,4px 2px 0 #b9a577}
+.hb-paper header{flex:none;padding:1em 0 .6em;border-bottom:1px solid rgba(110,70,35,.4);color:var(--cinnabar);font:700 1.25em/1.5 "Noto Serif TC","PMingLiU",serif;letter-spacing:.14em;text-align:center}
+.hb-body{flex:1;min-height:0;padding-top:1em;font-family:"Noto Serif TC","PMingLiU",serif;line-height:2.2}
+.hb-body a{display:flex;align-items:baseline;gap:.6em;color:#5a3315;text-decoration:none;cursor:pointer}
+.hb-body a i{flex:1;border-bottom:2px dotted rgba(110,70,35,.45)}
+.hb-body a:hover{color:#b3321a}
+.hb-paper footer{flex:none;padding:.4em 0 .8em;text-align:center;color:#6d5236;font:.9em/1.5 "Noto Serif TC","PMingLiU",serif}
+/* 右上側邊的書籤，夾在書裡、從右緣凸出來 */
+.hb-mark{position:absolute;top:52px;left:calc(100% - 12px);width:44px;height:92px;box-sizing:border-box;padding:0 0 0 12px;border:0;border-radius:0 6px 6px 0;background:linear-gradient(90deg,#6d1f13 0 14px,#a83a24 22px,#8f2d1c);color:#f8e6c4;font:16px/1 "Noto Serif TC","PMingLiU",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;pointer-events:auto;box-shadow:3px 3px 8px rgba(0,0,0,.45);cursor:pointer}
+.hb-mark:hover{background:linear-gradient(90deg,#7d2618 0 14px,#c1492f 22px,#a23421)}
+[data-shift=back] .hb-mark{left:calc(50% - 12px)}
+.hb-close{position:absolute;z-index:6;top:-6px;right:-6px;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:#3b2111;color:#f0d9ad;font-size:17px;line-height:1;pointer-events:auto;box-shadow:0 1px 4px rgba(0,0,0,.6);cursor:pointer}
 .hb-close:hover{background:#83281a}
-[data-shift=back] .hb-close{right:calc(50% - 2px)}
-.hb-stage :is(button,a,.hb-cover,.hb-back):focus-visible{outline:2px solid #e2b04a;outline-offset:1px}
+[data-shift=back] .hb-close{right:calc(50% - 6px)}
+.hb-stage :is(button,a):focus-visible{outline:2px solid #e2b04a;outline-offset:1px}
 /* 封面、封底 */
-.help-book .hb-cover,.help-book .hb-back{padding:0;border-radius:4px 10px 10px 4px;cursor:pointer}
-.help-book .hb-back{border-radius:10px 4px 4px 10px}
+.help-book .hb-cover,.help-book .hb-back{padding:0;border-radius:4px 10px 10px 4px}
+.help-book:not(.is-single) .hb-back{border-radius:10px 4px 4px 10px}
 .hb-cover{box-shadow:0 14px 30px rgba(0,0,0,.55),inset 26px 0 18px -16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,220,170,.22)}
 .hb-back{box-shadow:0 14px 30px rgba(0,0,0,.55),inset -26px 0 18px -16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,220,170,.22)}
 /* 書背旁的編織縫線 */
@@ -718,20 +706,24 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .hb-name{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0 6px;font-family:"DFKai-SB","BiauKai","Noto Serif TC","PMingLiU",serif;color:#2e1406;text-shadow:0 1px 0 rgba(255,214,160,.6)}
 .hb-name strong{font-size:34px;letter-spacing:.22em;margin-right:-.22em;font-weight:700}
 .hb-name span{font-size:18px;letter-spacing:.4em;margin-right:-.4em}
-/* 翻頁 */
-.hb-leaf{position:absolute;z-index:2;top:0;bottom:0;width:50%;transform-style:preserve-3d;pointer-events:none}
-.hb-leaf.hb-fwd{left:50%;transform-origin:left center;animation:hb-fwd .52s ease-in-out forwards}
-.hb-leaf.hb-rev{left:0;transform-origin:right center;animation:hb-rev .52s ease-in-out forwards}
-.hb-leaf.hb-one{width:100%;left:0;transform-origin:left center}
-.hb-leaf.hb-one.hb-rev{animation:hb-fwd .52s ease-in-out reverse forwards}
-.hb-face{position:absolute;inset:0;backface-visibility:hidden}
+/* 翻頁：書頁切成直條各自轉角度，合起來就是一張彎著翻過去的紙（角度由 help_book.js 每一格計算） */
+.hb-leaf{position:absolute;z-index:4;transform-style:preserve-3d;pointer-events:none}
+.hb-strip{position:absolute;left:0;top:0;bottom:0;transform-origin:0 50%;transform-style:preserve-3d}
+.hb-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden}
+.hb-face>div{position:absolute;top:0;bottom:0}
+.hb-face>b{position:absolute;inset:0;background:#2a1405;opacity:0}
 .hb-reverse{transform:rotateY(180deg)}
 .hb-leaf .hb-half{pointer-events:none}
-@keyframes hb-fwd{to{transform:rotateY(-180deg)}}
-@keyframes hb-rev{to{transform:rotateY(180deg)}}
-/* 八個方向的縮放把手：滑鼠移到書上才顯示小記號 */
-.help-book>.float-resize{pointer-events:auto;z-index:5}
-.help-book>.float-resize::after{content:"";position:absolute;inset:0;margin:auto;width:8px;height:8px;border:0;border-radius:50%;background:#d8a94f;box-shadow:0 0 0 1px #4a2c12;opacity:0;transition:opacity .15s}
-.help-book:hover>.float-resize::after{opacity:.9}
-@media (hover:none){.help-book>.float-resize::after{opacity:.6}}
-@media (prefers-reduced-motion:reduce){.hb-stage{transition:none}}
+.hb-shade{position:absolute;z-index:3;inset:14px;pointer-events:none;opacity:0;background:radial-gradient(60% 75% at 50% 50%,rgba(30,12,2,.75),transparent)}
+/* 拉書的邊框調整大小：四邊與四角，不另外畫記號，游標會變 */
+.hb-grips{position:absolute;inset:0;z-index:5;pointer-events:none}
+[data-shift=cover]>.hb-grips,[data-shift=back]>.hb-grips{left:25%;right:25%}
+.hb-grip{position:absolute;pointer-events:auto;touch-action:none}
+.hb-grip-n,.hb-grip-s{left:22px;right:22px;height:16px;cursor:ns-resize}
+.hb-grip-e,.hb-grip-w{top:22px;bottom:22px;width:16px;cursor:ew-resize}
+.hb-grip-n{top:-2px}.hb-grip-s{bottom:-2px}.hb-grip-e{right:-2px}.hb-grip-w{left:-2px}
+.hb-grip-nw,.hb-grip-ne,.hb-grip-sw,.hb-grip-se{width:24px;height:24px}
+.hb-grip-nw{left:-2px;top:-2px;cursor:nwse-resize}
+.hb-grip-se{right:-2px;bottom:-2px;cursor:nwse-resize}
+.hb-grip-ne{right:-2px;top:-2px;cursor:nesw-resize}
+.hb-grip-sw{left:-2px;bottom:-2px;cursor:nesw-resize}

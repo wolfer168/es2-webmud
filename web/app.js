@@ -158,7 +158,7 @@ const postEditor=setupPostEditor({
   sendLine:line=>{if(ws?.readyState!==1)return false;send(line,{keepSpaces:true});return true;},
 });
 // 說明（左側選單「說明」）：一本懸浮的書，翻到哪一頁、位置與大小在關閉網頁前都記得（每個角色分頁各記各的）。
-setupHelpBook({root:document.getElementById('helpBook'),openButton:document.querySelector('[data-ui-help]'),storageKey:`es2-help-book-v1:${paneId}`});
+setupHelpBook({root:document.getElementById('helpBook'),openButton:document.querySelector('[data-ui-help]'),storageKey:`es2-help-book-v2:${paneId}`});
 // 計算機（左側選單「計算機」）：夜叉吞魂與屬性成長，內容就是圖鑑的計算機分頁（嵌入模式），
 // 第一次打開才載入，圖鑑沒產生時視窗裡會顯示找不到頁面。
 setupFloatWindow({
