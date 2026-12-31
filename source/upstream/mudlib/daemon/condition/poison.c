@@ -24,16 +24,20 @@ condition_update(object me, string cnd, mixed cnd_data)
     if( cnd_data["damage"] )
     {
 	int dam = cnd_data["damage"];
+	mapping before;
 
 	tell_object(me, "你中的毒發作了。\n");
 
 	dam -= random( me->query_temp("apply/resist_poison") );
 	if( dam < 0 ) dam = 0;
 
+	before = COMBAT_D->stat_snapshot(me);
 	me->consume_stat("HP", dam);
 	if( cnd_data["水"] > 0 ) me->damage_stat("gin", cnd_data["水"] );
 	if( cnd_data["火"] > 0 ) me->damage_stat("kee", cnd_data["火"] );
         if( cnd_data["金"] > 0 ) me->damage_stat("sen", cnd_data["金"] );
+	// 巫師看的損傷值（中毒的是巫師才看得到，見 COMBAT_D）。
+	COMBAT_D->report_poison(me, 0, before);
     }
     me->set_condition("poison", cnd_data);
 }

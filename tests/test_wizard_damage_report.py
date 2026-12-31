@@ -1,4 +1,11 @@
-"""巫師打人時顯示傷害值，只有巫師本人看得到（使用者指示，2026-12-30）。"""
+"""巫師看的傷害值（使用者指示，2026-12-30；2026-12-31 改版）。
+
+- 只有出手或挨打的巫師看得到。
+- 一般出招：傷害值接在狀態敘述前方同一行，並寫傷害種類與實際扣掉的精氣神、形體，
+  例如「【勾魂鬼：物理傷 氣 15 點、形體 10 點】( 勾魂鬼已經… )」。
+- 巫師被打也看得到。
+- 中毒發作也報損傷值。
+"""
 from pathlib import Path
 
 MUD = Path(__file__).resolve().parents[1] / "source/upstream/mudlib"
@@ -8,26 +15,63 @@ def _src(rel):
     return (MUD / rel).read_text(encoding="utf-8")
 
 
-def test_report_is_private_and_wizard_only():
-    src = _src("adm/daemons/combatd.c")
-    body = src[src.index("void report_damage("):]
-    body = body[:body.index("\n}\n")]
-    assert "!wizardp(me)" in body
-    assert "tell_object(me," in body
-    assert "message_vision" not in body
+def _body(src, head):
+    body = src[src.index(head):]
+    return body[:body.index("\n}\n")]
 
 
-def test_fight_reports_once_after_the_combat_message():
+def test_only_wizards_involved_can_see():
+    body = _body(_src("adm/daemons/combatd.c"), "object *damage_viewers(object attacker, object victim)\n{")
+    # 出手的巫師與挨打的巫師（巫師被打也要看得到）
+    assert "userp(attacker) && wizardp(attacker)" in body
+    assert "userp(victim) && wizardp(victim)" in body
+    line = _body(_src("adm/daemons/combatd.c"), "void report_damage_line(object attacker, object victim, string body)\n{")
+    assert "tell_object(w," in line and "message_vision" not in line
+
+
+def test_tag_format_has_kind_and_stats():
     src = _src("adm/daemons/combatd.c")
-    hold = src.index('me->set_temp("damage_report_hold", 1);')
-    hit = src.index("weapon->inflict_damage(strength, victim)")
-    release = src.index('me->delete_temp("damage_report_hold");')
-    shown = src.index("message_vision( msg, me, victim, 1);")
-    report = src.index("report_damage(me, victim, damage);")
-    assert hold < hit < release < shown < report
+    assert '"【%s：%s】"' in src
+    for name in ('"精"', '"氣"', '"神"', '"形體"'):
+        assert name in src
+    assert '"物理傷"' in src and '"法術傷"' in src and '"毒傷 "' in src
+    assert "（受傷 " in src
+
+
+def test_fight_puts_damage_before_status_on_same_line():
+    src = _src("adm/daemons/combatd.c")
+    fight = src[src.index("\nfight (object me"):]
+    hold = fight.index('me->set_temp("damage_report_hold", 1);')
+    snap = fight.index("dmg = stat_snapshot(victim);")
+    hit = fight.index("weapon->inflict_damage(strength, victim)")
+    release = fight.index('me->delete_temp("damage_report_hold");')
+    shown = fight.index("message_vision( msg, me, victim, 1);")
+    status = fight.index("report_status(victim, 0, damage_tags(me, victim, dmg))")
+    alone = fight.index("report_damage_line(me, victim, dmg);")
+    assert hold < snap < hit < release < shown < status < alone
+    # 狀態敘述：有標籤的巫師看到「標籤＋狀態」，其他人只看到狀態。
+    rs = _body(src, "report_status (object ob, int effective, mapping tags)")
+    assert "tags[w] + other" in rs
+    assert "({ ob }) + ws" in rs
 
 
 def test_other_damage_is_reported_by_receive_damage():
     src = _src("feature/char/combat.c")
-    assert '!attacker->query_temp("damage_report_hold")' in src
-    assert "COMBAT_D->report_damage(attacker, this_object(), damage);" in src
+    rd = _body(src, "receive_damage (int damage, object from, object attacker)\n{")
+    assert 'attacker->query_temp("damage_report_hold")' in rd
+    assert "COMBAT_D->stat_snapshot(this_object())" in rd
+    assert "COMBAT_D->queue_damage_report(attacker, this_object(), before, r);" in rd
+    # 特效、法術的傷害值也盡量接在技能自己報的狀態敘述前方。
+    c = _src("adm/daemons/combatd.c")
+    assert "if( !mapp(tags) ) tags = take_damage_tags(ob);" in c
+    assert 'call_out("flush_damage_report", 0, victim);' in c
+
+
+def test_poison_reports_loss():
+    for rel in ("custom/condition/weapon_poison.c",
+                "daemon/condition/blue_venom.c",
+                "daemon/condition/poison.c"):
+        src = _src(rel)
+        assert "COMBAT_D->stat_snapshot(me);" in src, rel
+        assert "COMBAT_D->report_poison(me, " in src, rel
+        assert src.index("COMBAT_D->stat_snapshot(me);") < src.index("COMBAT_D->report_poison(me, ")

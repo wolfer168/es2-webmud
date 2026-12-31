@@ -23,6 +23,8 @@ int clean_up() { return 1; }
 // 毒傷算在下毒的人頭上；對方已經不在（或重新登入後）就算在自己身上。
 private void burst(object me, object from)
 {
+    mapping before;
+
     if( !objectp(from) ) from = me;
 
     tell_object(me, "你中的毒發作了！\n");
@@ -30,11 +32,14 @@ private void burst(object me, object from)
         message("vision", me->name() + "中的毒發作了！\n", environment(me), me);
 
     // 先扣目前值，再扣實格（可隨時間恢復的上限）。
+    before = COMBAT_D->stat_snapshot(me);
     me->consume_stat("gin", 5, from);
     me->damage_stat("gin", 3, from);
     me->consume_stat("kee", 4, from);
     me->damage_stat("kee", 2, from);
     me->consume_stat("HP", 2, from);
+    // 巫師看的損傷值（下毒或中毒的是巫師才看得到，見 COMBAT_D）。
+    if( objectp(me) ) COMBAT_D->report_poison(me, from, before);
 }
 
 void venom_tick(object me, int serial)

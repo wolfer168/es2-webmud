@@ -425,8 +425,30 @@ resist_damage (int damage, object from_ob)
 // instead. One example application  of this function is to convert hp/mp
 // statistics system into gin/kee/sen statistic system.
 
+private varargs int do_receive_damage(int damage, object from, object attacker);
+
 varargs int
 receive_damage (int damage, object from, object attacker)
+{
+    mapping before;
+    int r;
+
+    // 巫師看的傷害值（只有出手或挨打的巫師看得到，見 COMBAT_D）。一般出招由
+    // COMBAT_D->fight() 統一報，這裡只報武功特效、法術等另外造成的傷害
+    // （使用者指示，2026-12-30、2026-12-31）。
+    if( damage < 1
+    ||  (objectp(attacker) && attacker->query_temp("damage_report_hold"))
+    ||  !sizeof(COMBAT_D->damage_viewers(attacker, this_object())) )
+        return do_receive_damage(damage, from, attacker);
+
+    before = COMBAT_D->stat_snapshot(this_object());
+    r = do_receive_damage(damage, from, attacker);
+    COMBAT_D->queue_damage_report(attacker, this_object(), before, r);
+    return r;
+}
+
+private varargs int
+do_receive_damage (int damage, object from, object attacker)
 {
     int max, kill_mode = 0;
     mapping flag;
@@ -434,11 +456,6 @@ receive_damage (int damage, object from, object attacker)
 
     if( damage < 1 ) return 0;
     if( !living(this_object()) ) damage *= 10;
-
-    // 巫師自己打出的傷害值（只有本人看得到）。一般出招由 COMBAT_D->fight() 統一報，
-    // 這裡只報武功特效、法術等另外造成的傷害（使用者指示，2026-12-30）。
-    if( objectp(attacker) && userp(attacker) && !attacker->query_temp("damage_report_hold") )
-        COMBAT_D->report_damage(attacker, this_object(), damage);
 
     kill_mode = objectp(attacker) ? attacker->is_killing(this_object()) : 0;
     from_type = objectp(from) ? from->query("material") : "unknown";

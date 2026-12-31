@@ -150,16 +150,52 @@ status_msg (int ratio)
 
 /* 狀態行「( ... )」一律整行送出（nowrap）：名字較長或帶顏色時，
  * 70 格自動換行會把結尾的「 )」單獨擠到下一行。 */
-varargs void
-report_status (object ob, int effective)
+mapping take_damage_tags(object victim);
+mapping damage_tags(object attacker, object victim, mixed body);
+string loss_body(string kind, object victim, mapping before, int damage);
+string element_kind(string element);
+mapping stat_snapshot(object ob);
+object *damage_viewers(object attacker, object victim);
+void report_damage_line(object attacker, object victim, string body);
+
+/* tags：要接在狀態敘述前方的巫師傷害標籤，([ 巫師: 標籤 ])，見 fight()。
+ * 有標籤的巫師看到「【傷害】( 狀態 )」同一行，其他人照常只看到狀態。
+ * 傳回 1 表示狀態敘述有送出（標籤也一起送了）。 */
+varargs int
+report_status (object ob, int effective, mapping tags)
 {
-    if( !ob->query_stat_maximum("kee") ) return;
+    string msg, other, self;
+    object *ws;
+
+    if( !ob->query_stat_maximum("kee") ) return 0;
     if( effective ) 
-        message_vision( eff_status_msg(
-            (int)ob->query_stat_effective("kee") * 100 / (int)ob->query_stat_maximum("kee") ), ob, 0, 1);
+        msg = eff_status_msg(
+            (int)ob->query_stat_effective("kee") * 100 / (int)ob->query_stat_maximum("kee") );
     else
-        message_vision( status_msg(
-            (int)ob->query_stat("kee") * 100 / (int)ob->query_stat_maximum("kee") ) , ob, 0, 1);
+        msg = status_msg(
+            (int)ob->query_stat("kee") * 100 / (int)ob->query_stat_maximum("kee") );
+
+    /* 武功特效、法術先記下的傷害值（見 queue_damage_report()）。 */
+    if( !mapp(tags) ) tags = take_damage_tags(ob);
+
+    if( !sizeof(tags) ) {
+        message_vision(msg, ob, 0, 1);
+        return 1;
+    }
+
+    /* 和 message_vision() 一樣的代換：本人看到「你」，其他人看到名字。 */
+    self = replace_string(msg, "$P", gender_self(ob->query("gender")));
+    self = replace_string(self, "$N", gender_self(ob->query("gender")));
+    other = replace_string(msg, "$P", gender_pronoun(ob->query("gender")));
+    other = replace_string(other, "$N", ob->name());
+
+    ws = keys(tags);
+    message("vision", (stringp(tags[ob]) ? tags[ob] : "") + self, ob);
+    foreach(object w in ws)
+        if( w != ob && objectp(w) ) message("vision", tags[w] + other, w);
+    if( environment(ob) )
+        message("vision", other, environment(ob), ({ ob }) + ws);
+    return 1;
 }
 
 
@@ -348,16 +384,184 @@ int elemental_extra(object me, object victim, string element)
     return victim->receive_damage(extra, me, me);
 }
 
-// report_damage()
+// 巫師看傷害值（使用者指示，2026-12-30；2026-12-31 改版）
 //
-// 巫師自己打出的傷害值，只有巫師本人看得到（使用者指示，2026-12-30，測試武功用）。
-// 一般出招由 fight() 呼叫；武功特效、法術等另外造成的傷害由 F_COMBAT 的
-// receive_damage() 呼叫。
-void report_damage(object me, object victim, int damage)
+// 只有巫師看得到，而且只看自己打出去的、或自己挨到的傷害：
+//   【勾魂鬼：物理傷 氣 15 點、形體 10 點】( 勾魂鬼已經陷入半昏迷狀態﹐... )
+// 一般出招時，傷害值接在狀態敘述前方同一行；沒有狀態敘述時（武功特效、法術、
+// 中毒發作），自成一行。數值是實際扣掉的量：先記下受傷前的精氣神與形體，
+// 受傷後比對，扣了目前值寫「N 點」，連上限一起扣（受傷）再加註「（受傷 N）」。
+
+#define DMG_STATS   ({ "gin", "kee", "sen", "HP" })
+
+private string stat_label(string st)
 {
-    if( !objectp(me) || !objectp(victim) || me == victim ) return;
-    if( !userp(me) || !wizardp(me) ) return;
-    tell_object(me, sprintf(HIC "【傷害】%s：%d 點\n" NOR, victim->name(), damage));
+    switch( st ) {
+    case "gin": return "精";
+    case "kee": return "氣";
+    case "sen": return "神";
+    case "HP":  return "形體";
+    }
+    return st;
+}
+
+// 受傷前先記下目前值與上限（受傷後的上限 query_stat_effective）。
+mapping stat_snapshot(object ob)
+{
+    mapping snap = ([]);
+
+    if( !objectp(ob) ) return snap;
+    foreach(string st in DMG_STATS)
+        snap[st] = ({ (int)ob->query_stat(st), (int)ob->query_stat_effective(st) });
+    return snap;
+}
+
+// 和 stat_snapshot() 比對，寫成「氣 15 點、形體 10 點」；沒有任何損傷傳回 0。
+string stat_loss_text(object ob, mapping before)
+{
+    string *parts = ({});
+    int cur, eff;
+
+    if( !objectp(ob) || !mapp(before) ) return 0;
+    foreach(string st in DMG_STATS) {
+        if( !arrayp(before[st]) ) continue;
+        cur = before[st][0] - (int)ob->query_stat(st);
+        eff = before[st][1] - (int)ob->query_stat_effective(st);
+        if( cur <= 0 && eff <= 0 ) continue;
+        if( cur < 0 ) cur = 0;
+        parts += ({ stat_label(st) + " " + cur + " 點"
+            + (eff > 0 ? "（受傷 " + eff + "）" : "") });
+    }
+    return sizeof(parts) ? implode(parts, "、") : 0;
+}
+
+// 看得到這筆傷害的巫師：出手的人與挨打的人之中，是巫師玩家的。
+object *damage_viewers(object attacker, object victim)
+{
+    object *v = ({});
+
+    if( objectp(attacker) && attacker != victim && userp(attacker) && wizardp(attacker) )
+        v += ({ attacker });
+    if( objectp(victim) && userp(victim) && wizardp(victim) )
+        v += ({ victim });
+    return v;
+}
+
+// 給某位巫師看的傷害標籤；挨打的就是自己時，名字寫「你」。
+string damage_tag(object viewer, object victim, string body)
+{
+    return sprintf(HIC "【%s：%s】" NOR,
+        viewer == victim ? "你" : victim->name(), body);
+}
+
+// 傷害的種類：一般出招是物理傷，法術造成的是法術傷。
+// receive_damage() 被法術技能（type() 是 magic、spell）呼叫時算法術傷。
+string damage_kind()
+{
+    foreach(object ob in previous_object(-1)) {
+        string t;
+        if( !objectp(ob) || strsrch(base_name(ob), "/daemon/skill/") != 0 ) continue;
+        t = (string)ob->type();
+        if( t == "magic" || t == "spell" ) return "法術傷";
+    }
+    return "物理傷";
+}
+
+// 元素追加傷害的名稱（見 elemental_extra()）。
+string element_kind(string element)
+{
+    switch( element ) {
+    case "fire":      return "火焰傷";
+    case "ice":       return "冰寒傷";
+    case "lightning": return "雷電傷";
+    case "wind":      return "風擊傷";
+    }
+    return "物理傷";
+}
+
+// 「物理傷 氣 15 點、形體 10 點」：比對 before 算出實際損傷；看不出損傷
+// （例如練武假人不扣任何狀態）就寫原始傷害值。
+string loss_body(string kind, object victim, mapping before, int damage)
+{
+    string loss = stat_loss_text(victim, before);
+    return kind + " " + (stringp(loss) ? loss : (damage > 0 ? damage : 0) + " 點");
+}
+
+// 給 report_status() 的標籤 ([ 巫師: 標籤 ])；body 不是字串時傳回空的。
+mapping damage_tags(object attacker, object victim, mixed body)
+{
+    mapping tags = ([]);
+
+    if( !stringp(body) ) return tags;
+    foreach(object w in damage_viewers(attacker, victim))
+        tags[w] = damage_tag(w, victim, body);
+    return tags;
+}
+
+// 自成一行報給相關的巫師（武功特效、法術、中毒發作用）。
+// body 是「物理傷 氣 15 點」這樣的內文。
+void report_damage_line(object attacker, object victim, string body)
+{
+    if( !objectp(victim) || !stringp(body) ) return;
+    foreach(object w in damage_viewers(attacker, victim))
+        tell_object(w, damage_tag(w, victim, body) + "\n");
+}
+
+// 武功特效、法術另外造成的傷害（由 F_COMBAT 的 receive_damage() 呼叫）。
+// 先記在挨打的人身上：同一段程式接著報狀態敘述時（report_status()），傷害值
+// 接在狀態敘述前方同一行；沒有報狀態敘述，就在這段程式跑完後自成一行。
+// 同一段連打好幾下時，依序以「；」接在一起。
+void queue_damage_report(object attacker, object victim, mapping before, int damage)
+{
+    string body;
+    mixed *pending;
+
+    if( !objectp(victim) ) return;
+    body = loss_body(damage_kind(), victim, before, damage);
+
+    pending = victim->query_temp("wiz_damage_pending");
+    if( !arrayp(pending) ) {
+        pending = ({});
+        call_out("flush_damage_report", 0, victim);
+    }
+    victim->set_temp("wiz_damage_pending", pending + ({ ({ attacker, body }) }));
+}
+
+// 取出還沒報的傷害值，整理成 ([ 巫師: 標籤 ])。
+mapping take_damage_tags(object victim)
+{
+    mapping tags = ([]), bodies = ([]);
+    mixed *pending;
+
+    if( !objectp(victim) ) return tags;
+    pending = victim->query_temp("wiz_damage_pending");
+    victim->delete_temp("wiz_damage_pending");
+    if( !arrayp(pending) ) return tags;
+
+    foreach(mixed *p in pending)
+        foreach(object w in damage_viewers(p[0], victim))
+            bodies[w] = stringp(bodies[w]) ? bodies[w] + "；" + p[1] : p[1];
+    foreach(object w, string b in bodies)
+        tags[w] = damage_tag(w, victim, b);
+    return tags;
+}
+
+// 沒有接到狀態敘述的傷害值，自成一行。
+void flush_damage_report(object victim)
+{
+    mapping tags = take_damage_tags(victim);
+
+    foreach(object w, string t in tags)
+        if( objectp(w) ) tell_object(w, t + "\n");
+}
+
+// 中毒發作：先 stat_snapshot()，扣完再呼叫這裡。from 是下毒的人（可能已不在）。
+void report_poison(object victim, object from, mapping before)
+{
+    string loss = stat_loss_text(victim, before);
+
+    if( !stringp(loss) ) return;
+    report_damage_line(from, victim, "毒傷 " + loss);
 }
 
 // fight()
@@ -371,6 +575,7 @@ fight (object me, object victim, string skill, mapping action, object weapon)
 {
     int ability, strength, damage, gin_cost, force_bonus, dummy;
     string msg, force_skill;
+    mixed dmg;      /* 巫師看的傷害值：受傷前的 stat_snapshot()，算完後換成內文 */
 
     // 若在非戰區, 且戰鬥雙方都沒被arrest, 停止戰鬥 -Dragoon
     // 拿掉userp(me) check, mob也不準在非戰區出手攻擊 -dragoon
@@ -526,6 +731,7 @@ fight (object me, object victim, string skill, mapping action, object weapon)
             /* 這一刀的傷害值等敘述送出後才報（見下方 report_damage()），
              * 這段期間 receive_damage() 先不自己報。 */
             me->set_temp("damage_report_hold", 1);
+            if( sizeof(damage_viewers(me, victim)) ) dmg = stat_snapshot(victim);
             if( weapon ) {
                 damage = weapon->inflict_damage(strength, victim);
                 // 武器命中並造成傷害後的特殊效果（例如藍涎刀上毒）。
@@ -547,8 +753,16 @@ fight (object me, object victim, string skill, mapping action, object weapon)
      * 命中並造成傷害後，另外加上攻擊者裝備的同元素傷害力
      * （apply/damage_vs_<元素>），再以目標的同元素防禦力（armor_vs_<元素>）減免。
      * 不同元素的傷害力不會加成。 */
-    if( damage > 0 && stringp(action["element"]) && objectp(victim) )
+    /* 巫師看的傷害值：物理傷與元素追加傷害分開寫（見 stat_loss_text()）。 */
+    if( mapp(dmg) ) dmg = objectp(victim) ? loss_body("物理傷", victim, dmg, damage) : 0;
+    if( damage > 0 && stringp(action["element"]) && objectp(victim) ) {
+        if( stringp(dmg) ) dmg = ({ dmg, stat_snapshot(victim), damage });
         damage += elemental_extra(me, victim, action["element"]);
+        if( arrayp(dmg) )
+            dmg = damage > dmg[2]
+                ? dmg[0] + "；" + loss_body(element_kind(action["element"]), victim, dmg[1], damage - dmg[2])
+                : dmg[0];
+    }
     me->delete_temp("damage_report_hold");
 
     /* 成功命中後才取得 restored skill learned。 */
@@ -601,11 +815,15 @@ fight (object me, object victim, string skill, mapping action, object weapon)
         if( weapon ) msg = replace_string(msg, "$w", weapon->name());
 
         message_vision( msg, me, victim, 1);
-        if( damage > 0 && !action["brief"] && !dummy ) report_status(victim);
+        /* 巫師的傷害值接在狀態敘述前方同一行。 */
+        if( damage > 0 && !action["brief"] && !dummy
+        &&  report_status(victim, 0, damage_tags(me, victim, dmg)) ) dmg = 0;
     }
 
-    /* 打中才報傷害值（已扣防具、含元素傷害；0 = 被防具完全擋住）。 */
-    if( damage >= 0 && objectp(victim) ) report_damage(me, victim, damage);
+    /* 沒有狀態敘述可接（被防具完全擋住、練武假人、brief、silent 招式）時，
+     * 傷害值自成一行。 */
+    if( stringp(dmg) && damage >= 0 && objectp(victim) )
+        report_damage_line(me, victim, dmg);
 
     // 武器攻擊被閃躲、格擋，或命中但力道被完全吸收（沒造成傷害）後的
     // 特殊效果（例如冥魔杖的特攻）。武器沒有定義 miss_ob() 時，這個呼叫什麼都不做。

@@ -30,17 +30,22 @@ string cnd_name() { return explode(base_name(this_object()), "/")[<1]; }
 
 private void burst(object me, object from)
 {
+    mapping before;
+
     if( !objectp(from) ) from = me;
 
     tell_object(me, "你中的毒發作了！\n");
     if( environment(me) )
         message("vision", me->name() + "中的毒發作了！\n", environment(me), me);
 
+    before = COMBAT_D->stat_snapshot(me);
     foreach(mixed *d in burst_damage()) {
         if( d[2] ) me->consume_stat(d[0], d[2], from);
         if( objectp(me) && d[1] ) me->damage_stat(d[0], d[1], from);
         if( !objectp(me) ) return;
     }
+    // 巫師看的損傷值（下毒或中毒的是巫師才看得到，見 COMBAT_D）。
+    COMBAT_D->report_poison(me, from, before);
 }
 
 void poison_tick(object me, int serial)
