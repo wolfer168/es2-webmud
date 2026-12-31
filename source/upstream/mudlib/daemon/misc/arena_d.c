@@ -527,20 +527,9 @@ private void check_fighters()
     }
 }
 
-// 擂台上動手就是生死相搏（使用者回報，2026-12-22）：被下殺手的一方原本只會應戰（fight，不下殺手），
-// 對手一昏倒就停手、轉去打別人，昏倒的人要等別人補最後一擊才出場。這裡讓台上交手的雙方互下殺手，
-// 誰把對手打昏，就會接著打到對手形體歸零出場。
-private void make_mutual_kill()
-{
-    foreach(object f in query_fighters()) {
-        if( !living(f) || !is_ring(environment(f)) ) continue;
-        foreach(object e in f->query_enemy() || ({})) {
-            if( !objectp(e) || !is_fighter(e) || f->is_killing(e) ) continue;
-            if( environment(e) != environment(f) ) continue;
-            f->kill_ob(e);
-        }
-    }
-}
+// 比武場不替玩家決定行為，只判斷結果（使用者指示，2026-12-31）：不自動替交手雙方下殺手，
+// 昏倒、系統判的「比試落敗」都不算出場，要被人殺到形體歸零才出場；每 tick 只數台上還剩幾人，
+// 剩一人就是勝者。（2026-12-22 加的「交手雙方每 tick 互下殺手」已拿掉。）
 
 private void start_fight()
 {
@@ -620,7 +609,6 @@ private void tick_work()
         break;
     case ST_FIGHT:
         check_fighters();
-        make_mutual_kill();
         if( sizeof(fighters) <= 1 ) {
             state = ST_END;
             ticks = END_TICKS;
