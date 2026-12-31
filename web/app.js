@@ -7,7 +7,8 @@ import {setupBoard} from './board.js';
 import {setupPostEditor} from './post_editor.js';
 import {bgTimeout,clearBg,keepPageAlive} from './bg_timer.js';
 import './area_overview.js';
-import {setupPaneTabs,inMulti} from './pane_tabs.js';
+import {setupPaneTabs,inMulti,paneId} from './pane_tabs.js';
+import {setupHelpBook} from './help_book.js';
 
 // 畫面紀錄器已關閉（使用者指示 #33，2026-11-04）：原本把最近 200 筆指令與回應整份寫進
 // 分頁暫存，熱鬧時約每秒重寫一次，長時間掛機很吃資源。只有開發用的 Session 匯出頁會讀它。
@@ -156,6 +157,8 @@ const postEditor=setupPostEditor({
   isEditorActive:()=>editorActive,
   sendLine:line=>{if(ws?.readyState!==1)return false;send(line,{keepSpaces:true});return true;},
 });
+// 說明（左側選單「說明」）：一本懸浮的書，翻到哪一頁、位置與大小在關閉網頁前都記得（每個角色分頁各記各的）。
+setupHelpBook({root:document.getElementById('helpBook'),openButton:document.querySelector('[data-ui-help]'),storageKey:`es2-help-book-v1:${paneId}`});
 // 計算機（左側選單「計算機」）：夜叉吞魂與屬性成長，內容就是圖鑑的計算機分頁（嵌入模式），
 // 第一次打開才載入，圖鑑沒產生時視窗裡會顯示找不到頁面。
 setupFloatWindow({

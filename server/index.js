@@ -11,6 +11,7 @@ import crypto from 'node:crypto';
 import {AdminJobState} from './admin_jobs.js';
 import {loadBridgeSecret,realIpLine,scrubRealIp} from './real_ip.js';
 import {startDirectListener} from './direct.js';
+import {createHelpBook} from './help_book.js';
 
 const __dirname=path.dirname(fileURLToPath(import.meta.url));
 const ROOT=path.resolve(__dirname,'..');
@@ -30,7 +31,8 @@ const WS_MAX_BUFFERED_BYTES=Math.max(65536,Number(process.env.WS_MAX_BUFFERED_BY
 const HEARTBEAT_MS=Math.max(5000,Number(process.env.HEARTBEAT_MS||30000));
 const bridgeStats={startedAt:Date.now(),accepted:0,rejectedCapacity:0,tcpErrors:0,wsErrors:0,peakSessions:0};
 const adminJobs=new AdminJobState();
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.c':'text/plain; charset=utf-8','.h':'text/plain; charset=utf-8','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8','.md':'text/plain; charset=utf-8'};
+const helpBook=createHelpBook(MUDLIB);
+const mime={'.jpg':'image/jpeg','.png':'image/png','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.c':'text/plain; charset=utf-8','.h':'text/plain; charset=utf-8','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8','.md':'text/plain; charset=utf-8'};
 
 
 // 經過反向代理或 Tunnel（Caddy、cloudflared）轉送的請求，來源看起來也是本機，
@@ -61,6 +63,8 @@ const server=http.createServer(async(req,res)=>{
     const u=new URL(req.url,'http://localhost');
 
 
+    // 網頁「說明」書本的全部內容（web/help_book.js）。
+    if(u.pathname==='/api/help')return send(res,200,await helpBook(),'application/json; charset=utf-8');
     if(u.pathname==='/api/version'){
       return send(res,200,JSON.stringify({version:BUILD_VERSION,projectRoot:ROOT,mudHost:MUD_HOST,mudPort:MUD_PORT},null,2),'application/json; charset=utf-8');
     }
