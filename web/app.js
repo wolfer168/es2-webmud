@@ -339,6 +339,7 @@ function parseWebHud(raw){
     if(a.length<12)continue;
     const side={name:a[2],hp:+a[4],hpmax:+a[5],gin:+a[6],ginmax:+a[7],kee:+a[8],keemax:+a[9],sen:+a[10],senmax:+a[11]};
     if(a[1]==='SELF'){
+      loggedIn=true;
       if(pendingLoginId){automation.useProfile(pendingLoginId);paneTabs?.setName(pendingLoginId);pendingLoginId='';}
       // The silent LPC HUD feed is also the browser side-panel source, so the
       // role status no longer waits for the player to type hp/score manually.
@@ -1404,6 +1405,8 @@ const RESUME_ENABLED=(()=>{try{return matchMedia('(hover: none) and (pointer: co
 let resumeInGame=false;
 // 剛在登入畫面輸入的角色 ID（進了遊戲才換設定檔，密碼打錯就不會換）。
 let pendingLoginId='';
+// 這條連線已經進了遊戲（收到過角色狀態）；斷線就重設。
+let loggedIn=false;
 // 連線中重整或關閉網頁前，先跳離開確認，避免誤關（使用者指示，2026-12-31）。
 // 視窗文字由瀏覽器決定，不能自訂；玩家要先在頁面上點過或打過字才會跳，手機瀏覽器常常不跳。
 // 多開時由外框（multi_host.js）統一確認，這裡不重複跳。
@@ -1470,7 +1473,7 @@ function connect(){
     }
   };
   // 關閉代碼 4001：同一條連線在另一個分頁接回了，這個分頁不再自動重連，免得兩邊互搶。
-  ws.onclose=e=>{if(sock!==ws)return;paneTabs?.setConnected(false);resumeInGame=!!(currentRoomId||exactRoomTrackingReady);stopHudPolling();editorActive=false;postEditor.onEditorEnd();serverInputWait=false;if(e?.code===4001){currentRoomId=null;runtimeSnapshot=null;resumeToken.set('');manualDisconnect=true;conn.textContent='DISCONNECTED';print('\n[這個連線已在另一個分頁接回；輸入 #con 可在這裡重新連線]\n',true);return;}editorActive=false;serverInputWait=false;if(mapBootstrapRetryTimer){clearTimeout(mapBootstrapRetryTimer);mapBootstrapRetryTimer=null;}pendingUserCommands=[];mapRefreshPending=false;hudBootstrapInFlight=false;hudBootstrapAttempts=0;currentRoomId=null;runtimeSnapshot=null;tail='';sessionRecorder.finishResponse();sessionRecorder.markTransportClose(e?.code??null,e?.reason||'');sessionRecorder.markReconnect();conn.textContent='DISCONNECTED';if(manualDisconnect){print('\n[已中斷連線，輸入 #con 重新連線]\n',true);return;}automation.cancelPending();if(!started)return;clearBg(retryResetTimer);retryResetTimer=null;const wait=reconnectDelay();print(`\n[${Math.round(wait/1000)} 秒後重新連線]\n`,true);reconnectTimer=bgTimeout(()=>{reconnectTimer=null;connect();},wait);};
+  ws.onclose=e=>{if(sock!==ws)return;loggedIn=false;paneTabs?.setConnected(false);resumeInGame=!!(currentRoomId||exactRoomTrackingReady);stopHudPolling();editorActive=false;postEditor.onEditorEnd();serverInputWait=false;if(e?.code===4001){currentRoomId=null;runtimeSnapshot=null;resumeToken.set('');manualDisconnect=true;conn.textContent='DISCONNECTED';print('\n[這個連線已在另一個分頁接回；輸入 #con 可在這裡重新連線]\n',true);return;}editorActive=false;serverInputWait=false;if(mapBootstrapRetryTimer){clearTimeout(mapBootstrapRetryTimer);mapBootstrapRetryTimer=null;}pendingUserCommands=[];mapRefreshPending=false;hudBootstrapInFlight=false;hudBootstrapAttempts=0;currentRoomId=null;runtimeSnapshot=null;tail='';sessionRecorder.finishResponse();sessionRecorder.markTransportClose(e?.code??null,e?.reason||'');sessionRecorder.markReconnect();conn.textContent='DISCONNECTED';if(manualDisconnect){print('\n[已中斷連線，輸入 #con 重新連線]\n',true);return;}automation.cancelPending();if(!started)return;clearBg(retryResetTimer);retryResetTimer=null;const wait=reconnectDelay();print(`\n[${Math.round(wait/1000)} 秒後重新連線]\n`,true);reconnectTimer=bgTimeout(()=>{reconnectTimer=null;connect();},wait);};
   ws.onerror=()=>conn.textContent='ERROR';
 }
 // Echo the player's own command into the transcript as its own line, the
@@ -1612,7 +1615,15 @@ document.querySelector('#form')?.addEventListener('submit',e=>{
   // a tick should hold; local # commands (#wa, #tr, #sh ...) don't count.
   // #3 e repeats, #dis/#con disconnect/reconnect -- see automation.js.
   rememberCommand(raw);hi=history.length;historyPrefix=null;
-  automation.run(raw,'輸入欄',{user:true});
+  // 「:」開頭（全形「：」也算）：後面的指令所有已登入的分頁同時送出（使用者指示，2026-12-31）。
+  const all=/^[:：]/.test(raw)?raw.slice(1).trim():null;
+  if(all!==null){
+    if(all){
+      const n=paneTabs?.broadcast(all)??0;
+      if(!n)print('\n[沒有已登入的角色可以一起送出]\n',true);
+    }
+  }
+  else automation.run(raw,'輸入欄',{user:true});
   // Keep the line in the box (selected, not cleared) so a bare Enter repeats
   // it -- handy for walking a corridor by holding Enter -- while typing
   // anything just overwrites the selection like normal.
@@ -1840,11 +1851,20 @@ applyMapMode();
 if(mapMode==='world')loadAreaOverview();
 
 // 上方的角色分頁（一頁多開，使用者指示 2026-12-31；原本顯示所在位置的標題已移除）。
+// 已經進了遊戲（收到過所在房間或角色狀態）才算登入完成。
+function currentRoomIdKnown(){return !!(currentRoomId||exactRoomTrackingReady||loggedIn);}
 paneTabs=setupPaneTabs({
   container:document.querySelector('#paneTabs'),
   input,
   // 密碼、剛送出還反白留著的指令不帶到別的分頁。
   canCarryDraft:()=>input.type!=='password'&&!repeatArmed,
   clearDraft:()=>{input.value='';historyPrefix=null;},
+  // 「:指令」一起送出時，每個分頁各自執行（縮寫、#wa 等照各分頁自己的設定）。
+  // 還在登入畫面、輸入密碼、編輯文章或斷線的分頁不送，免得指令被當成帳號或密碼。
+  runShared:line=>{
+    if(ws?.readyState!==1||input.type==='password'||editorActive||!currentRoomIdKnown())return false;
+    automation.run(line,'所有角色',{user:true});
+    return true;
+  },
 });
 if(!inMulti&&RESUME_ENABLED&&automation.profile)paneTabs.setName(automation.profile);

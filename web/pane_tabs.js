@@ -5,6 +5,7 @@
 //   - 在上方（原本顯示「江湖紀錄／所在位置」的地方）畫出角色分頁、「+」與關閉的「×」；
 //   - 登入成功時把角色 ID 告訴外框，分頁改名；沒在看的分頁有新訊息時亮紅點；
 //   - Alt+1～9 切換分頁；切換時把打到一半的指令帶到另一個分頁（指令行看起來是共用的）。
+//   - 指令前面加「:」（例如 :look）：所有已登入的分頁同時送出。
 // 手機或網址加 ?single=1 時是單頁：只顯示目前角色的分頁，沒有「+」。
 
 const params=new URLSearchParams(location.search);
@@ -15,7 +16,7 @@ export const inMulti=!!host;
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-export function setupPaneTabs({container,input,canCarryDraft,clearDraft}){
+export function setupPaneTabs({container,input,canCarryDraft,clearDraft,runShared}){
   let myName='',lastOutputNote=0;
   let model=null;
 
@@ -70,6 +71,8 @@ export function setupPaneTabs({container,input,canCarryDraft,clearDraft}){
     acceptsDraft(){return !!input&&input.type!=='password';},
     setDraft(v){if(input&&input.type!=='password'){input.value=v;}},
     focus(){input?.focus({preventScroll:true});},
+    // 「:指令」：外框叫每個分頁各自送出；回傳這個分頁有沒有送。
+    runShared(line){try{return !!runShared?.(line);}catch(_){return false;}},
   };
   host?.register(paneId);
   render();
@@ -81,6 +84,11 @@ export function setupPaneTabs({container,input,canCarryDraft,clearDraft}){
       if(host)host.setName(paneId,myName);else render();
     },
     setConnected(on){host?.setConnected(paneId,!!on);},
+    // 「:指令」：所有已登入的分頁一起送出（單頁時只有自己）。回傳送出的分頁數。
+    broadcast(line){
+      if(host)return host.broadcast(line);
+      return window.ES2Pane.runShared(line)?1:0;
+    },
     // 畫面印出新訊息：沒在看的分頁亮紅點（每秒最多通知一次）。
     noteOutput(){
       if(!host)return;

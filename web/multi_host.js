@@ -63,6 +63,8 @@ window.ES2Multi={
   },
   add,activate,close,
   hotkey(n){const p=panes[n-1];if(p)activate(p.id);},
+  // 「:指令」：每個分頁各自送出（沒登入的分頁自己會略過），回傳送出的分頁數。
+  broadcast(line){let n=0;for(const p of panes)if(api(p)?.runShared(line))n++;return n;},
   setName(id,name){const p=find(id);if(!p||p.name===name)return;p.name=name;broadcast();},
   setConnected(id,on){const p=find(id);if(!p||p.connected===on)return;p.connected=on;broadcast();},
   noteOutput(id){const p=find(id);if(!p||p===active||p.unread)return;p.unread=true;broadcast();},

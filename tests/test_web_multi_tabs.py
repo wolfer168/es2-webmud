@@ -33,3 +33,10 @@ def test_pane_reports_login_and_output():
     assert 'paneTabs?.noteOutput()' in app
     # 指令紀錄在分頁之間同步。
     assert "window.addEventListener('storage'" in app
+
+
+def test_colon_prefix_sends_to_all_panes():
+    app = (WEB / 'app.js').read_text(encoding='utf-8')
+    assert "/^[:：]/.test(raw)" in app
+    assert 'paneTabs?.broadcast(all)' in app
+    assert 'broadcast(line)' in (WEB / 'multi_host.js').read_text(encoding='utf-8')
