@@ -22,6 +22,7 @@ void create()
         (: command, "emote 把手伸進血池裡攪了攪，撈起來湊到鼻子前嗅了嗅。" :),
     }));
     set_power("A");
+    set("no_slave", 1);   // 妖塔的主要人物不能被附身帶出塔（使用者指示，2026-12-31）
     setup();
     carry_object("/d/npc/obj/bone_staff")->wield("twohanded staff");
 }

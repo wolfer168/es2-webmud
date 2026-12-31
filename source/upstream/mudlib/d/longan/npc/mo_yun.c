@@ -24,6 +24,7 @@ void create()
         (: command, "say 呂翌 ... 天朝的狗 ... 老子的兄弟，一個一個都要討回來！" :),
     }));
     set_power("S");
+    set("no_slave", 1);   // 妖塔的主要人物不能被附身帶出塔（使用者指示，2026-12-31）
     setup();
     carry_object("/d/npc/obj/dragon_killer_axe")->wield("twohanded axe");
     carry_object("/d/npc/obj/hell_dragon_armor")->wear();

@@ -17,9 +17,15 @@ LONG
         "north" : __DIR__"tower/f1_bone_passage",
     ]));
     set("objects", ([
-        __DIR__"npc/tower_monk" : 4,
+        __DIR__"npc/tower_bonze" : 4,
     ]));
     set("map/area", "龍安鎮");
     setup();
-    replace_program(ROOM);
+}
+
+// 鎮上遊蕩的鬼魂不會晃進塔裡（塔門一進一出都擋鬼魂，使用者指示，2026-12-31）。
+int valid_leave(object me, string dir)
+{
+    if( dir == "north" && !userp(me) && me->query("life_form") == "ghost" ) return 0;
+    return ::valid_leave(me, dir);
 }

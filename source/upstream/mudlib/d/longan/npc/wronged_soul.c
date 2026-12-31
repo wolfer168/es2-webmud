@@ -23,6 +23,7 @@ void create()
         (: command, "say 不是我 ... 不是我做的 ... 你們為什麼不信 ..." :),
     }));
     set_power("A");
+    set("no_slave", 1);   // 妖塔的主要人物不能被附身帶出塔（使用者指示，2026-12-31）
     setup();
     carry_object("/d/npc/obj/black_suit")->wear();
 }

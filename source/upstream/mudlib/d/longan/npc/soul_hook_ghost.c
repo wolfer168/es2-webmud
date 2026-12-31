@@ -23,6 +23,7 @@ void create()
         (: command, "say 又來一個 ... 陽壽還沒盡，就急著來報到了？" :),
     }));
     set_power("A");
+    set("no_slave", 1);   // 妖塔的主要人物不能被附身帶出塔（使用者指示，2026-12-31）
     setup();
     carry_object("/d/longan/npc/obj/god_whip")->wield("whip");
 }

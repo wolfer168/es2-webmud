@@ -108,6 +108,10 @@ def test_tower_pyramid():
     assert count == {1: 8, 2: 6, 3: 5, 4: 4, 5: 3, 6: 2, 7: 1}
     h = read(T / 'tower.h')
     assert '"life_form") == "ghost"' in h and 'tower_guard' in h
+    assert 'query_leader()' in h   # 塔裡的 NPC 出不了塔門，只有跟著玩家的隨從能出去（2026-12-31）
+    assert '"life_form") == "ghost"' in read(L / 'tower_front.c')   # 鎮上的鬼魂也進不了塔
+    for f in ('ghost_of_kills', 'wronged_soul', 'soul_hook_ghost', 'mo_yun', 'chang_huang'):
+        assert 'set("no_slave", 1);' in read(L / 'npc' / f'{f}.c'), f
     for f in ('wronged_soul', 'soul_hook_ghost', 'mo_yun', 'chang_huang'):
         assert 'set("tower_guard", 1);' in read(L / 'npc' / f'{f}.c'), f
     for f in ('lin_qing_yun', 'chao_jun_hao', 'ghost_of_kills'):

@@ -24,6 +24,7 @@ void create()
         (: command, "emote 側耳聽了聽樓上的動靜，嘿嘿地笑了。" :),
     }));
     set_power("S");
+    set("no_slave", 1);   // 妖塔的主要人物不能被附身帶出塔（使用者指示，2026-12-31）
     setup();
     carry_object("/d/npc/obj/whirlwind_blunt")->wield("twohanded blunt");
     carry_object("/d/npc/obj/black_gauntlets")->wear();

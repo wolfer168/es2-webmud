@@ -7,10 +7,14 @@ int valid_leave(object me, string dir)
 {
     object ob;
 
-    if( !userp(me) && me->query("life_form") == "ghost" ) {
-        if( dir == "up" || dir == "down" ) return 0;
-        if( dir == "south" && base_name(this_object()) == "/d/longan/tower/f1_bone_passage" ) return 0;
+    // 妖塔裡的東西都出不了塔（使用者指示，2026-12-31）：塔門只放玩家，以及跟著玩家的隨從
+    // （玩家帶進來的跟班要能帶出去）；鬼魂一律出不去。塔裡的主要人物都設了 no_slave，不會被附身帶走。
+    if( !userp(me) && dir == "south" && base_name(this_object()) == "/d/longan/tower/f1_bone_passage" ) {
+        object leader = me->query_leader();
+        if( me->query("life_form") == "ghost" || !objectp(leader) || !userp(leader) ) return 0;
     }
+    if( !userp(me) && me->query("life_form") == "ghost" && (dir == "up" || dir == "down") )
+        return 0;
     if( dir == "up" && userp(me) ) {
         foreach( ob in all_inventory(this_object()) )
             if( ob != me && living(ob) && !userp(ob) && ob->query("tower_guard") )
