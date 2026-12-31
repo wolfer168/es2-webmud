@@ -190,3 +190,14 @@ def test_no_forced_kill_on_ring():
     h = read(MUD / 'std/race/humanoid.c')
     i = h.index('// Unconcious')
     assert 'arena_defeat' not in h[i:h.index('ob->unconcious();', i)]
+
+
+def test_fight_time_limit():
+    # 比武時限：兩人 2 分鐘，每多一人多 1 分鐘，最多 8 分鐘；時間到鳴金收兵、沒有勝者（使用者指示，2026-12-31）
+    d = read(MUD / 'daemon/misc/arena_d.c')
+    assert '#define FIGHT_MIN_BASE  2' in d and '#define FIGHT_MIN_MAX   8' in d
+    assert '#define TICKS_PER_MIN   30' in d and 'call_out("tick", 2)' in d
+    assert 'ticks = fight_limit(sizeof(fighters));' in d
+    assert 'private void time_up()' in d and '張副將下令鳴金' in d
+    t = d[d.index('private void time_up()'):d.index('// 每 tick 的工作包在 catch 裡')]
+    assert 'add_record' not in t and 'restore_full(f);' in t
