@@ -1239,7 +1239,6 @@ async function loadAreaOverview(){
 function applyMapMode(){
   const world=mapMode==='world';
   const local=document.querySelector('#localMap'),wm=document.querySelector('#worldMap'),trans=document.querySelector('#mapTransitions');
-  const stage=document.querySelector('#mapStage');if(stage)stage.hidden=world;
   if(local)local.hidden=world;if(wm)wm.hidden=!world;if(trans&&world)trans.hidden=true;
   document.querySelectorAll('[data-map-legend]').forEach(x=>x.hidden=(x.dataset.mapLegend==='world')!==world);
   document.querySelectorAll('[data-map-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mapMode===mapMode)));
@@ -1342,10 +1341,11 @@ function renderLocalMap(){
   }
   el.replaceChildren(svg);
   const vertical=(adjacency.get(currentRoomId)||[]).filter(e=>!(isSlopeExit(e.direction)&&visible.has(e.to)&&sameMapLayer(currentRoomId,e.to))&&(verticalDirs.has(e.direction)||!vec[e.direction]||!sameMapLayer(currentRoomId,e.to)));
-  // 出入提示疊在地圖框內左下角、由左往右排，不另佔一列：有沒有提示，地圖顯示的範圍都不變，移動時才不會一閃一閃（使用者指示，2026-12-31）。
+  // 出入提示放在地圖外、縮放按鈕那一排的左側，由左往右排，只寫指令（使用者指示，2026-12-31）。
+  // 那一排高度固定、提示不換行，有沒有提示、提示多寡，地圖顯示的範圍都不變，移動時才不會一閃一閃。
   // 指令移動的隱藏通道寫完整指令（climb 樑柱，不是只寫 climb），由 tools/mark_hidden_map_exits.py 標在出口的 cmd；
-  // 沒有固定指令、要解謎才會被送過去的寫「解謎」。目的地寫完整房名，不縮成兩個字。
-  if(trans){trans.replaceChildren();for(const e of vertical){const box=document.createElement('span');box.className='map-transition';const mark=e.direction==='up'?'▲':e.direction==='down'?'▼':'◇';const how=e.cmd||(e.hidden&&!vec[e.direction]&&!verticalDirs.has(e.direction)?'解謎':e.direction);const target=safeMapLabel(nodeById.get(e.to)?.label||'');box.innerHTML=`<b>${mark}</b> ${esc(how)}${target?'：'+esc(target):''}`;trans.appendChild(box);}trans.hidden=!vertical.length;}
+  // 沒有固定指令、要解謎才會被送過去的寫「解謎」。
+  if(trans){trans.replaceChildren();const seen=new Set();for(const e of vertical){const how=e.cmd||(e.hidden&&!vec[e.direction]&&!verticalDirs.has(e.direction)?'解謎':e.direction);if(!how||seen.has(how))continue;seen.add(how);const box=document.createElement('span');box.className='map-transition';box.textContent=how;box.title=how;trans.appendChild(box);}trans.hidden=!trans.children.length;}
 }
 
 
