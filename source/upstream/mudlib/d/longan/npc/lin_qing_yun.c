@@ -11,7 +11,7 @@ void create()
     set_name("林清雲", ({ "lin qing yun", "lin", "qing yun", "qing", "yun" }));
     set_race("human");
     set_class("fighter");
-    set_level(65);
+    set_level(50);   // 50 級 A 級（使用者指示，2026-12-31）
     set("gender", "male");
     set("age", 36);
     set("attitude", "peaceful");
@@ -24,7 +24,7 @@ void create()
         (: command, "say 趙大俠，你我總有一戰。" :),
     }));
     set("custom_faction", "fighter.snow");   // 雪吟莊弟子（使用者指示，2026-12-31；docs/martial_arts/門派武功對照表.md）
-    set_power("S");
+    set_power("A");
     setup();
     carry_object("/d/npc/obj/hundreds_poison_sword")->wield("sword");
     carry_object("/d/npc/obj/white_cloth")->wear();
