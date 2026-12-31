@@ -1,0 +1,38 @@
+// 每隻角色各自的觸發與計時器設定檔（web/automation.js 的 useProfile）。
+import assert from 'node:assert/strict';
+const mem=()=>({store:{},getItem(k){return this.store[k]??null;},setItem(k,v){this.store[k]=String(v);},removeItem(k){delete this.store[k];}});
+globalThis.localStorage=mem();globalThis.sessionStorage=mem();
+const {Automation}=await import('../web/automation.js');
+const make=()=>new Automation({sendCommand:()=>{},notify:()=>{}});
+
+// 舊版共用設定：未登入時就是這一份。
+localStorage.setItem('es2-automation-v1',JSON.stringify({triggers:[{pattern:'舊的',command:'look'}],timers:[]}));
+const a=make();
+assert.equal(a.profile,'');
+assert.equal(a.state.triggers.length,1);
+
+// 第一次登入：把舊設定複製給這隻角色，之後各存各的。
+assert.equal(a.useProfile('Fangyan'),true);
+assert.equal(a.profile,'fangyan');
+assert.equal(a.state.triggers[0].pattern,'舊的');
+a.state.triggers.push({...a.state.triggers[0],id:'x2',pattern:'只有fangyan'});a.save();
+assert.ok(localStorage.getItem('es2-automation-v1:fangyan').includes('只有fangyan'));
+assert.ok(!localStorage.getItem('es2-automation-v1').includes('只有fangyan'));
+
+// 換另一隻角色：拿到舊設定的複本，看不到 fangyan 的。
+a.useProfile('lin');
+assert.ok(!JSON.stringify(a.state).includes('只有fangyan'));
+a.state.triggers=[];a.save();
+
+// 換回來：fangyan 的設定還在；lin 已經有自己的設定，不會再被舊設定覆蓋。
+a.useProfile('fangyan');
+assert.ok(JSON.stringify(a.state).includes('只有fangyan'));
+a.useProfile('lin');
+assert.equal(a.state.triggers.length,0);
+
+// 同一個分頁重整：沿用剛才的角色設定。
+const b=make();
+assert.equal(b.profile,'lin');
+assert.equal(b.useProfile('lin'),false);
+
+console.log('automation profile tests passed');

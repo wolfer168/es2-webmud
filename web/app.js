@@ -329,6 +329,7 @@ function parseWebHud(raw){
     if(a.length<12)continue;
     const side={name:a[2],hp:+a[4],hpmax:+a[5],gin:+a[6],ginmax:+a[7],kee:+a[8],keemax:+a[9],sen:+a[10],senmax:+a[11]};
     if(a[1]==='SELF'){
+      if(pendingLoginId){automation.useProfile(pendingLoginId);pendingLoginId='';}
       // The silent LPC HUD feed is also the browser side-panel source, so the
       // role status no longer waits for the player to type hp/score manually.
       // a[19..22] 是最大值（score 的分母）；舊版伺服器沒有這四欄時退回用有效上限。
@@ -1393,6 +1394,11 @@ const RESUME_KEY='es2-resume-token';
 const RESUME_ENABLED=(()=>{try{return matchMedia('(hover: none) and (pointer: coarse)').matches;}catch(_){return false;}})();
 // 斷線當下是否已經在遊戲裡（接回時只有在遊戲裡才自動查狀態，免得 webhud 被當成登入的帳號名稱）。
 let resumeInGame=false;
+// 剛在登入畫面輸入的角色 ID（進了遊戲才換設定檔，密碼打錯就不會換）。
+let pendingLoginId='';
+// 連線中重整或關閉網頁前，先跳離開確認，避免誤關（使用者指示，2026-12-31）。
+// 視窗文字由瀏覽器決定，不能自訂；玩家要先在頁面上點過或打過字才會跳，手機瀏覽器常常不跳。
+window.addEventListener('beforeunload',e=>{if(ws?.readyState===WebSocket.OPEN){e.preventDefault();e.returnValue='';}});
 const resumeToken={
   get(){if(!RESUME_ENABLED)return '';try{return sessionStorage.getItem(RESUME_KEY)||'';}catch(_){return '';}},
   set(v){try{v?sessionStorage.setItem(RESUME_KEY,v):sessionStorage.removeItem(RESUME_KEY);}catch(_){}},
@@ -1489,6 +1495,11 @@ function transmitUserCommand(c,sensitive=false){
   }
   if(!sensitive&&['score','hp','skills','inventory','look','go'].includes(op))observer.begin(op,c);
   sessionRecorder.beginCommand(c,{sensitive});
+  // 在「使用者代號」提示下打的字就是要登入的角色 ID；等進了遊戲（收到角色狀態）再換成它的設定檔。
+  if(!sensitive&&!editorActive&&/使用者代號\s*[:：]?\s*$/.test(tail)){
+    const id=c.trim().toLowerCase();
+    pendingLoginId=/^[a-z][a-z0-9_-]{0,19}$/.test(id)&&id!=='guest'?id:'';
+  }
   ws.send(c+'\r\n');
   // 遊戲的編輯器只認剛好是「.」或「~q」的一行（前後有空白就是內容），這裡也照樣比對。
   if(editorActive&&(c==='.'||c==='~q')){editorActive=false;postEditor.onEditorEnd();}

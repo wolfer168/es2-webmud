@@ -1,4 +1,6 @@
 // 觸發（trigger）與計時器（timer）。設定只存在這個瀏覽器（localStorage），可匯出／匯入。
+// 每隻角色各存一份設定檔（使用者指示，2026-12-31）：登入後換成那隻角色的設定；
+// 角色第一次登入時，把未登入時（舊版共用）的那份複製過去當起點。
 //
 // 觸發樣式採 zMUD 寫法：
 //   *  任意文字        ?  任一個字
@@ -27,7 +29,9 @@ import {bgTimeout,bgInterval,clearBg} from './bg_timer.js';
 import {splitStatements,readArgs,expandSpeedwalk,evaluate,expandText,formatValue,isNum} from './zscript.js';
 import {makeResizable,makeDraggable,bringToFront} from './float_window.js';
 
-const STORAGE_KEY='es2-automation-v1';
+const STORAGE_KEY='es2-automation-v1';             // 未登入時的設定（也是舊版全瀏覽器共用的那份）
+const PROFILE_PREFIX='es2-automation-v1:';          // 各角色的設定：es2-automation-v1:<角色ID>
+const PROFILE_SESSION_KEY='es2-automation-profile'; // 這個分頁目前用哪隻角色的設定（重整後接回連線時沿用）
 const MAX_AUTO_SENDS_PER_SECOND=20;
 const TIMER_TICK_MS=250;
 const MAX_USER_CHAIN_COMMANDS=9;   // 輸入欄一次最多送幾個指令（#wa 等本地指令不算）
@@ -161,6 +165,8 @@ export class Automation{
     this.getStatus=getStatus||(()=>({}));   // 角色狀態：{hp:{current,max}, jing:…}
     this.beep=beep||defaultBeep;
     this.ctx={getVar:n=>this.getVar(n),hasVar:n=>this.hasVar(n)};
+    this.profile='';
+    try{this.profile=sessionStorage.getItem(PROFILE_SESSION_KEY)||'';}catch(_){}
     this.state=this.load();
     this.compiled=new Map();
     this.lineBuffer='';
@@ -172,9 +178,30 @@ export class Automation{
   }
 
   // ---------- 儲存 ----------
+  storageKey(){return this.profile?PROFILE_PREFIX+this.profile:STORAGE_KEY;}
+  // 換成某隻角色的設定檔（登入成功後呼叫）。執行中的計時器與等待中的指令都先停掉。
+  useProfile(id){
+    id=String(id||'').trim().toLowerCase();
+    if(id===this.profile)return false;
+    this.stopAllTimers();this.cancelPending();
+    if(id){
+      try{
+        if(localStorage.getItem(PROFILE_PREFIX+id)===null){
+          const old=localStorage.getItem(STORAGE_KEY);
+          if(old)localStorage.setItem(PROFILE_PREFIX+id,old);
+        }
+      }catch(_){}
+    }
+    this.profile=id;
+    try{id?sessionStorage.setItem(PROFILE_SESSION_KEY,id):sessionStorage.removeItem(PROFILE_SESSION_KEY);}catch(_){}
+    this.state=this.load();
+    this.compiled.clear();this.lineBuffer='';this.promptFired.clear();
+    this.emit();
+    return true;
+  }
   load(){
     try{
-      const x=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+      const x=JSON.parse(localStorage.getItem(this.storageKey())||'null');
       if(x&&typeof x==='object'){
         const s=defaultState();
         s.triggersEnabled=x.triggersEnabled!==false;
@@ -192,7 +219,7 @@ export class Automation{
     return defaultState();
   }
   save(){
-    try{localStorage.setItem(STORAGE_KEY,JSON.stringify(this.state));}catch(_){}
+    try{localStorage.setItem(this.storageKey(),JSON.stringify(this.state));}catch(_){}
     this.compiled.clear();
     this.emit();
   }
@@ -249,7 +276,7 @@ export class Automation{
     this.saveQuiet();return true;
   }
   // 變數常常在觸發裡更新：只存檔、不重建管理視窗以外的東西。
-  saveQuiet(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(this.state));}catch(_){}this.emit();}
+  saveQuiet(){try{localStorage.setItem(this.storageKey(),JSON.stringify(this.state));}catch(_){}this.emit();}
 
   // ---------- 隱藏與上色 ----------
   ruleRegex(r){
@@ -865,9 +892,16 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
   }
   function confirmLeaveTimer(){return !tmrDirty||confirm('目前的計時器有修改還沒按「確定」，要放棄這些修改嗎？');}
 
-  let lastStructure='';
+  let lastStructure='',lastProfile=auto.profile;
+  function renderProfile(){
+    const el=$('#autoProfile');if(!el)return;
+    el.textContent=auto.profile?`設定檔：${auto.profile}`:'設定檔：未登入';
+    el.title=auto.profile?`目前是 ${auto.profile} 的觸發與計時器，換角色登入會自動換成那隻角色的設定。`:'登入角色後，會自動換成那隻角色的設定。';
+  }
   function render(){
-    renderToggle();
+    renderToggle();renderProfile();
+    // 換了角色：清掉編輯中的表單（原本那份設定的觸發、計時器已不在清單裡）。
+    if(auto.profile!==lastProfile){lastProfile=auto.profile;fillTriggerForm(null);fillTimerForm(null);return;}
     if(!dialog.open)return;
     // 結構（設定）有變才重建表格；只有倒數變化時只更新數字。
     const structure=JSON.stringify(auto.state)+'|'+[...auto.running.keys()].join(',');
@@ -1045,24 +1079,42 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
     if(auto.running.has(editingTimer))auto.stopTimer(editingTimer);else auto.startTimer(editingTimer);
   });
 
-  $('#autoExport').addEventListener('click',()=>{
+  // 匯出：預設檔名只用角色 ID（使用者指示，2026-12-31）。
+  // Chrome、Edge（電腦版）跳出「另存新檔」視窗，可選資料夾、改檔名；其他瀏覽器先讓玩家取檔名，
+  // 再存到瀏覽器的下載資料夾（瀏覽器設定了「下載前詢問儲存位置」時一樣可以選位置）。
+  $('#autoExport').addEventListener('click',async()=>{
+    const base=auto.profile||'es2-automation';
+    const text=auto.exportJSON();
+    if(typeof window.showSaveFilePicker==='function'){
+      try{
+        const h=await window.showSaveFilePicker({suggestedName:base+'.json',types:[{description:'觸發與計時器設定檔',accept:{'application/json':['.json']}}]});
+        const w=await h.createWritable();await w.write(text);await w.close();
+        auto.notify(`已匯出設定檔 ${h.name}。`);
+      }catch(err){if(err?.name!=='AbortError')alert('匯出失敗：'+err.message);}
+      return;
+    }
+    let name=prompt('設定檔的檔名：',base);
+    if(name===null)return;
+    name=name.trim().replace(/[\\/:*?"<>|]/g,'')||base;
+    if(!/\.json$/i.test(name))name+='.json';
     const a=document.createElement('a');
-    const stamp=new Date().toISOString().slice(0,10);
-    a.href=URL.createObjectURL(new Blob([auto.exportJSON()],{type:'application/json'}));
-    a.download=`es2-automation-${stamp}.json`;
+    a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));
+    a.download=name;
     document.body.appendChild(a);a.click();
     setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href);},1000);
+    auto.notify(`已匯出設定檔 ${name}（在瀏覽器的下載資料夾）。`);
   });
   const fileInput=$('#autoImportFile');
   $('#autoImport').addEventListener('click',()=>fileInput.click());
   fileInput.addEventListener('change',async()=>{
     const f=fileInput.files?.[0];fileInput.value='';
     if(!f)return;
-    if(!confirm('匯入會取代目前所有的觸發、計時器、縮寫與變數設定，確定嗎？'))return;
+    const who=auto.profile?`「${auto.profile}」`:'未登入時';
+    if(!confirm(`要讀入設定檔「${f.name}」嗎？\n\n讀入後會取代${who}目前所有的觸發、計時器、縮寫與變數設定。`))return;
     try{
       const r=auto.importJSON(await f.text());
-      auto.notify(`已匯入 ${r.triggers} 個觸發、${r.timers} 個計時器、${r.aliases} 個縮寫。`);
-    }catch(err){alert('匯入失敗：'+err.message);}
+      auto.notify(`已讀入 ${f.name}：${r.triggers} 個觸發、${r.timers} 個計時器、${r.aliases} 個縮寫。`);
+    }catch(err){alert('讀入失敗：'+err.message);}
   });
 
   fillTriggerForm(null);fillTimerForm(null);renderToggle();

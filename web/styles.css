@@ -298,6 +298,7 @@ label{display:block;margin:12px 0 5px;color:#b6c9bb}.form input,.form textarea{w
 .auto-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:#0a120f;border-bottom:1px solid #24372f}
 .auto-head form{margin:0}
 .auto-head-actions{display:flex;gap:8px;align-items:center}
+.auto-profile{color:#8fb39c;font-size:13px;white-space:nowrap;max-width:14em;overflow:hidden;text-overflow:ellipsis}
 .auto-tabs{display:flex;gap:6px}
 .auto-tabs button{padding:6px 16px;border:1px solid #31564a;border-radius:6px;background:#0d1a15;color:#a9c7b1;font-size:14px}
 .auto-tabs button.active{border-color:#a88839;color:#f0ce76;background:rgba(87,72,28,.45)}

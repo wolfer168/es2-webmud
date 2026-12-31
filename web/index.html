@@ -143,8 +143,9 @@
           <button type="button" data-auto-tab="script" role="tab">縮寫與變數</button>
         </div>
         <div class="auto-head-actions">
-          <button type="button" id="autoExport">匯出</button>
-          <button type="button" id="autoImport">匯入</button>
+          <span id="autoProfile" class="auto-profile"></span>
+          <button type="button" id="autoExport" title="把這隻角色的設定存成檔案">匯出</button>
+          <button type="button" id="autoImport" title="從電腦讀入設定檔">匯入</button>
           <input type="file" id="autoImportFile" accept="application/json,.json" hidden>
           <form method="dialog"><button value="close" aria-label="關閉">×</button></form>
         </div>
