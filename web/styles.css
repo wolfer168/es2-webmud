@@ -702,9 +702,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* 書名：深色皮牌上燙金，字的大小跟著書寬變 */
 .hb-name{flex:none;display:flex;flex-direction:column;align-items:center;gap:1.6cqw;margin-top:2cqw;padding:3.4cqw 2cqw 3.2cqw;border-radius:4px;background:radial-gradient(90% 120% at 50% 40%,#4a2411,#2b1207);box-shadow:inset 0 2px 7px rgba(0,0,0,.8),inset 0 0 0 4px #2b1207,inset 0 0 0 5px rgba(222,174,88,.7),0 1px 0 rgba(245,195,135,.5);color:#e6bd68;white-space:nowrap}
 .hb-name>*{line-height:1.25;background:linear-gradient(180deg,#fbe9b4,#e3b659 48%,#b98230 56%,#efcf83);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.75))}
-.hb-name strong{font-family:"DFKai-SB","BiauKai","Noto Serif TC","PMingLiU",serif;font-size:7.2cqw;font-weight:700;letter-spacing:.06em;margin-right:-.06em}
+.hb-name strong{font-family:"DFKai-SB","BiauKai","Noto Serif TC","PMingLiU",serif;font-size:6.6cqw;font-weight:700;letter-spacing:.06em;margin-right:-.06em}
 .hb-name strong i{font-family:Georgia,"Times New Roman",serif;font-style:normal}
-.hb-name em{font-family:Georgia,"Times New Roman",serif;font-size:4cqw;font-style:italic;letter-spacing:.16em;margin-right:-.16em}
+.hb-name em{font-family:Georgia,"Times New Roman",serif;font-size:5.2cqw;font-style:italic;letter-spacing:.16em;margin-right:-.16em}
 .hb-name span{font-family:"DFKai-SB","BiauKai","Noto Serif TC","PMingLiU",serif;font-size:5cqw;letter-spacing:.5em;margin-right:-.5em}
 /* 滑鼠在封面左側、書背右側的空白處（點了整本翻面） */
 .hb-on-paper *{cursor:pointer!important}
