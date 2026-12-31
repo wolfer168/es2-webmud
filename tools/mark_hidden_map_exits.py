@@ -8,6 +8,9 @@
    房間 create() 的 set("exits", ...) 裡沒寫這個出口，就是隱藏通道
    （由指令移動、解謎後才 set("exits/…") 打開、或別的房間的機關打開的暗門）。
    出口寫在 exits 裡、卻被程式藏起來的（例如覆寫 query() 的青邪宮 F16），列在 HIDDEN_BY_CODE。
+3. 指令移動的隱藏通道，另標 "cmd"：玩家實際要下的完整指令（例如 climb 樑柱、push 青龍油燈），
+   網頁地圖下方的出入提示顯示它（使用者指示，2026-12-31：只寫 climb 不寫爬什麼的提示是錯的）。
+   沒有固定指令、要解謎才會被送過去的（例如交信物給 NPC），不標 cmd，提示只寫「解謎」。
 
 網頁地圖（web/app.js）與玩家圖鑑（tools/build_player_codex.py）都讀這個標示：
 兩間房之間任一個方向是隱藏通道，那條連線就畫成虛線。
@@ -56,6 +59,7 @@ def build(data):
     ids = {n['id'] for n in data['nodes']}
     edges = [dict(e) for e in data['edges']]
     have = {(e['from'], e['to']) for e in edges}
+    cmds = {}
     for rid in sorted(ids):
         if rid in NOT_PASSAGE:
             continue
@@ -63,7 +67,8 @@ def build(data):
         if ex is None:
             continue
         for m in bc.special_moves(code, rid):
-            to = m['to']
+            to = re.sub(r'(\.c)?(#\d+)?$', '', m['to'])
+            cmds.setdefault((rid, to), []).append(m['cmd'])
             if to in ids and to != rid and (rid, to) not in have:
                 edges.append({'from': rid, 'to': to, 'direction': m['cmd'].split()[0], 'resolved': True})
                 have.add((rid, to))
@@ -73,8 +78,14 @@ def build(data):
             cache[e['from']] = static_exits(e['from'])[0] or {}
         hidden = cache[e['from']].get(e['direction']) != e['to'] or (e['from'], e['direction']) in HIDDEN_BY_CODE
         e.pop('hidden', None)
+        e.pop('cmd', None)
         if hidden:
             e['hidden'] = True
+            found = cmds.get((e['from'], e['to']), [])
+            # 同一條路有好幾個動詞時（search、msearch），用跟出口方向同名的那個。
+            cmd = next((c for c in found if c.split()[0] == e['direction']), found[0] if found else '')
+            if cmd:
+                e['cmd'] = cmd
     out = dict(data)
     out['edges'] = edges
     return out

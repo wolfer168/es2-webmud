@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- 終端機中文字型：Noto Sans TC（思源黑體繁體），英文與符號用網站自帶的 ES2 Mono（更紗黑體） -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=post-1224b">
+  <link rel="stylesheet" href="/styles.css?v=post-1231m">
 </head>
 <body class="game-body">
   <div id="gameApp" class="game-app">
@@ -80,8 +80,11 @@
         </div>
       </div>
       <div class="float-body map-body">
-        <div id="localMap" class="local-map topology-map" aria-label="周邊房間地圖">
-          <div class="map-empty">等待辨識所在房間</div>
+        <div id="mapStage" class="map-stage">
+          <div id="localMap" class="local-map topology-map" aria-label="周邊房間地圖">
+            <div class="map-empty">等待辨識所在房間</div>
+          </div>
+          <div id="mapTransitions" class="map-transitions" hidden></div>
         </div>
         <div id="worldMap" class="world-map" aria-label="各區域相對位置圖" hidden></div>
         <div class="map-toolbar" aria-label="地圖控制">
@@ -102,7 +105,6 @@
           <span><i class="legend-boundary"></i>跨區出口</span>
           <span><i class="legend-hidden"></i>隱藏通道</span>
         </div>
-        <div id="mapTransitions" class="map-transitions" hidden></div>
       </div>
     </section>
 
@@ -329,6 +331,6 @@
     </section>
   </div>
 
-  <script type="module" src="/app.js?v=post-1224b"></script>
+  <script type="module" src="/app.js?v=post-1231m"></script>
 </body>
 </html>

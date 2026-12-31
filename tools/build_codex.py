@@ -627,7 +627,17 @@ def special_moves(code, rid):
         for t in re.finditer(r'(?:this_player\(\)|\bme|\bwho|\bob)\s*->\s*move\(\s*((?:__DIR__\s*)?"[^"]*")\s*\)', body):
             to = resolve(t.group(1), rid)
             if to:
-                cmd = verbs[0] + (' ' + args[0] if args else '')
+                # 一個函式依參數送往不同房間時（例如黑風寨東側廂道：麒麟油燈往東廂、青龍油燈往西廂），
+                # 取 move 之前最近一個 `arg == "…"` 那一行的第一個參數；沒有 `==` 才用開頭 `arg != "…"` 的第一個。
+                before = body[:t.start()]
+                eq = list(re.finditer(r'\barg\s*==\s*"([^"]+)"', before))
+                if eq:
+                    line = before[before.rfind('\n', 0, eq[-1].start()) + 1:]
+                    arg = re.search(r'\barg\s*==\s*"([^"]+)"', line).group(1)
+                else:
+                    ne = re.findall(r'\barg\s*!=\s*"([^"]+)"', before)
+                    arg = ne[0] if ne else (args[0] if args else '')
+                cmd = verbs[0] + (' ' + arg if arg else '')
                 out.append({'cmd': cmd, 'to': to})
     return out
 

@@ -7961,7 +7961,8 @@
       "to": "/d/wutang/temple_yard",
       "direction": "enter",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "enter 後院"
     },
     {
       "from": "/d/wutang/temple_yard",
@@ -7992,7 +7993,8 @@
       "to": "/d/wutang/yan_gate",
       "direction": "enter",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "enter 暗巷"
     },
     {
       "from": "/d/wutang/path_e",
@@ -8029,7 +8031,8 @@
       "to": "/d/wutang/dark_alley_e",
       "direction": "enter",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "enter 小巷子"
     },
     {
       "from": "/d/wutang/market_square",
@@ -8192,7 +8195,8 @@
       "to": "/d/wutang/bamboo_grove",
       "direction": "pass",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "pass 草叢"
     },
     {
       "from": "/d/wutang/west_street2",
@@ -8361,7 +8365,8 @@
       "to": "/d/wutang/boat",
       "direction": "swim",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "swim"
     },
     {
       "from": "/d/wutang/south_street1",
@@ -8392,7 +8397,8 @@
       "to": "/d/wutang/riverside",
       "direction": "swim",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "swim"
     },
     {
       "from": "/d/wutang/bamboo_grove",
@@ -8405,7 +8411,8 @@
       "to": "/d/wutang/gravel_road_n",
       "direction": "pass",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "pass 草叢"
     },
     {
       "from": "/d/wutang/south_street2",
@@ -8814,7 +8821,8 @@
       "to": "/d/oldpine/bear_cave",
       "direction": "cave",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "cave"
     },
     {
       "from": "/d/oldpine/hideout",
@@ -9049,7 +9057,8 @@
       "to": "/d/oldpine/cave1",
       "direction": "enter",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "enter 洞口"
     },
     {
       "from": "/d/oldpine/cave1",
@@ -9110,7 +9119,8 @@
       "to": "/d/oldpine/ledge",
       "direction": "climb",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "climb 石頭"
     },
     {
       "from": "/d/oldpine/ledge",
@@ -10017,14 +10027,16 @@
       "to": "/d/baihua/trail",
       "direction": "search",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "search 草叢"
     },
     {
       "from": "/d/baihua/cliff",
       "to": "/d/baihua/platform",
       "direction": "climb",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "climb 峭壁"
     },
     {
       "from": "/d/swaylan/ferry",
@@ -10049,7 +10061,8 @@
       "to": "/d/swaylan/old_ferry",
       "direction": "enter",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "enter 破洞"
     },
     {
       "from": "/d/swaylan/old_ferry",
@@ -11136,7 +11149,8 @@
       "to": "/d/ziyan/hut",
       "direction": "enter",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "enter 茅屋"
     },
     {
       "from": "/d/swaylan/west_gate",
@@ -11221,21 +11235,24 @@
       "to": "/d/swaylan/forest/entrance",
       "direction": "enter",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "enter 密林"
     },
     {
       "from": "/d/swaylan/forest/hideout",
       "to": "/d/swaylan/forest/chamber",
       "direction": "enter",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "kick 石頭"
     },
     {
       "from": "/d/swaylan/forest/stele",
       "to": "/d/swaylan/forest/clearing",
       "direction": "down",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "push 石碑"
     },
     {
       "from": "/d/swaylan/forest/clearing",
@@ -12172,28 +12189,32 @@
       "to": "/d/shuiyue/cave",
       "direction": "enter",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "enter 水月瀑布"
     },
     {
       "from": "/d/shuiyue/cave",
       "to": "/d/shuiyue/stone_house",
       "direction": "enter",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "enter 縫隙"
     },
     {
       "from": "/d/shuiyue/sky_tree",
       "to": "/d/shuiyue/tree_top",
       "direction": "climb",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "climb 丱天樹"
     },
     {
       "from": "/d/shuiyue/tree_top",
       "to": "/d/shuiyue/tree_hollow",
       "direction": "enter",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "enter 樹洞"
     },
     {
       "from": "/d/fengcheng/qingyun_temple",
@@ -12578,14 +12599,16 @@
       "to": "/d/mengjia/passage",
       "direction": "push",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "push 床板"
     },
     {
       "from": "/d/mengjia/graveyard",
       "to": "/d/mengjia/tomb",
       "direction": "roll",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "roll 石像"
     },
     {
       "from": "/d/fengcheng/stone_road1",
@@ -12730,28 +12753,32 @@
       "to": "/d/tianshan/spring",
       "direction": "search",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "search 山路"
     },
     {
       "from": "/d/tianshan/spring",
       "to": "/d/tianshan/cave1",
       "direction": "enter",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "enter 縫隙"
     },
     {
       "from": "/d/tianshan/cave2",
       "to": "/d/tianshan/cave_mouth",
       "direction": "enter",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "enter 洞口"
     },
     {
       "from": "/d/tianshan/cave_mouth",
       "to": "/d/tianshan/dirt_road1",
       "direction": "search",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "search 小徑"
     },
     {
       "from": "/d/tianshan/cabin",
@@ -12765,7 +12792,8 @@
       "to": "/d/tianshan/secret_room",
       "direction": "kneel",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "kneel 靈位"
     },
     {
       "from": "/d/baobao/study",
@@ -14639,14 +14667,16 @@
       "to": "/d/chin/j12",
       "direction": "jump",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "jump 古井"
     },
     {
       "from": "/d/chin/z14",
       "to": "/d/chin/z12",
       "direction": "enter",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "enter 破洞"
     },
     {
       "from": "/d/chin/f14",
@@ -15397,42 +15427,48 @@
       "to": "/d/qiaoyin_east/thicket",
       "direction": "pass",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "pass 草叢"
     },
     {
       "from": "/d/blackwind/banyan2",
       "to": "/d/blackwind/great_hall",
       "direction": "enter",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "enter 大廳"
     },
     {
       "from": "/d/blackwind/east_corridor",
       "to": "/d/blackwind/east_chamber",
       "direction": "push",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "push 麒麟油燈"
     },
     {
       "from": "/d/blackwind/east_corridor",
       "to": "/d/blackwind/west_chamber",
       "direction": "push",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "push 青龍油燈"
     },
     {
       "from": "/d/blackwind/rock_pile",
       "to": "/d/blackwind/valley",
       "direction": "climb",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "climb 石堆"
     },
     {
       "from": "/d/blackwind/foothill",
       "to": "/d/blackwind/weed_pile",
       "direction": "pass",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "pass 雜草"
     },
     {
       "from": "/d/blackwind/banyan2",
@@ -15572,7 +15608,8 @@
       "to": "/d/goat/closet",
       "direction": "enter",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "enter 小洞"
     },
     {
       "from": "/d/goat/closet",
@@ -16401,14 +16438,16 @@
       "to": "/d/pingyang/cliff_top",
       "direction": "climb",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "climb 鋼索"
     },
     {
       "from": "/d/pingyang/cliff_top",
       "to": "/d/pingyang/cliff_foot",
       "direction": "climb",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "climb 鋼索"
     },
     {
       "from": "/d/wuwei/road8",
@@ -18473,140 +18512,160 @@
       "to": "/d/graveyard/shrine",
       "direction": "enter",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "enter 小祠"
     },
     {
       "from": "/d/graveyard/grave8",
       "to": "/d/graveyard/weeds",
       "direction": "pass",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "pass 草叢"
     },
     {
       "from": "/d/longan/dragon_slayer_study",
       "to": "/d/longan/secret_room",
       "direction": "pull",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "pull 把手"
     },
     {
       "from": "/d/longan/lake_cave",
       "to": "/d/longan/lakeshore",
       "direction": "swim",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "swim"
     },
     {
       "from": "/d/longan/tower/f1_pool",
       "to": "/d/longan/lake_cave",
       "direction": "jump",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "jump 血池"
     },
     {
       "from": "/d/luocheng/peak_wu",
       "to": "/d/luocheng/peak_yin",
       "direction": "jump",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "jump 松樹"
     },
     {
       "from": "/d/luocheng/peak_yin",
       "to": "/d/luocheng/peak_wu",
       "direction": "climb",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "climb 岩石"
     },
     {
       "from": "/d/snow/epath",
       "to": "/d/snow/kitchen",
       "direction": "climb",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "climb 圍牆"
     },
     {
       "from": "/d/snow/inn_kitchen",
       "to": "/d/snow/fireplace",
       "direction": "enter",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "enter 大灶"
     },
     {
       "from": "/d/snow/kitchen",
       "to": "/d/snow/epath",
       "direction": "climb",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "climb 圍牆"
     },
     {
       "from": "/d/snow/lane2",
       "to": "/d/snow/mill",
       "direction": "enter",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "enter 磨坊"
     },
     {
       "from": "/d/snow/ruin1",
       "to": "/d/snow/ruin2",
       "direction": "climb",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "climb 樑柱"
     },
     {
       "from": "/d/snow/ruin2",
       "to": "/d/snow/ruin1",
       "direction": "climb",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "climb 樑柱"
     },
     {
       "from": "/d/snow/square",
       "to": "/d/snow/tree",
       "direction": "climb",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "climb 榕樹"
     },
     {
       "from": "/d/swaylan/buxuan/cliff",
       "to": "/d/swaylan/buxuan/cliff_top",
       "direction": "climb",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "climb 山壁"
     },
     {
       "from": "/d/swaylan/buxuan/cliff_top",
       "to": "/d/swaylan/buxuan/cliff",
       "direction": "climb",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "climb 峭壁"
     },
     {
       "from": "/d/taiyi/well",
       "to": "/d/taiyi/yard",
       "direction": "climb",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "climb 繩索"
     },
     {
       "from": "/d/taiyi/well",
       "to": "/d/taiyi/passage1",
       "direction": "push",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "push 暗門"
     },
     {
       "from": "/d/taiyi/yard",
       "to": "/d/taiyi/well",
       "direction": "climb",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "climb 繩索"
     },
     {
       "from": "/d/ziyan/yamen_gate",
       "to": "/d/ziyan/yamen_hall",
       "direction": "knock",
       "resolved": true,
-      "hidden": true
+      "hidden": true,
+      "cmd": "knock 牛皮大鼓"
     }
   ],
   "coordinate_policy": "precomputed at build time from LPC exits; browser must never recalculate or mutate coordinates"

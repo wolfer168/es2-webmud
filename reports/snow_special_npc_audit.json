@@ -20,7 +20,7 @@
           "exists": true
         }
       ],
-      "sha256": "08b90b9b9c0f4701241aa47c963802471549af76a47ed2776452b9da94a5d28d"
+      "sha256": "175ff6628af28bbbfb3f5552dd73ff470d40cf49023b858798bf93f9d937948a"
     },
     {
       "file": "gammer.c",
@@ -36,7 +36,7 @@
           "exists": true
         }
       ],
-      "sha256": "67635ebd4a43f9c542e03cbf004c3d3a05e375bf089ed93eb0f96dce8abe09ae"
+      "sha256": "a4d465633a28fecab46acf7ed8646996d22521bec069b757af51e1e1cc5f25f0"
     },
     {
       "file": "teacher.c",
@@ -78,7 +78,7 @@
       "behaviorTokensExpected": 8,
       "missingTokens": [],
       "absoluteDependencies": [],
-      "sha256": "604e9cf2fae6c4e6421e3d80b2bc54abf254b0262dbe0aa1351020b3f1f17cf7"
+      "sha256": "335f4aa82325141f0b1f7b89e72f52327a11e259bb39335eb1706a20d7893c2a"
     }
   ]
 }

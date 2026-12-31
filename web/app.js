@@ -1206,22 +1206,6 @@ function mapLabelLines(raw){
   const lines=[];for(let i=0;i<chars.length;i+=2)lines.push(chars.slice(i,i+2).join(''));
   return lines;
 }
-function twoCharMapLabel(raw){
-  let s=safeMapLabel(raw);if(!s)return '';
-  const rules=[
-    [/李記當舖|李記當鋪|李記商行/,'當鋪'],[/小旅店|小飯店|客棧|客栈/,'旅店'],[/雜貨舖|雜貨鋪|雜貨店/,'雜貨'],
-    [/藥舖|藥鋪|药铺|藥店|药店/,'藥鋪'],[/村口大門|村口大门/,'村門'],[/廣場中央|广场中央/,'中央'],
-    [/溪邊小路|溪边小路|河邊|河边/,'溪邊'],[/西瓜田/,'瓜田'],[/石子路|石磚路|石砖路/,'石路'],[/街道/,'街道'],
-    [/農家|农家/,'農家'],[/私塾/,'私塾'],[/福祠/,'福祠'],[/獵戶|猎户/,'獵戶'],[/小溪|溪流/,'小溪'],[/廣場|广场/,'廣場'],
-    [/錢莊|钱庄/,'錢莊'],[/武館|武馆/,'武館'],[/鐵舖|铁铺/,'鐵舖'],[/酒樓|酒楼/,'酒樓'],[/茶館|茶馆/,'茶館'],
-    [/軍營|军营/,'軍營'],[/草棚/,'草棚'],[/七彩石/,'彩石'],[/老松林|松林/,'松林'],[/家園大廳|家园大厅|大廳|大厅/,'大廳'],
-    [/寢室|寝室/,'寢室'],[/書房|书房/,'書房'],[/演武場|演武场/,'演武'],[/城門|城门/,'城門'],[/堡門|堡门/,'堡門'],
-    [/雪亭堡/,'雪堡'],[/虎刀門|虎刀门/,'虎門'],[/寺|廟|庙/,'寺廟'],[/宮|宫/,'宮殿'],[/府/,'府邸'],[/莊|庄/,'山莊']
-  ];
-  for(const [re,label] of rules)if(re.test(s))return label;
-  const chars=[...s.replace(/[\s　·・()（）【】\[\]]/g,'')];
-  return chars.slice(0,2).join('');
-}
 function mapNodeClass(raw){return safeMapLabel(raw)?'map-node-special':'map-node-known';}
 let mapZoom=1;
 function setMapZoom(next){
@@ -1255,6 +1239,7 @@ async function loadAreaOverview(){
 function applyMapMode(){
   const world=mapMode==='world';
   const local=document.querySelector('#localMap'),wm=document.querySelector('#worldMap'),trans=document.querySelector('#mapTransitions');
+  const stage=document.querySelector('#mapStage');if(stage)stage.hidden=world;
   if(local)local.hidden=world;if(wm)wm.hidden=!world;if(trans&&world)trans.hidden=true;
   document.querySelectorAll('[data-map-legend]').forEach(x=>x.hidden=(x.dataset.mapLegend==='world')!==world);
   document.querySelectorAll('[data-map-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mapMode===mapMode)));
@@ -1357,7 +1342,10 @@ function renderLocalMap(){
   }
   el.replaceChildren(svg);
   const vertical=(adjacency.get(currentRoomId)||[]).filter(e=>!(isSlopeExit(e.direction)&&visible.has(e.to)&&sameMapLayer(currentRoomId,e.to))&&(verticalDirs.has(e.direction)||!vec[e.direction]||!sameMapLayer(currentRoomId,e.to)));
-  if(trans){trans.replaceChildren();for(const e of vertical){const box=document.createElement('span');box.className='map-transition';const mark=e.direction==='up'?'▲':e.direction==='down'?'▼':'◇';const target=twoCharMapLabel(nodeById.get(e.to)?.label||'');box.innerHTML=`<b>${mark}</b> ${esc(e.direction)}${target?'：'+esc(target):''}`;trans.appendChild(box);}trans.hidden=!vertical.length;}
+  // 出入提示疊在地圖框內左下角、由左往右排，不另佔一列：有沒有提示，地圖顯示的範圍都不變，移動時才不會一閃一閃（使用者指示，2026-12-31）。
+  // 指令移動的隱藏通道寫完整指令（climb 樑柱，不是只寫 climb），由 tools/mark_hidden_map_exits.py 標在出口的 cmd；
+  // 沒有固定指令、要解謎才會被送過去的寫「解謎」。目的地寫完整房名，不縮成兩個字。
+  if(trans){trans.replaceChildren();for(const e of vertical){const box=document.createElement('span');box.className='map-transition';const mark=e.direction==='up'?'▲':e.direction==='down'?'▼':'◇';const how=e.cmd||(e.hidden&&!vec[e.direction]&&!verticalDirs.has(e.direction)?'解謎':e.direction);const target=safeMapLabel(nodeById.get(e.to)?.label||'');box.innerHTML=`<b>${mark}</b> ${esc(how)}${target?'：'+esc(target):''}`;trans.appendChild(box);}trans.hidden=!vertical.length;}
 }
 
 
