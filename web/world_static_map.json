@@ -2337,7 +2337,7 @@
       "id": "/d/longan/guest_room",
       "label": "客房",
       "area": "龍安鎮",
-      "x": 6,
+      "x": 5,
       "y": -2
     },
     {
@@ -2843,14 +2843,14 @@
       "id": "/d/longan/villa_corridor",
       "label": "迴廊",
       "area": "龍安鎮",
-      "x": 7,
+      "x": 6,
       "y": -1
     },
     {
       "id": "/d/longan/villa_corridor2",
       "label": "迴廊盡頭",
       "area": "龍安鎮",
-      "x": 7,
+      "x": 6,
       "y": -2
     },
     {
@@ -2864,7 +2864,7 @@
       "id": "/d/longan/villa_hall",
       "label": "別院正廳",
       "area": "龍安鎮",
-      "x": 7,
+      "x": 6,
       "y": 0
     },
     {
