@@ -23,6 +23,7 @@ void create()
         (: command, "say 九天玄石就在樓上 ... 可惜，我上不去。" :),
         (: command, "say 趙大俠，你我總有一戰。" :),
     }));
+    set("custom_faction", "fighter.snow");   // 雪吟莊弟子（使用者指示，2026-12-31；docs/martial_arts/門派武功對照表.md）
     set_power("S");
     setup();
     carry_object("/d/npc/obj/hundreds_poison_sword")->wield("sword");
