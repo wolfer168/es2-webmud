@@ -387,10 +387,11 @@ int elemental_extra(object me, object victim, string element)
 // 巫師看傷害值（使用者指示，2026-12-30；2026-12-31 改版）
 //
 // 只有巫師看得到，而且只看自己打出去的、或自己挨到的傷害：
-//   【勾魂鬼：物理傷 氣 15 點、形體 10 點】( 勾魂鬼已經陷入半昏迷狀態﹐... )
+//   【勾魂鬼：物理傷 氣 15/0 點、形體 10 點】( 勾魂鬼已經陷入半昏迷狀態﹐... )
 // 一般出招時，傷害值接在狀態敘述前方同一行；沒有狀態敘述時（武功特效、法術、
 // 中毒發作），自成一行。數值是實際扣掉的量：先記下受傷前的精氣神與形體，
-// 受傷後比對，扣了目前值寫「N 點」，連上限一起扣（受傷）再加註「（受傷 N）」。
+// 受傷後比對，寫成「氣 7/0 點」：斜線前是目前值扣掉的量，斜線後是上限扣掉的量
+// （使用者指示，2026-12-31）；形體沒扣到上限時只寫一個數字。
 
 #define DMG_STATS   ({ "gin", "kee", "sen", "HP" })
 
@@ -416,7 +417,7 @@ mapping stat_snapshot(object ob)
     return snap;
 }
 
-// 和 stat_snapshot() 比對，寫成「氣 15 點、形體 10 點」；沒有任何損傷傳回 0。
+// 和 stat_snapshot() 比對，寫成「氣 15/0 點、形體 10 點」；沒有任何損傷傳回 0。
 string stat_loss_text(object ob, mapping before)
 {
     string *parts = ({});
@@ -429,8 +430,11 @@ string stat_loss_text(object ob, mapping before)
         eff = before[st][1] - (int)ob->query_stat_effective(st);
         if( cur <= 0 && eff <= 0 ) continue;
         if( cur < 0 ) cur = 0;
-        parts += ({ stat_label(st) + " " + cur + " 點"
-            + (eff > 0 ? "（受傷 " + eff + "）" : "") });
+        if( eff < 0 ) eff = 0;
+        /* 「氣 7/0 點」：斜線前是目前值扣掉的量，斜線後是上限扣掉的量（受傷）。
+         * 形體平常只扣目前值，沒扣到上限時只寫一個數字。 */
+        parts += ({ stat_label(st) + " " + cur
+            + (st != "HP" || eff > 0 ? "/" + eff : "") + " 點" });
     }
     return sizeof(parts) ? implode(parts, "、") : 0;
 }
@@ -479,7 +483,7 @@ string element_kind(string element)
     return "物理傷";
 }
 
-// 「物理傷 氣 15 點、形體 10 點」：比對 before 算出實際損傷；看不出損傷
+// 「物理傷 氣 15/0 點、形體 10 點」：比對 before 算出實際損傷；看不出損傷
 // （例如練武假人不扣任何狀態）就寫原始傷害值。
 string loss_body(string kind, object victim, mapping before, int damage)
 {
@@ -499,7 +503,7 @@ mapping damage_tags(object attacker, object victim, mixed body)
 }
 
 // 自成一行報給相關的巫師（武功特效、法術、中毒發作用）。
-// body 是「物理傷 氣 15 點」這樣的內文。
+// body 是「物理傷 氣 15/0 點」這樣的內文。
 void report_damage_line(object attacker, object victim, string body)
 {
     if( !objectp(victim) || !stringp(body) ) return;

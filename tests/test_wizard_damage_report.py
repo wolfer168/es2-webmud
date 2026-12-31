@@ -2,7 +2,7 @@
 
 - 只有出手或挨打的巫師看得到。
 - 一般出招：傷害值接在狀態敘述前方同一行，並寫傷害種類與實際扣掉的精氣神、形體，
-  例如「【勾魂鬼：物理傷 氣 15 點、形體 10 點】( 勾魂鬼已經… )」。
+  例如「【勾魂鬼：物理傷 氣 15/0 點、形體 10 點】( 勾魂鬼已經… )」。
 - 巫師被打也看得到。
 - 中毒發作也報損傷值。
 """
@@ -35,7 +35,9 @@ def test_tag_format_has_kind_and_stats():
     for name in ('"精"', '"氣"', '"神"', '"形體"'):
         assert name in src
     assert '"物理傷"' in src and '"法術傷"' in src and '"毒傷 "' in src
-    assert "（受傷 " in src
+    # 「氣 7/0 點」：目前值扣掉的量/上限扣掉的量（使用者指示，2026-12-31）
+    assert '"/" + eff' in src
+    assert "（受傷 " not in src
 
 
 def test_fight_puts_damage_before_status_on_same_line():
