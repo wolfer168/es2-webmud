@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- 終端機中文字型：Noto Sans TC（思源黑體繁體），英文與符號用網站自帶的 ES2 Mono（更紗黑體） -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=post-1231p">
+  <link rel="stylesheet" href="/styles.css?v=post-1231s">
 </head>
 <body class="game-body">
   <div id="gameApp" class="game-app">
@@ -178,7 +178,8 @@
                 <button type="button" id="trgClassOn">開啟類別</button><button type="button" id="trgClassOff">關閉類別</button></div>
               <label class="trg-row"><span>句型</span><input id="trgPattern" spellcheck="false" placeholder="例：^(%w)告訴你：(*)$"></label>
               <label class="trg-row"><span>指令</span><input id="trgCommand" spellcheck="false" placeholder="例：reply 我在忙　（多個指令用 ; 分隔，%1～%9 帶入擷取文字）"></label>
-              <div class="trg-row"><span></span><button type="button" id="trgEnabledBtn" class="trg-enabled" aria-pressed="true"><i aria-hidden="true"></i><b>已啟動</b></button></div>
+              <div class="trg-row"><span></span><div class="tmr-run-row"><button type="button" id="trgEnabledBtn" class="trg-enabled" aria-pressed="true"><i aria-hidden="true"></i><b>已啟動</b></button>
+                <label class="auto-share" title="勾選後每隻角色登入都會有這個觸發；改了會影響所有角色"><input type="checkbox" id="trgShared"> 所有角色共用</label></div></div>
               <div class="trg-class-state" id="trgClassState"></div>
             </div>
             <div class="trg-panel" data-trg-panel="options" hidden>
@@ -220,12 +221,12 @@
       </section>
 
       <section id="autoScriptPane" class="auto-pane" hidden>
-        <p class="auto-note">這裡列出用指令建立的縮寫、變數、隱藏與上色設定，可以在這裡刪除；新增請在輸入欄（或觸發、計時器）打指令，寫法見下方說明。</p>
+        <p class="auto-note">這裡列出用指令建立的縮寫、變數、隱藏與上色設定，可以在這裡刪除；新增請在輸入欄（或觸發、計時器）打指令，寫法見下方說明。縮寫、隱藏、上色按「共用」就會放進所有角色共用的設定，每隻角色都用得到；變數是各角色自己的。</p>
         <div class="auto-script-grid">
-          <div><h4>縮寫 <code>#alias</code></h4><div class="auto-table-wrap"><table class="auto-table"><thead><tr><th>名稱</th><th>指令</th><th></th></tr></thead><tbody id="autoAliasRows"></tbody></table></div></div>
+          <div><h4>縮寫 <code>#alias</code></h4><div class="auto-table-wrap"><table class="auto-table"><thead><tr><th>名稱</th><th>指令</th><th></th><th></th></tr></thead><tbody id="autoAliasRows"></tbody></table></div></div>
           <div><h4>變數 <code>#var</code></h4><div class="auto-table-wrap"><table class="auto-table"><thead><tr><th>名稱</th><th>值</th><th></th></tr></thead><tbody id="autoVarRows"></tbody></table></div></div>
-          <div><h4>隱藏 <code>#gag</code></h4><div class="auto-table-wrap"><table class="auto-table"><thead><tr><th>樣式</th><th></th></tr></thead><tbody id="autoGagRows"></tbody></table></div></div>
-          <div><h4>上色 <code>#color</code></h4><div class="auto-table-wrap"><table class="auto-table"><thead><tr><th>樣式</th><th>顏色</th><th></th></tr></thead><tbody id="autoColorRows"></tbody></table></div></div>
+          <div><h4>隱藏 <code>#gag</code></h4><div class="auto-table-wrap"><table class="auto-table"><thead><tr><th>樣式</th><th></th><th></th></tr></thead><tbody id="autoGagRows"></tbody></table></div></div>
+          <div><h4>上色 <code>#color</code></h4><div class="auto-table-wrap"><table class="auto-table"><thead><tr><th>樣式</th><th>顏色</th><th></th><th></th></tr></thead><tbody id="autoColorRows"></tbody></table></div></div>
         </div>
         <details class="auto-help" open>
           <summary>指令寫法說明</summary>
@@ -266,6 +267,7 @@
               <div class="trg-row"><span></span><div class="tmr-run-row">
                 <button type="button" id="tmrRunBtn" class="trg-enabled off" aria-pressed="false"><i aria-hidden="true"></i><b>已停止</b></button>
                 <button type="button" id="tmrLoopBtn" class="trg-enabled tmr-loop off" aria-pressed="false" title="倒數結束後重新從倒數秒數開始；按「確定」才儲存"><i aria-hidden="true"></i><b>循環：關</b></button>
+                <label class="auto-share" title="勾選後每隻角色登入都會有這個計時器；改了會影響所有角色"><input type="checkbox" id="tmrShared"> 所有角色共用</label>
               </div></div>
               <div class="trg-class-state" id="tmrRunNote"></div>
               <p class="auto-note">計時器要按「開始」才會倒數；重新整理或斷線後需要再按一次。輸入欄左邊的按鈕暫停時，計時器照常倒數，但不會送出指令。</p>
@@ -332,6 +334,6 @@
     </section>
   </div>
 
-  <script type="module" src="/app.js?v=post-1231p"></script>
+  <script type="module" src="/app.js?v=post-1231s"></script>
 </body>
 </html>

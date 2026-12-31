@@ -1,6 +1,8 @@
 // 觸發（trigger）與計時器（timer）。設定只存在這個瀏覽器（localStorage），可匯出／匯入。
 // 每隻角色各存一份設定檔（使用者指示，2026-12-31）：登入後換成那隻角色的設定；
 // 角色第一次登入時，把未登入時（舊版共用）的那份複製過去當起點。
+// 另有一份「所有角色共用」的設定（使用者指示，2026-12-31）：觸發、計時器、縮寫、隱藏、上色
+// 可以個別勾成共用，存在共用設定檔裡，每隻角色登入都會載入；變數與開關仍是各角色自己的。
 //
 // 觸發樣式採 zMUD 寫法：
 //   *  任意文字        ?  任一個字
@@ -31,6 +33,7 @@ import {makeResizable,makeDraggable,bringToFront} from './float_window.js';
 
 const STORAGE_KEY='es2-automation-v1';             // 未登入時的設定（也是舊版全瀏覽器共用的那份）
 const PROFILE_PREFIX='es2-automation-v1:';          // 各角色的設定：es2-automation-v1:<角色ID>
+const SHARED_KEY='es2-automation-shared';          // 所有角色共用的觸發、計時器、縮寫、隱藏、上色
 const PROFILE_SESSION_KEY='es2-automation-profile'; // 這個分頁目前用哪隻角色的設定（重整後接回連線時沿用）
 const MAX_AUTO_SENDS_PER_SECOND=20;
 const TIMER_TICK_MS=250;
@@ -121,21 +124,62 @@ export function parseWait(part){
   return Math.min(MAX_WAIT_MS,m[1]===undefined?1000:Number(m[1]));
 }
 
-function defaultState(){return {triggersEnabled:true,paused:false,disabledClasses:[],triggers:[],timers:[],aliases:{},vars:{},gags:[],colors:[]};}
+function defaultState(){return {triggersEnabled:true,paused:false,disabledClasses:[],triggers:[],timers:[],aliases:{},sharedAliases:[],vars:{},gags:[],colors:[]};}
 function normalizeRule(r,withColor){
-  const x={id:r.id||uid(),pattern:String(r.pattern||''),caseSensitive:!!r.caseSensitive,regex:!!r.regex};
+  const x={id:r.id||uid(),pattern:String(r.pattern||''),caseSensitive:!!r.caseSensitive,regex:!!r.regex,shared:!!r.shared};
   if(withColor)x.color=String(r.color||'');
   return x;
 }
 const plainObject=(o,fn)=>Object.fromEntries(Object.entries(o&&typeof o==='object'&&!Array.isArray(o)?o:{}).map(([k,v])=>[String(k),fn(v)]));
 function normalizeTrigger(t){
   return {id:t.id||uid(),pattern:String(t.pattern||''),command:String(t.command||''),cls:String(t.cls||''),
-    enabled:t.enabled!==false,caseSensitive:!!t.caseSensitive,regex:!!t.regex,prompt:!!t.prompt};
+    enabled:t.enabled!==false,caseSensitive:!!t.caseSensitive,regex:!!t.regex,prompt:!!t.prompt,shared:!!t.shared};
 }
 function normalizeTimer(t){
   const seconds=Math.max(1,Math.floor(Number(t.seconds)||0));
   const fireAt=Math.min(seconds,Math.max(0,Math.floor(Number(t.fireAt)||0)));
-  return {id:t.id||uid(),name:String(t.name||''),seconds,fireAt,command:String(t.command||''),loop:!!t.loop};
+  return {id:t.id||uid(),name:String(t.name||''),seconds,fireAt,command:String(t.command||''),loop:!!t.loop,shared:!!t.shared};
+}
+
+// 角色設定與共用設定合併成一份（共用的排在前面、標 shared）；縮寫同名時以角色自己的為準。
+function readState(x){
+  const s=defaultState();
+  if(!x||typeof x!=='object')return s;
+  s.triggersEnabled=x.triggersEnabled!==false;
+  s.paused=!!x.paused;
+  s.disabledClasses=Array.isArray(x.disabledClasses)?x.disabledClasses.map(String):[];
+  s.triggers=Array.isArray(x.triggers)?x.triggers.map(normalizeTrigger):[];
+  s.timers=Array.isArray(x.timers)?x.timers.map(normalizeTimer):[];
+  s.aliases=plainObject(x.aliases,String);
+  s.vars=plainObject(x.vars,v=>typeof v==='number'?v:String(v));
+  s.gags=Array.isArray(x.gags)?x.gags.map(r=>normalizeRule(r,false)):[];
+  s.colors=Array.isArray(x.colors)?x.colors.map(r=>normalizeRule(r,true)):[];
+  return s;
+}
+export function mergeShared(own,sharedRaw){
+  const s=readState(own),sh=readState(sharedRaw);
+  const mine=(list)=>list.filter(y=>!y.shared);
+  const ours=(list)=>list.map(y=>({...y,shared:true}));
+  s.triggers=[...ours(sh.triggers),...mine(s.triggers)];
+  s.timers=[...ours(sh.timers),...mine(s.timers)];
+  s.gags=[...ours(sh.gags),...mine(s.gags)];
+  s.colors=[...ours(sh.colors),...mine(s.colors)];
+  const aliases={...sh.aliases},shared=new Set(Object.keys(sh.aliases));
+  for(const [k,v] of Object.entries(s.aliases)){aliases[k]=v;shared.delete(k);}
+  s.aliases=aliases;s.sharedAliases=[...shared];
+  return s;
+}
+export function splitShared(state){
+  const shared=new Set(state.sharedAliases||[]);
+  const pick=(fn)=>Object.fromEntries(Object.entries(state.aliases).filter(([k])=>fn(shared.has(k))));
+  const strip=(list,on)=>list.filter(y=>!!y.shared===on).map(({shared:_,...y})=>y);
+  const {triggersEnabled,paused,disabledClasses,vars}=state;
+  return {
+    own:{triggersEnabled,paused,disabledClasses,vars,triggers:strip(state.triggers,false),timers:strip(state.timers,false),
+      aliases:pick(x=>!x),gags:strip(state.gags,false),colors:strip(state.colors,false)},
+    shared:{triggers:strip(state.triggers,true),timers:strip(state.timers,true),aliases:pick(x=>x),
+      gags:strip(state.gags,true),colors:strip(state.colors,true)},
+  };
 }
 
 // 清單排序同 Windows 檔案總管：不分大小寫、數字照大小比（item2 在 item10 前面）。只影響顯示，不改執行順序。
@@ -168,6 +212,7 @@ export class Automation{
     this.profile='';
     try{this.profile=sessionStorage.getItem(PROFILE_SESSION_KEY)||'';}catch(_){}
     this.state=this.load();
+    this.sharedText=JSON.stringify(splitShared(this.state).shared);
     this.compiled=new Map();
     this.lineBuffer='';
     this.promptFired=new Set();     // 這一行尚未換行時已經觸發過的 trigger id
@@ -175,6 +220,7 @@ export class Automation{
     this.running=new Map();         // timer id -> {startedAt, fired}
     this.tickTimer=null;
     this.listeners=new Set();
+    globalThis.addEventListener?.('storage',e=>{if(e.key===SHARED_KEY&&e.newValue!==this.sharedText)this.reloadShared();});
   }
 
   // ---------- 儲存 ----------
@@ -195,55 +241,89 @@ export class Automation{
     this.profile=id;
     try{id?sessionStorage.setItem(PROFILE_SESSION_KEY,id):sessionStorage.removeItem(PROFILE_SESSION_KEY);}catch(_){}
     this.state=this.load();
+    this.sharedText=JSON.stringify(splitShared(this.state).shared);
     this.compiled.clear();this.lineBuffer='';this.promptFired.clear();
     this.emit();
     return true;
   }
   load(){
-    try{
-      const x=JSON.parse(localStorage.getItem(this.storageKey())||'null');
-      if(x&&typeof x==='object'){
-        const s=defaultState();
-        s.triggersEnabled=x.triggersEnabled!==false;
-        s.paused=!!x.paused;
-        s.disabledClasses=Array.isArray(x.disabledClasses)?x.disabledClasses.map(String):[];
-        s.triggers=Array.isArray(x.triggers)?x.triggers.map(normalizeTrigger):[];
-        s.timers=Array.isArray(x.timers)?x.timers.map(normalizeTimer):[];
-        s.aliases=plainObject(x.aliases,String);
-        s.vars=plainObject(x.vars,v=>typeof v==='number'?v:String(v));
-        s.gags=Array.isArray(x.gags)?x.gags.map(r=>normalizeRule(r,false)):[];
-        s.colors=Array.isArray(x.colors)?x.colors.map(r=>normalizeRule(r,true)):[];
-        return s;
-      }
-    }catch(_){}
-    return defaultState();
+    let x=null,sh=null;
+    try{x=JSON.parse(localStorage.getItem(this.storageKey())||'null');}catch(_){}
+    try{sh=JSON.parse(localStorage.getItem(SHARED_KEY)||'null');}catch(_){}
+    return mergeShared(x,sh);
   }
   save(){
-    try{localStorage.setItem(this.storageKey(),JSON.stringify(this.state));}catch(_){}
+    this.persist();
     this.compiled.clear();
     this.emit();
+  }
+  // 角色自己的部分存進角色設定檔，勾了共用的部分存進共用設定檔。
+  persist(){
+    const {own,shared}=splitShared(this.state);
+    try{localStorage.setItem(this.storageKey(),JSON.stringify(own));}catch(_){}
+    const text=JSON.stringify(shared);
+    if(text!==this.sharedText){
+      this.sharedText=text;
+      try{localStorage.setItem(SHARED_KEY,text);}catch(_){}
+    }
+  }
+  // 別的分頁（多開的另一隻角色）改了共用設定：重新載入共用的部分，角色自己的不動。
+  reloadShared(){
+    let sh=null;try{sh=JSON.parse(localStorage.getItem(SHARED_KEY)||'null');}catch(_){}
+    this.sharedText=JSON.stringify(splitShared(mergeShared(null,sh)).shared);
+    const before=new Set(this.state.timers.map(t=>t.id));
+    this.state=mergeShared(splitShared(this.state).own,sh);
+    const now=new Set(this.state.timers.map(t=>t.id));
+    for(const id of before)if(!now.has(id))this.stopTimer(id);
+    this.compiled.clear();
+    this.emit();
+  }
+  // 把某個觸發、計時器、縮寫、隱藏或上色改成共用或角色自己的。
+  setShared(kind,key,on){
+    on=!!on;
+    if(kind==='alias'){
+      if(!Object.prototype.hasOwnProperty.call(this.state.aliases,key))return false;
+      const set=new Set(this.state.sharedAliases);on?set.add(key):set.delete(key);
+      this.state.sharedAliases=[...set];
+    }else{
+      const list={trigger:this.state.triggers,timer:this.state.timers,gag:this.state.gags,color:this.state.colors}[kind];
+      const x=list?.find(y=>y.id===key);if(!x)return false;
+      x.shared=on;
+    }
+    this.save();return true;
   }
   onChange(fn){this.listeners.add(fn);}
   emit(){for(const fn of this.listeners)fn();}
 
   exportJSON(){
-    const {triggersEnabled,disabledClasses,triggers,timers,aliases,vars,gags,colors}=this.state;
-    return JSON.stringify({format:'es2-automation',version:2,triggersEnabled,disabledClasses,triggers,timers,aliases,vars,gags,colors},null,2);
+    const {triggersEnabled,disabledClasses,triggers,timers,aliases,sharedAliases,vars,gags,colors}=this.state;
+    return JSON.stringify({format:'es2-automation',version:3,triggersEnabled,disabledClasses,triggers,timers,aliases,sharedAliases,vars,gags,colors},null,2);
   }
   importJSON(text){
     const x=JSON.parse(text);
     if(!x||typeof x!=='object'||(!Array.isArray(x.triggers)&&!Array.isArray(x.timers)))
       throw new Error('檔案格式不正確');
     this.stopAllTimers();
-    this.state.triggers=(x.triggers||[]).map(normalizeTrigger);
-    this.state.timers=(x.timers||[]).map(normalizeTimer);
+    // 讀入會取代這隻角色自己的設定；檔案裡標了共用的項目加進（或更新）共用設定，
+    // 其他共用的項目保留，不會因為讀入某隻角色的檔案就被清掉。
+    const cur=this.state;
+    const keep=(list,incoming)=>{const ids=new Set(incoming.filter(y=>y.shared).map(y=>y.id));return list.filter(y=>y.shared&&!ids.has(y.id));};
+    const triggers=(x.triggers||[]).map(normalizeTrigger),timers=(x.timers||[]).map(normalizeTimer);
+    this.state.triggers=[...keep(cur.triggers,triggers),...triggers];
+    this.state.timers=[...keep(cur.timers,timers),...timers];
     this.state.disabledClasses=Array.isArray(x.disabledClasses)?x.disabledClasses.map(String):[];
     if(typeof x.triggersEnabled==='boolean')this.state.triggersEnabled=x.triggersEnabled;
     // 舊版匯出檔沒有這幾項：沒有的就保留目前的設定。
-    if(x.aliases)this.state.aliases=plainObject(x.aliases,String);
+    if(x.aliases){
+      const fileShared=new Set(Array.isArray(x.sharedAliases)?x.sharedAliases.map(String):[]);
+      const aliases={},shared=new Set();
+      for(const k of cur.sharedAliases)if(k in cur.aliases){aliases[k]=cur.aliases[k];shared.add(k);}
+      for(const [k,v] of Object.entries(plainObject(x.aliases,String))){aliases[k]=v;if(fileShared.has(k))shared.add(k);else shared.delete(k);}
+      this.state.aliases=aliases;this.state.sharedAliases=[...shared];
+    }
     if(x.vars)this.state.vars=plainObject(x.vars,v=>typeof v==='number'?v:String(v));
-    if(Array.isArray(x.gags))this.state.gags=x.gags.map(r=>normalizeRule(r,false));
-    if(Array.isArray(x.colors))this.state.colors=x.colors.map(r=>normalizeRule(r,true));
+    if(Array.isArray(x.gags)){const g=x.gags.map(r=>normalizeRule(r,false));this.state.gags=[...keep(cur.gags,g),...g];}
+    if(Array.isArray(x.colors)){const c=x.colors.map(r=>normalizeRule(r,true));this.state.colors=[...keep(cur.colors,c),...c];}
     this.save();
     return {triggers:this.state.triggers.length,timers:this.state.timers.length,aliases:Object.keys(this.state.aliases).length};
   }
@@ -276,7 +356,7 @@ export class Automation{
     this.saveQuiet();return true;
   }
   // 變數常常在觸發裡更新：只存檔、不重建管理視窗以外的東西。
-  saveQuiet(){try{localStorage.setItem(this.storageKey(),JSON.stringify(this.state));}catch(_){}this.emit();}
+  saveQuiet(){this.persist();this.emit();}
 
   // ---------- 隱藏與上色 ----------
   ruleRegex(r){
@@ -768,13 +848,16 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
 
   function renderScript(){
     const del=(kind,key)=>`<td class="auto-actions"><button type="button" data-script-del="${kind}" data-key="${esc(key)}">刪除</button></td>`;
+    // 共用切換：亮著表示所有角色共用。
+    const share=(kind,key,on)=>`<td class="auto-actions"><button type="button" class="auto-share-btn${on?' on':''}" data-script-share="${kind}" data-key="${esc(key)}" aria-pressed="${on}" title="${on?'所有角色共用中，按一下改成只有這隻角色':'只有這隻角色，按一下改成所有角色共用'}">共用</button></td>`;
+    const sharedAl=new Set(auto.state.sharedAliases);
     const empty=(n,text)=>`<tr><td colspan="${n}" class="auto-muted">${text}</td></tr>`;
     const al=byKey(Object.entries(auto.state.aliases));
-    $('#autoAliasRows').innerHTML=al.length?al.map(([k,v])=>`<tr><td class="auto-mono">${esc(k)}</td><td class="auto-mono">${esc(v)}</td>${del('alias',k)}</tr>`).join(''):empty(3,'尚未設定縮寫。');
+    $('#autoAliasRows').innerHTML=al.length?al.map(([k,v])=>`<tr><td class="auto-mono">${esc(k)}</td><td class="auto-mono">${esc(v)}</td>${share('alias',k,sharedAl.has(k))}${del('alias',k)}</tr>`).join(''):empty(4,'尚未設定縮寫。');
     const vs=byKey(Object.entries(auto.state.vars));
     $('#autoVarRows').innerHTML=vs.length?vs.map(([k,v])=>`<tr><td class="auto-mono">@${esc(k)}</td><td class="auto-mono">${esc(String(v))}</td>${del('var',k)}</tr>`).join(''):empty(3,'尚未設定變數。');
-    $('#autoGagRows').innerHTML=auto.state.gags.length?byField(auto.state.gags,r=>r.pattern).map(r=>`<tr><td class="auto-mono">${esc(r.pattern)}</td>${del('gag',r.id)}</tr>`).join(''):empty(2,'沒有隱藏的樣式。');
-    $('#autoColorRows').innerHTML=auto.state.colors.length?byField(auto.state.colors,r=>r.pattern).map(r=>`<tr><td class="auto-mono">${esc(r.pattern)}</td><td>${esc(r.color)}</td>${del('color',r.id)}</tr>`).join(''):empty(3,'沒有上色的樣式。');
+    $('#autoGagRows').innerHTML=auto.state.gags.length?byField(auto.state.gags,r=>r.pattern).map(r=>`<tr><td class="auto-mono">${esc(r.pattern)}</td>${share('gag',r.id,r.shared)}${del('gag',r.id)}</tr>`).join(''):empty(3,'沒有隱藏的樣式。');
+    $('#autoColorRows').innerHTML=auto.state.colors.length?byField(auto.state.colors,r=>r.pattern).map(r=>`<tr><td class="auto-mono">${esc(r.pattern)}</td><td>${esc(r.color)}</td>${share('color',r.id,r.shared)}${del('color',r.id)}</tr>`).join(''):empty(4,'沒有上色的樣式。');
   }
 
   // ---------- 觸發（照 zMUD 的排版：左邊清單、右邊編輯） ----------
@@ -794,7 +877,7 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
       const classOff=t.cls&&off.has(t.cls);
       const on=t.enabled&&!classOff;
       return `<div class="trg-item${t.id===selectedTrigger?' selected':''}${on?'':' is-off'}" role="option" tabindex="0" data-trigger-id="${t.id}" aria-selected="${t.id===selectedTrigger}" title="${on?'已啟動':classOff?'類別已關閉':'已停用'}（雙擊切換）">
-        <span class="trg-check">${on?'✔':''}</span><span class="trg-cls">${esc(t.cls)}</span><span class="trg-pat">${esc(t.pattern)}</span></div>`;
+        <span class="trg-check">${on?'✔':''}</span><span class="trg-cls">${esc(t.cls)}</span><span class="trg-pat">${t.shared?'<b class="auto-shared-tag" title="所有角色共用">共</b>':''}${esc(t.pattern)}</span></div>`;
     }).join('');
     $('#autoTriggerList').innerHTML=`<div class="trg-item trg-list-head"><span></span><span>類別</span><span>句型</span></div>`+
       (rows||'<div class="auto-muted trg-empty">尚未設定任何觸發，按「新增」開始。</div>');
@@ -822,6 +905,7 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
     $('#trgCase').checked=!!t?.caseSensitive;
     $('#trgRegex').checked=!!t?.regex;$('#trgKindPattern').checked=!t?.regex;
     $('#trgPrompt').checked=!!t?.prompt;
+    $('#trgShared').checked=!!t?.shared;
     $('#trgError').textContent='';
     $('#trgTestResult').textContent='';
     trgDirty=false;
@@ -831,7 +915,7 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
   function readTriggerForm(){
     return {id:selectedTrigger||undefined,pattern:$('#trgPattern').value.trim(),command:$('#trgCommand').value.trim(),
       cls:$('#trgClass').value.trim(),enabled:trgEnabled,caseSensitive:$('#trgCase').checked,
-      regex:$('#trgRegex').checked,prompt:$('#trgPrompt').checked};
+      regex:$('#trgRegex').checked,prompt:$('#trgPrompt').checked,shared:$('#trgShared').checked};
   }
   // 換到別的觸發前，有沒存的修改先問一下。
   function confirmLeave(){return !trgDirty||confirm('目前的觸發有修改還沒按「確定」，要放棄這些修改嗎？');}
@@ -847,7 +931,7 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
     const rows=byField(auto.state.timers,t=>t.name||t.command).map(t=>{
       const left=auto.remaining(t.id),running=left!==null;
       return `<div class="trg-item tmr-item${t.id===editingTimer?' selected':''}${running?' is-running':''}" role="option" tabindex="0" data-timer-id="${t.id}" aria-selected="${t.id===editingTimer}" title="雙擊${running?'停止':'開始'}倒數">
-        <span class="trg-check" data-timer-dot="${t.id}">${running?'▶':''}</span><span class="trg-pat">${esc(t.name||t.command)}</span><span class="tmr-sec">${t.seconds} 秒${t.loop?'・循環':''}</span><span class="auto-left" data-timer-left="${t.id}">${running?fmt(left):'—'}</span></div>`;
+        <span class="trg-check" data-timer-dot="${t.id}">${running?'▶':''}</span><span class="trg-pat">${t.shared?'<b class="auto-shared-tag" title="所有角色共用">共</b>':''}${esc(t.name||t.command)}</span><span class="tmr-sec">${t.seconds} 秒${t.loop?'・循環':''}</span><span class="auto-left" data-timer-left="${t.id}">${running?fmt(left):'—'}</span></div>`;
     }).join('');
     $('#autoTimerList').innerHTML=`<div class="trg-item tmr-item trg-list-head"><span></span><span>名稱</span><span>倒數</span><span>剩餘</span></div>`+
       (rows||'<div class="auto-muted trg-empty">尚未設定任何計時器，按「新增」開始。</div>');
@@ -886,6 +970,7 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
     $('#tmrFireAt').value=t?.fireAt??0;
     $('#tmrCommand').value=t?.command||'';
     tmrLoop=!!t?.loop;
+    $('#tmrShared').checked=!!t?.shared;
     $('#tmrError').textContent='';
     tmrDirty=false;
     lastStructure='';render();
@@ -896,7 +981,7 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
   function renderProfile(){
     const el=$('#autoProfile');if(!el)return;
     el.textContent=auto.profile?`設定檔：${auto.profile}`:'設定檔：未登入';
-    el.title=auto.profile?`目前是 ${auto.profile} 的觸發與計時器，換角色登入會自動換成那隻角色的設定。`:'登入角色後，會自動換成那隻角色的設定。';
+    el.title=(auto.profile?`目前是 ${auto.profile} 的觸發與計時器，換角色登入會自動換成那隻角色的設定。`:'登入角色後，會自動換成那隻角色的設定。')+'標「共」的是所有角色共用的設定。';
   }
   function render(){
     renderToggle();renderProfile();
@@ -978,6 +1063,7 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
       if(id!==selectedTrigger&&confirmLeave())fillTriggerForm(auto.state.triggers.find(x=>x.id===id));
       return;
     }
+    if(b?.dataset.scriptShare){auto.setShared(b.dataset.scriptShare,b.dataset.key,!b.classList.contains('on'));return;}
     if(b?.dataset.scriptDel){
       const kind=b.dataset.scriptDel,key=b.dataset.key;
       if(kind==='alias')delete auto.state.aliases[key];
@@ -1036,7 +1122,7 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
   });
   $('#trgDelete').addEventListener('click',()=>{
     const x=auto.state.triggers.find(y=>y.id===selectedTrigger);
-    if(x&&confirm(`刪除觸發「${x.pattern}」？`)){auto.removeTrigger(x.id);fillTriggerForm(null);}
+    if(x&&confirm(`刪除觸發「${x.pattern}」？${x.shared?'\n\n這是所有角色共用的觸發，每隻角色都會一起刪掉。':''}`)){auto.removeTrigger(x.id);fillTriggerForm(null);}
   });
   $('#trgEnabledBtn').addEventListener('click',()=>{trgEnabled=!trgEnabled;trgDirty=true;renderTriggerExtras();});
   $('#trgClassOn').addEventListener('click',()=>{const c=$('#trgClass').value.trim();if(c)auto.toggleClass(c,true);});
@@ -1059,7 +1145,7 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
     if(!$('#tmrCommand').value.trim()){tmrTab='main';renderTimerExtras();err('請輸入要執行的指令。');return;}
     try{
       const saved=auto.upsertTimer({id:editingTimer||undefined,name:$('#tmrName').value.trim(),seconds,fireAt,
-        command:$('#tmrCommand').value.trim(),loop:tmrLoop});
+        command:$('#tmrCommand').value.trim(),loop:tmrLoop,shared:$('#tmrShared').checked});
       fillTimerForm(saved);
     }catch(e){err(e.message);}
   });
@@ -1071,7 +1157,7 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
   });
   $('#tmrDelete').addEventListener('click',()=>{
     const x=auto.state.timers.find(y=>y.id===editingTimer);
-    if(x&&confirm(`刪除計時器「${x.name||x.command}」？`)){auto.removeTimer(x.id);fillTimerForm(null);}
+    if(x&&confirm(`刪除計時器「${x.name||x.command}」？${x.shared?'\n\n這是所有角色共用的計時器，每隻角色都會一起刪掉。':''}`)){auto.removeTimer(x.id);fillTimerForm(null);}
   });
   $('#tmrLoopBtn').addEventListener('click',()=>{tmrLoop=!tmrLoop;tmrDirty=true;renderTimerExtras();});
   $('#tmrRunBtn').addEventListener('click',()=>{
