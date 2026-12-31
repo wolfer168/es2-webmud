@@ -12,7 +12,6 @@ LOOK = MUD / 'cmds/std/look.c'
 
 # 要保留原排版的物品（2026-12-31 盤點）
 PREFORMATTED = [
-    'std/bboard.c',
     'adm/obj/mailbox.c',
     'custom/home/obj/bed.c',
     'custom/home/obj/storage_chest.c',
@@ -40,6 +39,8 @@ def test_look_formats_item_long_like_room():
     assert 'item_desc_wrap_width = 70' in s
     assert '"    " + cjk_wrap ($1, item_desc_wrap_width, 0, 4)' in s
     assert 'query ("preformatted_long")' in s
+    # 留言板認共用程式，不靠標記（不必重開遊戲重載留言板）
+    assert 'inherits (BULLETIN_BOARD, obj)' in s
     room = (MUD / 'std/room.c').read_text(encoding='utf-8')
     assert 'cjk_wrap (query ("long"), room_desc_wrap_width, 0, 4)' in room
 

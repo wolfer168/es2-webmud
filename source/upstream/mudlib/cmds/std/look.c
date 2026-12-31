@@ -62,15 +62,31 @@ int look_item (object me, object obj) {
 // 物品（裝備、武器、道具）的敘述照房間敘述的排版顯示（使用者指示，2026-12-31）：
 // 寫成一整段，每行寬 70，段首空四格，收尾標點不放行首；原本手動斷的行接回去重排。
 // 下一行以空白（半形或全形）開頭、或中間空一行，視為新的一段，同樣段首空四格。
-// 例外：設了 preformatted_long 的物品照原文顯示（書信、地圖、詩句、指令表、
-// 留言板、儲物箱、賭桌這類要保留排版或會列表格的）。
+// 例外：設了 preformatted_long 的物品與留言板照原文顯示（書信、地圖、詩句、指令表、
+// 儲物箱、賭桌這類要保留排版或會列表格的）。
+// 要不要照原文顯示。留言板一律照原文（認共用程式 std/bboard，不必重載留言板）。
+// 物品檔 update 之後，世上已有的舊複製品身上沒有新標記，所以也看藍本（剛 update 過的那份），
+// 不必重開遊戲或重新複製就會生效。
+int is_preformatted (object obj) {
+    object bp;
+
+    if (obj->query ("preformatted_long"))
+        return 1;
+    if (inherits (BULLETIN_BOARD, obj))
+        return 1;
+    if (clonep (obj) && objectp (bp = find_object (base_name (obj)))
+    &&  bp->query ("preformatted_long"))
+        return 1;
+    return 0;
+}
+
 string format_item_long (object obj) {
     string str, *lines, *paras, para, line;
 
     str = obj->long();
     if (!stringp (str) || str == "")
         return str;
-    if (obj->query ("preformatted_long"))
+    if (is_preformatted (obj))
         return str;
 
     lines = explode (replace_string (str, "\r", ""), "\n");
