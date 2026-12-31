@@ -1322,7 +1322,8 @@ function renderLocalMap(){
     for(const e of adjacency.get(id)||[]){
       if(!vec[e.direction]||!sameMapLayer(currentRoomId,e.to)||sameMapArea(currentRoomId,e.to))continue;
       if(!visible.has(e.to)){const v=vec[e.direction];visible.set(e.to,[p[0]+v[0],p[1]+v[1]]);}
-      boundarySet.add(id);boundarySet.add(e.to);
+      // 跨區格只把「別區那一格」標成紫色，所在區域的那格照原本顏色（使用者指示，2026-12-31）。
+      boundarySet.add(e.to);
     }
   }
   const svg=document.createElementNS(NS,'svg');// 縮放改用 viewBox 以視窗中心為準放大縮小，畫面永遠填滿整個地圖框（以前用 CSS scale 縮小時四周會空一圈、邊緣的格子被切掉）。
