@@ -1,7 +1,7 @@
 // 「說明」書本（使用者指示，2026-12-31；設計文件：docs/WEB_HELP_BOOK.md）。
 //   - 視窗本身透明沒有底色，看得到的只有書。拉書的邊框調整大小：四邊拉直或拉橫，四個角落一起拉。
 //   - 點左邊那頁往前翻，點右邊那頁往後翻，書頁會彎起來翻過去；按住書頁移動則是拖著整本走。
-//   - 「回首頁」書籤夾在書的右上側邊。
+//   - 「回首頁」與「關閉」書籤夾在書的右上側邊；按 Esc 也能關書。
 //   - 開關、位置、大小與翻到的地方存在 sessionStorage：重新整理還在，關閉網頁就清掉。
 // 目前只有三頁框架，內容之後再放。
 import {bringToFront} from './float_window.js';
@@ -70,9 +70,8 @@ export function setupHelpBook({root,openButton,storageKey}){
     root.classList.toggle('is-single',!spread);
     root.dataset.shift=shiftOf(view);
     const mark=view>=lastView()?'':'<button type="button" class="hb-mark" data-hb-home title="回到第一頁" aria-label="回首頁"><span>回</span><span>首</span><span>頁</span></button>';
-    stage.innerHTML=`${mark}
-      <div class="hb-side hb-sideL">${halfHTML(view,'L')}</div><div class="hb-side hb-sideR">${halfHTML(view,'R')}</div>
-      <button type="button" class="hb-close" data-hb-close aria-label="關閉說明書" title="關閉">×</button>`;
+    stage.innerHTML=`${mark}<button type="button" class="hb-mark hb-close" data-hb-close title="關閉說明書（Esc）" aria-label="關閉說明書"><span>關</span><span>閉</span></button>
+      <div class="hb-side hb-sideL">${halfHTML(view,'L')}</div><div class="hb-side hb-sideR">${halfHTML(view,'R')}</div>`;
   }
   function render(){
     endTurn();
@@ -203,10 +202,15 @@ export function setupHelpBook({root,openButton,storageKey}){
     const step={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];
     if(step)show(view+step);
     else if(e.key==='Home')show(viewOf(0));
-    else if(e.key==='Escape')close();
     else return;
     e.preventDefault();e.stopPropagation();
   });
+
+  // 書開著時按 Esc 就關書，不管游標在書上還是在指令欄；正在選字（輸入法）或有對話框擋在前面時不搶。
+  window.addEventListener('keydown',e=>{
+    if(e.key!=='Escape'||root.hidden||e.isComposing||e.keyCode===229||document.querySelector('dialog:modal'))return;
+    e.preventDefault();e.stopPropagation();close();
+  },true);
 
   // ---------- 位置與大小 ----------
   // 封面、封底時只看得到半本（置中），所以拉邊框、擋在畫面內都以「看得到的那塊」計算，再換算回整本。
