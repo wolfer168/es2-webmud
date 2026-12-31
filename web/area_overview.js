@@ -26,9 +26,15 @@
     return { B, OX, OY, W, H };
   }
 
-  function route(B, a, b, mode) {
+  function route(B, a, b, mode, P) {
     a = B[a]; b = B[b];
     if (!a || !b) return null;
+    if (Array.isArray(mode)) {   // 指定經過的格位點，避開別的方格與道路
+      const v = mode.map(P), f = v[0], l = v[v.length - 1];
+      const side = (box, p) => (p[0] > box.l && p[0] < box.r) ? [p[0], p[1] > box.cy ? box.b : box.t]
+        : [p[0] > box.cx ? box.r : box.l, p[1]];
+      return [side(a, f), ...v, side(b, l)];
+    }
     const ox = [Math.max(a.l, b.l), Math.min(a.r, b.r)], oy = [Math.max(a.t, b.t), Math.min(a.b, b.b)];
     const need = Math.min(16, a.w, b.w) - 0.5;
     if (!mode && ox[1] - ox[0] >= need) {
@@ -89,14 +95,21 @@
       s += `<path class="aov-river" d="${d}"/><text class="aov-rivt" x="${lp[0]}" y="${lp[1]}">${esc(data.river.name)}</text>`;
     }
     for (const [a, b, m] of data.edges) {
-      const p = route(B, a, b, m);
+      const p = route(B, a, b, m, P);
       if (p) s += `<path class="aov-e" d="${rounded(p)}"/>`;
     }
     for (const [a, b, m, t] of data.dashed || []) {
-      const p = route(B, a, b, m);
+      const p = route(B, a, b, m, P);
       if (!p) continue;
       s += `<path class="aov-d" d="${rounded(p)}"/>`;
-      const q = p.length === 2 ? [p[0][0] + 7, (p[0][1] + p[1][1]) / 2 + 4] : [p[1][0] + 8, p[0][1] - 6];
+      // 字放在最長的一段旁邊：橫段寫在上方，直段寫在右側
+      let k = 0, best = -1;
+      for (let i = 0; i + 1 < p.length; i++) {
+        const len = Math.hypot(p[i + 1][0] - p[i][0], p[i + 1][1] - p[i][1]);
+        if (len > best) { best = len; k = i; }
+      }
+      const q = p[k][1] === p[k + 1][1] ? [(p[k][0] + p[k + 1][0]) / 2 - 12, p[k][1] - 7]
+        : [p[k][0] + 7, (p[k][1] + p[k + 1][1]) / 2 + 4];
       s += `<text class="aov-dl" x="${q[0]}" y="${q[1]}">${esc(t)}</text>`;
     }
     for (const j of data.junctions || []) {
@@ -117,10 +130,18 @@
     return s + '</svg>';
   }
 
+  // 每條連線的折線座標（測試用：檢查虛線不穿過、不貼著別的方格與道路）
+  function paths(data) {
+    const { B, OX, OY } = layout(data);
+    const P = p => [OX + p[0] * UX, OY + p[1] * UY];
+    const one = (e, dashed) => ({ a: e[0], b: e[1], dashed, pts: route(B, e[0], e[1], e[2], P) });
+    return { boxes: B, edges: [...data.edges.map(e => one(e, false)), ...(data.dashed || []).map(e => one(e, true))] };
+  }
+
   function position(data, name) {
     const { B } = layout(data);
     return B[name] ? { x: B[name].cx, y: B[name].cy } : null;
   }
 
-  root.ES2AreaOverview = { svg, nodeOfArea, position };
+  root.ES2AreaOverview = { svg, nodeOfArea, position, paths };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
