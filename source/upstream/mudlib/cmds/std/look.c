@@ -67,12 +67,28 @@ int look_item (object me, object obj) {
 // 要不要照原文顯示。留言板一律照原文（認共用程式 std/bboard，不必重載留言板）。
 // 物品檔 update 之後，世上已有的舊複製品身上沒有新標記，所以也看藍本（剛 update 過的那份），
 // 不必重開遊戲或重新複製就會生效。
+// inherits() 要共用檔正在記憶體裡才準，所以也看 long() 是哪個程式提供的。
+int is_board (object obj) {
+    string prog;
+
+    if (inherits (BULLETIN_BOARD, obj))
+        return 1;
+    prog = function_exists ("long", obj);
+    if (!stringp (prog))
+        return 0;
+    if (prog[0..0] == "/")
+        prog = prog[1..];
+    if (prog[<2..] == ".c")
+        prog = prog[0..<3];
+    return prog == BULLETIN_BOARD[1..];
+}
+
 int is_preformatted (object obj) {
     object bp;
 
     if (obj->query ("preformatted_long"))
         return 1;
-    if (inherits (BULLETIN_BOARD, obj))
+    if (is_board (obj))
         return 1;
     if (clonep (obj) && objectp (bp = find_object (base_name (obj)))
     &&  bp->query ("preformatted_long"))

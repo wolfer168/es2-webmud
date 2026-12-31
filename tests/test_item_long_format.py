@@ -40,7 +40,7 @@ def test_look_formats_item_long_like_room():
     assert '"    " + cjk_wrap ($1, item_desc_wrap_width, 0, 4)' in s
     assert 'query ("preformatted_long")' in s
     # 留言板認共用程式，不靠標記（不必重開遊戲重載留言板）
-    assert 'inherits (BULLETIN_BOARD, obj)' in s
+    assert 'is_board (obj)' in s
     room = (MUD / 'std/room.c').read_text(encoding='utf-8')
     assert 'cjk_wrap (query ("long"), room_desc_wrap_width, 0, 4)' in room
 
