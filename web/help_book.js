@@ -70,7 +70,9 @@ export function setupHelpBook({root,openButton,storageKey}){
     root.classList.toggle('is-single',!spread);
     root.dataset.shift=shiftOf(view);
     const mark=view>=lastView()?'':'<button type="button" class="hb-mark" data-hb-home title="回到第一頁" aria-label="回首頁"><span>回</span><span>首</span><span>頁</span></button>';
-    stage.innerHTML=`${mark}<button type="button" class="hb-mark hb-close" data-hb-close title="關閉說明書（Esc）" aria-label="關閉說明書"><span>關</span><span>閉</span></button>
+    // 闔著時，封面左邊、書背右邊的空白處點了整本翻面。
+    const beside=closed(view)?`<button type="button" class="hb-beside${view<=0?'':' is-right'}" data-hb-tumble aria-label="${view<=0?'翻到書背':'翻回封面'}"></button>`:'';
+    stage.innerHTML=`${beside}${mark}<button type="button" class="hb-mark hb-close" data-hb-close title="關閉說明書（Esc）" aria-label="關閉說明書"><span>關</span><span>閉</span></button>
       <div class="hb-side hb-sideL">${halfHTML(view,'L')}</div><div class="hb-side hb-sideR">${halfHTML(view,'R')}</div>`;
   }
   function render(){
@@ -168,13 +170,12 @@ export function setupHelpBook({root,openButton,storageKey}){
     if(moved){moved=false;return;}                              // 剛剛是拖著書走，不翻頁
     if(t.closest('[data-hb-close]'))close();
     else if(t.closest('[data-hb-home]'))show(viewOf(0));
-    else{
-      const page=t.closest('.hb-half');if(!page)return;
-      // 書頁看整本書的左右；封面、書背只有半本，看它自己的左右。
-      const r=(closed(view)?page:stage).getBoundingClientRect(),left=e.clientX<r.left+r.width/2;
-      if(view<=0&&left)tumble(lastView());                      // 封面點左側：整本翻到書背
-      else if(view>=lastView()&&!left)tumble(0);                // 書背點右側：整本翻回封面
-      else show(view+(left?-1:1));
+    else if(t.closest('[data-hb-tumble]'))tumble(view<=0?lastView():0);
+    else if(t.closest('.hb-half')){
+      const r=stage.getBoundingClientRect();
+      if(view<=0)show(1);                                       // 封面、書背點哪裡都一樣
+      else if(view>=lastView())show(view-1);
+      else show(view+(e.clientX<r.left+r.width/2?-1:1));
     }
   });
   stage.addEventListener('pointerdown',e=>{

@@ -711,6 +711,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .hb-reverse{transform:rotateY(180deg)}
 .hb-leaf .hb-half{pointer-events:none}
 .hb-shade{position:absolute;z-index:3;inset:14px;pointer-events:none;opacity:0;background:radial-gradient(60% 75% at 50% 50%,rgba(30,12,2,.75),transparent)}
+/* 闔著的書旁邊的空白處：看不見，但點得到（封面在左邊、書背在右邊），寬度是半頁 */
+.hb-beside{position:absolute;top:0;bottom:0;left:25%;width:25%;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer}
+[data-shift=back] .hb-beside{left:50%}
+.is-single .hb-beside{left:-25%}
+.is-single .hb-beside.is-right{left:100%}
 /* 闔著的書整本翻面（封面 ⇄ 書背） */
 .is-tumbling>.hb-stage{visibility:hidden;transition:none}
 .hb-tumble{--hb-thick:44px;position:absolute;inset:0;z-index:4;perspective:2600px;pointer-events:none}
