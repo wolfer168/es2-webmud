@@ -13,6 +13,8 @@ void create() {
     set_name(HIY "家園告示板" NOR, ({ "development board", "board" }));
     set_weight(1000000);
     set("unit", "面");
+    // 敘述含指令列表或表格，look 時照原排版顯示，不重排（2026-12-31）。
+    set("preformatted_long", 1);
     setup();
 }
 

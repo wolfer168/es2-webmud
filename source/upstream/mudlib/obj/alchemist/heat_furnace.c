@@ -33,6 +33,8 @@ void create()
 指令格式：setup <丹爐> toward <方位>
 LONG
     );
+    // 書信、地圖、詩句、指令表這類要保留原本排版，look 時不重排（2026-12-31）。
+    set("preformatted_long", 1);
     set_weight(5000); set_max_encumbrance(16000); setup();
     HEAT_D->track_furnace(this_object());
 }

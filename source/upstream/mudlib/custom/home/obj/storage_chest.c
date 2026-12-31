@@ -14,6 +14,8 @@ void create() {
     set_name(HIY "私人儲物箱" NOR, ({ "home chest", "chest" }));
     set("no_get", 1);
     set("unit", "個");
+    // 敘述含指令列表或表格，look 時照原排版顯示，不重排（2026-12-31）。
+    set("preformatted_long", 1);
     setup();
 }
 

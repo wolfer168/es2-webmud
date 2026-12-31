@@ -26,6 +26,12 @@ mapping named_apply = ([
     "damage_vs_wind" : "風擊傷害力",
 ]);
 
+// 要呼叫 /cmds/std/look 的 format_item_long()，載入它需要 euid。
+void create()
+{
+    seteuid(getuid());
+}
+
 int main(object me, string arg)
 {
     object ob;
@@ -49,7 +55,8 @@ int main(object me, string arg)
         me->consume_stat("sen", 10);
     }
 
-    write(ob->long() + "\n");
+    // 敘述照 look 的排版（與房間一致：段首空四格、每行 70 寬）。
+    write("/cmds/std/look"->format_item_long(ob) + "\n");
     if( type=="weapon" ) {
         string s;
         // 照「單握 -> 左握 -> 雙握」的順序列出（使用者指示，2026-12-15）。

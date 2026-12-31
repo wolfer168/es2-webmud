@@ -28,6 +28,8 @@ LONG
     set("unit", "個");
     set("no_drop", "私人的信札請不要隨便丟棄。\n");
     set("no_insert", 1);
+    // 書信、地圖、詩句、指令表這類要保留原本排版，look 時不重排（2026-12-31）。
+    set("preformatted_long", 1);
     setup();
 
     seteuid(0);

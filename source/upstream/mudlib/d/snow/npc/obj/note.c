@@ -48,5 +48,7 @@ LONG3
 		);
 		set("value", 1);
 	}
+	// 書信、地圖、詩句、指令表這類要保留原本排版，look 時不重排（2026-12-31）。
+	set("preformatted_long", 1);
 	setup();
 }

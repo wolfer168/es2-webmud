@@ -26,6 +26,8 @@ setup()
     string loc;
 
     seteuid(getuid());
+    // 留言板的敘述會列出留言清單，look 時照原排版顯示，不重排（2026-12-31）。
+    set("preformatted_long", 1);
     ::setup();
     if( stringp(loc = query("location")) )
         move(loc);
