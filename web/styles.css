@@ -660,40 +660,47 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .pane-add:hover{border-color:#e0524f;background:rgba(224,82,79,.08)}
 
 /* 說明書（web/help_book.js；使用者指示，2026-12-31）：視窗透明沒有底色，只看得到書。
-   空白處不擋滑鼠，後面的遊戲畫面照常點得到。書皮是棕色壓花仿皮，封面有框與山海經插圖，封底無框。 */
-.help-book{--leather:#8b4e22 url('/help_leather.jpg') 0 0/440px;--paper:#eadbb8 radial-gradient(120% 90% at 50% 45%,rgba(255,248,226,.75),transparent 70%);--cinnabar:#8f2f1c;position:fixed;z-index:40;background:none;border:0;outline:0;pointer-events:none;color:#33241a;font-size:var(--hb-font,15px);user-select:none;-webkit-user-select:none}
+   書是立體的：每個面（hb-f）由 help_book.js 擺到空間裡，這裡只管材質。書皮是棕色壓花仿皮，封面有框與山海經插圖，封底無框。 */
+.help-book{--leather:url('/help_leather.jpg') 0 0/440px #8b4e22;--paper:#eadbb8 radial-gradient(120% 90% at 50% 45%,rgba(255,248,226,.75),transparent 70%);--cinnabar:#8f2f1c;position:fixed;z-index:40;background:none;border:0;outline:0;pointer-events:none;perspective:2600px;color:#33241a;font-size:var(--hb-font,15px);user-select:none;-webkit-user-select:none}
 .help-book[hidden]{display:none}
-.hb-stage{position:absolute;inset:0;display:flex;perspective:2600px;perspective-origin:50% 42%;transition:transform .8s ease}
-[data-shift=cover]>.hb-stage{transform:translateX(-25%)}
-[data-shift=back]>.hb-stage{transform:translateX(25%)}
-.is-resizing>.hb-stage,.is-still>.hb-stage{transition:none}
-.hb-side{position:relative;flex:1 1 0;min-width:0}
-.is-single .hb-sideL{display:none}
-.hb-half{position:absolute;inset:0;box-sizing:border-box;pointer-events:auto;background:var(--leather);box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,220,170,.22);cursor:pointer;touch-action:none}
-.is-dragging .hb-half{cursor:grabbing}
-.hb-L{padding:14px 0 14px 14px;border-radius:9px 0 0 9px}
-.hb-R{padding:14px 14px 14px 0;border-radius:0 9px 9px 0}
-.is-single .hb-half{padding:14px;border-radius:9px}
-.hb-paper{display:flex;flex-direction:column;box-sizing:border-box;width:100%;height:100%;padding:0 1.6em;background:var(--paper)}
-.hb-paperL{border-radius:4px 0 0 4px;box-shadow:inset -34px 0 34px -26px rgba(70,40,15,.6)}
-.hb-paperR{border-radius:0 4px 4px 0;box-shadow:inset 34px 0 34px -26px rgba(70,40,15,.6)}
-.hb-L>.hb-paper{box-shadow:inset -34px 0 34px -26px rgba(70,40,15,.6),-2px 1px 0 #d3c094,-4px 2px 0 #b9a577}
-.hb-R>.hb-paper{box-shadow:inset 34px 0 34px -26px rgba(70,40,15,.6),2px 1px 0 #d3c094,4px 2px 0 #b9a577}
+.hb-stage{position:absolute;left:50%;top:0;width:0;height:100%;transform-origin:0 50%;transform-style:preserve-3d}
+.hb-asm,.hb-surface,.hb-leaf{position:absolute;left:0;top:0;width:0;height:100%;transform-origin:0 50%;transform-style:preserve-3d}
+.hb-f{position:absolute;top:0;height:100%;box-sizing:border-box;pointer-events:auto;cursor:pointer;touch-action:none;backface-visibility:hidden}
+.is-dragging .hb-f{cursor:grabbing}
+.hb-asmL .hb-f{opacity:var(--fade,1)}
+.hb-ground{position:absolute;top:0;height:100%;border-radius:8px;box-shadow:0 22px 44px 6px rgba(0,0,0,.6);pointer-events:none}
+.hb-inner{background:linear-gradient(rgba(35,15,4,.28),rgba(35,15,4,.28)),var(--leather)}
+.hb-boardTail,.hb-boardSide{background:linear-gradient(rgba(35,14,3,.42),rgba(35,14,3,.42)),var(--leather)}
+/* 書沿：一層一層的紙 */
+.hb-tail{background:linear-gradient(180deg,rgba(255,246,220,.35),transparent 35%,rgba(80,48,18,.45)),repeating-linear-gradient(180deg,#ecdcb4 0 1.6px,#b59c6c 1.6px 2.6px)}
+.hb-fore{background:repeating-linear-gradient(90deg,#e6d5aa 0 1.4px,#b29868 1.4px 2.4px)}
+.hb-spine{left:0;transform-origin:0 50%;background:var(--leather);backface-visibility:visible}
+.hb-spine::after{content:"";position:absolute;inset:0;background:#1d0b02;opacity:var(--dark)}
+.hb-cap{left:0;transform-origin:0 0;background:repeating-linear-gradient(180deg,#cdbb90 0 1.6px,#94794c 1.6px 2.6px)}
+.hb-sheet{overflow:hidden}
+.hb-sheet>div{position:absolute;top:0;bottom:0}
+.hb-paper{position:relative;display:flex;flex-direction:column;box-sizing:border-box;width:100%;height:100%;padding:0 1.6em;background:var(--paper)}
+.hb-paper::before{content:"";position:absolute;inset:0;pointer-events:none}
+.hb-paperL::before{background:linear-gradient(270deg,rgba(60,32,10,.62),rgba(80,46,16,.3) 14px,rgba(110,70,30,.12) 40px,rgba(255,250,232,.35) 78px,transparent 150px)}
+.hb-paperR::before{background:linear-gradient(90deg,rgba(60,32,10,.62),rgba(80,46,16,.3) 14px,rgba(110,70,30,.12) 40px,rgba(255,250,232,.35) 78px,transparent 150px)}
+.hb-sheet .hb-paper::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,20,5,.5),rgba(42,20,5,.16) 45%,rgba(42,20,5,.04));opacity:var(--shade,0);pointer-events:none}
+.hb-sheet .hb-paperL::after{background:linear-gradient(270deg,rgba(42,20,5,.5),rgba(42,20,5,.16) 45%,rgba(42,20,5,.04))}
 .hb-paper header{flex:none;padding:1em 0 .6em;border-bottom:1px solid rgba(110,70,35,.4);color:var(--cinnabar);font:700 1.25em/1.5 "Noto Serif TC","PMingLiU",serif;letter-spacing:.14em;text-align:center}
 .hb-body{flex:1;min-height:0;padding-top:1em;font-family:"Noto Serif TC","PMingLiU",serif;line-height:2.2}
 .hb-paper footer{flex:none;padding:.4em 0 .8em;text-align:center;color:#6d5236;font:.9em/1.5 "Noto Serif TC","PMingLiU",serif}
 /* 右上側邊的書籤，夾在書裡、從右緣凸出來 */
-.hb-mark{position:absolute;top:52px;left:calc(100% - 12px);width:44px;height:92px;box-sizing:border-box;padding:0 0 0 12px;border:0;border-radius:0 6px 6px 0;background:linear-gradient(90deg,#6d1f13 0 14px,#a83a24 22px,#8f2d1c);color:#f8e6c4;font:16px/1 "Noto Serif TC","PMingLiU",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;pointer-events:auto;box-shadow:3px 3px 8px rgba(0,0,0,.45);cursor:pointer}
-.hb-mark:hover{background:linear-gradient(90deg,#7d2618 0 14px,#c1492f 22px,#a23421)}
-.hb-close{top:156px;height:72px;background:linear-gradient(90deg,#2a1509 0 14px,#5a3418 22px,#43240f)}
-.hb-close:hover{background:linear-gradient(90deg,#3a1d0c 0 14px,#7a4a24 22px,#5c3517)}
-[data-shift=back] .hb-close{left:calc(50% - 12px)}
+.hb-tabs{position:absolute;top:0;width:0;height:100%;transform-style:preserve-3d}
+.hb-mark{position:absolute;top:52px;left:0;width:48px;height:92px;box-sizing:border-box;padding:0 0 0 16px;border:0;border-radius:0 6px 6px 0;background:linear-gradient(90deg,#6d1f13 0 16px,#a83a24 24px,#8f2d1c);color:#f8e6c4;font:16px/1 "Noto Serif TC","PMingLiU",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;pointer-events:auto;box-shadow:3px 3px 8px rgba(0,0,0,.45);cursor:pointer}
+.hb-mark:hover{background:linear-gradient(90deg,#7d2618 0 16px,#c1492f 24px,#a23421)}
+.hb-close{top:156px;height:72px;background:linear-gradient(90deg,#2a1509 0 16px,#5a3418 24px,#43240f)}
+.hb-close:hover{background:linear-gradient(90deg,#3a1d0c 0 16px,#7a4a24 24px,#5c3517)}
 .hb-stage button:focus-visible{outline:2px solid #e2b04a;outline-offset:1px}
 /* 封面、封底 */
-.help-book .hb-cover,.help-book .hb-back{padding:0;border-radius:4px 10px 10px 4px}
-.help-book:not(.is-single) .hb-back{border-radius:10px 4px 4px 10px}
-.hb-cover{box-shadow:0 14px 30px rgba(0,0,0,.55),inset 26px 0 18px -16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,220,170,.22)}
-.hb-back{box-shadow:0 14px 30px rgba(0,0,0,.55),inset -26px 0 18px -16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,220,170,.22)}
+.hb-outer{border-radius:3px 8px 8px 3px;overflow:hidden}
+.hb-asmR .hb-outer{border-radius:8px 3px 3px 8px}
+.hb-cover,.hb-back{position:absolute;inset:0;background:var(--leather)}
+.hb-cover{box-shadow:inset 26px 0 18px -16px rgba(0,0,0,.45),inset -2px -2px 3px rgba(40,16,4,.6),inset 1px 2px 1px rgba(255,220,170,.35)}
+.hb-back{box-shadow:inset -26px 0 18px -16px rgba(0,0,0,.45),inset 2px -2px 3px rgba(40,16,4,.6),inset -1px 2px 1px rgba(255,220,170,.35)}
 /* 書背旁的編織縫線 */
 .hb-seam{position:absolute;top:22px;bottom:22px;left:26px;width:9px;border-radius:5px;background:repeating-linear-gradient(152deg,#dca567 0 4px,#8a5226 5px 6px,#3f200d 7px 8px);box-shadow:0 0 0 2px rgba(35,16,6,.45),1px 2px 4px rgba(0,0,0,.6)}
 /* 封面中央壓平的一塊，邊上壓一圈框線，插圖像烙在皮上 */
@@ -708,27 +715,22 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .hb-name span{font-family:"DFKai-SB","BiauKai","Noto Serif TC","PMingLiU",serif;font-size:5cqw;letter-spacing:.5em;margin-right:-.5em}
 /* 滑鼠在封面左側、書背右側的空白處（點了整本翻面） */
 .hb-on-paper *{cursor:pointer!important}
-/* 闔著的書整本翻面（封面 ⇄ 書背） */
-.is-tumbling>.hb-stage{visibility:hidden;transition:none}
-.hb-tumble{--hb-thick:44px;position:absolute;inset:0;z-index:4;perspective:2600px;pointer-events:none}
-[data-shift=cover]>.hb-tumble,[data-shift=back]>.hb-tumble{left:25%;right:25%}
-.hb-solid{position:absolute;inset:0;transform-style:preserve-3d}
-.hb-plate{position:absolute;inset:0;backface-visibility:hidden}
-.hb-plate .hb-half{pointer-events:none}
-.hb-plate-front{transform:translateZ(calc(var(--hb-thick)/2))}
-.hb-plate-back{transform:rotateY(180deg) translateZ(calc(var(--hb-thick)/2))}
-.hb-spine,.hb-edge{position:absolute;top:0;bottom:0;left:50%;width:var(--hb-thick);margin-left:calc(var(--hb-thick)/-2);backface-visibility:hidden}
-.hb-spine{background:linear-gradient(90deg,rgba(30,12,3,.6),transparent 35% 65%,rgba(30,12,3,.6)),var(--leather)}
-.hb-edge{border:solid #6b3a19;border-width:0 5px;box-sizing:border-box;background:repeating-linear-gradient(90deg,#e6d5ae 0 2px,#c4b083 2px 3px)}
-/* 拉書的邊框調整大小：四邊與四角，不另外畫記號，游標會變 */
-.hb-grips{position:absolute;inset:0;z-index:5;pointer-events:none}
-[data-shift=cover]>.hb-grips,[data-shift=back]>.hb-grips{left:25%;right:25%}
+/* 翻頁：書頁切成直條各自轉角度，合起來就是一張彎著翻過去的紙（角度由 help_book.js 每一格計算） */
+.hb-leaf{pointer-events:none}
+.hb-strip{position:absolute;left:0;top:0;height:100%;transform-origin:0 50%;transform-style:preserve-3d}
+.hb-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden}
+.hb-face>div{position:absolute;top:0;bottom:0}
+.hb-face>b{position:absolute;inset:0;background:#2a1405;opacity:0}
+.hb-reverse{transform:rotateY(180deg)}
+/* 拉書的邊框調整大小：四邊與四角，不另外畫記號，游標會變；下緣與書背那一側多留一點，含到書的厚度 */
+.hb-grips{position:absolute;top:0;height:100%;pointer-events:none}
 .hb-grip{position:absolute;pointer-events:auto;touch-action:none}
-.hb-grip-n,.hb-grip-s{left:22px;right:22px;height:16px;cursor:ns-resize}
-.hb-grip-e,.hb-grip-w{top:22px;bottom:22px;width:16px;cursor:ew-resize}
-.hb-grip-n{top:-2px}.hb-grip-s{bottom:-2px}.hb-grip-e{right:-2px}.hb-grip-w{left:-2px}
-.hb-grip-nw,.hb-grip-ne,.hb-grip-sw,.hb-grip-se{width:24px;height:24px}
-.hb-grip-nw{left:-2px;top:-2px;cursor:nwse-resize}
-.hb-grip-se{right:-2px;bottom:-2px;cursor:nwse-resize}
-.hb-grip-ne{right:-2px;top:-2px;cursor:nesw-resize}
-.hb-grip-sw{left:-2px;bottom:-2px;cursor:nesw-resize}
+.hb-grip-n,.hb-grip-s{left:22px;right:22px;height:20px;cursor:ns-resize}
+.hb-grip-e,.hb-grip-w{top:22px;bottom:22px;width:20px;cursor:ew-resize}
+.hb-grip-n{top:-8px}.hb-grip-s{bottom:-24px;height:36px}/* 右側讓開書籤那一段（52～228px），只留書緣內側可拉 */.hb-grip-e{right:-4px;width:34px;clip-path:polygon(0 0,100% 0,100% 26px,14px 26px,14px 210px,100% 210px,100% 100%,0 100%)}.hb-grip-w{left:-4px}
+.hb-grip-nw,.hb-grip-ne,.hb-grip-sw,.hb-grip-se{width:28px;height:28px}
+.hb-grips[data-side=cover] .hb-grip-w{left:-40px;width:54px}.hb-grips[data-side=back] .hb-grip-e{right:-40px;width:54px}   /* 闔著時連書背那一側一起算書緣 */
+.hb-grip-nw{left:-6px;top:-8px;cursor:nwse-resize}
+.hb-grip-se{right:-6px;bottom:-24px;height:44px;cursor:nwse-resize}
+.hb-grip-ne{right:-6px;top:-8px;cursor:nesw-resize}
+.hb-grip-sw{left:-6px;bottom:-24px;height:44px;cursor:nesw-resize}
