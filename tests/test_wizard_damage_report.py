@@ -102,3 +102,6 @@ def test_each_wizard_can_turn_it_off():
     assert "SECURED_WIZARD_COMMAND;" in cmd
     assert 'me->set("option/HIDE_DAMAGE", 1);' in cmd
     assert 'me->delete("option/HIDE_DAMAGE");' in cmd
+    # 只打 damage：顯示目前狀態，不切換
+    assert "傷害值顯示目前是關閉的。" in cmd and "傷害值顯示目前是開啟的。" in cmd
+    assert '!me->query("option/HIDE_DAMAGE")' not in cmd

@@ -14,8 +14,12 @@ int main(object me, string arg)
 
     SECURED_WIZARD_COMMAND;
 
-    if( !arg || arg == "" ) hide = !me->query("option/HIDE_DAMAGE");
-    else if( arg == "on" ) hide = 0;
+    // 不加參數只顯示目前狀態，不改設定。
+    if( !arg || arg == "" ) {
+        write(me->query("option/HIDE_DAMAGE") ? "傷害值顯示目前是關閉的。\n" : "傷害值顯示目前是開啟的。\n");
+        return 1;
+    }
+    if( arg == "on" ) hide = 0;
     else if( arg == "off" ) hide = 1;
     else return notify_fail("指令格式﹕damage [on|off]\n");
 
@@ -31,7 +35,7 @@ int help(object me)
     write(@HELP
 指令格式﹕damage [on|off]
 
-打開或關閉戰鬥時的傷害值顯示，不加 on、off 就切換成另一種。
+打開或關閉戰鬥時的傷害值顯示，不加 on、off 就顯示目前是開啟或關閉。
 只影響自己看到的畫面，其他巫師各自設定；離線後仍會記得。
 預設是開啟。
 HELP
