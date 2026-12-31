@@ -70,9 +70,7 @@ export function setupHelpBook({root,openButton,storageKey}){
     root.classList.toggle('is-single',!spread);
     root.dataset.shift=shiftOf(view);
     const mark=view>=lastView()?'':'<button type="button" class="hb-mark" data-hb-home title="回到第一頁" aria-label="回首頁"><span>回</span><span>首</span><span>頁</span></button>';
-    // 闔著時，封面左邊、書背右邊的空白處點了整本翻面。
-    const beside=closed(view)?`<button type="button" class="hb-beside${view<=0?'':' is-right'}" data-hb-tumble aria-label="${view<=0?'翻到書背':'翻回封面'}"></button>`:'';
-    stage.innerHTML=`${beside}${mark}<button type="button" class="hb-mark hb-close" data-hb-close title="關閉說明書（Esc）" aria-label="關閉說明書"><span>關</span><span>閉</span></button>
+    stage.innerHTML=`${mark}<button type="button" class="hb-mark hb-close" data-hb-close title="關閉說明書（Esc）" aria-label="關閉說明書"><span>關</span><span>閉</span></button>
       <div class="hb-side hb-sideL">${halfHTML(view,'L')}</div><div class="hb-side hb-sideR">${halfHTML(view,'R')}</div>`;
   }
   function render(){
@@ -170,7 +168,6 @@ export function setupHelpBook({root,openButton,storageKey}){
     if(moved){moved=false;return;}                              // 剛剛是拖著書走，不翻頁
     if(t.closest('[data-hb-close]'))close();
     else if(t.closest('[data-hb-home]'))show(viewOf(0));
-    else if(t.closest('[data-hb-tumble]'))tumble(view<=0?lastView():0);
     else if(t.closest('.hb-half')){
       const r=stage.getBoundingClientRect();
       if(view<=0)show(1);                                       // 封面、書背點哪裡都一樣
@@ -206,6 +203,23 @@ export function setupHelpBook({root,openButton,storageKey}){
     else return;
     e.preventDefault();e.stopPropagation();
   });
+
+  // 闔著的書像放在一大張白紙上：封面左側、書背右側一直到畫面邊緣，點了就整本翻面。
+  // 不另外蓋一層東西，只看點在哪裡，所以按鈕、輸入欄照常能用，也還能捲動、選取後面的文字。
+  const BUSY='#helpBook,button,a,input,textarea,select,label,summary,dialog,form,iframe,[role],[tabindex],[contenteditable],.aov-area,.float-resize';
+  function onPaper(e){
+    if(root.hidden||!closed(view)||!(e.target instanceof Element)||e.target.closest(BUSY)||document.querySelector('dialog:modal'))return false;
+    const v=visible();
+    return view<=0?e.clientX<v.left:e.clientX>v.left+v.width;
+  }
+  let press=null;
+  window.addEventListener('pointerdown',e=>{press={x:e.clientX,y:e.clientY};},true);
+  window.addEventListener('click',e=>{
+    if(e.button!==0||!onPaper(e))return;
+    if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>6)return;   // 在選取文字或拖視窗、拖地圖
+    tumble(view<=0?lastView():0);
+  },true);
+  window.addEventListener('pointermove',e=>document.documentElement.classList.toggle('hb-on-paper',onPaper(e)),true);
 
   // 書開著時按 Esc 就關書，不管游標在書上還是在指令欄；正在選字（輸入法）或有對話框擋在前面時不搶。
   window.addEventListener('keydown',e=>{
@@ -283,7 +297,7 @@ export function setupHelpBook({root,openButton,storageKey}){
     render();applyGeometry();
     bringToFront(root);setButton(true);persist();
   }
-  function close(){endTurn();root.hidden=true;setButton(false);persist();}
+  function close(){endTurn();root.hidden=true;document.documentElement.classList.remove('hb-on-paper');setButton(false);persist();}
   openButton?.addEventListener('click',()=>{if(root.hidden){open();root.focus({preventScroll:true});}else close();});
   if(isOpen)open();
   return {open,close};
