@@ -6,11 +6,7 @@
 // 目前只有三頁框架，內容之後再放。
 import {bringToFront} from './float_window.js';
 
-const SHEETS=[
-  {title:'目錄',html:'<a href="#" data-hb-go="1"><span>第二頁</span><i></i><span>2</span></a><a href="#" data-hb-go="2"><span>第三頁</span><i></i><span>3</span></a>'},
-  {title:'第二頁',html:''},
-  {title:'第三頁',html:''},
-];
+const SHEETS=['第一頁','第二頁','第三頁'];
 const RIM=14,MARK=32;                         // 書皮露出的寬度、右側書籤凸出的寬度
 const SPREAD_MIN=640,MIN_PAGE_W=230,MIN_H=300; // 書寬不到 SPREAD_MIN 時一次只顯示一頁
 const STRIPS=32,TURN_MS=950,COVER_MS=800,LEAD=.55;
@@ -61,7 +57,7 @@ export function setupHelpBook({root,openButton,storageKey}){
   function paperHTML(i,side){
     const s=SHEETS[i];
     if(!s)return `<div class="hb-paper hb-paper${side}"></div>`;
-    return `<div class="hb-paper hb-paper${side}"><header>${s.title}</header><div class="hb-body">${s.html}</div><footer>${i+1}</footer></div>`;
+    return `<div class="hb-paper hb-paper${side}"><header>${s}</header><div class="hb-body"></div><footer>${i+1}</footer></div>`;
   }
   const coverHTML=()=>`<div class="hb-half hb-cover"><div class="hb-seam"></div><div class="hb-frame"><div class="hb-art"></div><div class="hb-name"><strong>東方故事</strong><span>遊戲說明</span></div></div></div>`;
   const backHTML=()=>'<div class="hb-half hb-back"></div>';
@@ -74,7 +70,7 @@ export function setupHelpBook({root,openButton,storageKey}){
   function paint(){
     root.classList.toggle('is-single',!spread);
     root.dataset.shift=shiftOf(view);
-    stage.innerHTML=`<button type="button" class="hb-mark" data-hb-home title="回到目錄" aria-label="回首頁"><span>回</span><span>首</span><span>頁</span></button>
+    stage.innerHTML=`<button type="button" class="hb-mark" data-hb-home title="回到第一頁" aria-label="回首頁"><span>回</span><span>首</span><span>頁</span></button>
       <div class="hb-side hb-sideL">${halfHTML(view,'L')}</div><div class="hb-side hb-sideR">${halfHTML(view,'R')}</div>
       <button type="button" class="hb-close" data-hb-close aria-label="關閉說明書" title="關閉">×</button>`;
   }
@@ -147,11 +143,9 @@ export function setupHelpBook({root,openButton,storageKey}){
   stage.addEventListener('click',e=>{
     const t=e.target instanceof Element?e.target:null;
     if(!t)return;
-    const link=t.closest('a');if(link)e.preventDefault();
     if(moved){moved=false;return;}                              // 剛剛是拖著書走，不翻頁
     if(t.closest('[data-hb-close]'))close();
     else if(t.closest('[data-hb-home]'))show(viewOf(0));
-    else if(link?.dataset.hbGo)show(viewOf(Number(link.dataset.hbGo)));
     else if(t.closest('.hb-cover'))show(1);
     else if(t.closest('.hb-back'))show(lastView()-1);
     else if(t.closest('.hb-half')){

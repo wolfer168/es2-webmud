@@ -681,9 +681,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .hb-R>.hb-paper{box-shadow:inset 34px 0 34px -26px rgba(70,40,15,.6),2px 1px 0 #d3c094,4px 2px 0 #b9a577}
 .hb-paper header{flex:none;padding:1em 0 .6em;border-bottom:1px solid rgba(110,70,35,.4);color:var(--cinnabar);font:700 1.25em/1.5 "Noto Serif TC","PMingLiU",serif;letter-spacing:.14em;text-align:center}
 .hb-body{flex:1;min-height:0;padding-top:1em;font-family:"Noto Serif TC","PMingLiU",serif;line-height:2.2}
-.hb-body a{display:flex;align-items:baseline;gap:.6em;color:#5a3315;text-decoration:none;cursor:pointer}
-.hb-body a i{flex:1;border-bottom:2px dotted rgba(110,70,35,.45)}
-.hb-body a:hover{color:#b3321a}
 .hb-paper footer{flex:none;padding:.4em 0 .8em;text-align:center;color:#6d5236;font:.9em/1.5 "Noto Serif TC","PMingLiU",serif}
 /* 右上側邊的書籤，夾在書裡、從右緣凸出來 */
 .hb-mark{position:absolute;top:52px;left:calc(100% - 12px);width:44px;height:92px;box-sizing:border-box;padding:0 0 0 12px;border:0;border-radius:0 6px 6px 0;background:linear-gradient(90deg,#6d1f13 0 14px,#a83a24 22px,#8f2d1c);color:#f8e6c4;font:16px/1 "Noto Serif TC","PMingLiU",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;pointer-events:auto;box-shadow:3px 3px 8px rgba(0,0,0,.45);cursor:pointer}
@@ -692,7 +689,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .hb-close{position:absolute;z-index:6;top:-6px;right:-6px;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:#3b2111;color:#f0d9ad;font-size:17px;line-height:1;pointer-events:auto;box-shadow:0 1px 4px rgba(0,0,0,.6);cursor:pointer}
 .hb-close:hover{background:#83281a}
 [data-shift=back] .hb-close{right:calc(50% - 6px)}
-.hb-stage :is(button,a):focus-visible{outline:2px solid #e2b04a;outline-offset:1px}
+.hb-stage button:focus-visible{outline:2px solid #e2b04a;outline-offset:1px}
 /* 封面、封底 */
 .help-book .hb-cover,.help-book .hb-back{padding:0;border-radius:4px 10px 10px 4px}
 .help-book:not(.is-single) .hb-back{border-radius:10px 4px 4px 10px}
