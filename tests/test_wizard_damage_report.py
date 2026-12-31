@@ -52,7 +52,7 @@ def test_fight_puts_damage_before_status_on_same_line():
     alone = fight.index("report_damage_line(me, victim, dmg);")
     assert hold < snap < hit < release < shown < status < alone
     # 狀態敘述：有標籤的巫師看到「標籤＋狀態」，其他人只看到狀態。
-    rs = _body(src, "report_status (object ob, int effective, mapping tags)")
+    rs = _body(src, "void send_status(object ob, string msg, mapping tags)\n{")
     assert "tags[w] + other" in rs
     assert "({ ob }) + ws" in rs
 
@@ -77,3 +77,17 @@ def test_poison_reports_loss():
         assert "COMBAT_D->stat_snapshot(me);" in src, rel
         assert "COMBAT_D->report_poison(me, " in src, rel
         assert src.index("COMBAT_D->stat_snapshot(me);") < src.index("COMBAT_D->report_poison(me, ")
+
+
+def test_combo_hits_put_damage_before_their_own_status_lines():
+    # 連擊特攻（silent、brief）先打完幾下、再由武功一行一行報狀態：
+    # 每一下的傷害值依序排隊，報狀態時取最前面一筆接在同一行（使用者指示，2026-12-31）。
+    src = _src("adm/daemons/combatd.c")
+    fight = src[src.index("\nfight (object me"):]
+    assert '(action["silent"] || action["brief"])' in fight
+    assert "queue_hit(victim, damage >= 0 ? damage_tags(me, victim, dmg) : ([]));" in fight
+    line = _body(src, "void show_status_line(object ob, int ratio)\n{")
+    assert 'query_temp("wiz_hit_queue")' in line and "send_status(ob, status_msg(ratio), tags);" in line
+    assert 'call_out("flush_hit_queue", 0, victim);' in src
+    assert "COMBAT_D->show_status_line(ob, ratio);" in _src("std/martial_art.c")
+    assert "COMBAT_D->show_status_line(opponent, r);" in _src("daemon/skill/ksanmando.c")

@@ -64,7 +64,7 @@ private void three_gates(object me, object opponent, object weapon, mapping *lis
     }
 
     if( objectp(opponent) )
-        foreach(r in ratios) message_vision(COMBAT_D->status_msg(r), opponent, 0, 1);
+        foreach(r in ratios) COMBAT_D->show_status_line(opponent, r);   // 巫師看的傷害值接在前方
 }
 
 /* 連中紀錄：最近三招都造成傷害時判定一次（往後滑）；沒中就歸零。

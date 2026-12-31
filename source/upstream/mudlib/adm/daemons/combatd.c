@@ -158,29 +158,16 @@ mapping stat_snapshot(object ob);
 object *damage_viewers(object attacker, object victim);
 void report_damage_line(object attacker, object victim, string body);
 
-/* tags：要接在狀態敘述前方的巫師傷害標籤，([ 巫師: 標籤 ])，見 fight()。
- * 有標籤的巫師看到「【傷害】( 狀態 )」同一行，其他人照常只看到狀態。
- * 傳回 1 表示狀態敘述有送出（標籤也一起送了）。 */
-varargs int
-report_status (object ob, int effective, mapping tags)
+/* 送出一行狀態敘述 msg（status_msg() 的結果）。tags：要接在前方的巫師傷害標籤，
+ * ([ 巫師: 標籤 ])；有標籤的巫師看到「【傷害】( 狀態 )」同一行，其他人照常只看到狀態。 */
+void send_status(object ob, string msg, mapping tags)
 {
-    string msg, other, self;
+    string other, self;
     object *ws;
 
-    if( !ob->query_stat_maximum("kee") ) return 0;
-    if( effective ) 
-        msg = eff_status_msg(
-            (int)ob->query_stat_effective("kee") * 100 / (int)ob->query_stat_maximum("kee") );
-    else
-        msg = status_msg(
-            (int)ob->query_stat("kee") * 100 / (int)ob->query_stat_maximum("kee") );
-
-    /* 武功特效、法術先記下的傷害值（見 queue_damage_report()）。 */
-    if( !mapp(tags) ) tags = take_damage_tags(ob);
-
-    if( !sizeof(tags) ) {
+    if( !mapp(tags) || !sizeof(tags) ) {
         message_vision(msg, ob, 0, 1);
-        return 1;
+        return;
     }
 
     /* 和 message_vision() 一樣的代換：本人看到「你」，其他人看到名字。 */
@@ -195,7 +182,73 @@ report_status (object ob, int effective, mapping tags)
         if( w != ob && objectp(w) ) message("vision", tags[w] + other, w);
     if( environment(ob) )
         message("vision", other, environment(ob), ({ ob }) + ws);
+}
+
+/* tags：要接在狀態敘述前方的巫師傷害標籤，見 fight()；沒給時取武功特效、
+ * 法術先記下的傷害值（見 queue_damage_report()）。
+ * 傳回 1 表示狀態敘述有送出（標籤也一起送了）。 */
+varargs int
+report_status (object ob, int effective, mapping tags)
+{
+    string msg;
+
+    if( !ob->query_stat_maximum("kee") ) return 0;
+    if( effective ) 
+        msg = eff_status_msg(
+            (int)ob->query_stat_effective("kee") * 100 / (int)ob->query_stat_maximum("kee") );
+    else
+        msg = status_msg(
+            (int)ob->query_stat("kee") * 100 / (int)ob->query_stat_maximum("kee") );
+
+    if( !mapp(tags) ) tags = take_damage_tags(ob);
+    send_status(ob, msg, tags);
     return 1;
+}
+
+/* 連擊特攻（silent、brief 招式）由武功自己報狀態敘述：先打完幾下、再一行一行報
+ * 體力狀態。每一下的傷害值依序記在挨打的人身上（見 fight()），武功報狀態時呼叫
+ * 這裡，取最前面一筆接在這一行狀態敘述前方（使用者指示，2026-12-31）。
+ * ratio 是 status_msg() 的比例；小於 0 不報。 */
+void show_status_line(object ob, int ratio)
+{
+    mixed *q;
+    mapping tags;
+
+    if( !objectp(ob) || ratio < 0 ) return;
+    q = ob->query_temp("wiz_hit_queue");
+    if( arrayp(q) && sizeof(q) ) {
+        tags = q[0];
+        if( sizeof(q) > 1 ) ob->set_temp("wiz_hit_queue", q[1..]);
+        else ob->delete_temp("wiz_hit_queue");
+    }
+    else tags = take_damage_tags(ob);
+    send_status(ob, status_msg(ratio), tags);
+}
+
+/* 把連擊這一下的傷害標籤排進挨打的人身上（見 fight()、show_status_line()）。 */
+void queue_hit(object victim, mapping tags)
+{
+    mixed *q = victim->query_temp("wiz_hit_queue");
+
+    if( !arrayp(q) ) {
+        q = ({});
+        call_out("flush_hit_queue", 0, victim);
+    }
+    victim->set_temp("wiz_hit_queue", q + ({ tags }));
+}
+
+/* 連擊的傷害值沒有被狀態敘述接走（武功沒報狀態）時，這段程式跑完後自成一行。 */
+void flush_hit_queue(object ob)
+{
+    mixed *q;
+
+    if( !objectp(ob) ) return;
+    q = ob->query_temp("wiz_hit_queue");
+    ob->delete_temp("wiz_hit_queue");
+    if( !arrayp(q) ) return;
+    foreach(mapping tags in q)
+        foreach(object w, string t in tags)
+            if( objectp(w) ) tell_object(w, t + "\n");
 }
 
 
@@ -824,8 +877,16 @@ fight (object me, object victim, string skill, mapping action, object weapon)
         &&  report_status(victim, 0, damage_tags(me, victim, dmg)) ) dmg = 0;
     }
 
-    /* 沒有狀態敘述可接（被防具完全擋住、練武假人、brief、silent 招式）時，
-     * 傷害值自成一行。 */
+    /* 連擊特攻（silent、brief 招式）：狀態敘述由武功自己報，這一下的傷害值依序
+     * 記下，等武功報狀態時接在前方（見 show_status_line()）。閃開的也記一筆空的，
+     * 好讓後面幾下對上各自的狀態敘述。 */
+    if( (action["silent"] || action["brief"]) && !dummy && objectp(victim)
+    &&  sizeof(damage_viewers(me, victim)) ) {
+        queue_hit(victim, damage >= 0 ? damage_tags(me, victim, dmg) : ([]));
+        dmg = 0;
+    }
+
+    /* 沒有狀態敘述可接（被防具完全擋住、練武假人）時，傷害值自成一行。 */
     if( stringp(dmg) && damage >= 0 && objectp(victim) )
         report_damage_line(me, victim, dmg);
 
