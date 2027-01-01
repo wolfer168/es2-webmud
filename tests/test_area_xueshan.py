@@ -108,6 +108,9 @@ def test_butchery_rules():
     assert 'corpse->set ("beast_strength"' in c and 'random (100) < 5' in c and '/d/obj/prey_corpse' in c
     k = read(MUD / 'feature/char/skill.c')
     assert '"butchery":             "str"' in k and 'query_attr("cor", 1) < query_attr("str", 1)' in k
+    # 120 級起，每 10 級擲（定力/2）%，先定會加、再挑膂力膽識較低的（使用者指示，2027-01-01）。
+    assert 'if( lv < 120 ) continue;' in k and 'random(200) >= query_attr("cps")' in k
+    assert k.index('random(200) >= query_attr("cps")') < k.index('attr = query_attr("cor", 1) < query_attr("str", 1)')
     assert '"butchery":"解牲技巧"' in read(MUD / 'data/chinese.o')
     assert (MUD / 'docs/help/butchery.txt').exists()
     for f, price in [('game_meat', 200), ('prime_meat', 800), ('wild_beast_meat', 2500),
