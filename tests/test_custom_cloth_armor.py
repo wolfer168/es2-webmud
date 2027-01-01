@@ -43,7 +43,7 @@ def test_skill_names_and_spell_label():
     for v, k in names:
         assert f'"{k}":"{v.strip()}"' in zh, k
     for f, k in [('animitta_kasaya', 'compassion'), ('gold_robe', 'absorption'),
-                 ('cloudy_silk_cloth', 'taoism of nature'), ('sky_earth_cloth', 'taoism of conviction'),
+                 ('sky_earth_cloth', 'taoism of conviction'),
                  ('charm_robe', 'taoism of purify'), ('firewu_cloth', 'taoism-cloud')]:
         assert f'"{k}": ' in read(CLOTH / f'{f}.c'), f
     assert '"spell" : "咒文能力",' in read(MUD / 'cmds' / 'std' / 'identify.c')

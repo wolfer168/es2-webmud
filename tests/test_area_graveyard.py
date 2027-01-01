@@ -61,7 +61,7 @@ def test_rooms_and_exits():
         'grave10': {'east': 'grave8', 'northwest': '/d/taiyi/gate'},
         'weeds': {'north': 'grave8', 'south': 'forest'},
         'forest': {'north': 'weeds', 'west': 'forest_w', 'east': 'forest_e'},
-        'forest_w': {'east': 'forest'},
+        'forest_w': {'east': 'forest', 'south': '/d/xueshan/path1'},
         'forest_e': {'west': 'forest'},
     }
     assert sorted(p.stem for p in G.glob('*.c')) == sorted(want)

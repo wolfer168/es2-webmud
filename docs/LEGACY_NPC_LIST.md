@@ -1,6 +1,6 @@
 # 舊站 NPC 清單
 
-> 依使用者提供的「舊有 NPC 待製作清單」（2026-10-15）製作，共 127 位。其中 49 位已放進地圖，檔案搬到所在區域的 npc 資料夾（「檔案」欄是現在的位置，2026-11-23，見 `NPC_ITEM_PLACEMENT.md`）；
+> 依使用者提供的「舊有 NPC 待製作清單」（2026-10-15）製作，共 127 位。其中 50 位已放進地圖，檔案搬到所在區域的 npc 資料夾（「檔案」欄是現在的位置，2026-11-23，見 `NPC_ITEM_PLACEMENT.md`）；
 > 其餘還沒放進地圖的留在 `custom/legacy_npc/`。
 > 名稱、英文 ID、敘述、年紀、性別、種族、裝備取自舊站畫面紀錄（`docs/LEGACY_ROOM_NPC_COMPENDIUM.md`，DOCUMENTED）；
 > 中文名稱與英文 ID 已依 Google 試算表 ES2-new「ID」分頁更新（2026-12-01）；舊站原始 ID 見 `docs/LEGACY_ROOM_NPC_COMPENDIUM.md`。
@@ -89,7 +89,7 @@
 | 63 | 秦朝天 | Chin chao tian | `d/chin/npc/chin_chao_tian.c` | 未能判定／— | 人類 | 武者 | 20 | B | — | — |
 | 64 | 程槐 | Cheng huai | `d/ziyan/npc/cheng_huai.c` | 未能判定／— | 人類 | 武者 | 25 | B | — | — |
 | 65 | 紅衣女子 | Red lady | `custom/legacy_npc/red_lady.c` | 未能判定／— | 人類 | 武者 | 40 | A | — | — |
-| 66 | 肖麗穎 | Hsiao li ying | `custom/legacy_npc/hsiao_li_ying.c` | 未能判定／— | 人類 | 方士 | 25 | A | — | — |
+| 66 | 肖麗穎 | Hsiao li ying | `d/xueshan/npc/hsiao_li_ying.c` | 雪嶺村／雪山客棧 | 人類 | 方士 | 25 | A | — | — |
 | 67 | 蘇瀟 | Su xiao | `custom/legacy_npc/su_xiao.c` | 未能判定／書房 | 人類 | 武者 | 15 | A | — | — |
 | 68 | 語小梅 | Yu shao me | `d/chin/npc/yu_shao_me.c` | 青邪宮／草原入口 | 人類 | 盜賊 | 40 | S | — | — |
 | 69 | 賈秋雨 | Jia qiu yu | `d/chin/npc/jia_qiu_yu.c` | 未能判定／— | 人類 | 武者 | 10 | C | — | — |

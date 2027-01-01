@@ -1,4 +1,4 @@
-/* 冷玉寶劍 — ES2 原始武器資料。所屬 NPC 另行設定。 */
+/* /d/xueshan/npc/obj/jade_sword.c — 冷玉寶劍（ES2 原始武器資料）。雪山山頂的素衣女子使用。 */
 #include <ansi.h>
 #include <weapon.h>
 
@@ -6,7 +6,7 @@ inherit F_SWORD;
 
 void create()
 {
-    set_name("\x1b[1;37m冷玉寶劍\x1b[m", ({ "jade sword", "sword" }));
+    set_name("\x1b[1;37m冷玉寶劍\x1b[m", ({ "jade sword", "jade", "sword" }));
     set_weight(3300);
     init_damage(2, 10, 50, 1, "sword");
     init_damage(2, 10, 50, 1, "secondhand sword");
