@@ -26,6 +26,11 @@ def exits(stem):
     return dict(re.findall(r'"([a-z]+)" : "(/[^"]+)"', m.group(1)))
 
 
+def exits_of(p):
+    m = re.search(r'set\("exits", \(\[(.*?)\]\)\);', read(p), re.S)
+    return m.group(1)
+
+
 def long_of(stem):
     return re.search(r'@LONG\n(.*?)\nLONG', read(X / (stem + '.c')), re.S).group(1)
 
@@ -44,7 +49,7 @@ def wrap(s, w=70, first=4):
 
 def test_rooms_and_exits():
     rooms = sorted(p.stem for p in X.glob('*.c'))
-    assert len(rooms) == 23
+    assert len(rooms) == 24
     assert exits('path1')['north'] == '/d/graveyard/forest_w'
     assert '"south" : "/d/xueshan/path1"' in read(MUD / 'd/graveyard/forest_w.c')
     for r in rooms:
@@ -75,9 +80,13 @@ def test_hidden_passages():
     assert '你要用手挖嗎？你是小狗嗎？還是去找把鋤頭來吧 ...' in read(X / 'old_pine.c')
     g = json.loads(read(ROOT / 'web/world_static_map.json'))
     ids = [n for n in g['nodes'] if n['id'].startswith('/d/xueshan/')]
-    assert len(ids) == 23 and {n['area'] for n in ids} == {'雪山', '雪嶺村'}
+    assert len(ids) == 24 and {n['area'] for n in ids} == {'雪山', '雪嶺村'}
     cmds = {(e['from'], e.get('cmd')) for e in g['edges'] if e.get('hidden')}
     assert ('/d/xueshan/mountainside', 'search 道路') in cmds and ('/d/xueshan/summit', 'push 石壁') in cmds
+    # 五堂鎮菜田北邊的籬笆破洞（使用者指示，2027-01-01）：要 enter 破洞 才過得去，不是一般出口。
+    assert ('/d/wutang/field1', 'enter 破洞') in cmds and ('/d/xueshan/wild_slope', 'enter 破洞') in cmds
+    assert 'wild_slope' not in str(exits_of(MUD / 'd/wutang/field1.c')) and 'field1' not in str(exits('wild_slope'))
+    assert exits('forest_edge')['south'] == '/d/xueshan/wild_slope'
 
 
 def test_task_npcs_no_slave():

@@ -6802,6 +6802,13 @@
       "area": "雪嶺村",
       "x": -6,
       "y": 4
+    },
+    {
+      "id": "/d/xueshan/wild_slope",
+      "label": "荒坡",
+      "area": "雪山",
+      "x": 0,
+      "y": 4
     }
   ],
   "edges": [
@@ -19109,6 +19116,34 @@
       "resolved": true,
       "hidden": true,
       "cmd": "push 石壁"
+    },
+    {
+      "from": "/d/xueshan/forest_edge",
+      "to": "/d/xueshan/wild_slope",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/wild_slope",
+      "to": "/d/xueshan/forest_edge",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wutang/field1",
+      "to": "/d/xueshan/wild_slope",
+      "direction": "enter",
+      "resolved": true,
+      "hidden": true,
+      "cmd": "enter 破洞"
+    },
+    {
+      "from": "/d/xueshan/wild_slope",
+      "to": "/d/wutang/field1",
+      "direction": "enter",
+      "resolved": true,
+      "hidden": true,
+      "cmd": "enter 破洞"
     }
   ],
   "coordinate_policy": "precomputed at build time from LPC exits; browser must never recalculate or mutate coordinates"

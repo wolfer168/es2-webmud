@@ -15,6 +15,7 @@ LONG
     );
     set("exits", ([
         "north" : "/d/xueshan/path3",
+        "south" : "/d/xueshan/wild_slope",
         "west" : "/d/xueshan/foot1",
     ]));
     set("outdoors", "snow");
