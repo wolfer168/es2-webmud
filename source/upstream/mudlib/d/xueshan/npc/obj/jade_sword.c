@@ -6,7 +6,7 @@ inherit F_SWORD;
 
 void create()
 {
-    set_name("\x1b[1;37m冷玉寶劍\x1b[m", ({ "jade sword", "sword" }));
+    set_name("\x1b[1;37m冷玉寶劍\x1b[m", ({ "jade sword", "jade", "sword" }));
     set_weight(3300);
     init_damage(2, 10, 50, 1, "sword");
     init_damage(2, 10, 50, 1, "secondhand sword");

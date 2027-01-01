@@ -6,7 +6,7 @@ inherit COMBINED_ITEM;
 
 void create()
 {
-    set_name("虎骨", ({ "tiger bone", "bone" }));
+    set_name("虎骨", ({ "tiger bone", "tiger", "bone" }));
     if( !clonep() ) {
         set("unit", "堆");
         set("base_unit", "根");

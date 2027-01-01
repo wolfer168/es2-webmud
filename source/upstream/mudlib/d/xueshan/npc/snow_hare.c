@@ -5,7 +5,7 @@
 
 void create()
 {
-    set_name("雪兔", ({ "snow hare", "hare" }));
+    set_name("雪兔", ({ "snow hare", "snow", "hare" }));
     set_race("beast");
     set_class("commoner");
     set_level(1);

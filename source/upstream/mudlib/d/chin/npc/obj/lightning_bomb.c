@@ -13,7 +13,7 @@ inherit ITEM;
 
 void create()
 {
-    set_name("霹靂雷火彈", ({ "lightning bomb", "bomb" }));
+    set_name("霹靂雷火彈", ({ "lightning bomb", "lightning", "bomb" }));
     set_weight(300);
     if( !clonep() ) {
         set("unit", "顆");

@@ -6,7 +6,7 @@ inherit COMBINED_ITEM;
 
 void create()
 {
-    set_name("猛獸肉", ({ "wild beast meat", "meat" }));
+    set_name("猛獸肉", ({ "wild beast meat", "wild", "beast", "meat" }));
     if( !clonep() ) {
         set("unit", "堆");
         set("base_unit", "塊");

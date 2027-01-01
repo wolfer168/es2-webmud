@@ -6,7 +6,7 @@ inherit COMBINED_ITEM;
 
 void create()
 {
-    set_name("赤紅獸喙", ({ "crimson beast beak", "beak" }));
+    set_name("赤紅獸喙", ({ "crimson beast beak", "crimson", "beast", "beak" }));
     if( !clonep() ) {
         set("unit", "堆");
         set("base_unit", "隻");

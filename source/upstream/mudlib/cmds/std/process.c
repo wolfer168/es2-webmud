@@ -27,6 +27,13 @@ private mapping SPECIAL = ([
     "/d/mengjia/npc/white_tiger"    : ({ 0, "/d/obj/whole_tiger_skin", "/d/obj/tiger_bone" }),
     "/d/chin/npc/nightmare_tiger"   : ({ 0, "/d/obj/whole_tiger_skin", "/d/obj/tiger_bone" }),
     "/d/luocheng/npc/yonghe"        : ({ 0, "/d/obj/yonghe_hide", "/d/obj/beast_beak" }),
+    // 其他有名字的野獸（使用者指示，2027-01-01）：
+    "/d/chin/npc/old_ox"            : ({ 0, "/d/obj/divine_ox_hide", "/d/obj/divine_ox_horn" }),          // 踏天神牛
+    "/d/chin/npc/ghost_toad"        : ({ 0, "/d/obj/ghost_toad_skin", "/d/obj/toad_venom" }),             // 鬼臉蟾
+    "/d/chin/npc/huge_monkey"       : ({ 0, "/d/obj/snow_ape_pelt", "/d/obj/ape_arm_bone" }),             // 雪白巨猿
+    "/d/chin/npc/fire_elephant"     : ({ 0, "/d/obj/demon_elephant_hide", "/d/obj/fire_elephant_tusk" }), // 太炎魔象
+    "/d/xueshan/npc/python"         : ({ 0, "/d/obj/white_python_skin", "/d/obj/python_fang" }),          // 千年白蟒
+    "/d/shuiyue/npc/leopard"        : ({ 0, "/d/obj/flame_leopard_skin", "/d/obj/leopard_claw" }),        // 炎豹
 ]);
 
 private int tier(int strength)

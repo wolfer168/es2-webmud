@@ -10,7 +10,7 @@ inherit F_FIGHTER;
 void create()
 {
     seteuid(getuid());
-    set_name("素衣女子", ({ "young lady", "lady" }));
+    set_name("素衣女子", ({ "young lady", "young", "lady" }));
     set_race("human");
     set_class("fighter");
     set_level(30);

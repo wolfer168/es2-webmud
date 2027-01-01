@@ -7,7 +7,7 @@ inherit F_WHIP;
 
 void create()
 {
-    set_name("六靈妖姬鞭", ({ "whip of evil beauties", "whip" }));
+    set_name("六靈妖姬鞭", ({ "whip of evil beauties", "whip", "evil", "beauties" }));
     set_weight(4800);
     init_damage(3, 9, 65, 5, "whip");
 

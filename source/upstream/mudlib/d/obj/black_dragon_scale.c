@@ -6,7 +6,7 @@ inherit COMBINED_ITEM;
 
 void create()
 {
-    set_name("黑龍鱗", ({ "black dragon scale", "scale" }));
+    set_name("黑龍鱗", ({ "black dragon scale", "black", "dragon", "scale" }));
     if( !clonep() ) {
         set("unit", "疊");
         set("base_unit", "片");

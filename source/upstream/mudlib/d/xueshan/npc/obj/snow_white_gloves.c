@@ -7,7 +7,7 @@ inherit F_HAND_EQ;
 
 void create()
 {
-    set_name(HIW "雪白手套" NOR, ({ "snow white gloves", "gloves" }));
+    set_name(HIW "雪白手套" NOR, ({ "snow white gloves", "snow", "white", "gloves" }));
     set_weight(300);
     setup_hand_eq();
 

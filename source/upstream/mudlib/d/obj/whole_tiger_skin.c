@@ -6,7 +6,7 @@ inherit COMBINED_ITEM;
 
 void create()
 {
-    set_name("完整的虎皮", ({ "whole tiger skin", "skin" }));
+    set_name("完整的虎皮", ({ "whole tiger skin", "whole", "tiger", "skin", "hide" }));
     if( !clonep() ) {
         set("unit", "疊");
         set("base_unit", "張");

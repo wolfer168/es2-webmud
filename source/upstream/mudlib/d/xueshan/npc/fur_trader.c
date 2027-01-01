@@ -17,7 +17,7 @@ void init()
 void create()
 {
     seteuid(getuid());
-    set_name("皮貨商", ({ "fur trader", "trader" }));
+    set_name("皮貨商", ({ "fur trader", "fur", "trader" }));
     set_race("human");
     set_class("commoner");
     set_level(10);

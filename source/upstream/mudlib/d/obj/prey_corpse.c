@@ -6,7 +6,7 @@ inherit ITEM;
 
 void create()
 {
-    set_name("獵物的屍體", ({ "prey corpse", "corpse" }));
+    set_name("獵物的屍體", ({ "prey corpse", "prey", "corpse" }));
     set_weight(15000);
     if( !clonep() ) {
         set("unit", "具");

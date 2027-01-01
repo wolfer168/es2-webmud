@@ -4,7 +4,7 @@ inherit ITEM;
 
 void create()
 {
-    set_name("蛇膽", ({ "python gall", "gall" }));
+    set_name("蛇膽", ({ "python gall", "python", "gall" }));
     set_weight(100);
     if( !clonep() ) {
         set("unit", "顆");

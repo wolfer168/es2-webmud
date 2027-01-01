@@ -73,6 +73,14 @@
 |---|---|---|---|---|
 | 白額虎（孟家莊）、破蠡（青邪宮） | 完整的虎皮 `whole_tiger_skin` | 600 兩 | 虎骨 `tiger_bone` | 300 兩 |
 | 雍和（羅城） | 雍和皮 `yonghe_hide` | 1200 兩 | 赤紅獸喙 `beast_beak` | 700 兩 |
+| 踏天神牛（青邪宮） | 神牛皮 `divine_ox_hide` | 200 兩 | 神牛角 `divine_ox_horn` | 150 兩 |
+| 鬼臉蟾（青邪宮） | 鬼臉蟾皮 `ghost_toad_skin` | 180 兩 | 蟾酥 `toad_venom` | 150 兩 |
+| 雪白巨猿（青邪宮） | 雪白猿皮 `snow_ape_pelt` | 300 兩 | 巨猿臂骨 `ape_arm_bone` | 200 兩 |
+| 太炎魔象（青邪宮） | 魔象皮 `demon_elephant_hide` | 600 兩 | 炎象牙 `fire_elephant_tusk` | 500 兩 |
+| 千年白蟒（雪山） | 白蟒皮 `white_python_skin` | 500 兩 | 蟒牙 `python_fang` | 250 兩 |
+| 炎豹（水月村） | 炎豹皮 `flame_leopard_skin` | 180 兩 | 豹爪 `leopard_claw` | 100 兩 |
+
+青邪宮的小金鼠是女兒村匕法的解謎道具，不做特產。
 - **收購**：只有雪嶺村皮貨商照全價收（`give`），別處不收；物品的 `value` 是全價的 5/8，當鋪賣斷八成＝半價。
 - **獵戶任務**：
   1. 拿肉塊（`/d/npc/obj/meat`）給獵戶 → 他嫌處理得不像樣、還有怪味，叫你自己打野獸帶回來（玩家記 `butchery_quest` 1）。

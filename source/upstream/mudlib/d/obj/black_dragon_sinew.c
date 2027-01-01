@@ -6,7 +6,7 @@ inherit COMBINED_ITEM;
 
 void create()
 {
-    set_name("黑龍筋", ({ "black dragon sinew", "sinew" }));
+    set_name("黑龍筋", ({ "black dragon sinew", "black", "dragon", "sinew" }));
     if( !clonep() ) {
         set("unit", "束");
         set("base_unit", "條");

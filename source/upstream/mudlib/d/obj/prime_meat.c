@@ -6,7 +6,7 @@ inherit COMBINED_ITEM;
 
 void create()
 {
-    set_name("精肉", ({ "prime meat", "meat" }));
+    set_name("精肉", ({ "prime meat", "prime", "meat" }));
     if( !clonep() ) {
         set("unit", "堆");
         set("base_unit", "塊");
