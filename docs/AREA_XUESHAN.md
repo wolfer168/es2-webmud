@@ -112,7 +112,7 @@
 | 雪白手套 | `d/xueshan/npc/obj/snow_white_gloves` | 行動力 10、守勢等級 25、防禦力 10（新做） |
 | 冷玉寶劍 | `d/xueshan/npc/obj/jade_sword` | 舊站原始資料，從 `custom/weapon/sword/` 搬來 |
 | 棉襖 | `d/xueshan/npc/obj/maro` | 舊站敘述；之後老乞婆交換要用 |
-| 霹靂雷火彈 | `d/chin/npc/obj/lightning_bomb` | 戰鬥中 `explode` 引爆：同房間所有人（含隊友，不含自己）火焰傷害 200、風擊傷害 100，依各自的防禦力減免；一次性 |
+| 霹靂雷火彈 | `d/chin/npc/obj/lightning_bomb` | 戰鬥中 `explode` 引爆：只炸正在跟自己打的對手（同房間、不含玩家），火焰傷害 200、風擊傷害 100，依各自的防禦力減免；一次性（使用者指示，2027-01-01 改） |
 | 蛇膽 | `d/xueshan/npc/obj/python_gall` | 柳家拳法任務道具 |
 
 搬家的檔案都寫進 `source/upstream/mudlib/adm/etc/moved_paths`。
