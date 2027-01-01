@@ -213,4 +213,6 @@ def test_static_map():
             assert (b['x'] - a['x'], b['y'] - a['y']) == vec[e['direction']], (e['from'], e['direction'])
     over = json.loads(read(ROOT / 'web/world_area_map.json'))
     box = [a for a in over['areas'] if a['name'] == '龍安鎮'][0]
-    assert set(box['areas']) == {'龍安鎮', '妖塔', '龍安官道', '快車'}
+    assert set(box['areas']) == {'龍安鎮', '龍安官道', '快車'}
+    tower = [a for a in over['areas'] if a['name'] == '妖塔'][0]   # 妖塔在全區圖上獨立一格（使用者指示，2027-01-01）
+    assert tower['areas'] == ['妖塔'] and tower['x'] > box['x']
