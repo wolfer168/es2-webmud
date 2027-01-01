@@ -16,6 +16,9 @@ LONG
     set("exits", ([
         "east" : "/d/xueshan/hut",
     ]));
+    set("objects", ([
+        __DIR__"npc/gammer" : 1,   // 老太婆：浩雲槍訣的任務人物（使用者定案，2027-01-02）
+    ]));
     set("outdoors", "snow");
     set("map/area", "雪嶺村");
     setup();

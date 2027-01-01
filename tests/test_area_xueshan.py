@@ -136,3 +136,20 @@ def test_equipment_values():
     for a, b in [('/custom/legacy_npc/hsiao_li_ying', '/d/xueshan/npc/hsiao_li_ying'),
                  ('/custom/weapon/sword/storm_chasers_sword', '/d/xueshan/obj/storm_chasers_sword')]:
         assert f'{a} {b}' in moved
+
+
+def test_haoyun_pike_quest():
+    # 浩雲槍訣（使用者定案，2027-01-02）：松林老太婆指點 → 白蛇洞 read 字 頓悟。
+    g = read(X / 'npc/gammer.c')
+    assert 'set("no_slave", 1);' in g and '"/d/lee/obj/watermelon"' in g
+    for line in ('你去過李家村﹖', '那能不能幫老婆婆個忙﹖', '老太婆一輩子沒求過人﹐今天也不好白吃別人的西瓜﹐是不﹖'):
+        assert line in g
+    assert 'npc/gammer' in read(X / 'pine_wood.c')
+    c = read(X / 'secret_cave.c')
+    assert 'add_action("do_read", "read");' in c and '(read)' in c
+    assert '#define NEED_LIT  21' in c and '#define NEED_PIKE 31' in c and '"xueshan/haoyun_hint"' in c
+    k = read(MUD / 'daemon/skill/haoyun_pike.c')
+    assert 'usage == "twohanded pike"' in k and '"apply/intimidate"' in k and 'start_busy' not in k
+    assert '"haoyun pike":"浩雲槍訣"' in read(MUD / 'data/chinese.o')
+    assert (MUD / 'docs/help/haoyun_pike.txt').exists()
+    assert (ROOT / 'docs/martial_arts/共通_浩雲槍訣.md').exists()
