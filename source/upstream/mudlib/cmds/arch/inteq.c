@@ -1,8 +1,8 @@
 /* 巫師指令 inteq：變出一袋加悟性的裝備。NEW（使用者指示，2027-01-01）
  *   一個繡過的龍麟袋，籤牌題「INT EQ」；布衣與兩把短劍的字首固定是「無腸」（悟性+3）。
  *   其他部位用各區現有、不限種族、不是唯一物品裡悟性最高的；
- *   手、腿、腳沒有加悟性的裝備，放鎮嶽護腕、鎮嶽護腿與玄蛛皂白靴補滿。
- *   九個部位各一件、短劍一單握一左握，可以全部穿上不衝突（使用者指示，2027-01-01）。
+ *   手、腿、腳沒有加悟性的裝備，不放。
+ *   六個部位各一件、短劍一單握一左握，可以全部穿上不衝突（使用者指示，2027-01-01）。
  */
 #include <command.h>
 #include <daemon.h>
@@ -17,13 +17,9 @@ inherit F_CLEAN_UP;
 #define JADE     "/d/swaylan/forest/npc/obj/jade_armor"
 #define RING     "/d/wutang/npc/obj/white_jade_ring"
 #define TOPAZ    "/d/goat/npc/obj/topaz_belt"
-#define BOOTS    "/d/npc/obj/spider_boots"
-#define BRACERS  "/d/wuwei/npc/obj/zhenyue_bracers"
-#define LEGGINGS "/d/wuwei/npc/obj/zhenyue_leggings"
 
 // 袋裡的東西（照打開袋子時看到的順序）。
-private string *ITEMS = ({ HELMET, ROSARY, CLOTH, JADE, TOPAZ, RING,
-    BRACERS, LEGGINGS, BOOTS, SWORD, SWORD });
+private string *ITEMS = ({ HELMET, ROSARY, CLOTH, JADE, TOPAZ, RING, SWORD, SWORD });
 
 int main(object me, string arg)
 {
@@ -61,7 +57,7 @@ int help(object me)
 write(@HELP
 指令格式：inteq
 
-變出一袋加悟性的全身裝備（籤牌 INT EQ），可以全部穿上不衝突。
+變出一袋加悟性的全套裝備（籤牌 INT EQ），可以全部穿上不衝突。
 布衣與兩把短劍都是字首無腸。
 每下一次就多一袋。
 HELP
