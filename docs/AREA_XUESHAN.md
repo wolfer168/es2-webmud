@@ -9,13 +9,16 @@
 照現在的地圖走到密林（`/d/graveyard/forest_w`）就斷了，所以雪山從那格**往南**接出去（使用者定案）。
 
 - 走法：密林 `south` → 林間小徑三格 → 林緣 `west` → 山腳小路兩格 → 雪嶺坡道、雪嶺坡頂（`westup`）→ `westdown` 雪嶺村口。
+- 五堂鎮走法（使用者指示，2027-01-01）：五堂鎮菜田（`/d/wutang/field1`）北邊竹籬笆的破洞 `enter 破洞` → 荒坡 `north` → 林緣。
+  破洞不是一般出口，兩邊都要 `enter 破洞`；`look 破洞` 才帶指令提示，房間敘述只寫破洞的樣子。
 - 舊站走法沒記到的地方做成靠打獵過活的小村「雪嶺村」，再從村子上山；**大雪封山**，上不了的地方照舊站寫。
 
-## 二、房間（23 間）
+## 二、房間（24 間）
 
 | 區域（map/area） | 房間 | 說明 |
 |---|---|---|
 | 雪山 | `path1`～`path3` 林間小徑、`forest_edge` 林緣、`foot1`/`foot2` 山腳小路、`slope` 雪嶺坡道、`ridge` 雪嶺坡頂 | 亂葬崗到村口 |
+| 雪山 | `wild_slope` 荒坡 | 林緣往南，鑽籬笆破洞通五堂鎮菜田 |
 | 雪嶺村 | `village_gate` 村口、`inn_front` 雪山客棧前、`inn` 雪山客棧、`fur_stall` 皮貨攤、`village_w` 村西、`hut` 小屋、`pine_wood` 松林、`hunter_home` 獵戶人家 | 客棧是存檔點、安全區 |
 | 雪山 | `trail` 獵徑、`old_pine` 山腰（老松樹）、`pine_cave` 小山洞（洞穴層） | 村口往北上山 |
 | 雪山 | `snow_road` 上山雪道、`mountainside` 雪山山腰、`summit` 雪山山頂、`secret_cave` 神秘洞穴（洞穴層） | 村西往西北上山 |

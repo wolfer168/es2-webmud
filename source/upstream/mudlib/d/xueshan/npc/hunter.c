@@ -78,9 +78,10 @@ int accept_object(object who, object ob)
             return 0;
         }
         who->pay_money(FEE);
-        message_vision("$N付給$n十兩銀子。\n", who, this_object());
         call_out("drop_item", 1, ob);
+        // 付錢的訊息排在「你交給獵戶一具獵物的屍體」之後（give 指令在收下後才顯示交出的訊息）。
         sc_start_lines(who, ({
+            ({ "cyn", "$n付給$N十兩銀子。", 0 }),
             ({ "act", "把獵物往案上一擱﹕看仔細了，俺只講一遍。", 1 }),
             ({ "act", "一刀劃開獵物的喉頭﹕頭一件事是放血，血放乾淨了肉才不腥。", 1 }),
             ({ "act", "順著肚腹剖開獸皮﹕刀要貼著皮底下走，皮才剝得完整。", 1 }),
