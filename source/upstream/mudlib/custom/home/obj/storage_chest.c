@@ -3,6 +3,7 @@
  * WebMUD extension. Not part of taedlar/es2_mudlib canonical content.
  */
 #include <ansi.h>
+#include "/custom/item/bag_name.h"
 
 inherit ITEM;
 
@@ -59,7 +60,7 @@ mapping pack_object(object ob) {
 
     data = ([
         "file" : base_name(ob),
-        "name" : ob->name(),
+        "name" : bag_name(ob),
     ]);
 
     if (function_exists("query_amount", ob))
@@ -103,7 +104,7 @@ int do_store(string arg) {
     items += ({ pack_object(ob) });
     me->set("custom_home/storage", items);
     me->save();
-    message_vision("$N把$n收進私人儲物箱。\n", me, ob);
+    message_vision("$N把" + bag_name(ob) + "收進私人儲物箱。\n", me);
     destruct(ob);
     return 1;
 }
@@ -147,6 +148,6 @@ int do_retrieve(string arg) {
     items -= ({ 0 });
     me->set("custom_home/storage", items);
     me->save();
-    tell_object(me, "你從私人儲物箱取出了" + ob->name() + "。\n");
+    tell_object(me, "你從私人儲物箱取出了" + bag_name(ob) + "。\n");
     return 1;
 }

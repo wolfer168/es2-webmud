@@ -204,7 +204,10 @@ call /adm/daemons/enhanced->set_cloth_affix_by_name(cloth,"錦繡","風波")
   也可以用完整 ID，例如 `set dragon-skin bag name <名稱>`。
 - 名稱規則同 `name` 指令：最多 6 個中文字（12 格），不可換行、顏色碼、`$` `%` `|`，只能用 Big5 有的字。
 - 顯示：`龍麟袋 [ 名稱 ] (Dragon-skin bag)`、`太古塵包 [ 名稱 ] (Ancient bag)`（太古塵包名稱維持黃色，
-  方括號這段是正常顏色）。只改 look、i 看到的名稱，放取東西的訊息仍寫原名稱。
+  方括號這段是正常顏色）。物品本身的名稱與 ID 不變。
+- 移動包包、或從包包裡拿放東西時，敘述也一併帶出名稱（使用者指示，2027-01-01，原本只寫原名稱、容易搞錯）：
+  get、put、drop、give 與家園儲物箱的存取都適用，例如「你從置物箱中拿出一隻龍麟袋 [ SPI EQ ]。」、
+  「你將一把長劍放進龍麟袋 [ SPI EQ ]。」。沒題字的包包照舊。寫法在 `custom/item/bag_name.h`。
 - look 包包：沒題字時多一句「袋角繡著一方小小的籤牌，可以在上頭題字 (set bag name)。」；
   題字後改為「袋角的籤牌上繡著「名稱」幾個字 (set bag name)。」
 - 登出照一般規則丟在地上；家園儲物箱存取時保留名稱（`query_store_data`／`restore_store_data`，格式 `1|名稱`）。

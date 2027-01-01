@@ -1,4 +1,5 @@
 #include "/daemon/misc/heat_b.h"
+#include "/custom/item/bag_name.h"
 // drop.c
 
 #include <login.h>
@@ -73,8 +74,8 @@ int do_drop(object me, object obj)
             message_vision("$N將$n從背上放了下來﹐躺在地上。\n", me, obj);
         else {
             // 巫師丟東西跟玩家一樣（使用者指示，2026-12-29；原本會被綠色小鬼收走）。
-	    message_vision( sprintf("$N丟下一%s$n。\n", obj->query("unit")),
-		me, obj );
+	    message_vision( sprintf("$N丟下一%s%s。\n", obj->query("unit"), bag_name(obj)),
+		me );
 	    if( !obj->query("value") && !obj->value() ) {
 		write("因為這樣東西並不值錢﹐所以人們並不會注意到它的存在。\n");
 		destruct(obj);

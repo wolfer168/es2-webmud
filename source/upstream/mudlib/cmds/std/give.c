@@ -2,6 +2,7 @@
 
 #include <command.h>
 #include <login.h>
+#include "/custom/item/bag_name.h"
 
 inherit F_CLEAN_UP;
 
@@ -112,7 +113,7 @@ do_give(object me, object item, object who)
     if( wizardp(me) && (userp(who) && !wizardp(who)) )
         log_file( "static/GIVE", sprintf("[%s] %s gived %s to %s\n",
                 ctime(time()), geteuid(me), item->name(), geteuid(who)) );
-    message_vision("$N交給$n一" + item->query("unit") + item->name()
+    message_vision("$N交給$n一" + item->query("unit") + bag_name(item)
         + "。\n", me, who );
 
     return 1;
