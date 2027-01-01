@@ -22,7 +22,7 @@ LONG
     set_skill("sky_pike", 105);
     set_power("B");
     setup();
-    carry_object("/d/baihua/npc/obj/dragon_bone_pike")->wield();
+    carry_object("/d/npc/obj/dragon_bone_pike")->wield();
     carry_object("/d/npc/obj/golden_feather_helm")->wear();
     carry_object("/d/baihua/npc/obj/ringmail")->wear();
     carry_object("/d/npc/obj/forgod_boots")->wear();

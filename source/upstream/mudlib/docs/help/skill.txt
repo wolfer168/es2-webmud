@@ -12,5 +12,8 @@
   sevencook        廚燒七訣          drunkleg         行雲舞天腳
   thunder_hammer   天雷鎚法          sayuensword      水雲劍法
   absorption       善想禪要          killerhood       殺手本能
+  dragon-head_staff   龍頭杖法
+  soul-severing_pike  斷魂槍法
+  rain-flower_sword   雨花劍法
 
 相關：help skill help、help classes

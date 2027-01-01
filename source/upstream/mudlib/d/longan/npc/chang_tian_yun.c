@@ -5,6 +5,10 @@
 #include <npc.h>
 inherit F_FIGHTER;
 
+#define TICK    2
+#define ASKED   "longan_arts/pike_asked"   // 玩家 temp：問過張歷斷魂槍法
+#include "/d/longan/npc/arts_quest.h"
+
 void create()
 {
     seteuid(getuid());
@@ -27,4 +31,19 @@ void create()
     setup();
     carry_object("/d/longan/npc/obj/steel_short_spear")->wield("pike");
     carry_object("/d/npc/obj/white_scholar_dress")->wear();
+}
+
+// ------------------------------------------------------------------
+// 斷魂槍法（舊站）：問過張歷的人來說「是」，張天雲透露他爹想要龍骨槍。
+// 設計見 docs/martial_arts/龍安_三套武功.md。
+// ------------------------------------------------------------------
+void relay_say(object who, string msg)
+{
+    if( !userp(who) || aq_busy(who) || !who->query_temp(ASKED) ) return;
+    if( !aq_has(msg, "是") && !aq_has(msg, "拜師") && !aq_has(msg, "斷魂槍法") ) return;
+    aq_start_lines(who, ({
+        ({ "emote", "放下手裡的槍﹐往門外看了一眼。", 1 }),
+        ({ "say", "告訴你吧﹐我爹他一直想要一把叫「龍骨槍」的寶槍。", 1 }),
+        ({ "say", "只可惜這把槍已經從江湖上消失了。", 0 }),
+    }));
 }
