@@ -1,8 +1,8 @@
 // /d/chin/npc/obj/lightning_bomb.c — 霹靂雷火彈（Lightning bomb）。
 // 敘述照舊站 es2tips〈霹靂雷火彈(Lightning bomb)〉。青邪宮潘焦販售一顆，50 兩金子；
 // 追風劍任務要拿一顆給雪嶺村的肖麗穎（使用者定案，2027-01-01；docs/AREA_XUESHAN.md）。
-// 戰鬥中 explode 引爆：同一個房間裡所有的人（連同隊友，不含引爆的人）各受火焰傷害 200、
-// 風擊傷害 100，依各自的火焰、風擊傷害防禦力減免；一次性，用完就沒了。
+// 戰鬥中 explode 引爆：正在跟自己打的對手（同一個房間、不含玩家）各受火焰傷害 200、
+// 風擊傷害 100，依各自的火焰、風擊傷害防禦力減免；一次性，用完就沒了（使用者指示，2027-01-01）。
 
 #include <ansi.h>
 
@@ -46,12 +46,14 @@ int do_explode(string arg)
     if( environment() != me ) return 0;
     if( arg && !id(arg) && !objectp(present(arg, env)) ) return 0;
     if( !me->is_fighting() ) return notify_fail("沒事引爆霹靂雷火彈做什麼？\n");
+    if( !sizeof(filter(me->query_enemy(), (: objectp($1) && !userp($1) && environment($1) == $2 :), env)) )
+        return notify_fail("附近沒有能炸的對手。\n");
     if( env->query("no_fight") ) return notify_fail("這裡不能動手。\n");
 
     message_vision(HIR "$N忽然引爆霹靂雷火彈﹐轟的一聲火光四射﹐滾滾黑煙瞬間吞沒了四周！\n" NOR, me);
-    foreach( ob in all_inventory(env) ) {
-        if( ob == me || !living(ob) || !ob->is_character() ) continue;
-        if( wizardp(ob) && ob->query("env/invisibility") ) continue;
+    // 只炸正在跟自己打的對手，而且不炸玩家（使用者指示，2027-01-01）。
+    foreach( ob in copy(me->query_enemy()) ) {
+        if( !objectp(ob) || environment(ob) != env || userp(ob) ) continue;
         message_vision(HIR "烈焰和碎片迎面撲向$n﹐把$n炸得焦頭爛額！\n" NOR, me, ob);
         element_damage(me, ob, "fire", FIRE_DAMAGE);
         element_damage(me, ob, "wind", WIND_DAMAGE);
