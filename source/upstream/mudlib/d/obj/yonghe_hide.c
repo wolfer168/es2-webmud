@@ -14,7 +14,7 @@ void create()
         set("base_value", 75000);       // 當鋪：賣斷八成＝全價的一半
         set("base_weight", 2000);
         set("butcher_goods", 1);
-        set("long", "一張灰褐色的獸皮，硬毛根根如針，摸上去冰涼刺骨，彷彿還帶著甲子峰頂洞裡那股終年不散的陰寒。\n");
+        set("long", "一張暗紅色的獸皮，硬毛根根如針，摸上去卻冰涼刺骨，彷彿還帶著甲子峰頂洞裡那股終年不散的陰寒。\n");
     }
     set_amount(1);
     setup();
