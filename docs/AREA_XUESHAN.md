@@ -19,7 +19,7 @@
 |---|---|---|
 | 雪山 | `path1`～`path3` 林間小徑、`forest_edge` 林緣、`foot1`/`foot2` 山腳小路、`slope` 雪嶺坡道、`ridge` 雪嶺坡頂 | 亂葬崗到村口 |
 | 雪山 | `wild_slope` 荒坡 | 林緣往南，鑽籬笆破洞通五堂鎮菜田 |
-| 雪嶺村 | `village_gate` 村口、`inn_front` 雪山客棧前、`inn` 雪山客棧、`fur_stall` 皮貨攤、`village_w` 村西、`hut` 小屋、`pine_wood` 松林、`hunter_home` 獵戶人家 | 客棧是存檔點、安全區 |
+| 雪嶺村 | `village_gate` 村口、`inn_front` 雪山客棧前、`inn` 雪山客棧、`fur_stall` 皮貨攤、`village_w` 村西、`hut` 小屋、`pine_wood` 松林、`hunter_home` 獵戶人家 | 客棧是戰區、不能存檔，店小二照常賣東西（使用者指示，2027-01-01） |
 | 雪山 | `trail` 獵徑、`old_pine` 山腰（老松樹）、`pine_cave` 小山洞（洞穴層） | 村口往北上山 |
 | 雪山 | `snow_road` 上山雪道、`mountainside` 雪山山腰、`summit` 雪山山頂、`secret_cave` 神秘洞穴（洞穴層） | 村西往西北上山 |
 
