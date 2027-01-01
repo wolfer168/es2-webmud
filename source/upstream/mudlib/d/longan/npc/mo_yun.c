@@ -12,7 +12,7 @@ void create()
     set("title", "摩雲山寨主");
     set_race("human");
     set_class("soldier");
-    set_level(65);
+    set_level(50);   // 50 級 A 級（使用者同意，2027-01-01）
     set("gender", "male");
     set("age", 50);
     set("attitude", "aggressive");
@@ -23,7 +23,7 @@ void create()
         (: command, "emote 把巨斧往地上一拄，殘旗廳裡嗡的一聲迴響。" :),
         (: command, "say 呂翌 ... 天朝的狗 ... 老子的兄弟，一個一個都要討回來！" :),
     }));
-    set_power("S");
+    set_power("A");
     set("no_slave", 1);   // 妖塔的主要人物不能被附身帶出塔（使用者指示，2026-12-31）
     setup();
     carry_object("/d/npc/obj/dragon_killer_axe")->wield("twohanded axe");
