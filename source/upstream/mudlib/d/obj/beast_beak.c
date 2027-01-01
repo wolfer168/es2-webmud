@@ -1,4 +1,4 @@
-// /d/obj/beast_beak.c — 獸喙（雍和的特產，全價 700 兩銀子；使用者指示，2027-01-01）。
+// /d/obj/beast_beak.c — 赤紅獸喙（雍和的特產，全價 700 兩銀子；使用者指示，2027-01-01）。
 // 解牲技巧分解野獸所得（使用者定案，2027-01-01；設計見 docs/AREA_XUESHAN.md「解牲技巧」）。
 // 雪嶺村皮貨攤照 butcher_price 全價收購；別處不收，當鋪照 value 算（value 是全價的 5/8，賣斷八成＝半價）。
 
@@ -6,7 +6,7 @@ inherit COMBINED_ITEM;
 
 void create()
 {
-    set_name("獸喙", ({ "beast beak", "beak" }));
+    set_name("赤紅獸喙", ({ "crimson beast beak", "beak" }));
     if( !clonep() ) {
         set("unit", "堆");
         set("base_unit", "隻");

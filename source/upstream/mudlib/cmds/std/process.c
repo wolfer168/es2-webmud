@@ -23,7 +23,7 @@ private string *HIDE = ({ "/d/obj/rough_hide", "/d/obj/thick_hide", "/d/obj/wild
 private mapping SPECIAL = ([
     "/d/longan/npc/black_dragon" : ({ "/d/obj/black_dragon_sinew", "/d/obj/black_dragon_scale",
                                       "/d/obj/black_dragon_bone" }),
-    // 白額虎、破蠡：肉照一般，皮是完整的虎皮，最後一刀卸下虎骨；雍和：雍和皮、獸喙（使用者指示，2027-01-01）。
+    // 白額虎、破蠡：肉照一般，皮是完整的虎皮，最後一刀卸下虎骨；雍和：雍和皮、赤紅獸喙（使用者指示，2027-01-01）。
     "/d/mengjia/npc/white_tiger"    : ({ 0, "/d/obj/whole_tiger_skin", "/d/obj/tiger_bone" }),
     "/d/chin/npc/nightmare_tiger"   : ({ 0, "/d/obj/whole_tiger_skin", "/d/obj/tiger_bone" }),
     "/d/luocheng/npc/yonghe"        : ({ 0, "/d/obj/yonghe_hide", "/d/obj/beast_beak" }),
