@@ -14,7 +14,7 @@ void create()
         set("base_value", 43750);       // 當鋪：賣斷八成＝全價的一半
         set("base_weight", 800);
         set("butcher_goods", 1);
-        set("long", "一隻彎鉤似的巨喙，黑中透紅，尖端鋒利得能刮下鐵屑，喙根處還凝著幾點乾透的血漬。\n");
+        set("long", "一隻彎鉤似的鳥喙，通體赤紅如染，尖端鋒利得能刮下鐵屑，長在那猿身獸軀上，看了叫人心裡發毛。\n");
     }
     set_amount(1);
     setup();
