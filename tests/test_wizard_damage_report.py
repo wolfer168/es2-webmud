@@ -91,3 +91,17 @@ def test_combo_hits_put_damage_before_their_own_status_lines():
     assert 'call_out("flush_hit_queue", 0, victim);' in src
     assert "COMBAT_D->show_status_line(ob, ratio);" in _src("std/martial_art.c")
     assert "COMBAT_D->show_status_line(opponent, r);" in _src("daemon/skill/ksanmando.c")
+
+
+def test_each_wizard_can_turn_it_off():
+    """damage on|off：各自開關，預設開啟（使用者指示，2026-12-31）。"""
+    body = _body(_src("adm/daemons/combatd.c"), "object *damage_viewers(object attacker, object victim)\n{")
+    assert '!attacker->query("option/HIDE_DAMAGE")' in body
+    assert '!victim->query("option/HIDE_DAMAGE")' in body
+    cmd = _src("cmds/wiz/damage.c")
+    assert "SECURED_WIZARD_COMMAND;" in cmd
+    assert 'me->set("option/HIDE_DAMAGE", 1);' in cmd
+    assert 'me->delete("option/HIDE_DAMAGE");' in cmd
+    # 只打 damage：顯示目前狀態，不切換
+    assert "傷害值顯示目前是關閉的。" in cmd and "傷害值顯示目前是開啟的。" in cmd
+    assert '!me->query("option/HIDE_DAMAGE")' not in cmd

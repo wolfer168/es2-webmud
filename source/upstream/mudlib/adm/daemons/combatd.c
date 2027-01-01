@@ -492,14 +492,17 @@ string stat_loss_text(object ob, mapping before)
     return sizeof(parts) ? implode(parts, "、") : 0;
 }
 
-// 看得到這筆傷害的巫師：出手的人與挨打的人之中，是巫師玩家的。
+// 看得到這筆傷害的巫師：出手的人與挨打的人之中，是巫師玩家的；
+// 自己用 damage off 關掉的不算（/cmds/wiz/damage.c，使用者指示，2026-12-31）。
 object *damage_viewers(object attacker, object victim)
 {
     object *v = ({});
 
-    if( objectp(attacker) && attacker != victim && userp(attacker) && wizardp(attacker) )
+    if( objectp(attacker) && attacker != victim && userp(attacker) && wizardp(attacker)
+    &&  !attacker->query("option/HIDE_DAMAGE") )
         v += ({ attacker });
-    if( objectp(victim) && userp(victim) && wizardp(victim) )
+    if( objectp(victim) && userp(victim) && wizardp(victim)
+    &&  !victim->query("option/HIDE_DAMAGE") )
         v += ({ victim });
     return v;
 }
