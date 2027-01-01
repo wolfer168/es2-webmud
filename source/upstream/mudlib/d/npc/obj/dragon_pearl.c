@@ -27,7 +27,7 @@ int do_roll(string arg)
     object me = this_player();
     string here;
 
-    if( !arg || !id(arg) ) return 0;
+    if( !arg || (!id(arg) && arg != "珠子" && arg != "九轉異龍珠") ) return 0;   // 舊站打 roll 珠子
     if( environment() != me ) return notify_fail("你得先把珠子拿在手上。\n");
     here = base_name(environment(me));
     if( here != "/d/longan/lake_cave" && here != "/d/longan/cave_bottom" ) {
@@ -35,7 +35,8 @@ int do_roll(string arg)
         return 1;
     }
     if( me->is_busy() || me->is_fighting() ) return notify_fail("你現在沒空。\n");
-    message_vision("$N把九轉異龍珠放在掌心一滾，珠子忽然大放光明，四周的湖水向兩旁分開，$N被一股水流托著直往上升。\n", me);
+    tell_object(me, "你用力轉動珠子，閃過一道刺眼的亮光！\n");   // 舊站原文
+    message("vision", me->name() + "用力轉動一顆珠子，一道刺眼的亮光閃過，" + me->name() + "就不見了。\n", environment(me), me);
     me->move("/d/longan/lakeshore");
     message("vision", "湖面上嘩啦一聲水花四濺，" + me->name() + "被一道水柱托上了岸。\n", environment(me), me);
     return 1;

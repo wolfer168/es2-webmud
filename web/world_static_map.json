@@ -18519,7 +18519,9 @@
       "from": "/d/longan/tower_front",
       "to": "/d/longan/tower/f1_bone_passage",
       "direction": "north",
-      "resolved": true
+      "resolved": true,
+      "hidden": true,
+      "cmd": "push 龍頭"
     },
     {
       "from": "/d/longan/villa_corridor",
