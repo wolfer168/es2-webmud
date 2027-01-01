@@ -19,10 +19,14 @@ private void create() { seteuid(getuid()); }
 private string *MEAT = ({ "/d/obj/game_meat", "/d/obj/prime_meat", "/d/obj/wild_beast_meat" });
 private string *HIDE = ({ "/d/obj/rough_hide", "/d/obj/thick_hide", "/d/obj/wild_beast_hide" });
 
-// 特殊動物：({ 每次取得的東西, 剝得下來的東西, 最後一刀取得的東西 })
+// 特殊動物：({ 每次取得的東西, 剝得下來的東西, 最後一刀取得的東西 })；0 表示照一般三階。
 private mapping SPECIAL = ([
     "/d/longan/npc/black_dragon" : ({ "/d/obj/black_dragon_sinew", "/d/obj/black_dragon_scale",
                                       "/d/obj/black_dragon_bone" }),
+    // 白額虎、破蠡：肉照一般，皮是完整的虎皮，最後一刀卸下虎骨；雍和：雍和皮、獸喙（使用者指示，2027-01-01）。
+    "/d/mengjia/npc/white_tiger"    : ({ 0, "/d/obj/whole_tiger_skin", "/d/obj/tiger_bone" }),
+    "/d/chin/npc/nightmare_tiger"   : ({ 0, "/d/obj/whole_tiger_skin", "/d/obj/tiger_bone" }),
+    "/d/luocheng/npc/yonghe"        : ({ 0, "/d/obj/yonghe_hide", "/d/obj/beast_beak" }),
 ]);
 
 private int tier(int strength)
@@ -46,7 +50,7 @@ private void give_goods(object me, string file, string how)
 int main(object me, string arg)
 {
     object corpse, env = environment(me), inv;
-    string *special;
+    mixed *special;
     int lv, strength, total, done, intel;
 
     if( !arg ) arg = "corpse";
@@ -76,10 +80,10 @@ int main(object me, string arg)
 
     special = SPECIAL[corpse->query("beast_file")];
     message_vision("$N蹲下身來﹐順著筋骨的紋路剖開" + corpse->name() + "。\n", me);
-    give_goods(me, special ? special[0] : MEAT[tier(strength)], "$N俐落地割下了一");
+    give_goods(me, special && special[0] ? special[0] : MEAT[tier(strength)], "$N俐落地割下了一");
     // 剝皮：(解牲技巧 / 20)%，以萬分之一計 = 技能 × 5。
     if( random(10000) < lv * 5 )
-        give_goods(me, special ? special[1] : HIDE[tier(strength)], "$N又小心翼翼地剝下了一");
+        give_goods(me, special && special[1] ? special[1] : HIDE[tier(strength)], "$N又小心翼翼地剝下了一");
 
     done++;
     corpse->set("butcher/done", done);
@@ -91,7 +95,7 @@ int main(object me, string arg)
     me->start_busy(2);
 
     if( done >= total ) {
-        if( special && sizeof(special) > 2 )
+        if( special && sizeof(special) > 2 && special[2] )
             give_goods(me, special[2], "$N從剩下的骨架裡卸下了一");
         foreach( inv in all_inventory(corpse) ) inv->move(env);
         message_vision("$N分解完畢﹐地上只剩下一堆零碎的骨頭。\n", me);

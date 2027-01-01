@@ -92,6 +92,9 @@ def test_butchery_rules():
     assert 'random(me->query_attr("cps") / 10) + 1' in s and 'corpse->query("butcher/total")' in s
     assert 'random(10000) < lv * 5' in s
     assert '"/d/longan/npc/black_dragon"' in s
+    assert '"/d/mengjia/npc/white_tiger"    : ({ 0, "/d/obj/whole_tiger_skin", "/d/obj/tiger_bone" })' in s
+    assert '"/d/chin/npc/nightmare_tiger"   : ({ 0, "/d/obj/whole_tiger_skin", "/d/obj/tiger_bone" })' in s
+    assert '"/d/luocheng/npc/yonghe"        : ({ 0, "/d/obj/yonghe_hide", "/d/obj/beast_beak" })' in s
     c = read(MUD / 'adm/daemons/chard.c')
     assert 'corpse->set ("beast_strength"' in c and 'random (100) < 5' in c and '/d/obj/prey_corpse' in c
     k = read(MUD / 'feature/char/skill.c')
