@@ -74,14 +74,16 @@ int accept_object(object who, object ob)
             return 0;
         }
         if( !who->can_afford(FEE) ) {
-            command("say 俺替人收拾獵物，一回收十兩銀子。你身上的錢不夠。");
+            command("say 光扛頭獵物來就想學手藝？俺不白教，十兩銀子，湊齊了再來。");
             return 0;
         }
         who->pay_money(FEE);
         call_out("drop_item", 1, ob);
         // 付錢的訊息排在「你交給獵戶一具獵物的屍體」之後（give 指令在收下後才顯示交出的訊息）。
         sc_start_lines(who, ({
-            ({ "cyn", "$n付給$N十兩銀子。", 0 }),
+            ({ "act", "瞧了瞧獵物，又瞧了瞧你﹕光扛頭獵物來就想學手藝？", 1 }),
+            ({ "say", "十兩銀子，俺不白教。收拾下來的肉，也得歸俺。", 1 }),
+            ({ "cyn", "$n付給$N十兩銀子。", 1 }),
             ({ "act", "把獵物往案上一擱﹕看仔細了，俺只講一遍。", 1 }),
             ({ "act", "一刀劃開獵物的喉頭﹕頭一件事是放血，血放乾淨了肉才不腥。", 1 }),
             ({ "act", "順著肚腹剖開獸皮﹕刀要貼著皮底下走，皮才剝得完整。", 1 }),
@@ -111,9 +113,11 @@ void teach(object who)
         who->delete(QUEST);
         message_vision(CYN "$n看著$N的手法﹐心裡漸漸有了譜。\n" NOR, this_object(), who);
         command("say 學得挺快。往後打了野獸，自己收拾就行了。");
+        message_vision(CYN "$N把剔好的獸肉一塊塊掛上牆頭的鐵鉤。\n" NOR, this_object());
         tell_object(who, HIY "你學會了解牲技巧。\n" NOR);
     } else {
         command("emote 瞧了瞧你，搖了搖頭。");
         command("say 看你這副模樣，八成沒看懂。再去打一頭來，俺再教你一遍。");
+        message_vision(CYN "$N把剔好的獸肉一塊塊掛上牆頭的鐵鉤。\n" NOR, this_object());
     }
 }
