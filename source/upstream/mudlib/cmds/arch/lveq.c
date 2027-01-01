@@ -1,6 +1,7 @@
 /* 巫師指令 lveq：變出三袋升級用的裝備。NEW（使用者指示，2026-12-29）
  *   三個繡過的龍麟袋，籤牌分別題「CON EQ」「DEX EQ」「SPI EQ」（根骨、機敏、靈性）。
  *   衣服與短劍的詞綴固定，不擲骰；其他裝備直接用各區現有的檔案。
+ *   三袋最後各放一串怨咒符鍊（使用者指示，2027-01-01）。
  * 袋子依 CON、DEX、SPI 的順序排在身上最前面（bag、bag 2、bag 3）。
  */
 #include <command.h>
@@ -19,15 +20,16 @@ inherit F_CLEAN_UP;
 #define CRYSTAL  "/d/lee/npc/obj/crystal_ring"
 #define SHEEP    "/d/lee/npc/obj/sheepskin_ring"
 #define SAPPHIRE "/d/kangping/npc/obj/sapphire_ring"
+#define NECKLACE "/d/luocheng/npc/obj/curse_necklace"
 
 // 每袋：籤牌名稱、衣服與短劍的前綴、後綴、袋裡的東西（照打開袋子時看到的順序）。
 private mixed *SETS = ({
     ({ "CON EQ", "太陽", "風波",
-       ({ HAIRPIN, CLOTH, SWORD, SWORD, ZHENYUE, JADE, BOOTS, CRYSTAL }) }),
+       ({ HAIRPIN, CLOTH, SWORD, SWORD, ZHENYUE, JADE, BOOTS, CRYSTAL, NECKLACE }) }),
     ({ "DEX EQ", "焦僥", "風波",
-       ({ SHEEP, JADE, HAIRPIN, ZHENYUE, BOOTS, CLOTH, SWORD, SWORD }) }),
+       ({ SHEEP, JADE, HAIRPIN, ZHENYUE, BOOTS, CLOTH, SWORD, SWORD, NECKLACE }) }),
     ({ "SPI EQ", "巫首", "羅漢",
-       ({ CLOTH, HAIRPIN, JADE, BOOTS, SAPPHIRE, SWORD, SWORD, TOPAZ }) }),
+       ({ CLOTH, HAIRPIN, JADE, BOOTS, SAPPHIRE, SWORD, SWORD, TOPAZ, NECKLACE }) }),
 });
 
 private object make_item(string file, string prefix, string suffix)
