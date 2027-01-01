@@ -20,3 +20,8 @@ def test_three_bags_of_nine():
     assert all(len(b[3].split(",")) == 9 for b in bags)
     assert all(b[3].split(",")[-1].strip() == "NECKLACE" for b in bags)
     assert "SECURED_ARCH_COMMAND" in SRC
+
+
+def test_suffix_only_with_zero():
+    assert 'make_bag(SETS[i], arg == "0")' in SRC
+    assert "full ? data[2] : 0" in SRC
