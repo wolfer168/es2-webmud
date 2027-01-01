@@ -17,7 +17,7 @@ string query_rank(object ob, string politeness)
             return "仙師";
         case "rude":
         default:
-            return "術士";
+            return "妖賊";
     }
 }
 
