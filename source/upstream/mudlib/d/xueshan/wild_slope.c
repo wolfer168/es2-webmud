@@ -17,7 +17,8 @@ int do_enter(string arg)
     object me = this_player();
 
     if( arg != "破洞" ) return 0;
-    if( me->is_busy() || me->is_fighting() )
+    // 打鬥中也能鑽過去逃走，不攔（使用者指示，2027-01-01）。
+    if( me->is_busy() )
         return notify_fail("你現在沒有辦法這麼做。\n");
     message_vision("$N撥開齊腰的野草，彎下身子從籬笆的破洞鑽了過去。\n", me);
     if( !me->move("/d/wutang/field1") ) return 0;
