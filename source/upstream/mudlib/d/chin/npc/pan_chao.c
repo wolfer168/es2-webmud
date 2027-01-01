@@ -32,6 +32,7 @@ void create()
         "/d/npc/obj/super_skin" : 2,                 // 混元一氣袋，1000 兩銀子
         "/d/chin/npc/obj/clear_potion" : 10,           // 天清玉露，一瓶 320 兩銀子
         "/obj/dust" : 5,                               // 化屍粉，一份 500 兩銀子
+        "/d/chin/npc/obj/lightning_bomb" : 1,          // 霹靂雷火彈，一顆 50 兩金子（使用者定案，2027-01-01）
     ]));
     set_power("C");
     setup();

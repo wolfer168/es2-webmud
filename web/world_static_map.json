@@ -6639,6 +6639,169 @@
       "area": "水嵐縣",
       "x": -7,
       "y": -4
+    },
+    {
+      "id": "/d/xueshan/foot1",
+      "label": "山腳小路",
+      "area": "雪山",
+      "x": -1,
+      "y": 3
+    },
+    {
+      "id": "/d/xueshan/foot2",
+      "label": "山腳小路",
+      "area": "雪山",
+      "x": -2,
+      "y": 3
+    },
+    {
+      "id": "/d/xueshan/forest_edge",
+      "label": "林緣",
+      "area": "雪山",
+      "x": 0,
+      "y": 3
+    },
+    {
+      "id": "/d/xueshan/fur_stall",
+      "label": "皮貨攤",
+      "area": "雪嶺村",
+      "x": -5,
+      "y": 5
+    },
+    {
+      "id": "/d/xueshan/hunter_home",
+      "label": "獵戶人家",
+      "area": "雪嶺村",
+      "x": -6,
+      "y": 5
+    },
+    {
+      "id": "/d/xueshan/hut",
+      "label": "小屋",
+      "area": "雪嶺村",
+      "x": -7,
+      "y": 4
+    },
+    {
+      "id": "/d/xueshan/inn",
+      "label": "雪山客棧",
+      "area": "雪嶺村",
+      "x": -4,
+      "y": 4
+    },
+    {
+      "id": "/d/xueshan/inn_front",
+      "label": "雪山客棧前",
+      "area": "雪嶺村",
+      "x": -5,
+      "y": 4
+    },
+    {
+      "id": "/d/xueshan/mountainside",
+      "label": "雪山山腰",
+      "area": "雪山",
+      "x": -7,
+      "y": 3
+    },
+    {
+      "id": "/d/xueshan/old_pine",
+      "label": "山腰",
+      "area": "雪山",
+      "x": -4,
+      "y": 2
+    },
+    {
+      "id": "/d/xueshan/path1",
+      "label": "林間小徑",
+      "area": "雪山",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "/d/xueshan/path2",
+      "label": "林間小徑",
+      "area": "雪山",
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": "/d/xueshan/path3",
+      "label": "林間小徑",
+      "area": "雪山",
+      "x": 0,
+      "y": 2
+    },
+    {
+      "id": "/d/xueshan/pine_cave",
+      "label": "小山洞",
+      "area": "雪山",
+      "x": -4,
+      "y": 2,
+      "layer": "洞穴"
+    },
+    {
+      "id": "/d/xueshan/pine_wood",
+      "label": "松林",
+      "area": "雪嶺村",
+      "x": -8,
+      "y": 4
+    },
+    {
+      "id": "/d/xueshan/ridge",
+      "label": "雪嶺坡頂",
+      "area": "雪山",
+      "x": -4,
+      "y": 3
+    },
+    {
+      "id": "/d/xueshan/secret_cave",
+      "label": "神秘洞穴",
+      "area": "雪山",
+      "x": -8,
+      "y": 2,
+      "layer": "洞穴"
+    },
+    {
+      "id": "/d/xueshan/slope",
+      "label": "雪嶺坡道",
+      "area": "雪山",
+      "x": -3,
+      "y": 3
+    },
+    {
+      "id": "/d/xueshan/snow_road",
+      "label": "上山雪道",
+      "area": "雪山",
+      "x": -6,
+      "y": 3
+    },
+    {
+      "id": "/d/xueshan/summit",
+      "label": "雪山山頂",
+      "area": "雪山",
+      "x": -8,
+      "y": 2
+    },
+    {
+      "id": "/d/xueshan/trail",
+      "label": "獵徑",
+      "area": "雪山",
+      "x": -5,
+      "y": 2
+    },
+    {
+      "id": "/d/xueshan/village_gate",
+      "label": "雪嶺村口",
+      "area": "雪嶺村",
+      "x": -5,
+      "y": 3
+    },
+    {
+      "id": "/d/xueshan/village_w",
+      "label": "村西",
+      "area": "雪嶺村",
+      "x": -6,
+      "y": 4
     }
   ],
   "edges": [
@@ -18666,6 +18829,286 @@
       "resolved": true,
       "hidden": true,
       "cmd": "knock 牛皮大鼓"
+    },
+    {
+      "from": "/d/xueshan/foot1",
+      "to": "/d/xueshan/forest_edge",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/foot1",
+      "to": "/d/xueshan/foot2",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/foot2",
+      "to": "/d/xueshan/foot1",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/foot2",
+      "to": "/d/xueshan/slope",
+      "direction": "westup",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/forest_edge",
+      "to": "/d/xueshan/path3",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/forest_edge",
+      "to": "/d/xueshan/foot1",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/fur_stall",
+      "to": "/d/xueshan/inn_front",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/hunter_home",
+      "to": "/d/xueshan/village_w",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/hut",
+      "to": "/d/xueshan/village_w",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/hut",
+      "to": "/d/xueshan/pine_wood",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/inn",
+      "to": "/d/xueshan/inn_front",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/inn_front",
+      "to": "/d/xueshan/village_gate",
+      "direction": "northup",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/inn_front",
+      "to": "/d/xueshan/inn",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/inn_front",
+      "to": "/d/xueshan/village_w",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/inn_front",
+      "to": "/d/xueshan/fur_stall",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/mountainside",
+      "to": "/d/xueshan/snow_road",
+      "direction": "eastdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/old_pine",
+      "to": "/d/xueshan/trail",
+      "direction": "westdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/old_pine",
+      "to": "/d/xueshan/pine_cave",
+      "direction": "enter",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/path1",
+      "to": "/d/graveyard/forest_w",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/path1",
+      "to": "/d/xueshan/path2",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/path2",
+      "to": "/d/xueshan/path1",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/path2",
+      "to": "/d/xueshan/path3",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/path3",
+      "to": "/d/xueshan/path2",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/path3",
+      "to": "/d/xueshan/forest_edge",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/pine_cave",
+      "to": "/d/xueshan/old_pine",
+      "direction": "out",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/pine_wood",
+      "to": "/d/xueshan/hut",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/ridge",
+      "to": "/d/xueshan/slope",
+      "direction": "eastdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/ridge",
+      "to": "/d/xueshan/village_gate",
+      "direction": "westdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/secret_cave",
+      "to": "/d/xueshan/summit",
+      "direction": "out",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/slope",
+      "to": "/d/xueshan/foot2",
+      "direction": "eastdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/slope",
+      "to": "/d/xueshan/ridge",
+      "direction": "westup",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/snow_road",
+      "to": "/d/xueshan/village_w",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/snow_road",
+      "to": "/d/xueshan/mountainside",
+      "direction": "westup",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/summit",
+      "to": "/d/xueshan/mountainside",
+      "direction": "eastdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/trail",
+      "to": "/d/xueshan/village_gate",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/trail",
+      "to": "/d/xueshan/old_pine",
+      "direction": "eastup",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/village_gate",
+      "to": "/d/xueshan/ridge",
+      "direction": "eastup",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/village_gate",
+      "to": "/d/xueshan/inn_front",
+      "direction": "southdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/village_gate",
+      "to": "/d/xueshan/trail",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/village_w",
+      "to": "/d/xueshan/inn_front",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/village_w",
+      "to": "/d/xueshan/hut",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/village_w",
+      "to": "/d/xueshan/hunter_home",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/village_w",
+      "to": "/d/xueshan/snow_road",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/graveyard/forest_w",
+      "to": "/d/xueshan/path1",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/mountainside",
+      "to": "/d/xueshan/summit",
+      "direction": "search",
+      "resolved": true,
+      "hidden": true,
+      "cmd": "search 道路"
+    },
+    {
+      "from": "/d/xueshan/summit",
+      "to": "/d/xueshan/secret_cave",
+      "direction": "push",
+      "resolved": true,
+      "hidden": true,
+      "cmd": "push 石壁"
     }
   ],
   "coordinate_policy": "precomputed at build time from LPC exits; browser must never recalculate or mutate coordinates"

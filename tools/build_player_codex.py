@@ -53,7 +53,7 @@ BASIC_ORDER = (['force', 'dodge', 'parry', 'unarmed']
                + ['throwing', 'spells', 'magic', 'strategy', 'backstab', 'sneak', 'kee anatomy', 'literate',
                   'archaic attainment', 'mysticism'])
 # 沒有師父傳授、靠自己動手就練得起來的技能（例如釣魚），也列進圖鑑
-PRACTICE_SKILLS = {'halieutics', 'peek'}
+PRACTICE_SKILLS = {'halieutics', 'peek', 'butchery'}   # 解牲技巧：獵戶傳授的生活技能（2027-01-01）
 # 未實裝的技能：玩家還學不到，列在「其他」並標「尚未開放」，不歸進門派（使用者指示，2026-12-27）。
 # 說明檔的學習條件或任務起始寫「尚未開放」的會自動算進來；其他的寫在這裡，開放後拿掉就會照門派歸類。
 UNAVAILABLE_SKILLS = {'alchemy-magic', 'alchemy-immortality',   # 仙異之術、長生之術：陳維俠不肯教，還沒製作

@@ -356,7 +356,7 @@
 /custom/legacy_npc/ou_yan_wu_ji /custom/legacy_npc/ou_yang_wu_ji
 /custom/legacy_npc/ren_xiao_xiao /custom/legacy_npc/jen_xiao_xiao
 /custom/legacy_npc/shao_chu_san /custom/legacy_npc/hsiao_chu_san
-/custom/legacy_npc/xiao_li_ying /custom/legacy_npc/hsiao_li_ying
+/custom/legacy_npc/xiao_li_ying /d/xueshan/npc/hsiao_li_ying
 /custom/legacy_npc/xiao_yin /custom/legacy_npc/hsiao_yin
 /custom/legacy_npc/xie_qing_xiang /custom/legacy_npc/hsieh_qing_xiang
 /d/chin/npc/xu_xiao_e /d/chin/npc/hsu_xiao_er
@@ -556,3 +556,8 @@
 /custom/armor/waist/brutal_beasts_tail /d/luocheng/npc/obj/brutal_beasts_tail
 /custom/armor/head/skull_helmet /d/shuiyue/npc/obj/skull_helmet
 /d/longan/npc/obj/dragon_pearl /d/npc/obj/dragon_pearl
+/custom/legacy_npc/hsiao_li_ying /d/xueshan/npc/hsiao_li_ying
+/custom/armor/cloth/cloudy_silk_cloth /d/xueshan/npc/obj/cloudy_silk_cloth
+/custom/weapon/whip/whip_of_evil_beauties /d/xueshan/npc/obj/whip_of_evil_beauties
+/custom/weapon/sword/storm_chasers_sword /d/xueshan/obj/storm_chasers_sword
+/custom/weapon/sword/jade_sword /d/xueshan/npc/obj/jade_sword

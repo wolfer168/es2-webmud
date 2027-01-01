@@ -25,7 +25,7 @@ void create()
     set_power("B");
     setup();
     carry_object("/d/wutang/npc/obj/jeweled_shortsword")->wield();   // 鑲玉短劍
-    carry_object("/custom/weapon/sword/jade_sword")->wield("secondhand sword");   // 冷玉寶劍
+    carry_object("/d/xueshan/npc/obj/jade_sword")->wield("secondhand sword");   // 冷玉寶劍
     carry_object("/d/lee/npc/obj/crystal_ring")->wear();   // 水晶戒指
     carry_object("/d/swaylan/buxuan/npc/obj/snakeskin_boots")->wear();   // 青蟒靴
     carry_object("/custom/armor/cloth/dragon_cloth")->wear();   // 蟠龍朝服

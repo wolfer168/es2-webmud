@@ -1,6 +1,6 @@
 // /d/xueshan/npc/python.c — 雪山的野獸：千年白蟒（神秘洞穴）。野獸強度 7，看到人就攻擊。
 // 舊站 es2_pal〈Quest--柳家拳法〉：雪山山頂推開石壁跌進神秘洞穴，殺千年白蟒得蛇膽，交給風城李儒。
-// 設計頁見專案檔案 snowmt/design/index.html；區域文件待雪山房間製作時補 docs/AREA_XUESHAN.md。
+// 設計頁見專案檔案 snowmt/design/index.html；區域文件 docs/AREA_XUESHAN.md。
 
 #include <npc.h>
 

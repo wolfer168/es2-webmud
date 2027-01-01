@@ -1,4 +1,5 @@
-/* 雲羅絲衣 — ES2 原始護具資料。所屬 NPC 另行設定。 */
+/* /d/xueshan/npc/obj/cloudy_silk_cloth.c — 雲羅絲衣。李影蕭穿著（雪山客棧）。
+ * 舊站兩份數值取較強的 es2tips 版：警覺性 50、防禦力 5、冰寒傷害防禦力 100（使用者定案，2027-01-01）。 */
 #include <ansi.h>
 #include <armor.h>
 
@@ -18,9 +19,9 @@ void create()
             "抵抗力。整件絲衣薄如蟬翼，輕如鴻毛，做工相當精細。\n");
         set("wear_as", "cloth");
         set("apply_armor/cloth", ([
+            "awarness": 50,
             "armor": 5,
-            "armor_vs_ice": 10,
-            "taoism of nature": 10,
+            "armor_vs_ice": 100,
         ]));
     }
     setup();

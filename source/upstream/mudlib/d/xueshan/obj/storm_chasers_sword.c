@@ -1,4 +1,5 @@
-/* 追風劍 — ES2 參考資料（es2tips）。肖麗穎埋在雪山古松下，追風劍任務取得。 */
+/* /d/xueshan/obj/storm_chasers_sword.c — 追風劍（es2tips）。肖麗穎埋在雪山老松樹下，
+ * 追風劍任務在 /d/xueshan/old_pine 挖出來（dig 寶貝）。數值照舊站（使用者定案，2027-01-01）。 */
 #include <ansi.h>
 #include <weapon.h>
 

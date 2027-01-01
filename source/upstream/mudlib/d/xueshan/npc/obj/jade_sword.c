@@ -1,4 +1,4 @@
-/* 冷玉寶劍 — ES2 原始武器資料。所屬 NPC 另行設定。 */
+/* /d/xueshan/npc/obj/jade_sword.c — 冷玉寶劍（ES2 原始武器資料）。雪山山頂的素衣女子使用。 */
 #include <ansi.h>
 #include <weapon.h>
 
