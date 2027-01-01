@@ -79,7 +79,8 @@ string query_rank(object ob, string politeness)
     switch(politeness) {
     case "self": return "貧道";
     case "respectful": return "道長";
-    default: return "道士";
+    case "rude":
+    default: return "牛鼻子";
     }
 }
 
