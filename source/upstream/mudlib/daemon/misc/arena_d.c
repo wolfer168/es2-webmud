@@ -8,6 +8,8 @@
 //   （使用者指示，2026-12-19：給錢時在看台，開打才進場。擂台本身從不設非戰區。）
 //   開打後被打倒（形體歸零）不會死，傳回小看台、精氣神形體回滿；斷線的人扛回小看台、精氣神剩上限十分之一；
 //   台上只剩最後一人，3 tick 後送回小看台並全頻宣告勝者，再過 3 tick 接受下一場報名。
+//   沒打到只剩一人就沒有勝者、繼續打；比武有時限（兩人 2 分鐘，每多一人多 1 分鐘，最多 8 分鐘），
+//   時間到台上還有兩人以上，就鳴金收兵：這一場沒有勝者，台上的人送回小看台、精氣神形體回滿，不記場次。
 //
 // 戰績：每打飛一人算一勝、也算一場；被打飛（或斷線、自行離台）只記一場。
 // 玩家身上記 arena/bouts、arena/wins；排行與門派對戰另存 data/daemon/arena.o，小看台的榜單與司馬牙將查詢。
@@ -27,6 +29,10 @@ inherit F_SAVE;
 #define WAIT_TICKS  60
 #define END_TICKS   3
 #define COOL_TICKS  3
+// 比武時限（使用者指示，2026-12-31）：兩人 2 分鐘，每多一人多 1 分鐘，最多 8 分鐘；一 tick 是 2 秒。
+#define FIGHT_MIN_BASE  2
+#define FIGHT_MIN_MAX   8
+#define TICKS_PER_MIN   30
 #define RANK_MIN    10      // 排行榜至少打滿幾場
 #define RANK_SIZE   10
 
@@ -527,19 +533,17 @@ private void check_fighters()
     }
 }
 
-// 擂台上動手就是生死相搏（使用者回報，2026-12-22）：被下殺手的一方原本只會應戰（fight，不下殺手），
-// 對手一昏倒就停手、轉去打別人，昏倒的人要等別人補最後一擊才出場。這裡讓台上交手的雙方互下殺手，
-// 誰把對手打昏，就會接著打到對手形體歸零出場。
-private void make_mutual_kill()
+// 比武場不替玩家決定行為，只判斷結果（使用者指示，2026-12-31）：不自動替交手雙方下殺手，
+// 昏倒、系統判的「比試落敗」都不算出場，要被人殺到形體歸零才出場；每 tick 只數台上還剩幾人，
+// 剩一人就是勝者。（2026-12-22 加的「交手雙方每 tick 互下殺手」已拿掉。）
+
+// 比武時限（tick）：兩人 2 分鐘，每多一人多 1 分鐘，最多 8 分鐘。
+int fight_limit(int n)
 {
-    foreach(object f in query_fighters()) {
-        if( !living(f) || !is_ring(environment(f)) ) continue;
-        foreach(object e in f->query_enemy() || ({})) {
-            if( !objectp(e) || !is_fighter(e) || f->is_killing(e) ) continue;
-            if( environment(e) != environment(f) ) continue;
-            f->kill_ob(e);
-        }
-    }
+    int min = FIGHT_MIN_BASE + (n > 2 ? n - 2 : 0);
+
+    if( min > FIGHT_MIN_MAX ) min = FIGHT_MIN_MAX;
+    return min * TICKS_PER_MIN;
 }
 
 private void start_fight()
@@ -547,6 +551,7 @@ private void start_fight()
     string *cells = ({});
 
     state = ST_FIGHT;
+    ticks = fight_limit(sizeof(fighters));
     foreach(object f in fighters) {
         int k;
         if( !sizeof(cells) ) cells = copy(RINGS);
@@ -590,6 +595,21 @@ private void send_winner()
     winner = 0;
 }
 
+// 時間到還沒分出勝負：鳴金收兵，沒有勝者，台上的人送回小看台、精氣神形體回滿，不記場次。
+private void time_up()
+{
+    foreach(object f in query_fighters()) {
+        if( !is_ring(environment(f)) ) continue;
+        restore_full(f);
+        to_stand(f, "兩名小兵領著" + f->name() + "走下擂台。\n");
+        tell_object(f, "台下鳴金聲響，小兵上台把眾人分開，領著你走下了擂台。\n");
+    }
+    broadcast_spaced("擂台上久戰不決，張副將下令鳴金，這一場比武勝負未分！");
+    fighters = ({});
+    fatigue0 = ([]);
+    winner = 0;
+}
+
 // 每 tick 的工作包在 catch 裡，萬一出錯也不會讓這一局卡死。
 void tick()
 {
@@ -620,12 +640,16 @@ private void tick_work()
         break;
     case ST_FIGHT:
         check_fighters();
-        make_mutual_kill();
         if( sizeof(fighters) <= 1 ) {
             state = ST_END;
             ticks = END_TICKS;
             winner = sizeof(fighters) ? fighters[0] : 0;
+            break;
         }
+        if( --ticks > 0 ) break;
+        time_up();
+        state = ST_COOL;
+        ticks = COOL_TICKS;
         break;
     case ST_END:
         // 最後一人斷線或離台，就沒有勝者。

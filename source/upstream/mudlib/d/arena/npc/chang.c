@@ -52,6 +52,7 @@ void accept_inquiry(object who, string key)
     switch( ARENA_D->query_state() ) {
     case 0:
         command("say 擂台比武每場收" + fee_str() + "，交給本將就替你開一局，在看台候著，鑼聲一響再送你上台。");
+        command("say 台上鬥得久了還分不出高下，本將就鳴金收兵，這一場誰也不算贏。");
         break;
     case 1:
         command("say 這一局正在等人報名，交" + fee_str() + "給本將，開打時一起送上去。");

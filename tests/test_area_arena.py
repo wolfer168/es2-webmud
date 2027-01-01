@@ -181,12 +181,23 @@ def test_broadcast_no_wuwei():
     assert '武威' not in k
 
 
-def test_mutual_kill_on_ring():
-    # 台上交手的雙方互下殺手，打昏對手後會接著打到形體歸零（使用者回報，2026-12-22）
+def test_no_forced_kill_on_ring():
+    # 比武場不替玩家下殺手，只數台上剩幾人（使用者指示，2026-12-31；拿掉 12-22 的互下殺手）
     d = read(MUD / 'daemon/misc/arena_d.c')
-    assert 'private void make_mutual_kill()' in d and 'f->kill_ob(e);' in d
-    assert 'check_fighters();\n        make_mutual_kill();' in d
+    assert 'make_mutual_kill' not in d and 'kill_ob(' not in d
+    assert 'if( sizeof(fighters) <= 1 ) {' in d
     # 被打昏不出場：昏倒判定不接擂台掛鉤
     h = read(MUD / 'std/race/humanoid.c')
     i = h.index('// Unconcious')
     assert 'arena_defeat' not in h[i:h.index('ob->unconcious();', i)]
+
+
+def test_fight_time_limit():
+    # 比武時限：兩人 2 分鐘，每多一人多 1 分鐘，最多 8 分鐘；時間到鳴金收兵、沒有勝者（使用者指示，2026-12-31）
+    d = read(MUD / 'daemon/misc/arena_d.c')
+    assert '#define FIGHT_MIN_BASE  2' in d and '#define FIGHT_MIN_MAX   8' in d
+    assert '#define TICKS_PER_MIN   30' in d and 'call_out("tick", 2)' in d
+    assert 'ticks = fight_limit(sizeof(fighters));' in d
+    assert 'private void time_up()' in d and '張副將下令鳴金' in d
+    t = d[d.index('private void time_up()'):d.index('// 每 tick 的工作包在 catch 裡')]
+    assert 'add_record' not in t and 'restore_full(f);' in t
