@@ -167,6 +167,36 @@ function defaultBeep(){
   }catch(_){}
 }
 
+// ---------- 匯出檔名（瀏覽器不能開「另存新檔」視窗時用） ----------
+const EXPORT_NAMES_KEY='es2-automation-export-names';
+const MAX_EXPORT_NAMES=50;
+export function loadExportNames(){
+  try{const v=JSON.parse(localStorage.getItem(EXPORT_NAMES_KEY)||'[]');return Array.isArray(v)?v.filter(x=>typeof x==='string'):[];}
+  catch{return [];}
+}
+export function rememberExportName(name){
+  const key=name.toLowerCase();
+  try{localStorage.setItem(EXPORT_NAMES_KEY,JSON.stringify([...loadExportNames().filter(x=>x!==key),key].slice(-MAX_EXPORT_NAMES)));}catch{/* 存不進去就不記 */}
+}
+// 問玩家檔名。用過的檔名會再問一次，預設改成帶日期時間的檔名；玩家堅持同一個檔名（例如舊檔已刪掉）就照他的。
+export function askExportName(base,{ask,used=[],secure=true,now=new Date()}){
+  const fix=v=>{const n=v.trim().replace(/[\\/:*?"<>|]/g,'')||base;return /\.json$/i.test(n)?n:n+'.json';};
+  const pad=n=>String(n).padStart(2,'0');
+  const stamp=`${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+  let answer=ask('設定檔的檔名：',base),warned='';
+  for(;;){
+    if(answer===null)return null;
+    const name=fix(answer),key=name.toLowerCase();
+    if(key===warned||!used.includes(key))return name;
+    warned=key;
+    answer=ask(`「${name}」之前匯出過。\n\n`
+      +`${secure?'這個瀏覽器':'用 http 網址開遊戲時，瀏覽器'}不讓網頁覆蓋舊檔，舊檔還在的話會另存成「${name.replace(/\.json$/i,'')} (1).json」。\n`
+      +`${secure?'要能直接覆蓋，請改用電腦版 Chrome 或 Edge。':'要能直接覆蓋，請用電腦版 Chrome 或 Edge 開 https 網址。'}\n\n`
+      +'下面已換成帶日期時間的檔名，按「確定」就用它；舊檔已經刪掉的話，可以改回原檔名。',
+      `${name.replace(/\.json$/i,'')}-${stamp}`);
+  }
+}
+
 export class Automation{
   constructor({sendCommand,sendUserCommand,notify,isBlocked,disconnect,connect,getStatus,beep}){
     this.sendCommand=sendCommand;   // (command) => void，觸發／計時器送出的指令（畫面上照樣顯示）
@@ -1150,7 +1180,8 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
   });
 
   // 匯出：預設檔名只用角色 ID（使用者指示，2026-12-31）。
-  // Chrome、Edge（電腦版）跳出「另存新檔」視窗，可選資料夾、改檔名；其他瀏覽器先讓玩家取檔名，
+  // Chrome、Edge（電腦版）跳出「另存新檔」視窗，可選資料夾、改檔名，選到已有的檔案時由系統詢問是否取代；
+  // 其他瀏覽器，以及用 http 網址開遊戲時（瀏覽器不開放這個功能），先讓玩家取檔名，
   // 再存到瀏覽器的下載資料夾（瀏覽器設定了「下載前詢問儲存位置」時一樣可以選位置）。
   $('#autoExport').addEventListener('click',async()=>{
     const base=auto.profile||'es2-automation';
@@ -1163,15 +1194,16 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
       }catch(err){if(err?.name!=='AbortError')alert('匯出失敗：'+err.message);}
       return;
     }
-    let name=prompt('設定檔的檔名：',base);
+    // 這條路網頁看不到、也蓋不掉下載資料夾裡的舊檔，同名時瀏覽器會自己改成「檔名 (1)」。
+    // 所以記住匯出過的檔名，再用到同一個檔名時先問，不悄悄多存一份（使用者指示，2027-01-01）。
+    const name=askExportName(base,{ask:(msg,def)=>prompt(msg,def),used:loadExportNames(),secure:window.isSecureContext});
     if(name===null)return;
-    name=name.trim().replace(/[\\/:*?"<>|]/g,'')||base;
-    if(!/\.json$/i.test(name))name+='.json';
     const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));
     a.download=name;
     document.body.appendChild(a);a.click();
     setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href);},1000);
+    rememberExportName(name);
     auto.notify(`已匯出設定檔 ${name}（在瀏覽器的下載資料夾）。`);
   });
   const fileInput=$('#autoImportFile');
