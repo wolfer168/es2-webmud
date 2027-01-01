@@ -259,9 +259,9 @@ NPC 搬了 71 個檔案（含鬼怪共用的基底 std_ghost），另複製 1 �
 
 ### 道具
 
-**/d/baihua/npc/obj/**（9 件）
+**/d/baihua/npc/obj/**（8 件；龍骨槍 2027-01-01 因龍安斷魂槍法任務也用到，搬到 `/d/npc/obj/`）
 
-龍骨槍 `dragon_bone_pike`、神羊帽 `goat_hat`、血靈芝粉 `ling_tzi`、虹緞帶 `rainbow_ribbon`、鎖子甲 `ringmail`、神農匕 `shennong_dagger`、牧羊杖 `shepherd_cane`、辛木杖 `sinia_staff`、草鞋 `straw_boots`
+神羊帽 `goat_hat`、血靈芝粉 `ling_tzi`、虹緞帶 `rainbow_ribbon`、鎖子甲 `ringmail`、神農匕 `shennong_dagger`、牧羊杖 `shepherd_cane`、辛木杖 `sinia_staff`、草鞋 `straw_boots`
 
 **/d/baobao/npc/obj/**（12 件）
 
