@@ -76,6 +76,8 @@ def test_exits_are_two_way():
         for d, to in exits(p).items():
             if not to.startswith('/d/longan/') or rid(p) == '/d/longan/secret_room':
                 continue   # 暗室靠屠龍居的機關進來，回程只有 out
+            if rid(p) == '/d/longan/tower/f1_bone_passage' and d == 'south':
+                continue   # 妖塔外要 push 龍頭才進得來，回程走 south（使用者指示，2027-01-01）
             back = exits(MUD / (to.lstrip('/') + '.c'))
             assert back.get(OPP[d]) == rid(p), (rid(p), d, to)
 
@@ -109,7 +111,8 @@ def test_tower_pyramid():
     h = read(T / 'tower.h')
     assert '"life_form") == "ghost"' in h and 'tower_guard' in h
     assert 'query_leader()' in h   # 塔裡的 NPC 出不了塔門，只有跟著玩家的隨從能出去（2026-12-31）
-    assert '"life_form") == "ghost"' in read(L / 'tower_front.c')   # 鎮上的鬼魂也進不了塔
+    front = read(L / 'tower_front.c')
+    assert 'arg != "龍頭"' in front and 'north' not in exits(L / 'tower_front.c')   # push 龍頭才進塔，鬼魂與 NPC 進不去
     for f in ('ghost_of_kills', 'wronged_soul', 'soul_hook_ghost', 'mo_yun', 'chang_huang'):
         assert 'set("no_slave", 1);' in read(L / 'npc' / f'{f}.c'), f
     for f in ('wronged_soul', 'soul_hook_ghost', 'mo_yun', 'chang_huang'):
