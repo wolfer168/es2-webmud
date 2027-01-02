@@ -41,3 +41,10 @@ def test_equipped_and_carried_items_are_randomly_glimpsed():
 
 def test_fatigue_is_zero_or_one():
     assert 'if( random(2) ) me->supplement_stat("fatigue", 1);' in SRC
+
+
+def test_help_berserk_shows_skill_file():
+    """help 會先找到 berserk 指令，所以指令的 help() 要直接顯示技能說明檔（使用者同意，2027-01-03）。"""
+    src = (MUD / "cmds/std/berserk.c").read_text(encoding="utf-8")
+    assert 'int help(object me)' in src and 'read_file("/docs/help/berserk.txt")' in src
+    assert "狂擊亂鬥（berserk）" in (MUD / "docs/help/berserk.txt").read_text(encoding="utf-8")
