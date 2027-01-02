@@ -64,7 +64,7 @@ void hawk()
     // 打鬥、昏迷，或正在傳授強化之術時不插話。
     if( living(this_object()) && !is_fighting()
     &&  !sizeof(filter_array(who, (: $1->query_temp("fengcheng/chen_teaching") :))) )
-        command("say 強化之術不好修習，老夫便賣些基礎武器讓你們練習。");
+        command("say 強化之術不好修習，貧道便賣些基礎武器讓你們練習。");
     call_out("hawk", HAWK);
 }
 

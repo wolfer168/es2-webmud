@@ -163,7 +163,7 @@ def test_chen_sells_small_wooden_weapons():
     """陳學亮販賣小木系列：傷害 1-1、力量修正 1%、乘數等級 1、100 文；匕首與針沒有雙握。"""
     chen = read(S / 'npc' / 'chen_xue_liang.c')
     assert 'inherit F_VENDOR;' in chen and 'add_action("do_vendor_list", "list");' in chen
-    assert 'say 強化之術不好修習，老夫便賣些基礎武器讓你們練習。' in chen
+    assert 'say 強化之術不好修習，貧道便賣些基礎武器讓你們練習。' in chen
     for kind in ('axe', 'blade', 'blunt', 'dagger', 'needle', 'pike', 'staff', 'sword'):
         noun = 'hammer' if kind == 'blunt' else kind
         assert f'"/obj/weapon/small_wooden_{noun}" : 10,' in chen
