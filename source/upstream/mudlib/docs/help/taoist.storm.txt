@@ -29,3 +29,9 @@
 　 　●exert remedy：消耗飲水恢復 gin kee sen 當前值。
 　 　●exert windarmor：提高人物守勢等級、護甲、慧根和冰火風雷的四防。
 　 相關參考：help dao force
+
+○ 四破雙修
+
+　 等級 >=30、咒術與本門咒術都達天賦值後，可在太乙觀前庭向太乙金身
+　 祈願（pray golden body），隨機領悟其他三破之一，一人只有一次。
+　 領悟後以 enable spells with <咒術> 在兩系之間切換。

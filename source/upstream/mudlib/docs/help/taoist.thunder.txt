@@ -45,3 +45,9 @@
 　 　●exert regenerate：以精化神。
 　 　●exert overload：下次施展天師道法的基礎傷害提昇 50%。
 　 相關參考：help nine-dragon force
+
+○ 四破雙修
+
+　 等級 >=30、咒術與本門咒術都達天賦值後，可在太乙觀前庭向太乙金身
+　 祈願（pray golden body），隨機領悟其他三破之一，一人只有一次。
+　 領悟後以 enable spells with <咒術> 在兩系之間切換。
