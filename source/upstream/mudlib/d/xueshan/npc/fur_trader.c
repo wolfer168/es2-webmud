@@ -76,11 +76,17 @@ int accept_object(object who, object ob)
     command("emote 接過" + ob->name() + "掂了掂，撥了幾下算盤。");
     pay(who, price);
     message_vision("$N數了" + money_text(price) + "交給$n。\n", this_object(), who);
-    call_out("drop_goods", 1, ob);
+    // 收下的東西不留在身上，一交到手就銷毀（使用者指示，2027-01-02）。
+    call_out("drop_goods", 0, ob);
     return 1;
 }
 
 void drop_goods(object ob)
 {
+    object item;
+
     if( objectp(ob) && environment(ob) == this_object() ) destruct(ob);
+    // 同一種東西交到手上會併成一堆，保險起見把身上收來的肉皮都清掉。
+    foreach( item in all_inventory(this_object()) )
+        if( item->query("butcher_goods") ) destruct(item);
 }
