@@ -1332,8 +1332,10 @@ function renderLocalMap(){
   const boundarySet=new Set();
   for(const [id,p] of [...visible]){
     for(const e of adjacency.get(id)||[]){
-      if(!vec[e.direction]||!sameMapLayer(currentRoomId,e.to)||sameMapArea(currentRoomId,e.to))continue;
-      if(!visible.has(e.to)){const v=vec[e.direction];visible.set(e.to,[p[0]+v[0],p[1]+v[1]]);}
+      // eastup、westdown 這類上下坡出口跨區時，照平面方向放在隔壁一格（三煙谷山道 eastup 靈雲觀石徑，2027-01-02）。
+      const v=vec[e.direction]||(isSlopeExit(e.direction)&&vec[/^(.+?)(?:up|down)$/.exec(e.direction)[1]]);
+      if(!v||!sameMapLayer(currentRoomId,e.to)||sameMapArea(currentRoomId,e.to))continue;
+      if(!visible.has(e.to))visible.set(e.to,[p[0]+v[0],p[1]+v[1]]);
       // 跨區格只把「別區那一格」標成紫色，所在區域的那格照原本顏色（使用者指示，2026-12-31）。
       boundarySet.add(e.to);
     }
