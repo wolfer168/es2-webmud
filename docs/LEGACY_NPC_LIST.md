@@ -80,7 +80,7 @@
 | 54 | 柳新雨 | Liuh xin yu | `custom/legacy_npc/liuh_xin_yu.c` | 未能判定／— | 人類 | 武者 | 30 | A | 封山派（`fighter.fonxan`） | — |
 | 55 | 柳東蘆 | Liuh don-lu | `d/qiaoyin/npc/liuh_don_lu.c` | 未能判定／— | 人類 | 武者 | 70 | S | 封山派（`fighter.fonxan`） | — |
 | 56 | 柳繪心 | Liuh hui xin | `custom/legacy_npc/liuh_hui_xin.c` | 未能判定／— | 人類 | 武者 | 20 | B | 封山派（`fighter.fonxan`） | — |
-| 57 | 榮世國 | Rong shi guo | `custom/legacy_npc/rong_shi_guo.c` | 未能判定／— | 人類 | 武者 | 40 | B | — | — |
+| 57 | 榮世國 | Rong shi guo | `d/rongfu/npc/rong_shi_guo.c` | 榮府／大廳 | 人類 | 武者 | 60 | A | — | — |
 | 58 | 淩筠語 | Ling yun-yu | `custom/legacy_npc/ling_yun_yu.c` | 未能判定／— | 人類 | 平民 | 20 | B | — | — |
 | 59 | 滅心 | Mie xin | `custom/legacy_npc/mie_xin.c` | 未能判定／— | 人類族 | 軍人 | 40 | A | — | 主動攻擊 |
 | 60 | 滅慾 | Mie yu | `custom/legacy_npc/mie_yu.c` | 未能判定／— | 人類族 | 軍人 | 40 | A | — | 主動攻擊 |

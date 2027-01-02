@@ -8,6 +8,7 @@
 - 城門口 D20 往 south 接水月村石板路 `/d/shuiyue/stone_road`（D22），D22 往 north 接回來。
 - 石板路 D14 往 north 接孟家莊十字路口（`/d/mengjia/crossroad`，2026-11-14 孟家莊做好後開通）。
 - 東城門 L12 往 `eastup` 接天山霧海 N10（`/d/tianshan/fog`，2026-11-14 天山做好後開通）；往 `northup` 上天山孤崖，孤崖用 `southdown` 下來。
+- 東街 L16 往 east 接榮府東郊官道（`/d/rongfu/east_road1`，2027-01-02 榮府做好後開通）。
 - 城門口 D20 往 up 上城樓 B20（圖層「城樓」），城樓用 down 下來。春風客棧 F18 往 up 上二樓（圖層「二樓」）。
 
 ## 房間（`map/area`：風城）
@@ -27,7 +28,7 @@
 | F16 | `street1.c` | 街道 | 新寫 | west D16、east H16 |
 | H16 | `street2.c` | 街道 | 新寫 | west F16、east J16、north H14 |
 | J16 | `east_street1.c` | 東街 | 新寫 | west H16、east L16 |
-| L16 | `east_street2.c` | 東街 | 新寫 | west J16、north L14、south L18 |
+| L16 | `east_street2.c` | 東街 | 新寫（2027-01-02 補城牆便門一句） | west J16、north L14、south L18、east 榮府東郊官道（`/d/rongfu/east_road1`，見 `AREA_RONGFU.md`） |
 | D18 | `south_street.c` | 南街 | 設計表原文 | north D16、south D20、east F18 |
 | F18 | `inn.c` | 春風客棧 | 舊資料全文（設計表） | west D18、up F18 二樓；**非戰區、可存檔（INN）** |
 | F18 二樓 | `inn2.c` | 春風客棧二樓 | 新寫；**戰區** | down F18 |

@@ -6809,6 +6809,104 @@
       "area": "雪山",
       "x": 0,
       "y": 4
+    },
+    {
+      "id": "/d/rongfu/east_road1",
+      "label": "東郊官道",
+      "area": "榮府",
+      "x": 7,
+      "y": -10
+    },
+    {
+      "id": "/d/rongfu/east_road2",
+      "label": "天山南麓",
+      "area": "榮府",
+      "x": 8,
+      "y": -10
+    },
+    {
+      "id": "/d/rongfu/east_road3",
+      "label": "三孔石橋",
+      "area": "榮府",
+      "x": 9,
+      "y": -10
+    },
+    {
+      "id": "/d/rongfu/front_road",
+      "label": "榮府門前",
+      "area": "榮府",
+      "x": 10,
+      "y": -10
+    },
+    {
+      "id": "/d/rongfu/gate",
+      "label": "榮府大門",
+      "area": "榮府",
+      "x": 10,
+      "y": -11
+    },
+    {
+      "id": "/d/rongfu/front_yard",
+      "label": "前院",
+      "area": "榮府",
+      "x": 10,
+      "y": -12
+    },
+    {
+      "id": "/d/rongfu/hall",
+      "label": "大廳",
+      "area": "榮府",
+      "x": 10,
+      "y": -13
+    },
+    {
+      "id": "/d/rongfu/inner_gate",
+      "label": "內院門口",
+      "area": "榮府",
+      "x": 10,
+      "y": -14
+    },
+    {
+      "id": "/d/rongfu/inner_yard",
+      "label": "內院",
+      "area": "榮府",
+      "x": 10,
+      "y": -15
+    },
+    {
+      "id": "/d/rongfu/garden",
+      "label": "後花園",
+      "area": "榮府",
+      "x": 11,
+      "y": -15
+    },
+    {
+      "id": "/d/rongfu/east_corridor",
+      "label": "東廊",
+      "area": "榮府",
+      "x": 11,
+      "y": -12
+    },
+    {
+      "id": "/d/rongfu/alchemy_room",
+      "label": "丹房",
+      "area": "榮府",
+      "x": 12,
+      "y": -12
+    },
+    {
+      "id": "/d/rongfu/west_corridor",
+      "label": "西廊",
+      "area": "榮府",
+      "x": 9,
+      "y": -12
+    },
+    {
+      "id": "/d/rongfu/hero_tower",
+      "label": "英雄樓",
+      "area": "榮府",
+      "x": 8,
+      "y": -12
     }
   ],
   "edges": [
@@ -19146,6 +19244,174 @@
       "resolved": true,
       "hidden": true,
       "cmd": "enter 破洞"
+    },
+    {
+      "from": "/d/rongfu/east_road1",
+      "to": "/d/fengcheng/east_street2",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/east_road1",
+      "to": "/d/rongfu/east_road2",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/east_road2",
+      "to": "/d/rongfu/east_road1",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/east_road2",
+      "to": "/d/rongfu/east_road3",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/east_road3",
+      "to": "/d/rongfu/east_road2",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/east_road3",
+      "to": "/d/rongfu/front_road",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/front_road",
+      "to": "/d/rongfu/east_road3",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/front_road",
+      "to": "/d/rongfu/gate",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/gate",
+      "to": "/d/rongfu/front_road",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/gate",
+      "to": "/d/rongfu/front_yard",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/front_yard",
+      "to": "/d/rongfu/gate",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/front_yard",
+      "to": "/d/rongfu/hall",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/front_yard",
+      "to": "/d/rongfu/east_corridor",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/front_yard",
+      "to": "/d/rongfu/west_corridor",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/hall",
+      "to": "/d/rongfu/front_yard",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/hall",
+      "to": "/d/rongfu/inner_gate",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/inner_gate",
+      "to": "/d/rongfu/hall",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/inner_gate",
+      "to": "/d/rongfu/inner_yard",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/inner_yard",
+      "to": "/d/rongfu/inner_gate",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/inner_yard",
+      "to": "/d/rongfu/garden",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/garden",
+      "to": "/d/rongfu/inner_yard",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/east_corridor",
+      "to": "/d/rongfu/front_yard",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/east_corridor",
+      "to": "/d/rongfu/alchemy_room",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/alchemy_room",
+      "to": "/d/rongfu/east_corridor",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/west_corridor",
+      "to": "/d/rongfu/front_yard",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/west_corridor",
+      "to": "/d/rongfu/hero_tower",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/hero_tower",
+      "to": "/d/rongfu/west_corridor",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/fengcheng/east_street2",
+      "to": "/d/rongfu/east_road1",
+      "direction": "east",
+      "resolved": true
     }
   ],
   "coordinate_policy": "precomputed at build time from LPC exits; browser must never recalculate or mutate coordinates"

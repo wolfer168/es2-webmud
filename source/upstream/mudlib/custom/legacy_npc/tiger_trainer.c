@@ -24,5 +24,5 @@ void create()
     carry_object("/d/baihua/npc/obj/ringmail")->wear();   // 鎖子甲
     carry_object("/custom/armor/feet/bull_boots")->wear();   // 蠻牛靴
     carry_object("/custom/armor/cloth/tiger_coat")->wear();   // 斑斕虎氅
-    carry_object("/custom/weapon/blade/colosus_blade")->wield();   // 巨刀
+    carry_object("/d/rongfu/npc/obj/colosus_blade")->wield();   // 巨刀
 }

@@ -23,7 +23,7 @@ void create()
     carry_object("/d/npc/obj/black_iron_hammer")->wield("twohanded blunt");
     carry_object("/d/lee/npc/obj/steel_armor")->wear();
     carry_object("/d/lee/npc/obj/iron_cloth")->wear();
-    carry_object("/d/lee/npc/obj/war_hat")->wear();
+    carry_object("/d/npc/obj/war_hat")->wear();
     carry_object("/d/lee/npc/obj/sheepskin_ring")->wear();
     carry_object("/d/lee/npc/obj/warm_jade_girdle")->wear();
     carry_object("/d/lee/npc/obj/bone_gauntlets")->wear();
