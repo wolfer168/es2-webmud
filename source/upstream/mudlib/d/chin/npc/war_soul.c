@@ -25,7 +25,10 @@
 
 static object target;           // 跟著的人
 static string kind, color = "";
-static int ticks, stacks, old_ratio = -1, merit;
+static int ticks, stacks, old_ratio = -1, merit;   // old_ratio 0 以上：這個魂魄動過對方的作戰功力成數
+
+#define RATIO_CND "chin_war_ratio"
+#define RATIO_D "/daemon/condition/chin_war_ratio"
 static string general_name;
 
 varargs string name(int raw)
@@ -117,7 +120,14 @@ private void do_debuff()
         break;
     case "exert":
         if( ticks % 5 == 0 ) {
-            if( old_ratio < 0 ) old_ratio = target->query("force_ratio") || 75;
+            // 原本的成數記在 chin_war_ratio 狀態裡（存檔帶著走）：兩個魂魄同時跟著也只記第一次的，
+            // 下線後重新上線、或魂魄不見了，狀態自己把成數還原（/daemon/condition/chin_war_ratio.c）。
+            if( old_ratio < 0 ) {
+                old_ratio = 1;
+                target->add_temp("chin_war/ratio_souls", 1);
+                if( !target->query_condition(RATIO_CND) )   // 記成數加一，0（沒設過）也記得住
+                    target->set_condition(RATIO_CND, target->query("force_ratio") + 1);
+            }
             target->set("force_ratio", (1 + random(10)) * 10);
             feel("背後有股陰勁往你經脈裡一攪﹐你運勁的輕重一下子亂了。");
         }
@@ -162,8 +172,9 @@ void clear_debuff()
         stacks = 0;
     }
     if( old_ratio >= 0 ) {
-        target->set("force_ratio", old_ratio);
         old_ratio = -1;
+        if( target->add_temp("chin_war/ratio_souls", -1) <= 0 )
+            RATIO_D->restore_ratio(target);
     }
 }
 
