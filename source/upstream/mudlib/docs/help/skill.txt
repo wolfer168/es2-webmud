@@ -15,5 +15,6 @@
   dragon-head_staff   龍頭杖法
   soul-severing_pike  斷魂槍法
   rain-flower_sword   雨花劍法
+  haoyun_pike         浩雲槍訣
 
 相關：help skill help、help classes
