@@ -86,7 +86,7 @@
 | 束腰帶 | `waist/girl_girth.c` | girl girth | 300 | 5 | 原資料 |  |
 | 精鐵環扣 | `waist/iron_girth.c` | iron girth | 800 | 6 | 原資料 |  |
 | 獅蠻帶 | `waist/lion_belt.c` | lion belt | 300 | 150 | 中等 |  |
-| 寒梅玉珮 | `waist/lunmay_jade.c` | lunmay jade | 800 | 650 | 珍品 |  |
+| 寒梅玉珮 | `/d/swaylan/lunmay/npc/obj/lunmay_jade.c`（已搬出，梅夫人給） | lunmay jade | 800 | 650 | 珍品 |  |
 | 鑲珠束腰 | `waist/perl_girth.c` | pearl girth | 800 | 900 | 原資料 |  |
 | 赤煌靈索 | `waist/red_belt.c` | red belt | 300 | 100 | 中等 |  |
 | 火鱗腰帶 | `waist/red_scale_girth.c` | red-scale girth | 800 | 100 | 原資料 |  |

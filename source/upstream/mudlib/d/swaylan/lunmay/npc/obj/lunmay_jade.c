@@ -1,4 +1,4 @@
-/* 寒梅玉珮 — ES2 原始護具資料。所屬 NPC 另行設定。 */
+/* 寒梅玉珮 — ES2 原始護具資料。梅夫人在冷梅莊劍士進階任務中交給玩家（d/swaylan/lunmay/npc/may_wife.c）。 */
 #include <ansi.h>
 #include <armor.h>
 

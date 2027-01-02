@@ -1,4 +1,5 @@
-// /d/xueshan/npc/obj/python_gall.c — 千年白蟒身上的蛇膽。交給風城李儒，換一封給柳清清的信（柳家拳法）。
+// /d/xueshan/npc/obj/python_gall.c — 千年白蟒身上的蛇膽。交給風城李儒，換一封給柳清清的信（柳家拳法）；
+// 冷梅莊劍士進階時交給榮府歐陽鐘煉九轉冰心丹（d/rongfu/npc/ou_yang_zhong.c，認 liuh_ken_gall 記號）。
 
 inherit ITEM;
 

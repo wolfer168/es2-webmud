@@ -15,7 +15,8 @@ private void create()
     art_name  = "冷梅劍法";
     art_usage = "sword";
     art_desc  = "冷梅莊的看家劍法，攻守兼備；招架得手後能順勢反擊，"
-                + "配合寒梅心法的明鏡止水，更能使出精義【寒霜三千里】。";
+                + "配合寒梅心法的明鏡止水，更能使出精義【寒霜三千里】。"
+                + "冷梅莊劍士另有寒霜劍氣，九成功力出手時拆招卸力更重。";
     art_bonus = 0;
 
     moves = ({
@@ -62,8 +63,38 @@ int in_mirror(object me)
     return me->query_temp("hainmay/mirror") && me->skill_mapped("force") == "hainmay force";
 }
 
+/* ------------------------------------------------------------------
+ * 冷梅莊劍士（進階，使用者定案 2027-01-02；設計見 docs/martial_arts/冷梅莊_劍士進階.md）
+ * 古大叔起頭的任務完成後，梅影風在人物身上記 lunmay_swordsman/stage = 6。
+ * ------------------------------------------------------------------ */
+int is_swordsman(object me)
+{
+    return objectp(me) && me->query("lunmay_swordsman/stage") >= 6
+        && me->query("custom_faction") == "fighter.lunmay";
+}
+
+/* 劍士、內功 enable 寒梅心法、作戰功力九成以上（舊站「內力>=90」）。 */
+int full_power(object me)
+{
+    int ratio;
+
+    if( !is_swordsman(me) || me->skill_mapped("force") != "hainmay force" ) return 0;
+    if( !(ratio = me->query("force_ratio")) ) ratio = 75;
+    return ratio >= 90;
+}
+
+/* 拆招卸力：劍士九成功力以上時，格擋力道上限 ×2（feature/char/combat.c 的 parry_multiplier 接口）。 */
+int parry_multiplier(object me) { return full_power(me) ? 2 : 1; }
+
+/* 寒霜劍氣：劍士的寒霜三千里另外多這一擊，平常一招的 150%，可閃躲、不能格擋，算冰寒傷害。 */
+mapping frost_qi = ([
+    "name": "寒霜劍氣", "attack": 8, "defense": 0, "force": 2, "bonus": 0, "damage_type": "刺傷",
+    "element": "ice",
+    "action": "$N趁$n身上白霜未化﹐劍鋒一轉﹐一縷森寒劍氣直取$n的$l",
+]);
+
 /* 寒霜三千里：冷梅劍法 100 級起，明鏡止水狀態下，右手出招前判定；
- * 機率 30% × 冷梅劍法/200。對手停頓 2 回合，沒有傷害。 */
+ * 機率 30% × 冷梅劍法/200。對手停頓 2 回合；劍士再多一記寒霜劍氣。 */
 void attack_using(object me, object opponent, object weapon)
 {
     if( opponent && me->query_skill("lunmay", 1) >= 100 && in_mirror(me)
@@ -72,8 +103,10 @@ void attack_using(object me, object opponent, object weapon)
             + (objectp(weapon) ? weapon->name() : "劍") + "劍刃嗤嗤做響﹐"
             + "$n全身瞬間蒙上一層白霜！" NOR "\n\n", me, opponent, 1);   // 整句一行、不自動斷行（2026-10-31）
         opponent->start_busy(2);
+        if( is_swordsman(me) && objectp(opponent) )
+            special_hit(me, opponent, weapon, frost_qi, 150, 0, HIT_NO_PARRY);
     }
-    ::attack_using(me, opponent, weapon);
+    if( objectp(opponent) ) ::attack_using(me, opponent, weapon);
 }
 
 /* 招架：拆招卸力敘述（$n 是招架者，$N 是攻擊者）。 */
@@ -93,10 +126,11 @@ string parry_message(object me, object attacker, int full)
 }
 
 /* 招架反擊：格擋成功（含完全擋下）後，機率 50% × 冷梅劍法/200，右手持劍才會發動。
- * 反擊兩下，不能閃躲、格擋，防具照樣減傷；耗精合計等於一次普攻。 */
+ * 反擊兩下，不能閃躲、格擋，防具照樣減傷；耗精合計等於一次普攻。
+ * 劍士九成功力以上時，每下是平常一招的 150%（舊站「以較高攻擊能力和傷害力攻擊對手兩次」）。 */
 void counter_attack(object me, object attacker, object weapon)
 {
-    int *ratios = ({}), i;
+    int *ratios = ({}), i, pct;
 
     if( !objectp(me) || !objectp(attacker) || !living(me) ) return;
     if( environment(me) != environment(attacker) ) return;
@@ -105,9 +139,10 @@ void counter_attack(object me, object attacker, object weapon)
     if( !me->is_fighting(attacker) ) return;
 
     message_vision("$N架開$n的攻擊﹐順勢舞出二道寒冷的劍氣直指$n週身要害！\n", me, attacker, 1);
+    pct = full_power(me) ? 150 : 100;
     for( i = 0; i < 2; i++ ) {
         if( !objectp(attacker) ) break;
-        special_hit(me, attacker, weapon, 0, 100, i ? 0 : 100, HIT_MUST | HIT_SILENT);
+        special_hit(me, attacker, weapon, 0, pct, i ? 0 : 100, HIT_MUST | HIT_SILENT);
         ratios += ({ kee_ratio(attacker) });
     }
     foreach(i in ratios) show_status(attacker, i);
