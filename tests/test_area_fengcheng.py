@@ -174,5 +174,5 @@ def test_chen_sells_small_wooden_weapons():
             grips.append('twohanded ' + kind)
         listed = ', '.join(f'"{g}"' for g in grips)
         assert f'init_damage(1, 1, 1, 0, {listed});' in s and f'set("wield_as", ({{ {listed} }}));' in s
-        assert f'({{ "wood {noun}", "{noun}" }})' in s
+        assert f'({{ "wooden {noun}", "{noun}" }})' in s
         assert 'set("value", 100);' in s and 'roll_affix' not in s

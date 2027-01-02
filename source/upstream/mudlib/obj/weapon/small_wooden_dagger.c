@@ -6,7 +6,7 @@ inherit F_DAGGER;
 
 void create()
 {
-    set_name("小木匕", ({ "wood dagger", "dagger" }));
+    set_name("小木匕", ({ "wooden dagger", "dagger" }));
     set_weight(1000);
     init_damage(1, 1, 1, 0, "dagger", "secondhand dagger");
 
