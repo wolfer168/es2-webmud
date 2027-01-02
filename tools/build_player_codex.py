@@ -878,7 +878,7 @@ def main(out):
         'overview': json.loads((ROOT / 'web' / 'world_area_map.json').read_text(encoding='utf-8')),
         'attrCalc': attr_calc_data(skill_by_code), 'levelCalc': level_calc_data(), 'weaponKinds': bc.WEAPON_KIND, 'slots': bc.SLOT, 'affixes': load_affixes(), 'story': load_story(),
         'counts': {'rooms': len(out_rooms), 'areas': len(areas), 'npcs': len(out_npcs), 'factions': len(out_factions),
-                   'skills': len(out_skills), 'weapons': len([w for w in out_items['weapons'] if not w.get('affix')]), 'armors': len(out_items['armors']),
+                   'skills': len(out_skills), 'weapons': len(out_items['weapons']), 'armors': len(out_items['armors']),
                    'items': len(out_items['items'])},
     }
     blob = json.dumps(pdata, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')

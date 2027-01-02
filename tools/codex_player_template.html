@@ -538,8 +538,8 @@ html.embed .tools { padding-top: 10px; }
   // 「唯一」分類：有唯一屬性的武器／防具另外集中列一份，原本的分類照樣列（使用者指示，2027-01-02）
   const isUnique = it => (it.flags || []).includes('唯一');
   function renderWeapons() {
-    // 會出詞綴的一般武器不列進武器列表，只在「詞綴」分類寫名稱（使用者指示，2026-12-27）
-    const list = D.weapons.filter(w => !w.affix);
+    // 會出詞綴的一般武器也列進武器列表（2026-12-27 曾拿掉，使用者 2027-01-02 指示加回）
+    const list = D.weapons;
     const kinds = Object.keys(D.weaponKinds).filter(k => list.some(w => w.kind === k));
     const groups = [['all', '全部', list.length]].concat(kinds.map(k => [k, D.weaponKinds[k], list.filter(w => w.kind === k).length]));
     if (list.some(isUnique)) groups.push(['unique', '唯一', list.filter(isUnique).length]);
@@ -1086,7 +1086,7 @@ html.embed .tools { padding-top: 10px; }
     if (item && itemById[item.dataset.item]) {
       closeNpc();
       const x = itemById[item.dataset.item];
-      go(x.tab, { open: x.it.id, sub: Object.assign(state.sub, { [x.tab]: x.it.affix ? 'affix' : 'all' }) });
+      go(x.tab, { open: x.it.id, sub: Object.assign(state.sub, { [x.tab]: 'all' }) });
       return;
     }
     const sk = t.closest('[data-skill]');
