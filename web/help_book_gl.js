@@ -9,7 +9,7 @@ const FS=`#version 300 es
 precision highp float;in vec2 t;in vec2 s;uniform sampler2D img;uniform int kind;out vec4 o;
 void main(){
   if(kind==1){vec2 d=max(abs(t)-vec2(1.),0.);float a=smoothstep(1.,0.,length(d))*s.x;o=vec4(0.,0.,0.,a);return;}
-  vec4 k=texture(img,t);float b=s.x;
+  vec4 k=texture(img,t,-.6);float b=s.x;
   vec3 m=mix(vec3(.34,.22,.13),vec3(1.),clamp(b,0.,1.))*max(b,1.);
   o=vec4(k.rgb*m*k.a,k.a)*s.y;}`;
 
@@ -17,10 +17,12 @@ const unit=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l);};
 const SUN=unit([-.42,-.5,.86]);
 const image=src=>new Promise(done=>{const i=new Image();i.onload=()=>done(i);i.onerror=()=>done(null);i.src=src;});
 
-export function createBook(canvas,onReady){
+// drawContent(x,第幾頁,寬,高)：把內頁的字畫上去（help_book_page.js）
+export function createBook(canvas,onReady,drawContent){
   const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true});
   if(!gl)return null;
-  let prog,loc,buf,tex={},art={},lost=false,size={W:0,H:0},labels={};
+  let prog,loc,buf,tex={},art={},lost=false,size={W:0,H:0},paperArt=null,pageKey='',pageW=0,pageH=0;
+  const pages=new Map(),KEEP=16;                // 畫好的內頁貼圖：只留最近用到的幾頁
 
   function init(){
     prog=gl.createProgram();
@@ -114,18 +116,12 @@ export function createBook(canvas,onReady){
     }
   }
   // 紙：舊紙色、細細的纖維、四邊略深。中縫的暗處由光影計算，不畫在紙上。
-  function drawPaper(x,w,h,title,no,font){
-    x.fillStyle='#e8d8b6';x.fillRect(0,0,w,h);
+  function drawPaper(x,w,h){
+    x.fillStyle='#efe2c4';x.fillRect(0,0,w,h);
     grain(x,w,h,5200,.075,1.5);
     for(const [a,b,c,d] of [[w,0,w-46,0],[0,0,0,34],[0,h,0,h-40]]){
       const g=x.createLinearGradient(a,b,c,d);g.addColorStop(0,'rgba(140,95,45,.26)');g.addColorStop(1,'rgba(140,95,45,0)');x.fillStyle=g;x.fillRect(0,0,w,h);
     }
-    if(!title)return;
-    const serif='"Noto Serif TC","PMingLiU",serif',cx=w*.53,top=font*3;
-    x.textAlign='center';x.textBaseline='middle';x.fillStyle='#8f2f1c';x.font=`700 ${font*1.3}px ${serif}`;
-    x.fillText([...title].join('\u200a'),cx,top);
-    x.fillStyle='rgba(110,70,35,.45)';x.fillRect(w*.14,top+font*1.5,w*.78,1);
-    x.fillStyle='#6d5236';x.font=`${font*.95}px ${serif}`;x.fillText(no,cx,h-font*2);
   }
   function drawTab(x,text,c0,c1){
     const g=x.createLinearGradient(0,0,60,0);g.addColorStop(0,c0);g.addColorStop(.5,c1);g.addColorStop(1,c0);
@@ -134,33 +130,45 @@ export function createBook(canvas,onReady){
     [...text].forEach((ch,i)=>x.fillText(ch,42,22+i*24));
   }
 
-  function dress(W,H,titles){
-    size={W,H};labels.titles=titles;
+  const density=()=>Math.min(2,Math.max(1.5,window.devicePixelRatio||1));
+  function dress(W,H){                            // 封面照書的大小重畫
+    size={W,H};
     if(lost)return;
-    const k=Math.min(2,Math.max(1.5,window.devicePixelRatio||1)),pw=W-LIP,ph=H-2*LIP,font=clamp(W/30,13,20);
-    upload('cover',sheet(W,H,k,x=>drawCover(x,W,H)));
-    upload('blank',sheet(pw,ph,1,x=>drawPaper(x,pw,ph)));
-    titles.forEach((s,i)=>upload('page'+i,sheet(pw,ph,k,x=>drawPaper(x,pw,ph,s,String(i+1),font))));
+    upload('cover',sheet(W,H,density(),x=>drawCover(x,W,H)));
     if(!tex.home){
+      upload('blank',sheet(540,700,1,x=>drawPaper(x,540,700)));
       upload('home',sheet(60,92,3,x=>drawTab(x,'回首頁','#75200f','#ab3b25')));
       upload('close',sheet(60,68,3,x=>drawTab(x,'關閉','#331a0b','#5f381b')));
       const plain=sheet(64,64,1,x=>{x.fillStyle='#8b4e22';x.fillRect(0,0,64,64);});
       upload('leather',art.leather||plain,true);upload('edge',art.edge||plain,true);
     }
   }
+  // 內頁用到才畫；書的大小或字的大小變了（key 不同）就重畫。quick：快速翻過去的頁，畫粗一點就好。
+  function setPages(W,H,key){pageW=W-LIP;pageH=H-2*LIP;pageKey=key;}
+  function pageTexture(i,quick){
+    const name='page'+i,had=pages.get(i);
+    if(had&&tex[name]&&had.key===pageKey&&(quick||!had.quick)){pages.delete(i);pages.set(i,had);return tex[name];}
+    paperArt??=sheet(540,700,1.5,x=>drawPaper(x,540,700));
+    upload(name,sheet(pageW,pageH,quick?1:density(),x=>{x.drawImage(paperArt,0,0,pageW,pageH);drawContent(x,i,pageW,pageH);}));
+    pages.delete(i);pages.set(i,{key:pageKey,quick:!!quick});
+    for(const old of pages.keys()){if(pages.size<=KEEP)break;gl.deleteTexture(tex['page'+old]);delete tex['page'+old];pages.delete(old);}
+    return tex[name];
+  }
+  const prepare=(i,quick)=>{if(!lost)pageTexture(i,quick);};
+  const refresh=i=>{pages.delete(i);onReady();};   // 插圖載好了，那一頁重畫
   init();
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;});
-  canvas.addEventListener('webglcontextrestored',()=>{lost=false;init();if(size.W)dress(size.W,size.H,labels.titles);onReady();});
+  canvas.addEventListener('webglcontextrestored',()=>{lost=false;pages.clear();init();if(size.W)dress(size.W,size.H);onReady();});
   Promise.all(['/help_leather.jpg','/help_cover.png','/help_edge.jpg'].map(image)).then(([leather,dragon,edge])=>{
     art={leather,dragon,edge};
     if(tex.home&&!lost){gl.deleteTexture(tex.home);delete tex.home;}
-    if(size.W)dress(size.W,size.H,labels.titles);
+    if(size.W&&!lost)dress(size.W,size.H);
     onReady();
   });
-  document.fonts?.ready.then(()=>{if(size.W){dress(size.W,size.H,labels.titles);onReady();}});
+  document.fonts?.ready.then(()=>{if(size.W){dress(size.W,size.H);onReady();}});
 
   // ---------- 畫一格 ----------
-  // pose：{side,o,f,cx,yaw,tilt,left,page,leaf:{t,from,to,page}}；origin 是書的中心在畫面上的位置。
+  // pose：{side,o,f,cx,yaw,tilt,left,page,leaves:[{t,from,to,page,fade}]}（leaves：正在翻的紙，由先翻到後翻排）；origin 是書的中心在畫面上的位置。
   // 回傳投影後的外框點、中縫與書籤的位置，讓滑鼠知道點在哪裡。
   function draw(pose,{W,H,k,x,y,tabs}){
     const vw=window.innerWidth,vh=window.innerHeight,dpr=Math.min(2,window.devicePixelRatio||1);
@@ -216,14 +224,14 @@ export function createBook(canvas,onReady){
     };
     // 紙面的亮度：天光被另一半的書、中縫與翻起來的那張紙擋掉多少
     const paper=v=>.3+.74*v,limit=(pts,b)=>[...pts.filter((_,i)=>i%4===0),pts[N],[b.h[0]+b.d[0]*W,b.h[1]+b.d[1]*W]];
-    let lines=null;
-    if(pose.leaf){
-      const {t,from,to}=pose.leaf,arg=f=>({side:'cover',o:1,f,w:W,k});
-      lines={from:section(arg(from)),to:section(arg(to))};lines.mid=leaf(lines.from,lines.to,t);
-    }
-    const over=lines?[lines.mid.slice(2)]:[],flat=S.left.top.map(()=>1);
-    const shL=la>.01&&pose.o>.02?shadeLine(L.top,true,[limit(R.top,R),...over]).map(paper):flat;
-    const shR=pose.o>.02?shadeLine(R.top,false,[limit(L.top,L),...over]).map(paper):flat;
+    const moving=(pose.leaves||[]).map(l=>{
+      const arg=f=>({side:'cover',o:1,f,w:W,k}),a=section(arg(l.from)),b=l.to===l.from?a:section(arg(l.to));
+      return {...l,a,b,mid:leaf(a,b,l.t)};
+    });
+    // 先翻的在左、後翻的在右：左疊只會被第一張擋住，右疊只會被最後一張擋住
+    const first=moving[0],last=moving[moving.length-1],flat=S.left.top.map(()=>1),over=m=>m?[m.mid.slice(2)]:[];
+    const shL=la>.01&&pose.o>.02?shadeLine(L.top,true,[limit(R.top,R),...over(first)]).map(paper):flat;
+    const shR=pose.o>.02?shadeLine(R.top,false,[limit(L.top,L),...over(last)]).map(paper):flat;
 
     // 書下的影子：畫在桌面上，隨攤開、翻身改變寬窄
     const xs0=[L,R].slice(la<.5?1:0).flatMap(b=>[b.h[0],b.h[0]+b.d[0]*W]).concat(S.arc.map(p=>p[0]));
@@ -258,11 +266,12 @@ export function createBook(canvas,onReady){
         ty+=th+10;
       }
     }
-    // 翻起來的那張紙：上下角的快慢差一點點，紙才有扭轉的感覺
-    if(lines){
-      const {t,page,fade=1}=pose.leaf,rows=8,grid=[];
-      for(let j=0;j<=rows;j++)grid.push(leaf(lines.from,lines.to,t,.5,.1*(j/rows-.5)));
-      const near=[limit(L.top,L),limit(R.top,R)],mid=lines.mid;
+    // 翻起來的紙：上下角的快慢差一點點，紙才有扭轉的感覺
+    moving.forEach((m,at)=>{
+      const {t,page,fade=1,a:from,b:to,mid}=m,rows=moving.length>1?4:8,grid=[];
+      for(let j=0;j<=rows;j++)grid.push(leaf(from,to,t,.5,.1*(j/rows-.5)));
+      const thin=q=>q?q.mid.filter((_,i)=>i>1&&i%4===0):null;
+      const near=[thin(moving[at-1])||limit(L.top,L),thin(moving[at+1])||limit(R.top,R)];
       const front=shadeLine(mid,false,near,4),rear=shadeLine(mid,true,near,4);
       const tone=(a,b)=>i=>Math.min(1.04,paper(a[i])+.17*b[i]);      // 紙會透一點光；平躺時和底下的頁一樣亮，頭尾才接得上
       for(const [name,sh,flip] of [['page'+page,tone(front,rear),1],['blank',tone(rear,front),-1]])job(name,fade,put=>{
@@ -270,7 +279,7 @@ export function createBook(canvas,onReady){
           for(let i=1;i<=N;i++){const a=grid[j][i-1],b=grid[j][i],c=grid[j+1][i],d=grid[j+1][i-1];
             quad(put,[[a[0],y0,a[1]],(i-1)/N,j/rows,sh(i-1)],[[b[0],y0,b[1]],i/N,j/rows,sh(i)],[[c[0],y1,c[1]],i/N,(j+1)/rows,sh(i)],[[d[0],y1,d[1]],(i-1)/N,(j+1)/rows,sh(i-1)]);}}
       },{cull:flip});
-    }
+    });
     if(!lost){
       gl.viewport(0,0,canvas.width,canvas.height);gl.depthMask(true);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       gl.uniform2f(loc.view,vw,vh);gl.uniform2f(loc.mid,x,y);
@@ -280,14 +289,28 @@ export function createBook(canvas,onReady){
         gl[shadow?'disable':'enable'](gl.DEPTH_TEST);gl.uniform1i(loc.kind,shadow?1:0);
         if(j.cull){gl.enable(gl.CULL_FACE);gl.cullFace(j.cull>0?gl.FRONT:gl.BACK);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-1,-2);}
         else{gl.disable(gl.CULL_FACE);gl.disable(gl.POLYGON_OFFSET_FILL);}
-        if(!shadow)gl.bindTexture(gl.TEXTURE_2D,tex[j.name]||tex.blank);
+        if(!shadow)gl.bindTexture(gl.TEXTURE_2D,j.name.startsWith('page')?pageTexture(+j.name.slice(4),moving.length>1):tex[j.name]||tex.blank);
         gl.drawArrays(gl.TRIANGLES,j.start,j.count);
       }
     }
     const pts=[],corner=(p)=>{for(const yy of [0,H])pts.push(screen(place(p[0],yy,p[1])));};
     for(const b of la<.5?[R]:[L,R])for(const h of [-B,b.t])for(const s of [0,W])corner([b.h[0]+b.d[0]*s+b.n[0]*h,b.h[1]+b.d[1]*s+b.n[1]*h]);
     if(pose.o<.5)S.arc.forEach(corner);
-    return {points:pts,gutter:[0,H].map(yy=>screen(place(R.top[0][0],yy,R.top[0][1]))),tabs:tabAt};
+    // 畫面上的一點落在右頁的哪裡：回傳橫、直兩個 0～1 的比例，不在頁上就是 null
+    const pick=(px,py)=>{
+      const rows=8,at=(i,j)=>screen(place(R.top[i][0],mix(top,bot,j/rows),R.top[i][1]));
+      for(let i=1;i<=N;i++)for(let j=0;j<rows;j++){
+        const a=at(i-1,j),b=at(i,j),c=at(i,j+1),d=at(i-1,j+1);
+        for(const [p,q,r,uv] of [[a,b,c,(m,n)=>[m+n,n]],[a,d,c,(m,n)=>[n,m+n]]]){   // 每格切成兩個三角形來算
+          const e=(q[0]-p[0])*(r[1]-p[1])-(r[0]-p[0])*(q[1]-p[1]);
+          if(Math.abs(e)<1e-6)continue;
+          const m=((px-p[0])*(r[1]-p[1])-(r[0]-p[0])*(py-p[1]))/e,n=((q[0]-p[0])*(py-p[1])-(px-p[0])*(q[1]-p[1]))/e;
+          if(m>=-1e-6&&n>=-1e-6&&m+n<=1+1e-6){const [u,v]=uv(m,n);return [(i-1+u)/N,(j+v)/rows];}
+        }
+      }
+      return null;
+    };
+    return {pick,points:pts,gutter:[0,H].map(yy=>screen(place(R.top[0][0],yy,R.top[0][1]))),tabs:tabAt};
   }
-  return {draw,dress};
+  return {draw,dress,setPages,prepare,refresh};
 }

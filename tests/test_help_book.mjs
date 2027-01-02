@@ -1,6 +1,8 @@
 // 網頁說明書的立體形狀（web/help_book_shape.js）。設計文件：docs/WEB_HELP_BOOK.md
 import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
 import {section,leaf,skylight,LIP} from '../web/help_book_shape.js';
+import {layout,linkAt,PDF_W,PDF_H,MIN_W,MIN_H} from '../web/help_book_page.js';
 
 const W=540,near=(a,b,tol,msg)=>assert.ok(Math.hypot(a[0]-b[0],a[1]-b[1])<=tol,`${msg}: ${a} ${b}`);
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -35,4 +37,26 @@ for(let i=1;i<=50;i++){
 assert.ok(Math.abs(skylight([0,0],Math.PI/2,[])-1)<1e-9,'沒有東西擋著就是全亮');
 assert.ok(skylight([0,0],Math.PI/2,[[[200,0],[100,150],[-100,150]]])<.6,'上面有紙蓋著會變暗');
 assert.ok(Math.abs(skylight([0,0],Math.PI/2,[[[200,-5],[0,-9],[-200,-5]]])-1)<1e-9,'墊在下面的紙不擋光');
+
+// 內頁：連結都通到有的頁；拉到最窄、最矮時，每一頁的字仍都在紙上
+const DIR=new URL('../web/help_book/',import.meta.url),book=JSON.parse(readFileSync(new URL('pages.json',DIR)));
+assert.ok(book.pages.length>100&&book.w===PDF_W&&Math.abs(book.h-PDF_H)<.01,'頁面大小和 PDF 一樣');
+const wide=s=>[...s].reduce((n,c)=>n+(c.codePointAt(0)>0x2e7f?1:.5),0);
+for(const zoom of [.7,1,1.5])for(const [w,h] of [[PDF_W,PDF_H],[MIN_W,PDF_H],[PDF_W,MIN_H],[PDF_W*1.6,PDF_H*1.3]]){
+  const lay=layout(w*zoom,h*zoom,zoom);
+  assert.ok(lay.foot<h&&lay.mid>0&&lay.mid<w);
+  book.pages.forEach((p,i)=>{for(const [f,size,,x,y,text] of p.r){
+    const where=`第 ${i+book.first} 頁「${text}」`;
+    assert.ok(x+lay.dx>15&&(f!=='mono'||x+lay.dx+wide(text)*size<w-3),where+'超出左右');
+    assert.ok(y+lay.dy-size*.9>3&&y+lay.dy<lay.foot-9,where+'超出上下或壓到頁碼');
+  }});
+}
+const flat=layout(PDF_W,PDF_H,1);
+assert.ok(Math.abs(flat.dx)<1e-9&&flat.dy===0,'原本大小時位置和 PDF 一樣');
+book.pages.forEach((p,i)=>{
+  assert.ok(p.t,`第 ${i+book.first} 頁沒有頁名`);
+  for(const [x,y,w,h,to] of p.l||[])assert.ok(book.pages[to]&&linkAt(p,flat,x+w/2,y+h/2)>=0,`第 ${i+book.first} 頁的連結`);
+  for(const [name] of p.i||[])assert.ok(existsSync(new URL(name+'.webp',DIR)),name);
+});
+for(const f of ['zh','mono','line','serif'])assert.ok(existsSync(new URL(f+'.woff2',DIR)),f);
 console.log('help book ok');

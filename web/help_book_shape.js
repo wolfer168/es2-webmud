@@ -2,7 +2,8 @@
 // 書是一個沿高度拉長的剖面：x 往右、z 往讀者，原點在中縫。闔起、打開、翻到一半都用同一套公式算，
 // 所以書脊、紙頁、書皮永遠接在一起，動作中間不會跳。
 export const PAGES=120,BOARD=10,BULGE=30;      // 書頁總厚、封面紙板厚、書脊圓弧凸出
-export const LIP=5,GAP=22,RISE=130;            // 書皮比書頁多出的邊、攤開時中縫到書脊鉸鏈的距離、書頁從中縫隆起的寬度
+export const LIP=5,GAP=22,RISE=110;            // 書皮比書頁多出的邊、攤開時中縫到書脊鉸鏈的距離、書頁從中縫隆起的寬度
+const GUTTER=.64;
 export const N=44;                             // 一張紙切成幾段
 const {cos,sin,PI,hypot,atan2,min,max,exp}=Math;
 export const clamp=(v,lo,hi)=>min(max(v,lo),max(lo,hi));
@@ -32,12 +33,13 @@ export function section({side,o,f,w,k=1}){
   const rest={h:[g*o,0],d:[1,0],n:[0,1],t:T*(m>0?1-f:f)};
   const phi=PI*(.5+.5*o),chord=mix(T,2*g,o),c=[cos(phi),sin(phi)],inward=[c[1],-c[0]];
   const beta=PI*o,move={h:at(rest.h,c,chord,c,0),d:[cos(beta),sin(beta)],n:[sin(beta),-cos(beta)],t:T-rest.t};
-  const depth=.42*min(rest.t,move.t)*o;
+  // 中縫的高度跟著右疊走：字都在右頁，中縫夠高，靠中縫的字才不會被書頁的彎弧擠扁
+  const depth=GUTTER*(m>0?rest.t:move.t)*o;
   const gutter=at(rest.h,c,chord*mix(rest.t/T,.5,o),inward,depth);
   const flip=p=>[p[0]*m,p[1]];
   const half=b=>{
     const r=min(RISE*k,length*.6),end=at(b.h,b.d,r,b.n,b.t);
-    const c1=at(gutter,inward,mix(r*.35,b.t*.75,o),b.d,r*.08*o),c2=at(end,b.d,-r*.6,b.n,0),pts=[];
+    const c1=at(gutter,inward,mix(r*.35,max(0,b.t-depth)*.8,o),b.d,r*mix(0,.18,o)),c2=at(end,b.d,-r*.6,b.n,0),pts=[];
     for(let i=0;i<=28;i++)pts.push(bezier(gutter,c1,c2,end,i/28));
     pts.push(at(end,b.d,length,b.n,0));
     const top=resample(pts,length,N),reach=length-g*o*.9;
