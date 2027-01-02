@@ -4,7 +4,7 @@
 //   ask chen about 強化之術 → 條件夠了，他說三句話（遇到同好開心、樂意分享所學、教給玩家）後傳授。
 //   條件（程式內部）：法術（magic）60、等級 10、兵刃精熟（weapon mastery）經驗 50000。
 //   條件不夠時只說江湖口吻的婉拒，不提數字。
-// 另外販賣小木系列練習武器（/obj/weapon/），房間裡有玩家時每 5 tick 招呼一句（使用者指定，2027-01-02）。
+// 另外販賣小木系列練習武器（/obj/weapon/），房間裡有玩家時每 10 次呼吸（1 次呼吸＝1 tick）擲一次 random(101) > 80，中了才招呼一句（使用者指定，2027-01-02）。
 
 #include <ansi.h>
 #include <npc.h>
@@ -14,7 +14,7 @@ inherit F_VENDOR;
 
 #define SKILL_ID  "enhance"
 #define TICK      2   // 1 tick 約 2 秒
-#define HAWK      (5 * TICK)   // 每 5 tick 招呼一次
+#define HAWK      (10 * TICK)  // 每 10 次呼吸（tick）擲一次
 
 void create()
 {
@@ -53,7 +53,7 @@ void init()
         call_out("hawk", HAWK);
 }
 
-// 每 5 tick 招呼一句；房間裡沒有玩家就停，等下一位玩家進來再開始。
+// 每 10 次呼吸擲一次，random(101) > 80 才招呼一句；房間裡沒有玩家就停，等下一位玩家進來再開始。
 void hawk()
 {
     object *who;
@@ -62,7 +62,7 @@ void hawk()
     who = filter_array(all_inventory(environment()), (: userp :));
     if( !sizeof(who) ) return;
     // 打鬥、昏迷，或正在傳授強化之術時不插話。
-    if( living(this_object()) && !is_fighting()
+    if( random(101) > 80 && living(this_object()) && !is_fighting()
     &&  !sizeof(filter_array(who, (: $1->query_temp("fengcheng/chen_teaching") :))) )
         command("say 強化之術不好修習，貧道便賣些基礎武器讓你們練習。");
     call_out("hawk", HAWK);

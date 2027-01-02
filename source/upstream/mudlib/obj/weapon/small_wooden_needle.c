@@ -6,7 +6,7 @@ inherit F_NEEDLE;
 
 void create()
 {
-    set_name("小木刺", ({ "small wooden needle", "needle" }));
+    set_name("小木刺", ({ "wood needle", "needle" }));
     set_weight(500);
     init_damage(1, 1, 1, 0, "needle", "secondhand needle");
 
