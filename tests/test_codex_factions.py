@@ -81,3 +81,33 @@ def test_offhand_basic_skill_follows_main_hand(codex):
     for main, off in (('劍術', '左手劍術'), ('刀法', '左手刀法'), ('斧術', '左手斧術'), ('錐法', '左手錐法'),
                       ('單手槍法', '左手槍法'), ('杖法', '左手杖法'), ('鎚法', '左手鎚法'), ('針術', '左手針術')):
         assert order.index(off) == order.index(main) + 1
+
+
+def test_unique_category_for_weapons_and_armors(codex):
+    """武器、防具各有「唯一」分類，原本的分類照樣列（使用者指示，2027-01-02）。"""
+    _, data = codex
+    for kind, slot in (('weapons', 'kind'), ('armors', 'slot')):
+        uniq = [i for i in data[kind] if '唯一' in i['flags']]
+        assert uniq
+        assert all(i[slot] for i in uniq)
+    page = (ROOT / 'tools/codex_player_template.html').read_text(encoding='utf-8')
+    assert page.count("groups.push(['unique', '唯一'") == 2
+
+
+def test_every_sold_weapon_is_listed(codex):
+    """走得到的商人賣的武器都要列在圖鑑，會出詞綴的也不例外（使用者指示，2027-01-02）。"""
+    mod, data = codex
+    bc = mod.bc
+    col = bc.collect()
+    weapons = {w['id']: w for w in col['weapons']}
+    placed = {p for r in mod.reachable(col['rooms']) - bc.MAP_HIDE for p in col['rooms'][r]['objects']}
+    sold = set()
+    for nid in placed & set(col['npcs']):
+        code = bc.strip_comments(bc.read(ROOT / col['npcs'][nid]['file']))
+        sold |= set(bc.path_mapping(bc.set_value(code, 'merchandise'), nid)) & set(weapons)
+    listed = {(w['name'], w['ids'][0]) for w in data['weapons'] if any(k == 'shop' for k, _ in w['src'])}
+    assert sold
+    assert not {(weapons[p]['name'], weapons[p]['ids'][0]) for p in sold} - listed
+    assert data['counts']['weapons'] == len(data['weapons'])
+    page = (ROOT / 'tools/codex_player_template.html').read_text(encoding='utf-8')
+    assert '!w.affix' not in page
