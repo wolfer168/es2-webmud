@@ -24,6 +24,7 @@ void create()
 		"/obj/bottle": 5,
 		"/custom/item/scroll/blank": 1000,	// 空白符紙（2026-10-24）
 		"/d/npc/obj/bait" : 500,   // 魚餌（釣魚用）
+		"/d/snow/npc/obj/broom" : 20,   // 掃把（清風刀任務，青邪宮阿畋要的，2027-01-02）
 	]));
 	set("chat_chance", 5);
 	set("chat_msg", ({
