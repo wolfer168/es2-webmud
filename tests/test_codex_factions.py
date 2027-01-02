@@ -81,3 +81,14 @@ def test_offhand_basic_skill_follows_main_hand(codex):
     for main, off in (('劍術', '左手劍術'), ('刀法', '左手刀法'), ('斧術', '左手斧術'), ('錐法', '左手錐法'),
                       ('單手槍法', '左手槍法'), ('杖法', '左手杖法'), ('鎚法', '左手鎚法'), ('針術', '左手針術')):
         assert order.index(off) == order.index(main) + 1
+
+
+def test_unique_category_for_weapons_and_armors(codex):
+    """武器、防具各有「唯一」分類，原本的分類照樣列（使用者指示，2027-01-02）。"""
+    _, data = codex
+    for kind, slot in (('weapons', 'kind'), ('armors', 'slot')):
+        uniq = [i for i in data[kind] if '唯一' in i['flags']]
+        assert uniq
+        assert all(i[slot] for i in uniq)
+    page = (ROOT / 'tools/codex_player_template.html').read_text(encoding='utf-8')
+    assert page.count("groups.push(['unique', '唯一'") == 2
