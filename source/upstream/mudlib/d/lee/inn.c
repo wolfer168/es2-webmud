@@ -15,8 +15,7 @@ LONG
     );
     set("objects", ([
         "/d/lee/npc/waiter" : 1,
-        "/d/lee/npc/lee_teller" : 1,
-        "/d/lee/npc/tu_feng_ling" : 1     // 幻霧觀觀主（使用者指示，2026-10-25）
+        "/d/lee/npc/lee_teller" : 1
     ]));
     set("exits", ([
         "east" : __DIR__"street2"
