@@ -6,6 +6,8 @@ CUSTOM NPC (NEW). 設定來源：使用者提供（外觀敘述、裝備、技�
 冷梅劍法不再傳授，要到冷梅莊前院自行練穿環（d/swaylan/lunmay/front_yard.c）。武功見 docs/martial_arts/冷梅莊_劍士武功.md。
 戰鬥行為（使用者定案，2026-10-28）：開打即進入明鏡止水之境；精氣神或 HP 任一項低於一成時
 服九轉冰心丹補滿（每次重生最多四次）。
+冷梅莊劍士進階（使用者定案，2027-01-02；docs/martial_arts/冷梅莊_劍士進階.md）：收下梅夫人給的寒梅玉珮，
+點撥劍法、膽識 +2、稱號改「冷梅莊劍士」，再把玉珮交還玩家。對話照舊站劍士任務紀錄，交還玉珮一段新補。
 */
 #include <npc.h>
 #include <command.h>
@@ -15,6 +17,11 @@ inherit F_FIGHTER;
 #define FACTION         "fighter.lunmay"
 #define WHITE_GIRTH     "/d/swaylan/lunmay/npc/obj/white_girth"
 #define SILVER_GIRTH    "/d/npc/obj/silver_girth"
+
+#define TICK 2
+#include "/d/npc/storm_chaser.h"
+#include "/d/npc/lunmay_swordsman.h"
+#define LS_JADE "/d/swaylan/lunmay/npc/obj/lunmay_jade"
 
 
 void create()
@@ -172,4 +179,59 @@ int acquire_skill(object me, string skill)
     me->improve_skill_exact(skill, me->skill_threshold(skill, 1) - me->query_learn(skill));
     tell_object(me, CYN + "梅影風將「" + to_chinese(skill) + "」的入門要訣傳授給你。\n" NOR);
     return 1;
+}
+
+// ------------------------------------------------------------------
+// 冷梅莊劍士進階：收寒梅玉珮、點撥劍法，再把玉珮交還
+// ------------------------------------------------------------------
+
+int accept_object(object who, object ob)
+{
+    if( base_name(ob) != LS_JADE ) return 0;
+    if( !userp(who) || ls_stage(who) != 5 || !ls_disciple(who) || sc_busy(who) || is_fighting() ) return 0;
+    ls_set_stage(who, 6);     // 先記下，免得說話中途有人走開就卡住
+    sc_start_lines(who, ({
+        ({ "act", "接過玉珮，微笑道﹕此藥真是雪中送炭啊 ...", 1 }),
+        ({ "act", "接著說道﹕就讓為師再點撥一下你的劍法 ...", 1 }),
+        ({ "cyn", "$N抽出腰間配劍，將冷梅劍法的真諦演示了一遍 ...", 1 }),
+        ({ "act", "微笑著說﹕至於能否領悟就看你的悟性了。", 0 }),
+        ({ "call", "become_swordsman", 1 }),
+        ({ "cyn", "$N低頭看著玉珮上的梅花，出神了片刻，又把它遞還給$n。", 0 }),
+        ({ "act", "說道﹕這是你師母的一番心意，你就好生收著吧。", 0 }),
+        ({ "call", "return_jade", 0 }),
+    }));
+    call_out("finish_anyway", 30, who);
+    return 1;
+}
+
+void become_swordsman(object who)
+{
+    if( !objectp(who) || who->query("lunmay_swordsman/promoted") ) return;
+    who->set("lunmay_swordsman/promoted", 1);
+    who->set_attr("cor", who->query_attr("cor", 1) + 2);
+    who->set("title", "冷梅莊劍士");
+    tell_object(who, HIY "你領悟了冷梅劍法的真諦，膽識有所提高！(+2)\n" NOR);
+}
+
+void return_jade(object who)
+{
+    object jade;
+
+    // 玉珮收下後先留在身上，說完話再交還。
+    if( !objectp(who) ) return;
+    if( !objectp(jade = present("lunmay jade", this_object())) ) return;
+    if( environment(who) == environment() )
+        message_vision(CYN "$N交給$n一條寒梅玉珮。\n" NOR, this_object(), who);
+    if( !jade->move(who) ) jade->move(environment(who));
+}
+
+/* 說話中途玩家走開：屬性、稱號與玉珮照樣給，不讓進度卡住。 */
+void finish_anyway(object who)
+{
+    if( !objectp(who) ) return;
+    become_swordsman(who);
+    if( present("lunmay jade", this_object()) ) {
+        tell_object(who, CYN "梅影風差人把寒梅玉珮送還給你。\n" NOR);
+        return_jade(who);
+    }
 }

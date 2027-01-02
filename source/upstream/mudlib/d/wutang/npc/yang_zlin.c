@@ -1,6 +1,8 @@
 // /d/wutang/npc/yang_zlin.c — 五堂鎮 NPC：冷梅莊一代弟子 楊子陵（依五堂鎮設計表）。
 // 追風劍任務（使用者定案，2027-01-01；docs/AREA_XUESHAN.md）：梅嵐武託話後，跟他說「追風劍」，
 // 他叫你去河邊找釣魚的老伯。對話照舊站 es2tips〈青絲釣竿 + 追風劍 + 霹靂雷火彈〉。
+// 冷梅莊劍士進階（使用者定案，2027-01-02）：古大叔託話後，跟他說「藥材」或「夫人」，
+// 他說出雪山蛇膽與榮府歐陽總管。對話照舊站劍士任務紀錄。
 
 #include <npc.h>
 inherit F_FIGHTER;
@@ -8,6 +10,7 @@ inherit F_FIGHTER;
 
 #define TICK 2
 #include "/d/npc/storm_chaser.h"
+#include "/d/npc/lunmay_swordsman.h"
 
 void create()
 {
@@ -48,6 +51,16 @@ void relay_say(object who, string msg)
         ({ "act", "又說﹕不過﹐在下此行的目的並不是要替家師物色弟子。", 1 }),
         ({ "act", "繼續說﹕所以我請她去冷梅莊找梅嵐武﹐並請他引見。", 0 }),
     })) ) return;
+    if( ls_stage(who) == 1 && ls_disciple(who) && (sc_has(msg, "藥材") || sc_has(msg, "夫人")) ) {
+        ls_set_stage(who, 2);
+        sc_start_lines(who, ({
+            ({ "act", "聽過後，說道﹕師妹去雪山找尋蛇膽已有數日了。", 1 }),
+            ({ "act", "又說﹕把蛇膽交給榮府的歐陽總管就可以了。", 1 }),
+            ({ "act", "猶豫了一下，繼續說﹕不過，我前些天在水月村見到了蔚大俠。", 1 }),
+            ({ "act", "稍有顧慮的說﹕他提到他師兄，也是師母的義兄，好像有另外一個方子。", 0 }),
+        }));
+        return;
+    }
     if( sc_stage(who) != 3 || !sc_has(msg, "追風劍") ) return;
     sc_set_stage(who, 4);
     sc_start_lines(who, ({
