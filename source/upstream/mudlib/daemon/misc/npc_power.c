@@ -17,7 +17,7 @@ custom: NEW. WebMUD NPC 強度設計（使用者設計：各職業重要屬性�
 //   第 3 重要 0.29、其他屬性 0.10（B 級第 1 重要屬性約在 LV70 到 45）。
 //   精氣神 = 種族基礎值 + 模擬從 1 級升到目前等級的成長 x 強度倍率；每級成長
 //   沿用該職業玩家升級的公式（精 = 機敏/除數、氣 = 根骨/除數、神 = 靈性/除數）。
-//   A、S 級等級超過 20 時，每多一級精氣神再各 +10（不乘強度倍率）。
+//   A、S 級等級超過 20 時，每多一級精氣神再各加 A +10、S +20（不乘強度倍率）。
 //   create() 裡用 set_attr()/set_stat_maximum() 手動指定的項目一律保留不覆蓋。
 
 #define ATTR_CAP        45
@@ -60,11 +60,12 @@ private mapping class_stat_div = ([
     "commoner":  ({ 5, 5, 5 }),
 ]);
 
-// 菁英、頭目額外加成：等級超過 ELITE_BONUS_FROM 後，每級精氣神各 +ELITE_BONUS_PER，
-// 獨立計算，不乘強度倍率。
+// 菁英、頭目額外加成：等級超過 ELITE_BONUS_FROM 後，每級精氣神各加 elite_bonus_per 的量，
+// 獨立計算，不乘強度倍率。A 級每級 +10、S 級每級 +20（使用者指示，2027-01-02）。
+// 要改成從 1 級就算，把 ELITE_BONUS_FROM 改成 0。
 private string *elite_tier = ({ "A", "S" });
+private mapping elite_bonus_per = ([ "A": 10, "S": 20 ]);
 #define ELITE_BONUS_FROM    20
-#define ELITE_BONUS_PER     10
 
 private string *all_attr = ({ "str", "cor", "int", "spi", "cps", "dex", "con", "wis" });
 
@@ -115,7 +116,7 @@ int calc_attr(int base, string cls, string attr, int lv, string tier)
 int query_elite_bonus(int lv, string tier)
 {
     if( member_array(tier, elite_tier) == -1 || lv <= ELITE_BONUS_FROM ) return 0;
-    return (lv - ELITE_BONUS_FROM) * ELITE_BONUS_PER;
+    return (lv - ELITE_BONUS_FROM) * elite_bonus_per[tier];
 }
 
 // 從 1 級升到 lv 級，精氣神各自累積的成長（尚未乘強度倍率）。
