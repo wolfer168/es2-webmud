@@ -433,11 +433,11 @@ NPC 搬了 71 個檔案（含鬼怪共用的基底 std_ghost），另複製 1 �
 | 黑鐵護手 | `/custom/armor/hand/black_gauntlets` | `/d/npc/obj/black_gauntlets` |
 | 蠶絲手套 | `/custom/armor/hand/silk_gloves` | `/d/goat/npc/obj/silk_gloves` |
 | 翠玉髮簪 | `/custom/armor/head/jade_hairpin` | `/d/npc/obj/jade_hairpin` |
-| 戰帽 | `/custom/armor/head/war_hat` | `/d/lee/npc/obj/war_hat` |
+| 戰帽 | `/custom/armor/head/war_hat` | `/d/npc/obj/war_hat`（2027-01-02 榮府駱雲飛也戴，從李家村搬來） |
 | 牛皮綁腿 | `/custom/armor/leg/leather_leggings` | `/d/goat/npc/obj/leather_leggings` |
 | 闇之項鏈 | `/custom/armor/neck/dark_necklace` | `/d/goat/npc/obj/dark_necklace` |
 | 萬福寶玉 | `/custom/armor/waist/blessed_jade` | `/d/lee/npc/obj/blessed_jade` |
-| 束腰帶 | `/custom/armor/waist/girl_girth` | `/d/chin/npc/obj/girl_girth` |
+| 束腰帶 | `/custom/armor/waist/girl_girth` | `/d/npc/obj/girl_girth`（2027-01-02 榮府麗雪行也繫，從青邪宮搬來） |
 | 金絲翡翠帶 | `/custom/armor/waist/golden_jade_belt` | `/d/lee/npc/obj/golden_jade_belt` |
 | 黃玉佩 | `/custom/armor/waist/topaz_belt` | `/d/goat/npc/obj/topaz_belt` |
 | 斬龍斧 | `/custom/weapon/axe/dragon_killer_axe` | `/d/npc/obj/dragon_killer_axe` |

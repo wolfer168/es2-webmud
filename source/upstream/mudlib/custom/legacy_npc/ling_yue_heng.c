@@ -28,8 +28,8 @@ void create()
     setup();
     carry_object("/custom/weapon/dagger/wolf_dagger")->wield();   // 狼匕
     carry_object("/custom/weapon/dagger/beauty_dagger")->wield("secondhand dagger");   // 七彩琉璃匕
-    carry_object("/custom/armor/feet/embroidery_boots")->wear();   // 繡花鞋
-    carry_object("/d/chin/npc/obj/girl_girth")->wear();   // 束腰帶
+    carry_object("/d/rongfu/npc/obj/embroidery_boots")->wear();   // 繡花鞋
+    carry_object("/d/npc/obj/girl_girth")->wear();   // 束腰帶
     carry_object("/custom/armor/armor/light_plate")->wear();   // 光鎧
     carry_object("/d/npc/obj/white_dress")->wear();   // 白綢羽衫
 }

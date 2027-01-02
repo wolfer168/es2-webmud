@@ -22,7 +22,7 @@ void create()
     set("legacy_patrol", 1);       // 在同一區域內巡邏
     set_power("B");
     setup();
-    carry_object("/custom/weapon/blade/colosus_blade")->wield();   // 巨刀
+    carry_object("/d/rongfu/npc/obj/colosus_blade")->wield();   // 巨刀
     carry_object("/d/npc/obj/water_dragon_girdle")->wear();   // 蛟龍帶
     carry_object("/d/npc/obj/bamboo_legs")->wear();   // 青竹腿護
 }

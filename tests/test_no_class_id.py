@@ -32,7 +32,7 @@ custom/weapon/pike/iron_fork.c
 d/longan/npc/obj/spear_of_slaying.c
 d/longan/npc/obj/steel_short_spear.c
 custom/weapon/pike/wraith_of_warlord.c
-custom/weapon/staff/serpent_cane.c
+d/rongfu/npc/obj/serpent_cane.c
 custom/weapon/sword/black_shortsword.c
 custom/weapon/sword/broadsword.c
 custom/weapon/sword/storm_lords_feather.c

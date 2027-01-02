@@ -24,6 +24,6 @@ void create()
     set_power("B");
     setup();
     carry_object("/custom/weapon/axe/axe_of_bloodmoon")->wield();   // 血月斧
-    carry_object("/custom/armor/head/jade_hat")->wear();   // 綠玉頂戴
-    carry_object("/custom/armor/cloth/dragon_cloth")->wear();   // 蟠龍朝服
+    carry_object("/d/rongfu/npc/obj/jade_hat")->wear();   // 綠玉頂戴
+    carry_object("/d/rongfu/npc/obj/dragon_cloth")->wear();   // 蟠龍朝服
 }
