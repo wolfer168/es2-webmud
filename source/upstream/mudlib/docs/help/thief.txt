@@ -9,6 +9,6 @@
   行雲舞天腳                        help drunkleg
   蝶影幻步                          help butterfly-steps
   偷窺伎倆                          help peek
+  殺手本能                          help killerhood
   女兒村匕法【正吞】（限女性）      help rightdagger
   女兒村匕法【反咬】（限女性）      help leftdagger
-  殺手本能                          help killerhood
