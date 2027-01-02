@@ -4,7 +4,7 @@
   "git": {
     "repository": "https://github.com/taedlar/es2_mudlib",
     "origin": "https://github.com/wolfer168/es2-webmud",
-    "commit": "468d7defcc6a3605928d2eb4aae525280f6637c5",
+    "commit": "e9ba63cb7f7a4d30e667b267cc818c8258557783",
     "branch": "claude/project-thread-vh27vd"
   },
   "total_files": 16,

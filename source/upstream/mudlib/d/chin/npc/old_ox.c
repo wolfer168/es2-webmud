@@ -15,6 +15,7 @@ void create()
         ([ "action": "$N後蹄一揚，往$n的$l踢去", "damage_type": "瘀傷" ]),
     }));
     set_beast(5);   // 野獸強度（1～10），數值見 daemon/race/beast.c
+    set("hunt_msg", "$N一改慢吞吞的模樣﹐低頭亮出雙角﹐四蹄刨地朝$n衝撞過來！");   // 記仇敘述（combatd.c hunt_msg，使用者確認，2027-01-02）
     setup();
     carry_object("/d/chin/npc/obj/ox_tendon");   // 老牛筋（擊殺後留在屍體上）
 }

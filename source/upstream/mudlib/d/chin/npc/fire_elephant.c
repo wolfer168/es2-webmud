@@ -25,6 +25,7 @@ void create()
         (: command, "cast 3" :),
     }));
     set_beast(8);   // 野獸強度（1～10），數值見 daemon/race/beast.c
+    set("hunt_msg", "$N長鼻高揚﹐噴出一股灼人的熱浪﹐轟隆隆地朝$n衝了過來！");   // 記仇敘述（combatd.c hunt_msg，使用者確認，2027-01-02）
     setup();
     // 野獸強度只給精、氣；施火咒要用神，另外補上（火咒，靈性 35：設計表）。
     set_stat_maximum("sen", 300);

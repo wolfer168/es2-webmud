@@ -36,5 +36,6 @@ void create()
         ([ "action": "$N齜著牙往$n的$l咬去", "damage_type": "咬傷" ]),
     }));
     set_beast(6);   // 野獸強度（1～10），數值見 daemon/race/beast.c
+    set("hunt_msg", "$N一見$n便捶胸怒吼﹐掄起雙臂直撲過來！");   // 記仇敘述（combatd.c hunt_msg，使用者確認，2027-01-02）
     setup();
 }

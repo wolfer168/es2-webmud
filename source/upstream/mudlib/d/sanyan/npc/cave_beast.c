@@ -21,6 +21,7 @@ void create()
     }));
     set_beast(8);
     set("attitude", "aggressive");
+    set("hunt_msg", "$N硬殼一震﹐噴著硫磺氣﹐轟然朝$n撞了過來！");   // 記仇敘述（combatd.c hunt_msg，使用者確認，2027-01-02）
     setup();
     carry_object(__DIR__"obj/rock_core");
 }

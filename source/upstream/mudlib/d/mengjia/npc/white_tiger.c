@@ -21,5 +21,6 @@ void create()
     // 野獸強度（1～10），數值見 daemon/race/beast.c。
     set_beast(8);
     set("attitude", "aggressive");   // 看到玩家就下殺手（戰鬥程式處理，見 combatd.c 的 start_aggressive）
+    set("hunt_msg", "$N伏低身子一聲咆哮﹐縱身朝$n撲到！");   // 記仇敘述（combatd.c hunt_msg，使用者確認，2027-01-02）
     setup();
 }
