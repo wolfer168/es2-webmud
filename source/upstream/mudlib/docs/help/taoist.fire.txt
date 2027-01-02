@@ -7,9 +7,9 @@
 師傅：朱衣派道士 郭布(Guo boo)
 
 技能：
+  火雲奇門步法                      help eight steps
   天師道法【火術】                  help taoism-fire
   丹陽神功                          help sun force
-  火雲奇門步法                      help eight steps
 
 道士共通技能：
   太乙劍法                          help taiyie

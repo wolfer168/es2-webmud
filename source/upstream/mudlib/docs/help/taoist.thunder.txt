@@ -7,9 +7,9 @@
 師傅：青雲觀主 華子儀(Hua zi yi)
 
 技能：
+  陰陽奇門步                        help magic steps
   天師道法【雷法】                  help taoism-thunder
   清河映星劍                        help reflecting star sword
-  陰陽奇門步                        help magic steps
   九龍神功                          help nine-dragon force
 
 道士共通技能：

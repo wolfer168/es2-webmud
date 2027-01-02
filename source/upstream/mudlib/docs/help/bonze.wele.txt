@@ -8,11 +8,11 @@
 寺規：非本寺弟子進山門要先捐香火錢；本寺弟子不可飲酒
 
 技能：
+  杞庸步法                          help chi-yung steps
   羅漢降魔功                        help luohan force
   千葉掌法                          help buddha hands
   杞庸火焰刀                        help chi-yung blaze blade
   區冥杖法                          help anima staff
-  杞庸步法                          help chi-yung steps
 
 和尚共通技能：
   善想禪要                          help absorption

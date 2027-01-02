@@ -8,9 +8,9 @@
 
 技能：
   茅山法術                          help mao-shan magic
+  茅山步法                          help mao-shan steps
   茅山幻術                          help taoism of nature
   茅山奇術【遁甲書】                help taoism of dunja
-  茅山步法                          help mao-shan steps
 
 道士共通技能：
   太乙劍法                          help taiyie

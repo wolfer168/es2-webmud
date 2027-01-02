@@ -8,9 +8,9 @@
 
 技能：
   茅山法術                          help mao-shan magic
+  茅山步法                          help mao-shan steps
   幽冥三箭                          help taoism of purify
   茅山【五雷術】                    help mao-shan lightning
-  茅山步法                          help mao-shan steps
 
 道士共通技能：
   太乙劍法                          help taiyie

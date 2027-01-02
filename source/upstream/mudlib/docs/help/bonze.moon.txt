@@ -9,9 +9,9 @@
 寺規：本庵弟子不可飲酒
 
 技能：
+  落葉身法                          help leaf steps
   太陰秘法                          help moon magic
   太陰七損鞭                        help moon whip
-  落葉身法                          help leaf steps
 
 和尚共通技能：
   善想禪要                          help absorption
