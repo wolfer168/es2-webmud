@@ -2,6 +2,7 @@
 description: NPC 強度計算 —— 依種族、職業、等級、強度等級自動算出 NPC 的屬性與精氣神。
 custom: NEW. WebMUD NPC 強度設計（使用者設計：各職業重要屬性排序、強度 C/B/A/S、屬性上限 45）。
 ---*/
+#include <daemon.h>
 
 // 用法（在 NPC 的 create() 裡，setup() 之前）：
 //
@@ -18,6 +19,13 @@ custom: NEW. WebMUD NPC 強度設計（使用者設計：各職業重要屬性�
 //   精氣神 = 種族基礎值 + 模擬從 1 級升到目前等級的成長 x 強度倍率；每級成長
 //   沿用該職業玩家升級的公式（精 = 機敏/除數、氣 = 根骨/除數、神 = 靈性/除數）。
 //   A、S 級等級超過 20 時，每多一級精氣神再各 +10（不乘強度倍率）。
+//   內功：NPC 身上每一套內功，照玩家練到同一級應得的精氣神上限加上去
+//     （各內功檔的 npc_stat_bonus()，不乘強度倍率；使用者指示，2027-01-02）。
+//     技能在強度之後才算，所以由 /daemon/misc/npc_skill.c 的 apply_skills() 最後呼叫 apply_force_bonus()；
+//     手動指定上限的項目記在暫存 npc_power/manual_stat，內功也不加。
+//   軍人：沒有通用內功，改把狂擊（berserk）、重擊術（powerblow）、強力格擋（heavy_parry）
+//     玩家練到同一級該給的精氣神加上去；身上沒學的兩項照狂擊同樣的等級（人物等級 x 3）算，
+//     只加精氣神、不給技能（使用者指示，2027-01-02）。
 //   create() 裡用 set_attr()/set_stat_maximum() 手動指定的項目一律保留不覆蓋。
 
 #define ATTR_CAP        45
@@ -180,4 +188,54 @@ void apply_power(object ob, string tier, mapping manual_attr, mapping manual_sta
     }
 
     ob->set("power_tier", tier);
+    ob->set_temp("npc_power/manual_stat", copy(manual_stat));
+}
+
+// 軍人算精氣神的三項技能（使用者指示，2027-01-02）。
+private string *soldier_stat_skill = ({ "berserk", "powerblow", "heavy_parry" });
+
+// 身上所有內功應得的精氣神上限合計 ({ 精, 氣, 神 })。
+// 內功檔有 npc_stat_bonus(等級) 的才算；找不到技能檔時 SKILL_D 傳回 DAEMON_D，它沒有這個函式。
+int *calc_force_bonus(object ob)
+{
+    mapping skills;
+    int *total, *b, i;
+    object sk_ob;
+
+    total = ({ 0, 0, 0 });
+    if( !objectp(ob) || !mapp(skills = ob->query_skills()) ) return total;
+    foreach( string sk, int lv in skills ) {
+        if( lv < 1 ) continue;
+        if( !objectp(sk_ob = SKILL_D(sk)) || !function_exists("npc_stat_bonus", sk_ob) ) continue;
+        if( !arrayp(b = sk_ob->npc_stat_bonus(lv)) || sizeof(b) < 3 ) continue;
+        for( i = 0; i < 3; i++ ) total[i] += b[i];
+    }
+
+    // 軍人：沒學的重擊術、強力格擋也照主修等級算精氣神。
+    if( ob->query_class() == "soldier" )
+        foreach( string sk in soldier_stat_skill ) {
+            if( skills[sk] > 0 ) continue;
+            if( !objectp(sk_ob = SKILL_D(sk)) || !function_exists("npc_stat_bonus", sk_ob) ) continue;
+            if( !arrayp(b = sk_ob->npc_stat_bonus(NPC_SKILL_D->calc_level(ob->query_level(), 300))) ) continue;
+            for( i = 0; i < 3; i++ ) total[i] += b[i];
+        }
+    return total;
+}
+
+// 把內功的精氣神加到上限。由 /daemon/misc/npc_skill.c 的 apply_skills() 最後呼叫。
+// create() 裡手動指定上限的項目（apply_power() 記下的 manual_stat）不動。
+void apply_force_bonus(object ob)
+{
+    string *stat = ({ "gin", "kee", "sen" });
+    mapping manual_stat;
+    int *bonus, i;
+
+    if( !objectp(ob) || !ob->query("power_tier") ) return;
+    if( !mapp(manual_stat = ob->query_temp("npc_power/manual_stat")) ) manual_stat = ([]);
+    bonus = calc_force_bonus(ob);
+    for( i = 0; i < 3; i++ ) {
+        if( !bonus[i] || manual_stat[stat[i]] ) continue;
+        if( undefinedp(ob->query_stat_maximum(stat[i])) ) continue;
+        ob->set_stat_maximum(stat[i], ob->query_stat_maximum(stat[i]) + bonus[i]);
+    }
 }

@@ -344,3 +344,19 @@ int learn_style(object me, string style)
     tell_object(me, HIY "你看著兩尊銅羅漢收勢的架子﹐心中豁然開朗﹐領悟了羅漢降魔功的「" + name[style] + "」。\n" NOR);
     return 1;
 }
+
+/* NPC 不經過一級一級的修練，由 /daemon/misc/npc_power.c 依內功等級一次算出
+ * 玩家練到同一級應得的精、氣、神上限（隨機的部分取平均）。傳回 ({ 精, 氣, 神 })。 */
+int *npc_stat_bonus(int lv)
+{
+    int n = lv - 4, gin, kee, sen;   // 5 級起每級：精 +2、氣 +4、神 +2，另有三個里程碑
+
+    if( n < 1 ) return ({ 0, 0, 0 });
+    gin = n * 2;
+    kee = n * 4;
+    sen = n * 2;
+    if( lv >= 100 ) { gin += 20; kee += 30; sen += 10; }
+    if( lv >= 140 ) { gin += 30; kee += 50; sen += 20; }
+    if( lv >= 180 ) { gin += 50; kee += 80; sen += 30; }
+    return ({ gin, kee, sen });
+}

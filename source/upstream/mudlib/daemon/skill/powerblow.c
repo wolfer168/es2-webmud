@@ -42,3 +42,13 @@ void skill_advanced(object me, string skill)
             tell_object(me, HIY "千錘百鍊的重擊讓你的體魄更加強健﹐精、氣更加充沛了。\n" NOR);
     }
 }
+
+/* NPC 不經過一級一級的修練，由 /daemon/misc/npc_power.c 依技能等級一次算出
+ * 玩家練到同一級應得的精、氣、神上限（隨機的部分取平均）。傳回 ({ 精, 氣, 神 })。 */
+int *npc_stat_bonus(int lv)
+{
+    int stat;   // 100 級精氣各 +20，101 級起每級 +2
+
+    if( lv >= 100 ) stat = 20 + (lv - 100) * 2;
+    return ({ stat, stat, 0 });
+}

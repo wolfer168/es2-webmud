@@ -2,6 +2,7 @@
 description: NPC 基本技能 —— 依職業、等級、門派自動算出 NPC 的技能等級。
 custom: NEW. WebMUD NPC 技能設計（使用者設計，2026-10-14）：技能只看等級，不受強度 C/B/A/S 影響。
 ---*/
+#include <daemon.h>
 
 // 用法：有 set_power() 的 NPC 在 setup() 時自動套用，不必另外寫。
 //
@@ -14,6 +15,9 @@ custom: NEW. WebMUD NPC 技能設計（使用者設計，2026-10-14）：技能�
 //   各職業主修／輔助見下方 class_skill。
 //   門派（custom_faction）：達到內功門檻等級時學會該門派內功（主修），
 //     並把 force 對應到該內功；門派武功清單之後補上（sect 表的 "arts"）。
+//   沒有門派（沒設 custom_faction）的 NPC 依職業學會一套通用內功（主修），
+//     並把 force 對應到它（使用者指示，2027-01-02；見下方 common_force）。
+//     軍人沒有通用內功，改把狂擊、重擊術、強力格擋該給的精氣神算進去（見 npc_power.c）。
 //   create() 裡手動 set_skill()/map_skill() 的項目保留不覆蓋；手寫了內功等級
 //   但沒寫對應的，仍會把內功對應到門派內功。
 
@@ -25,6 +29,20 @@ custom: NEW. WebMUD NPC 技能設計（使用者設計，2026-10-14）：技能�
 #define AUX_PCT         150
 
 private string *common_skill = ({ "dodge", "parry", "unarmed" });
+
+// 沒有門派的 NPC 依職業學會的通用內功（使用者指示，2027-01-02）。
+// 每級精／氣／神：武者 3/3/0、盜賊 4/2/0、書生與和尚 2/2/2、方士與道士 1/2/3。
+// 軍人、平民不在表上。
+private mapping common_force = ([
+    "fighter":   "rough-force",       // 草莽心法
+    "thief":     "wildfox-force",     // 野狐心訣
+    "scholar":   "nurture-force",     // 養氣訣
+    "monk":      "nurture-force",
+    "alchemist": "focus-force",       // 凝神訣
+    "taoist":    "focus-force",
+]);
+
+string query_common_force(string cls) { return common_force[cls]; }
 
 // 各職業的主修與輔助技能。平民不在表上（不設技能）。
 // "common" 為 0 表示該職業不套用通用技能。
@@ -274,6 +292,13 @@ mapping calc_skills(string cls, int lv, string faction)
     foreach( sk in cs["aux"] )    put(skills, sk, calc_level(lv, AUX_PCT));
     foreach( sk in cs["main"] )   put(skills, sk, calc_level(lv, MAIN_PCT));
 
+    // 沒有門派：依職業學會通用內功。
+    if( (!stringp(faction) || faction == "") && stringp(common_force[cls]) ) {
+        put(skills, "force", calc_level(lv, MAIN_PCT));
+        put(skills, common_force[cls], calc_level(lv, MAIN_PCT));
+        if( has_art(common_force[cls]) ) maps["force"] = common_force[cls];
+    }
+
     if( mapp(s = sect[faction]) ) {
         if( s["force"] && lv >= s["force_level"] ) {
             put(skills, "force", calc_level(lv, MAIN_PCT));
@@ -312,10 +337,19 @@ void apply_skills(object ob, mapping manual_skill, mapping manual_map)
     if( !mapp(manual_map) ) manual_map = ([]);
 
     r = calc_skills(ob->query_class(), ob->query_level(), ob->query("custom_faction"));
+    // 手寫了內功（force 的等級或對應）的 NPC 照手寫的，不再給通用內功。
+    sk = common_force[ob->query_class()];
+    if( stringp(sk) && r["map"]["force"] == sk && (manual_skill["force"] || manual_map["force"]) ) {
+        map_delete(r["skills"], sk);
+        map_delete(r["map"], "force");
+    }
     foreach( sk, lv in r["skills"] )
         if( !manual_skill[sk] ) ob->set_skill(sk, lv);
     foreach( sk in keys(r["map"]) )
         if( !manual_map[sk] ) ob->map_skill(sk, r["map"][sk]);
+
+    // 內功應得的精氣神上限（使用者指示，2027-01-02），要等技能都定了才算。
+    NPC_POWER_D->apply_force_bonus(ob);
 }
 
 // 手上武器的技能（主修）。NPC 在 setup() 之後才拿武器，所以晚一步套用。

@@ -168,3 +168,13 @@ varargs int exert_function(object me, string func, object target)
         return notify_fail("九龍神功沒有這種功能。\n");
     }
 }
+
+/* NPC 不經過一級一級的修練，由 /daemon/misc/npc_power.c 依內功等級一次算出
+ * 玩家練到同一級應得的精、氣、神上限（隨機的部分取平均）。傳回 ({ 精, 氣, 神 })。 */
+int *npc_stat_bonus(int lv)
+{
+    int n = lv - 5;   // 每級：精 +1～2、氣 +2、神 +1～3
+
+    if( n < 1 ) return ({ 0, 0, 0 });
+    return ({ n * 3 / 2, n * 2, n * 2 });
+}

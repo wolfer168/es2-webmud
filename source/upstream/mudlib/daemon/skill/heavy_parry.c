@@ -72,3 +72,13 @@ void skill_advanced(object me, string skill)
     me->set("heavy_parry/growth_level", lv);
     for(done++; done <= lv; done++) level_reward(me, done);
 }
+
+/* NPC 不經過一級一級的修練，由 /daemon/misc/npc_power.c 依技能等級一次算出
+ * 玩家練到同一級應得的精、氣、神上限（隨機的部分取平均）。傳回 ({ 精, 氣, 神 })。 */
+int *npc_stat_bonus(int lv)
+{
+    int n = lv - 9;   // 10 級起每級：精 +1、氣 +1～2、神 +0～1
+
+    if( n < 1 ) return ({ 0, 0, 0 });
+    return ({ n, n * 3 / 2, n / 2 });
+}

@@ -172,3 +172,15 @@ varargs int exert_function(object me, string func, object target)
         return notify_fail("迴風拂柳心訣沒有這種功能。\n");
     }
 }
+
+/* NPC 不經過一級一級的修練，由 /daemon/misc/npc_power.c 依內功等級一次算出
+ * 玩家練到同一級應得的精、氣、神上限（隨機的部分取平均）。傳回 ({ 精, 氣, 神 })。 */
+int *npc_stat_bonus(int lv)
+{
+    int n = lv - 10;   // 每級：精 +2、氣 +2、神 +1；20 級神 +30、100 級精 +60、160 級氣 +90
+
+    if( n < 1 ) return ({ 0, 0, 0 });
+    return ({ n * 2 + (lv >= 100 ? 60 : 0),
+              n * 2 + (lv >= 160 ? 90 : 0),
+              n + (lv >= 20 ? 30 : 0) });
+}
