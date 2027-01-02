@@ -154,6 +154,48 @@ varargs mixed query(string prop, int raw)
 }
 ''')
 
+SPECIAL['N22'] = dict(
+    detail={'石門': '大廳最底之處一面擎天巨石門，門縫裡隱隱透出一股寒氣，門上看不到門環，也找不到可以使力的地方。'},
+    code=r"""/* 北牆的石門通往後花園（/d/chin/garden/path）。平時關著：出口看不見，往北走只會碰壁（舊站原句「你必須先把石門打開﹗」）。
+   劉乙忘玄看過血衣才揮袖開門；開關狀態記在後花園的小徑（path.c 的 query_gate_open()），見 docs/AREA_CHIN_WAR.md。 */
+#define GARDEN_PATH "/d/chin/garden/path"
+
+void init()
+{
+    ::init();
+    add_action("do_north", "go");
+    add_action("do_north", "north");
+}
+
+private int gate_open()
+{
+    return GARDEN_PATH->query_gate_open();
+}
+
+int do_north(string arg)
+{
+    string dir = query_verb() == "go" ? arg : query_verb();
+
+    if( dir != "north" || gate_open() ) return 0;
+    write("你必須先把石門打開﹗\n");
+    return 1;
+}
+
+varargs mixed query(string prop, int raw)
+{
+    mixed data = ::query(prop, raw);
+    mapping shown;
+
+    if( raw || (prop != "exits" && prop != "exits/north") || gate_open() ) return data;
+    if( prop == "exits/north" ) return 0;
+    if( !mapp(data) ) return data;
+    shown = ([]);
+    foreach(string dir, mixed dest in data)
+        if( dir != "north" ) shown[dir] = dest;
+    return shown;
+}
+""")
+
 SPECIAL['V46'] = dict(
     code='''/* 劉尚民擋往車廂（V44）的路；擋不擋、說什麼由他自己判斷（劉愾之的信任務串，使用者，2026-12-14）。 */
 int valid_leave(object me, string dir)
@@ -242,7 +284,8 @@ int do_touch(string arg)
 
 # ───────────── 房間檔 ─────────────
 # 對外出口：後山 N56 往西南接太乙觀叉路口（使用者定案，2026-12-10，docs/AREA_TAIYI.md）。
-EXTERNAL = {'N56': {'southwest': '/d/taiyi/fork'}}
+EXTERNAL = {'N56': {'southwest': '/d/taiyi/fork'},
+            'N22': {'north': '/d/chin/garden/path'}}   # 石門後是後花園（d/chin/garden，tools/build_chin_garden.py）
 # 設計表沒有的出口：傳武廳 F14 往北接橫骨房 F12（使用者定案，2026-12-13，人人看得見）。
 EXTRA_EXITS = {'F14': {'north': 'F12'}}
 
