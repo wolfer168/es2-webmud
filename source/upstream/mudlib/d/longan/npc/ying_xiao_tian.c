@@ -7,6 +7,7 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 星光指環任務的一站，設 no_slave。
 */
 inherit "/custom/legacy_npc/legacy_npc";
+#include "/d/sanyan/npc/star_quest.h"
 
 void create()
 {
@@ -31,4 +32,21 @@ void create()
     carry_object("/d/npc/obj/white_scholar_dress")->wear();   // 白色長衫
     carry_object("/d/npc/obj/red_dust_legs")->wear();   // 風塵腿護
     carry_object("/d/npc/obj/shoulder_armor")->wear();   // 藍鋼肩甲
+}
+
+// 星光指環（岩心）任務（/d/sanyan/npc/star_quest.h）：第六站（舊站原句），劉景華嘲笑過後回來再問，改口叫你再去問（新寫，取代舊站的鬼打牆）。
+void relay_say(object who, string msg)
+{
+    if( !userp(who) || is_fighting() ) return;
+    if( sq_step(who) >= 7 )
+        sq_try(who, msg, ({ "劉景華" }) + SQ_WORDS, 7, 8, ({
+        ({ "act", "不耐煩的說﹕老子沒那閒工夫﹐是不是他﹐你再去問問不就知道了。", 0 }),
+    }));
+    else
+        sq_try(who, msg, ({ "梅嵐武" }) + SQ_WORDS, 5, 6, ({
+        ({ "act", "一聽﹐狂笑不止﹕梅嵐武那種不入流的寒酸三千里算甚麼﹐老子一個金鵬就把他打飛八千里。", 1 }),
+        ({ "act", "掃了$n一眼﹐淫笑道﹕老子對哪種小女孩沒興趣﹐我喜歡的是那一種 ... 嘿嘿嘿", 1 }),
+        ({ "act", "奸笑道﹕難道﹐你跟她有一腿﹖哈哈哈﹐那老子告訴你﹐她搞不好被劉景華拐走了。", 1 }),
+        ({ "act", "冷笑道﹕他才會喜歡那種小孩子。", 0 }),
+    }));
 }

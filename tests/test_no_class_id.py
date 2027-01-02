@@ -18,7 +18,7 @@ custom/armor/finger/symbol_of_mao_shan.c
 custom/armor/finger/topaz_symbol.c
 custom/weapon/axe/grandaxe.c
 custom/weapon/axe/hell_twibil.c
-custom/weapon/blade/butterfly_kris.c
+d/sanyan/npc/obj/butterfly_kris.c
 custom/weapon/blade/ceremonial_moon.c
 custom/weapon/blade/fire_gods_wings.c
 custom/weapon/blade/flame_weapon.c

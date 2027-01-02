@@ -150,7 +150,7 @@
 | 124 | 張霸 | Chang ba | `d/blackwind/npc/chang_ba.c` | 黑風寨／山谷中 | 人類 | 武者 | 67 | S | 虎刀門（`fighter.tiger`） | 主動攻擊 |
 | 125 | 蕭秋山 | Hsiao chu-san | `d/blackwind/npc/hsiao_chu_san.c` | 黑風寨／武器室 | 夜叉族 | 武者 | 30 | B | — | — |
 | 126 | 閻狂風 | Yen kuang phon | `d/blackwind/npc/yen_kuang_phon.c` | 黑風寨／黑風寨大廳 | 夜叉族 | 武者 | 60 | A | 封山派（`fighter.fonxan`） | 主動攻擊 |
-| 127 | 林正陽 | Lin zheng yang | `d/mengjia/npc/lin_zheng_yang.c` | 茅山、孟家莊／小客棧 | 人類 | 道士 | 40 | A | 靈雲觀（`mao-shan.cloud`） | — |
+| 127 | 林正陽 | Lin zheng yang | `d/lingyun/npc/lin_zheng_yang.c` | 茅山、靈雲觀／正殿 | 人類 | 道士 | 40 | A | 靈雲觀（`mao-shan.cloud`） | — |
 
 ## 尚未製作的裝備（NPC 身上先空著）
 

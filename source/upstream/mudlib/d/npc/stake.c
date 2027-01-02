@@ -1,4 +1,4 @@
-// stake.c — 武威軍營校場東的練武木樁（練武假人，不還手、不會被打壞）。
+// /d/npc/stake.c — 練武木樁假人（不還手、不會被打壞）：武威軍營校場東、靈雲觀練功場共用。
 #include <ansi.h>
 inherit "/feature/npc/dummy";
 

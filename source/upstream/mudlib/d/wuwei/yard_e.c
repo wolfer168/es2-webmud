@@ -17,7 +17,7 @@ LONG
         "north" : __DIR__"road_e",
     ]));
     set("objects", ([
-        "/d/wuwei/npc/stake" : 6,
+        "/d/npc/stake" : 6,
     ]));
     set("map/area", "武威軍營");
     setup();

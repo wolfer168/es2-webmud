@@ -4,6 +4,7 @@
 
 #include <npc.h>
 inherit F_FIGHTER;
+#include "/d/sanyan/npc/star_quest.h"
 
 #define TICK    2
 #define LOCK    "/d/longan/npc/obj/necklace_of_daughter"
@@ -54,4 +55,20 @@ int accept_object(object who, object ob)
 void take_lock(object ob)
 {
     if( objectp(ob) ) destruct(ob);
+}
+
+// 星光指環（岩心）任務（/d/sanyan/npc/star_quest.h）：第七站（舊站原句）：第一次只嘲笑，回去問過應曉天再來才說實話。
+void relay_say(object who, string msg)
+{
+    if( !userp(who) || is_fighting() || aq_busy(who) ) return;
+    if( sq_step(who) >= 8 )
+        sq_try(who, msg, ({ "應曉天" }) + SQ_WORDS, 8, 9, ({
+        ({ "act", "聽後「哼」了一聲﹐說﹕算她命好﹐老子還沒得手。", 1 }),
+        ({ "act", "自言自語的說﹕等哪天龍騰那個老不死的不在的時候 ... 老子就來個一石二鳥﹐嘿嘿 ...", 0 }),
+    }));
+    else
+        sq_try(who, msg, ({ "應曉天" }) + SQ_WORDS, 6, 7, ({
+        ({ "act", "一聽就笑翻在地上﹐上氣不接下氣的說﹕那個傢伙的話你也聽﹐你是沒有腦袋呀還是忘記帶來了﹖", 1 }),
+        ({ "act", "奸笑道﹕我猜﹐真像只有一個﹐就是他幹的。", 0 }),
+    }));
 }

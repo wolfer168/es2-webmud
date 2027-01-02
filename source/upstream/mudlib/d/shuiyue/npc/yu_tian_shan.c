@@ -7,6 +7,7 @@ inherit "/custom/legacy_npc/legacy_npc";
 
 #define TICK    2
 #include "/d/luocheng/npc/yonghe_quest.h"
+#define HANBA "/d/shuiyue/npc/obj/hanba_hairpin"
 
 #define YU_KEY      "luocheng_yonghe/yu"
 #define HELMET      "/d/shuiyue/npc/obj/skull_helmet"
@@ -58,11 +59,38 @@ void relay_say(object who, string msg)
     }));
 }
 
+// 星光指環（岩心）任務：李璐雯掉下的舊銀髮簪拿給康偉的父親余天山，換旱魃簪（es2tips〈旱魃簪 濁魚珠〉原句）。
+// 每次走完任務都可以再換，不限一次（使用者指示，2027-01-02）。
+int yu_hairpin(object me, object ob)
+{
+    if( yh_busy(me) ) return notify_fail(name() + "正忙著﹐沒空理你。\n");
+    call_out("destruct_item", 1, ob);
+    yh_start_lines(me, ({
+        ({ "act", "驚訝的接過舊銀髮簪﹐說道﹕這 ... 這是我那過世的夫人的遺物啊。", 1 }),
+        ({ "act", "聽$n說清了事情的由來﹐哈哈大笑道﹕這個女娃子果然了得﹐我家的娃兒真是有福啊。", 1 }),
+        ({ "act", "繼續說道﹕這是我年輕時獵殺怪物﹐從其體內取出的髮簪﹐就送給你吧。", 0 }),
+    }));
+    call_out("give_hanba", 3 * TICK, me);
+    return 1;
+}
+
+void give_hanba(object me)
+{
+    object ob = new(HANBA);
+
+    if( objectp(me) && environment(me) == environment() ) {
+        message_vision(CYN "$N交給$n一支旱魃簪。\n" NOR, this_object(), me);
+        if( ob->move(me) ) return;
+    }
+    ob->move(environment());
+}
+
 int accept_object(object me, object ob)
 {
     string what;
 
     if( !userp(me) ) return 0;
+    if( ob->query("sanyan_hairpin") ) return yu_hairpin(me, ob);
     if( ob->query("yonghe_head") ) what = "head";
     else if( base_name(ob) == "/d/npc/obj/dragon_pearl" ) what = "pearl";
     else return 0;

@@ -6907,6 +6907,174 @@
       "area": "榮府",
       "x": 8,
       "y": -12
+    },
+    {
+      "id": "/d/sanyan/valley_road1",
+      "label": "谷底山道",
+      "area": "三煙谷",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "/d/sanyan/valley_road2",
+      "label": "谷底山道",
+      "area": "三煙谷",
+      "x": 0,
+      "y": -1
+    },
+    {
+      "id": "/d/sanyan/valley_road3",
+      "label": "谷底山道",
+      "area": "三煙谷",
+      "x": -1,
+      "y": -2
+    },
+    {
+      "id": "/d/sanyan/valley_road4",
+      "label": "谷底山道",
+      "area": "三煙谷",
+      "x": -1,
+      "y": -3
+    },
+    {
+      "id": "/d/sanyan/valley_bottom",
+      "label": "谷底",
+      "area": "三煙谷",
+      "x": -1,
+      "y": -4
+    },
+    {
+      "id": "/d/sanyan/sanyan",
+      "label": "三煙谷",
+      "area": "三煙谷",
+      "x": -2,
+      "y": -5
+    },
+    {
+      "id": "/d/sanyan/hill_trail1",
+      "label": "山徑",
+      "area": "三煙谷",
+      "x": 0,
+      "y": -5
+    },
+    {
+      "id": "/d/sanyan/mountain_road",
+      "label": "山道",
+      "area": "三煙谷",
+      "x": 0,
+      "y": -4
+    },
+    {
+      "id": "/d/sanyan/stone_steps",
+      "label": "石階",
+      "area": "三煙谷",
+      "x": -3,
+      "y": -6
+    },
+    {
+      "id": "/d/sanyan/smoke_vent",
+      "label": "煙口",
+      "area": "三煙谷",
+      "x": -1,
+      "y": -6
+    },
+    {
+      "id": "/d/sanyan/hill_trail2",
+      "label": "山徑",
+      "area": "三煙谷",
+      "x": 0,
+      "y": -6
+    },
+    {
+      "id": "/d/sanyan/gold_cave",
+      "label": "石穴",
+      "area": "三煙谷",
+      "x": -4,
+      "y": -7
+    },
+    {
+      "id": "/d/sanyan/post_front",
+      "label": "驛館前",
+      "area": "三煙谷",
+      "x": 1,
+      "y": -5
+    },
+    {
+      "id": "/d/sanyan/post_house",
+      "label": "廢棄驛館",
+      "area": "三煙谷",
+      "x": 1,
+      "y": -6
+    },
+    {
+      "id": "/d/sanyan/post_yard",
+      "label": "驛館後院",
+      "area": "三煙谷",
+      "x": 2,
+      "y": -6
+    },
+    {
+      "id": "/d/lingyun/ly_steps",
+      "label": "石徑",
+      "area": "靈雲觀",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "/d/lingyun/ly_gate",
+      "label": "靈雲觀山門",
+      "area": "靈雲觀",
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": "/d/lingyun/ly_yard",
+      "label": "練功場",
+      "area": "靈雲觀",
+      "x": 1,
+      "y": -1
+    },
+    {
+      "id": "/d/lingyun/ly_court",
+      "label": "中庭",
+      "area": "靈雲觀",
+      "x": 1,
+      "y": -2
+    },
+    {
+      "id": "/d/lingyun/ly_terrace",
+      "label": "正殿前",
+      "area": "靈雲觀",
+      "x": 1,
+      "y": -3
+    },
+    {
+      "id": "/d/lingyun/ly_corridor",
+      "label": "東廊",
+      "area": "靈雲觀",
+      "x": 2,
+      "y": -2
+    },
+    {
+      "id": "/d/lingyun/ly_library",
+      "label": "書庫",
+      "area": "靈雲觀",
+      "x": 2,
+      "y": -3
+    },
+    {
+      "id": "/d/lingyun/ly_hall",
+      "label": "正殿",
+      "area": "靈雲觀",
+      "x": 1,
+      "y": -4
+    },
+    {
+      "id": "/d/lingyun/ly_storeroom",
+      "label": "倉庫",
+      "area": "靈雲觀",
+      "x": 3,
+      "y": -2
     }
   ],
   "edges": [
@@ -19411,6 +19579,294 @@
       "from": "/d/fengcheng/east_street2",
       "to": "/d/rongfu/east_road1",
       "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_road1",
+      "to": "/d/kangping/valley_mouth",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_road1",
+      "to": "/d/sanyan/valley_road2",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_road2",
+      "to": "/d/sanyan/valley_road1",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_road2",
+      "to": "/d/sanyan/valley_road3",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_road3",
+      "to": "/d/sanyan/valley_road2",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_road3",
+      "to": "/d/sanyan/valley_road4",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_road4",
+      "to": "/d/sanyan/valley_road3",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_road4",
+      "to": "/d/sanyan/valley_bottom",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_bottom",
+      "to": "/d/sanyan/valley_road4",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_bottom",
+      "to": "/d/sanyan/sanyan",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_bottom",
+      "to": "/d/sanyan/hill_trail1",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_bottom",
+      "to": "/d/sanyan/mountain_road",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/sanyan",
+      "to": "/d/sanyan/valley_bottom",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/sanyan",
+      "to": "/d/sanyan/stone_steps",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/sanyan",
+      "to": "/d/sanyan/smoke_vent",
+      "direction": "enter",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/hill_trail1",
+      "to": "/d/sanyan/valley_bottom",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/hill_trail1",
+      "to": "/d/sanyan/hill_trail2",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/mountain_road",
+      "to": "/d/sanyan/valley_bottom",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/mountain_road",
+      "to": "/d/lingyun/ly_steps",
+      "direction": "eastup",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/stone_steps",
+      "to": "/d/sanyan/sanyan",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/stone_steps",
+      "to": "/d/sanyan/gold_cave",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/smoke_vent",
+      "to": "/d/sanyan/sanyan",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/hill_trail2",
+      "to": "/d/sanyan/hill_trail1",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/hill_trail2",
+      "to": "/d/sanyan/post_front",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/gold_cave",
+      "to": "/d/sanyan/stone_steps",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/post_front",
+      "to": "/d/sanyan/hill_trail2",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/post_front",
+      "to": "/d/sanyan/post_house",
+      "direction": "enter",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/post_house",
+      "to": "/d/sanyan/post_front",
+      "direction": "out",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/post_house",
+      "to": "/d/sanyan/post_yard",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/post_yard",
+      "to": "/d/sanyan/post_house",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_steps",
+      "to": "/d/sanyan/mountain_road",
+      "direction": "westdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_steps",
+      "to": "/d/lingyun/ly_gate",
+      "direction": "eastup",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_gate",
+      "to": "/d/lingyun/ly_steps",
+      "direction": "westdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_gate",
+      "to": "/d/lingyun/ly_yard",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_yard",
+      "to": "/d/lingyun/ly_gate",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_yard",
+      "to": "/d/lingyun/ly_court",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_court",
+      "to": "/d/lingyun/ly_yard",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_court",
+      "to": "/d/lingyun/ly_terrace",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_court",
+      "to": "/d/lingyun/ly_corridor",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_terrace",
+      "to": "/d/lingyun/ly_court",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_terrace",
+      "to": "/d/lingyun/ly_library",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_terrace",
+      "to": "/d/lingyun/ly_hall",
+      "direction": "enter",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_corridor",
+      "to": "/d/lingyun/ly_court",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_corridor",
+      "to": "/d/lingyun/ly_storeroom",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_library",
+      "to": "/d/lingyun/ly_terrace",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_hall",
+      "to": "/d/lingyun/ly_terrace",
+      "direction": "out",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_storeroom",
+      "to": "/d/lingyun/ly_corridor",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/kangping/valley_mouth",
+      "to": "/d/sanyan/valley_road1",
+      "direction": "north",
       "resolved": true
     }
   ],

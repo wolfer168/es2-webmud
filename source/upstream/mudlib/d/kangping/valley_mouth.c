@@ -15,6 +15,7 @@ LONG
         "west" : __DIR__"village",
         "east" : __DIR__"inn",
         "south" : __DIR__"square",
+        "north" : "/d/sanyan/valley_road1",   // 三煙谷（2027-01-02 開放，docs/AREA_SANYAN.md）
     ]));
     set("outdoors", "kangping");
     set("map/area", "康平村");

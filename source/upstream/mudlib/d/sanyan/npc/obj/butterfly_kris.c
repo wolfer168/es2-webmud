@@ -1,4 +1,5 @@
-/* 蝶舞 — ES2 參考資料（es2tips 等）。所屬 NPC 另行設定。 */
+// /d/sanyan/npc/obj/butterfly_kris.c — 蝶舞（ES2 參考資料）。
+// 李璐雯收到老和尚淨化萬骨枯心留下的岩心時送的短刀（es2tips〈咒文葫蘆(4)〉）。
 #include <ansi.h>
 #include <weapon.h>
 
@@ -6,7 +7,7 @@ inherit F_BLADE;
 
 void create()
 {
-    set_name("蝶舞", ({ "butterfly kris", "blade", "kris" }));
+    set_name("蝶舞", ({ "butterfly kris", "butterfly", "kris", "blade" }));
     set_weight(4000);
     init_damage(2, 13, 80, 0, "blade");
     init_damage(2, 13, 80, 0, "secondhand blade");

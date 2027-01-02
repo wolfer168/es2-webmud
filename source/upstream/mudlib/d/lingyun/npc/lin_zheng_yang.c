@@ -1,9 +1,9 @@
-// /d/mengjia/npc/lin_zheng_yang.c — 舊站 NPC：林正陽（Lin zheng yang）。
+// /d/lingyun/npc/lin_zheng_yang.c — 舊站 NPC：林正陽（Lin zheng yang）。
 /*
 LEGACY NPC. 名稱、英文 ID、敘述、年紀、性別、裝備取自舊站畫面紀錄
 （reference/es2_records/es2tips/2014-02-05-茅山道士-茅山派.txt）；
 門派、師父、傳授技能依使用者指示（2026-11-22）。
-位置：孟家莊小客棧（/d/mengjia/inn，使用者指示，2026-11-22）。
+位置：靈雲觀正殿（/d/lingyun/ly_hall；2026-11-22 原放孟家莊小客棧，2027-01-02 使用者同意搬回靈雲觀）。
 */
 #include <ansi.h>
 
@@ -29,6 +29,7 @@ void create()
         "部份當時的茅山弟子憤然離去﹐自創靈雲觀。\n"
         "林正陽舉手投足間神色從容﹐頗有泰山崩於前而不改色的氣派﹐他看起來約\n"
         "八十多歲。\n");
+    set("no_slave", 1);   // 門派師父，茅山通靈之術附不上（CLAUDE.md）
     set("custom_faction", FACTION);   // 靈雲觀（docs/martial_arts/門派武功對照表.md）
     set_power("A");
     setup();

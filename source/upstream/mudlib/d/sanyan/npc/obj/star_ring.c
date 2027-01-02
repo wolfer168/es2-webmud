@@ -1,4 +1,5 @@
-/* 星光指環 — ES2 原始護具資料。所屬 NPC 另行設定。 */
+// /d/sanyan/npc/obj/star_ring.c — 星光指環（ES2 原始護具資料）。
+// 星光指環（岩心）任務：李璐雯在廢棄驛館上馬時掉下（一半機率，另一半掉舊銀髮簪）。四神印記重置天賦的功能不做（使用者，2027-01-02）。
 #include <ansi.h>
 #include <armor.h>
 
@@ -6,7 +7,7 @@ inherit F_FINGER_EQ;
 
 void create()
 {
-    set_name("\x1b[1;37m星光指環\x1b[m", ({ "star ring", "ring" }));
+    set_name("\x1b[1;37m星光指環\x1b[m", ({ "star ring", "star", "ring" }));
     set_weight(100);
     setup_finger_eq();
 

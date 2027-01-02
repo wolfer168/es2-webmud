@@ -1,4 +1,5 @@
-/* 濁魚珠 — ES2 參考資料（es2tips 等）。所屬 NPC 另行設定。 */
+// /d/snow/npc/obj/zhuoyu_ring.c — 濁魚珠（ES2 參考資料）。
+// 把舊銀髮簪交給雪亭鎮鄉校的黑衣老人換得（es2tips〈旱魃簪 濁魚珠〉）。
 #include <ansi.h>
 #include <armor.h>
 
@@ -6,7 +7,7 @@ inherit F_FINGER_EQ;
 
 void create()
 {
-    set_name("濁魚珠", ({ "zhuoyu ring", "ring" }));
+    set_name("濁魚珠", ({ "zhuoyu ring", "zhuoyu", "ring" }));
     set_weight(100);
     setup_finger_eq();
 

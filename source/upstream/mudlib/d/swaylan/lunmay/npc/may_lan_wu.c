@@ -8,6 +8,7 @@ docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行�
 託你去跟楊子陵說劍找到了。對話照舊站 es2tips〈青絲釣竿 + 追風劍 + 霹靂雷火彈〉。
 */
 inherit "/custom/legacy_npc/legacy_npc";
+#include "/d/sanyan/npc/star_quest.h"
 
 #define TICK 2
 #include "/d/npc/storm_chaser.h"
@@ -57,4 +58,15 @@ int accept_object(object who, object ob)
 void drop_item(object ob)
 {
     if( objectp(ob) && environment(ob) == this_object() ) destruct(ob);
+}
+
+// 星光指環（岩心）任務（/d/sanyan/npc/star_quest.h）：第五站，台詞照舊站原句。
+void relay_say(object who, string msg)
+{
+    if( is_fighting() ) return;
+    sq_try(who, msg, SQ_WORDS, 4, 5, ({
+        ({ "act", "聽後一愣﹐說﹕最近﹐淫賊應曉天常常在此出沒﹐難道 ...", 1 }),
+        ({ "act", "接著說﹕前日我本可將他斬死劍下﹐豈料他越戰越勇﹐最後 ...", 1 }),
+        ({ "emote", "轉過頭去﹐似乎不願再多說。", 0 }),
+    }));
 }

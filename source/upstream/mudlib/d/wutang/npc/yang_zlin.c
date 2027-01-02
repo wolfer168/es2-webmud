@@ -4,6 +4,7 @@
 
 #include <npc.h>
 inherit F_FIGHTER;
+#include "/d/sanyan/npc/star_quest.h"
 
 #define TICK 2
 #include "/d/npc/storm_chaser.h"
@@ -38,9 +39,15 @@ LONG
     carry_object("/d/wutang/npc/obj/woof_hat")->wear();
 }
 
+// 星光指環（岩心）任務（/d/sanyan/npc/star_quest.h）：第四站，台詞照舊站原句。
 void relay_say(object who, string msg)
 {
     if( !userp(who) || sc_busy(who) || is_fighting() ) return;
+    if( sq_try(who, msg, SQ_WORDS, 3, 4, ({
+        ({ "act", "仔細聽過後﹐回憶了一下說﹕數日前我確有見過這樣一位少女。", 1 }),
+        ({ "act", "又說﹕不過﹐在下此行的目的並不是要替家師物色弟子。", 1 }),
+        ({ "act", "繼續說﹕所以我請她去冷梅莊找梅嵐武﹐並請他引見。", 0 }),
+    })) ) return;
     if( sc_stage(who) != 3 || !sc_has(msg, "追風劍") ) return;
     sc_set_stage(who, 4);
     sc_start_lines(who, ({
