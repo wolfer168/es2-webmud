@@ -1,31 +1,16 @@
-○ 玄衣派資料
+[1;33m玄衣派[0m
+天師四派之一，以風符道法見長，以明道心法為本門內功。封鬼一役中前任掌門遇害，
+由安懶道人接掌門戶。
 
 職業：道士
-
 條件：靈性 >=18 才可以入門
-
 師傅：安懶道人(Old taoist)
 
 技能：
+  天師道法【風符】                  help taoism-storm
+  明道心法                          help dao force
 
-[1;33m◎ 天師道法【風符】（taoism-storm）[0m
-　 技能種類：咒術
-　 學習條件：拜師後即可習得
-　 任務起始：安懶道人
-　 特殊能力：
-　 　●cast quick storm：疾風。
-　 　●cast crazy storm：暴風。
-　 　●cast killer storm：飛戮風。
-　 　●cast whirl storm：轉輪大風。
-　 相關參考：help taoism-storm
-
-[1;33m◎ 明道心法（dao force）[0m
-　 技能種類：內功
-　 學習條件：等級 >=20
-　 任務起始：安懶道人
-　 特殊能力：
-　 　●exert dao force：打坐修練。
-　 　●exert recover：恢復 gin kee sen 受損的最大值。
-　 　●exert remedy：消耗飲水恢復 gin kee sen 當前值。
-　 　●exert windarmor：提高人物守勢等級、護甲、慧根和冰火風雷的四防。
-　 相關參考：help dao force
+道士共通技能：
+  太乙劍法                          help taiyie
+  幻劍術                            help virtual sword
+  天師道法【紫薇心經】              help chivi sutra

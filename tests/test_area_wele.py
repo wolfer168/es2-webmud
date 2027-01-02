@@ -110,7 +110,7 @@ def test_skills_and_help():
     for s in SKILLS:
         assert (MUD / 'daemon/skill' / (s + '.c')).exists(), s
         h = read(MUD / 'docs/help' / (s + '.txt'))
-        assert h.startswith('\x1b[1;33m◎ '), s
+        assert h.startswith('\x1b[1;33m') and '◎' not in h, s
     faction = read(MUD / 'docs/help/bonze.wele.txt')
     for s in SKILLS:
         assert 'help ' + s.replace('_', ' ') in faction, s

@@ -1,0 +1,12 @@
+[1;33m武者[0m
+升級：根骨／２　機敏／４　靈性／８
+
+門派：
+  封山派                            help fighter.fonxan
+  冷梅莊                            help fighter.lunmay
+  虎刀門                            help fighter.tiger
+  哭笑門                            help fighter.huge
+  雪吟莊                            help fighter.snow
+
+武者共通技能：
+  玄冰烈焰斧                        help ice-fire axe

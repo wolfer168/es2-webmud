@@ -22,10 +22,10 @@ def test_peek_ability_uses_raw_attributes():
 
 def test_help_file_is_shared_and_listed_in_both_factions():
     assert '"/docs/help/peek.txt"' in SRC
-    assert "◎ 偷窺伎倆（peek）" in (MUD / "docs/help/peek.txt").read_text(encoding="utf-8")
+    assert "偷窺伎倆（peek）" in (MUD / "docs/help/peek.txt").read_text(encoding="utf-8")
     for name in ("longye", "yin"):
         text = (MUD / f"docs/help/thief.{name}.txt").read_text(encoding="utf-8")
-        assert "相關參考：help peek" in text
+        assert "help peek" in text
 
 
 def test_failed_peek_is_not_noticed_by_target():

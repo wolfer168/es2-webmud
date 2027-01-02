@@ -1,0 +1,12 @@
+[1;33m軍人[0m
+升級：根骨／３　機敏／３　靈性／８
+
+門派：
+  振武軍營                          help soldier.ber
+  武威軍營                          help soldier.wuwei
+
+軍人共通技能：
+  重擊術                            help powerblow
+  強力格擋                          help heavy parry
+  戰術兵法                          help strategy
+  軍階、軍餉與軍槍                  help soldier.rank

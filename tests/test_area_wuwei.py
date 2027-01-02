@@ -267,9 +267,9 @@ def test_help_files():
             w = sum(2 if unicodedata.east_asian_width(c) in 'WF' else 1 for c in plain)
             assert w <= 76, (n, plain)
     for n in ('wuwei_pike', 'wuwei_grapple', 'tiger_array', 'iron_wall_steps', 'strategy'):
-        assert '\x1b[1;33m◎' in read(h / (n + '.txt')), n
-    # help 首頁的門派改列在 help classes（docs/help/classes.txt）。
-    assert 'soldier.wuwei' in read(h / 'classes.txt')
+        assert read(h / (n + '.txt')).startswith('\x1b[1;33m'), n
+    # help classes 只列職業，門派列在各職業的說明（2027-01-03）。
+    assert 'help soldier' in read(h / 'classes.txt') and 'help soldier.wuwei' in read(h / 'soldier.txt')
 
 
 def test_task_three_clues():
@@ -323,18 +323,20 @@ def test_plate_gauntlets():
 def test_soldier_wuwei_help_follows_soldier_ber_layout():
     t = read(MUD / 'docs/help/soldier.wuwei.txt')
     b = read(MUD / 'docs/help/soldier.ber.txt')
-    # 門派說明是精簡版（2026-12-16）：只列技能名稱、指令與 help <技能>，詳細數值在技能自己的說明檔
-    for head in ('職業：', '條件：', '入伍：', '技能：', '◎ '):
+    # 門派說明只列技能名稱與 help <技能>（2027-01-03），其他都在技能自己的說明檔
+    for head in ('職業：', '條件：', '入伍：', '技能：'):
         assert head in t and head in b
     for sk in ('powerblow', 'wuwei_pike', 'wuwei_grapple', 'tiger_array', 'iron_wall_steps'):
-        assert f'（{sk}）' in t
-        assert '相關參考：help ' + sk.replace('_', ' ') in t
+        assert 'help ' + sk.replace('_', ' ') in t
         detail = read(MUD / f'docs/help/{sk}.txt')
         for field in ('技能種類：', '學習條件：', '特殊能力：'):
             assert field in detail, (sk, field)
-    for field in ('技能種類：', '學習條件：', '特殊能力：', '相關參考：'):
-        assert t.count(field) >= 5, field
-    assert 'tactic arrow' in t and 'tactic snake' in t and 'tactic circle' in t
+    a = read(MUD / 'docs/help/tiger_array.txt')
+    assert 'tactic arrow' in a and 'tactic snake' in a and 'tactic circle' in a
+    assert 'acquire tiger_array from jiang' in a
+    # 兵法各歸各的軍營（使用者指示，2027-01-03）
+    s = read(MUD / 'docs/help/strategy.txt')
+    assert '振武軍營：野戰技巧' in s and '武威軍營：虎賁陣訣' in s
 
 
 def test_task_three_progress_survives_logout():

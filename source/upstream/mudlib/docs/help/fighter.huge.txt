@@ -1,50 +1,18 @@
-○ 哭笑門資料
+[1;33m哭笑門[0m
+哭笑門本是揭竿而起的青邪宮四門之一。封鬼一役後青邪宮元氣大傷，
+殘蟻師太又下落不明，門主劉乙忘玄於是成了青邪宮的領袖。
+門中武功以獨步天下的防禦力，讓對手甘拜下風。
 
 職業：武者
-
 條件：不限
-
 師傅：哭笑門門主 劉乙忘玄(Liuye the Master of Grimace)
 
 技能：
+  青邪杖法                          help chin staff
+  殘蟻五劍訣                        help chitensword
+  黑山八卦掌                        help hesanzhang
+  大邪心法                          help huge force
+  殘蟻六象步法                      help chin-steps
 
-[1;33m◎ 青邪杖法（chin_staff）[0m
-　 技能種類：杖法、雙握杖法、招架
-　 學習條件：哭笑門弟子，拜師後即可習得
-　 特殊能力：
-　 　●perform chin_staff:crazy：殘蟻瘋魔杖。
-　 　●perform chin_staff:stun：哭笑不得也。
-　 　●perform chin_staff:hide：殘蟻逐食杖。
-　 　●反震
-　 相關參考：help chin staff
-
-[1;33m◎ 殘蟻五劍訣（chitensword）[0m
-　 技能種類：劍術
-　 學習條件：哭笑門弟子，拜師後即可習得
-　 特殊能力：
-　 　●無
-　 相關參考：help chitensword
-
-[1;33m◎ 黑山八卦掌（hesanzhang）[0m
-　 技能種類：徒手
-　 學習條件：哭笑門弟子，拜師後即可習得
-　 特殊能力：
-　 　●無
-　 相關參考：help hesanzhang
-
-[1;33m◎ 大邪心法（huge force）[0m
-　 技能種類：內功
-　 學習條件：哭笑門弟子，等級 >=11
-　 特殊能力：
-　 　●exert huge force：修習大邪心法。
-　 　●exert refresh：運氣回精。
-　 　●exert heal：噴血療傷。
-　 　●exert armor：大邪金身。
-　 相關參考：help huge force
-
-[1;33m◎ 殘蟻六象步法（chin-steps）[0m
-　 技能種類：閃躲
-　 學習條件：哭笑門弟子，拜師後即可習得
-　 特殊能力：
-　 　●無
-　 相關參考：help chin-steps
+武者共通技能：
+  玄冰烈焰斧                        help ice-fire axe
