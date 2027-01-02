@@ -1,9 +1,9 @@
-[1;33m◎ 戰術兵法（strategy）[0m
+[1;33m戰術兵法（strategy）[0m
 　 技能種類：基本技能（類別）
 　 學習條件：兵法技能各有各的條件，見各項兵法的說明
 　 特殊能力：
 　 　●tactic：施展戰術兵法的指令，比照咒術與 cast：先用 enable
 　 　　　　　　選好兵法，再用 tactic <陣式名稱> [for 目標] 布陣。
-　 　●目前有：虎賁陣訣（help tiger array）、野戰技巧（help survival）。
+　 　●振武軍營：野戰技巧（help survival）。
+　 　●武威軍營：虎賁陣訣（help tiger array）。
 　 能力提昇：基本技能本身升級不加屬性。
-

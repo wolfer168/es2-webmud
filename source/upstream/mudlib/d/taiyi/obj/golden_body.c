@@ -26,6 +26,7 @@ void create()
 
 #define SECOND_SCHOOL   "taoism_dual/skill"     // 祈願得到的第二系咒術（永久，一人只有一次）
 #define DUAL_LEVEL      30
+#define DUAL_MERIT      3000                    // 青邪戰勳（score/chin_war，青邪戰事給分）
 
 // 四派門派記號與本門咒術
 mapping school_of = ([
@@ -73,7 +74,9 @@ int do_pray(string arg)
         tell_object(me, CYN "祖師的心意你已領受過了，金身低眉垂目，再無回應。\n" NOR);
         return 1;
     }
-    if( me->query_level() < DUAL_LEVEL || !at_cap(me, "spells") || !at_cap(me, own) ) {
+    if( me->query_level() < DUAL_LEVEL || me->query_score("chin_war") < DUAL_MERIT
+    ||  !at_cap(me, "spells") || !at_cap(me, "force")
+    ||  !at_cap(me, own) ) {
         tell_object(me, CYN "你默禱良久，只覺心念紛雜，始終觸不到祖師的心意，看來是火候未到。\n" NOR);
         return 1;
     }

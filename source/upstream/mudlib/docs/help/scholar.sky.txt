@@ -1,33 +1,12 @@
-○ 玄天派資料
+[1;33m玄天派[0m
+講究靜以制動的書生門派，劍意藏於心而後發，善於牽制對手，
+以玄天劍訣與玄天心法傳世。如今已退出江湖紛爭。
 
 職業：書生
-
 條件：夜叉、阿修羅不收；平民，或未入其他書生門派（例如步玄派）的書生，
 　　　都可以拜師入門
-
 師傅：玄天教主 東方孤冥(Dong-fang gu ming)
 
 技能：
-
-[1;33m◎ 玄天劍訣（advance-sky sword）[0m
-　 技能種類：劍術、招架
-　 學習條件：拜師後即可習得
-　 任務起始：東方孤冥
-　 特殊能力：
-　 　●perform sword:hold【困天訣】：以劍意困住對手。
-　 　●perform sword:kee-break【破氣訣】：攻擊對手氣的現在值。
-　 　●perform sword:gin-break【凝精訣】：攻擊對手精的現在值。
-　 　●perform sword:sen-break【隱神訣】：攻擊對手神的現在值。
-　 　●招架加倍
-　 相關參考：help advance-sky sword
-
-[1;33m◎ 玄天心法（sky force）[0m
-　 技能種類：內功
-　 學習條件：等級 >=5
-　 任務起始：東方孤冥
-　 特殊能力：
-　 　●exert sky force：打坐修練。
-　 　●exert refresh：運氣回精。
-　 　●exert heal：運氣療傷。
-　 　●境界
-　 相關參考：help sky force
+  玄天劍訣                          help advance-sky sword
+  玄天心法                          help sky force

@@ -209,8 +209,9 @@ def load_help():
     for f in files:
         cur = None
         last = None
-        for line in re.sub(r'\x1b\[[0-9;]*m', '', bc.read(f)).splitlines():  # 標題列的 HIY 色碼不算內容
-            m = re.match(r'^◎\s*(.+?)（([^）]+)）\s*$', line)
+        for no, line in enumerate(re.sub(r'\x1b\[[0-9;]*m', '', bc.read(f)).splitlines()):  # 標題列的 HIY 色碼不算內容
+            # 技能自己的說明檔，首行就是「名稱（id）」，不加 ◎（2027-01-03 起）；其他地方的技能段落仍以 ◎ 開頭。
+            m = re.match(r'^◎\s*(.+?)（([^）]+)）\s*$' if no else r'^(?:◎\s*)?(.+?)（([a-z][a-z _-]*)）\s*$', line)
             if m:
                 code = m.group(2).strip()
                 cur = None if code in out else {'kind': '', 'cond': '', 'start': '', 'abilities': [], 'level': '', 'gain': '', 'score': ''}
@@ -220,7 +221,7 @@ def load_help():
                 continue
             if cur is None:
                 continue
-            if not line.strip() or line.startswith(('○', '◎')):
+            if not line.strip() or line.startswith(('○', '◎')) or re.match(r'\S+(?:技能|修習)：$', line):
                 if not line.strip():
                     continue
                 cur = None
@@ -247,17 +248,23 @@ def load_help():
 
 
 def help_faction_skills(help_doc, hidden):
-    """門派說明檔（職業.門派.txt）列出的技能：門派名稱（首行「○ 某某資料」）-> [技能代碼]。
+    """門派說明檔（職業.門派.txt）列出的技能：門派名稱（首行）-> [技能代碼]。
 
     入伍就會、走動任務才學得到等沒有師父傳授清單的技能，靠這裡補進圖鑑；
     解謎武功與未實裝的不列（未實裝的另外列在「其他」）。"""
+    by_file = {}   # help 後面打的名稱 -> 技能代碼
+    for f in HELP_DIR.glob('*.txt'):
+        m = re.match(r'.+?（([a-z][a-z _-]*)）\s*$', re.sub(r'\x1b\[[0-9;]*m', '', bc.read(f)).split('\n', 1)[0])
+        if m:
+            by_file[f.stem.replace('_', ' ')] = m.group(1).strip()
     out = {}
     for f in sorted(HELP_DIR.glob('*.*.txt')):
         body = re.sub(r'\x1b\[[0-9;]*m', '', bc.read(f))
-        title = re.match(r'○\s*(.+?)(?:資料)?\s*$', body.split('\n', 1)[0])
-        codes = re.findall(r'^◎\s*.+?（([^）]+)）\s*$', body, re.M)
-        codes = [c.strip() for c in codes]
-        out[title.group(1) if title else f.stem] = [c for c in codes if c not in hidden | unavailable_skills(help_doc)]
+        title = re.match(r'(?:○\s*)?(.+?)(?:資料)?\s*$', body.split('\n', 1)[0])
+        # 技能清單每行「名稱　help <技能>」（2027-01-03 起）；代碼以該技能說明檔的標題為準。
+        codes = [by_file[c] for c in re.findall(r'^  \S.*?\s{2,}help (\S.*?)\s*$', body, re.M) if c in by_file]
+        codes += [c.strip() for c in re.findall(r'^◎\s*.+?（([^）]+)）\s*$', body, re.M)]
+        out[title.group(1) if title else f.stem] = [c for c in codes if c not in hidden | UNLISTED_SKILLS | unavailable_skills(help_doc)]
     return out
 
 

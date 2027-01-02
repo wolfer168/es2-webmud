@@ -1,32 +1,30 @@
 【職業門派】
 
-各門派的師父、技能與學習條件，請查閱該門派的說明。
+先選職業，再看門派；師父與技能都在各頁往下查。
 
-【 武者 】升級：根骨／２  機敏／４  靈性／８
-  fighter.fonxan   封山派            fighter.lunmay   冷梅莊
-  fighter.tiger    虎刀門            fighter.huge     哭笑門
-  fighter.snow     雪吟莊
+  武者                              help fighter
+  軍人                              help soldier
+  道士                              help taoist
+  方士                              help alchemist
+  盜賊                              help thief
+  書生                              help scholar
+  和尚                              help bonze
 
-【 軍人 】升級：根骨／３  機敏／３  靈性／８
-  soldier.ber      振武軍營          soldier.wuwei    武威軍營
-
-【 道士 】升級：根骨／４  機敏／４  靈性／３
-  taoist.fire      朱衣派            taoist.storm     玄衣派
-  taoist.thunder   紫衣派            taoist.freeze    素衣派
-  mao-shan.fog     幻霧觀            mao-shan.wind    隱風觀
-  mao-shan.cloud   靈雲觀
-
-【 方士 】升級：根骨／４  機敏／４  靈性／４
-  alchemist.dragon 龍圖丹派          alchemist.wu     武陀灸堂
-
-【 盜賊 】升級：根骨／４  機敏／２  靈性／８
-  thief.longye     瑯夷派            thief.yin        隱教
-
-【 書生 】升級：根骨／３  機敏／５  靈性／３
-  scholar.myst     步玄派            scholar.sky      玄天派
-
-【 和尚 】升級：根骨／６  機敏／６  靈性／６
-  bonze.wele       白象寺            bonze.kind       寶蓮寺
-  bonze.moon       天月庵            bonze.adv        進階法門
-
-相關：help skill、help race、help race.detail
+不限職業共通：
+  捕魚技巧                          help halieutics
+  迅雷斧法                          help soonlight axe
+  風嘯拳法                          help fonxiaoken
+  雲峰筆招                          help uenfon
+  穹槍訣                            help sky pike
+  經脈穴道之學                      help kee anatomy
+  強化之術                          help enhance
+  撼山鎚法                          help quake hammer
+  慈顏除障手（限男性）              help buddha zarn
+  廚燒七訣                          help sevencook
+  天雷鎚法                          help thunder hammer
+  水雲劍法                          help sayuensword
+  解牲技巧                          help butchery
+  龍頭杖法                          help dragon-head staff
+  斷魂槍法                          help soul-severing pike
+  雨花劍法                          help rain-flower sword
+  浩雲槍訣                          help haoyun pike

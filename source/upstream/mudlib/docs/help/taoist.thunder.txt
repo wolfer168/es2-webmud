@@ -1,53 +1,23 @@
-○ 紫衣派資料
+[1;33m紫衣派[0m
+天師四派之一，以雷法道法與清河映星劍見長，以九龍神功為本門內功。
+封鬼一役中前任掌門遇害，由青雲觀主華子儀接掌門戶。
 
 職業：道士
-
 條件：尚未拜入任何門派的平民，慧根夠的，才可以拜師
-
 師傅：青雲觀主 華子儀(Hua zi yi)
 
 技能：
+  陰陽奇門步                        help magic steps
+  天師道法【雷法】                  help taoism-thunder
+  清河映星劍                        help reflecting star sword
+  九龍神功                          help nine-dragon force
 
-[1;33m◎ 天師道法【雷法】（taoism-thunder）[0m
-　 技能種類：咒術
-　 學習條件：拜師後即可習得
-　 任務起始：華子儀
-　 特殊能力：
-　 　●cast swamp thunder：澤雷。
-　 　●cast blaster thunder：爆雷。
-　 　●cast divine thunder：神光雷。
-　 　●cast hexagram thunder：六卦熒雷。
-　 相關參考：help taoism-thunder
+道士共通技能：
+  太乙劍法                          help taiyie
+  幻劍術                            help virtual sword
+  天師道法【紫薇心經】              help chivi sutra
 
-[1;33m◎ 清河映星劍（reflecting star sword）[0m
-　 技能種類：劍術
-　 學習條件：拜師後即可習得
-　 任務起始：華子儀
-　 特殊能力：
-　 　●無
-　 相關參考：help reflecting star sword
-
-[1;33m◎ 陰陽奇門步（magic steps）[0m
-　 技能種類：閃躲
-　 學習條件：拜師後即可習得
-　 任務起始：華子儀
-　 特殊能力：
-　 　●無
-　 相關參考：help magic steps
-
-[1;33m◎ 九龍神功（nine-dragon force）[0m
-　 技能種類：內功
-　 學習條件：拜師後，等級 >=10
-　 任務起始：華子儀
-　 特殊能力：
-　 　●exert nine-dragon force：打坐修練。
-　 　●exert heal：以精化氣。
-　 　●exert regenerate：以精化神。
-　 　●exert overload：下次施展天師道法的基礎傷害提昇 50%。
-　 相關參考：help nine-dragon force
-
-○ 四破雙修
-
-　 等級 >=30、咒術與本門咒術都達天賦值後，可在太乙觀前庭向太乙金身
-　 祈願（pray golden body），隨機領悟其他三破之一，一人只有一次。
-　 領悟後以 enable spells with <咒術> 在兩系之間切換。
+四破雙修：
+  等級 >=30、青邪戰勳 >=3000，force、spells 與本門咒術都達天賦值後，
+  可到太乙觀前庭向太乙金身祈願（pray golden body），隨機領悟其他三破
+  之一，一人只有一次；之後以 enable spells with <咒術> 切換兩系。

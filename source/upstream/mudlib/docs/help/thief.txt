@@ -1,0 +1,14 @@
+[1;33m盜賊[0m
+升級：根骨／４　機敏／２　靈性／８
+
+門派：
+  瑯夷派                            help thief.longye
+  隱教                              help thief.yin
+
+盜賊共通技能：
+  行雲舞天腳                        help drunkleg
+  蝶影幻步                          help butterfly-steps
+  偷窺伎倆                          help peek
+  殺手本能                          help killerhood
+  女兒村匕法【正吞】（限女性）      help rightdagger
+  女兒村匕法【反咬】（限女性）      help leftdagger

@@ -1,29 +1,31 @@
-╭──────────────────────────────╮
-│                    東 方 故 事 II                          │
-│                       HELP 說明                            │
-╰──────────────────────────────╯
+東方故事 II　遊戲說明
 
-【 新手入門 】
-  newbie        新手指引          movement      移動與觀察
-  combat        戰鬥入門          race          種族說明
-  death         昏迷與死亡
+【新手入門】
+  新手指引                          help newbie
+  天朝地圖                          help map
+  移動與觀察                        help movement
+  戰鬥入門                          help combat
+  昏迷與死亡                        help death
 
-【 常用指令 】
-  commands      常用指令總覽      items         物品操作
-  communication 溝通聊天          combat_cmds   戰鬥指令
+【常用指令】
+  常用指令總覽                      help commands
+  物品操作                          help items
+  溝通聊天                          help communication
 
-【 遊戲資訊 】
-  rules         遊戲基本規則      world         世界與探索
-  web           網頁版用戶端      zmud          zMUD／Telnet 直連
-  gamble        賭坊
+【遊戲資訊】
+  遊戲基本規則                      help rules
+  世界與探索                        help world
+  網頁版用戶端                      help web
+  zMUD／Telnet 直連                 help zmud
 
-【 角色成長 】
-  character     角色資訊          skill_help    技能與學習
-  master        拜師與師父        skill         共通技能
-  classes       職業門派          books         書籍與讀書
+【角色成長】
+  角色資訊                          help character
+  技能與學習                        help skill help
+  拜師與師父                        help master
+  共通技能                          help skill
+  種族說明                          help race
+  職業門派                          help classes
+  書籍與讀書                        help books
 
-使用方式：help <主題>
-例如：help newbie、help classes、help race
-
-一般指令也可直接查詢，例如：help look、help who、help skills。
-本 HELP 僅整理目前 ES2 WebMUD 已存在或已確認的功能；未完成內容不會自行補寫。
+使用方式：help <主題>，例如 help newbie。
+一般指令也可以直接查詢，例如 help look、help who、help skills。

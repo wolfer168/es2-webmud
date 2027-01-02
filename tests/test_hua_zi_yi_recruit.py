@@ -37,15 +37,15 @@ def test_nine_dragon_force_is_taught_without_file_size_check():
 
 def test_faction_help_exists():
     h = read(MUD / 'docs/help/taoist.thunder.txt')
-    assert h.startswith('○ 紫衣派資料') and '青雲觀主 華子儀(Hua zi yi)' in h
+    assert '紫衣派' in h.split('\n')[0] and '青雲觀主 華子儀(Hua zi yi)' in h
     for sk in ('taoism-thunder', 'reflecting star sword', 'magic steps'):
-        assert '（%s）' % sk in h
+        assert 'help ' + sk in h
 
 
 def test_help_topics_list_new_help_files():
     # 玄天派、紫衣派、強化之術的說明檔都放進 help 的主題列表：首頁（topics.txt）
-    # 底下分出門派（classes.txt）與共通技能（skill.txt）兩頁。
-    topics = ''.join(read(MUD / 'docs/help' / f) for f in ('topics.txt', 'classes.txt', 'skill.txt'))
+    # 底下分出職業（classes.txt、各職業的說明）與共通技能（skill.txt）。
+    topics = ''.join(read(MUD / 'docs/help' / f) for f in ('topics.txt', 'classes.txt', 'skill.txt', 'scholar.txt', 'taoist.txt'))
     for tid, name in (('scholar.sky', '玄天派'), ('taoist.thunder', '紫衣派'), ('taoist.freeze', '素衣派'),
                       ('enhance', '強化之術')):
         assert tid in topics and name in topics, tid

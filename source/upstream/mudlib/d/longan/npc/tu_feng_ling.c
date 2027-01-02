@@ -1,9 +1,9 @@
-// /d/lee/npc/tu_feng_ling.c — 舊站 NPC：杜風凌（Du feng ling）。
+// /d/longan/npc/tu_feng_ling.c — 舊站 NPC：杜風凌（Du feng ling）。
 /*
 LEGACY NPC. 名稱、英文 ID、敘述、年紀、性別、種族、裝備取自舊站畫面紀錄（DOCUMENTED，
 docs/LEGACY_ROOM_NPC_COMPENDIUM.md）；職業、等級、強度、門派、行為依使用者提供的
 「舊有 NPC 待製作清單」（2026-10-15）。
-位置：李家村小旅店（/d/lee/inn，使用者指示，2026-10-25）。
+位置：龍安客棧（/d/longan/inn；舊站 es2tips〈客棧（龍安）〉、〈職業師父的位置〉。2026-10-25 龍安還沒做時暫放李家村小旅店，2027-01-02 使用者同意搬回）。
 舊站區域：茅山、龍安鎮；房間：客棧。
 */
 #include <ansi.h>

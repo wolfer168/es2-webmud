@@ -36,7 +36,7 @@ WEAPON_KIND = {'blade': '刀', 'sword': '劍', 'staff': '杖', 'axe': '斧', 'da
 KIND_ORDER = list(WEAPON_KIND)
 CLASS_NAME = {'soldier': '軍人', 'fighter': '武者', 'thief': '盜賊', 'taoist': '道士', 'alchemist': '方士',
               'scholar': '書生', 'monk': '和尚', 'commoner': '平民'}
-RACE_NAME = {'headless': '形天族', 'human': '人類', 'malik': '巫首', 'yaksa': '夜叉', 'ashura': '阿修羅'}
+RACE_NAME = {'headless': '刑天族', 'human': '人類', 'malik': '巫首', 'yaksa': '夜叉', 'ashura': '阿修羅'}
 DIR_AREA = {  # 沒有 map/area 的房間，依所在目錄給區域名稱
     'd/wele/maze': '白象寺',   # 白象寺的十八羅漢室
     'd/clan': '幫派',

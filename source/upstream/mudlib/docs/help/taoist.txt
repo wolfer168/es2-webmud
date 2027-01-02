@@ -1,0 +1,16 @@
+[1;33m道士[0m
+升級：根骨／４　機敏／４　靈性／３
+
+門派：
+  朱衣派                            help taoist.fire
+  玄衣派                            help taoist.storm
+  紫衣派                            help taoist.thunder
+  素衣派                            help taoist.freeze
+  幻霧觀                            help mao-shan.fog
+  隱風觀                            help mao-shan.wind
+  靈雲觀                            help mao-shan.cloud
+
+道士共通技能：
+  太乙劍法                          help taiyie
+  幻劍術                            help virtual sword
+  天師道法【紫薇心經】              help chivi sutra

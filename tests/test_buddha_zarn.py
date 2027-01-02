@@ -82,7 +82,7 @@ def test_bonze_quest():
 
 def test_help_and_docs():
     h = read('docs/help/buddha_zarn.txt')
-    assert h.startswith('【任務背景】') and '\n◎ 慈顏除障手（buddha_zarn）' in h
+    assert '慈顏除障手（buddha_zarn）' in h.split('\n')[0] and '\n【任務背景】' in h
     assert '任務起始：青邪宮 八穴鬼徑氣穴房 二念老僧' in h and 'enable unarmed with buddha_zarn' in h
     assert '練成等級：25 級' in h
     assert (ROOT / 'docs/martial_arts/共通_慈顏除障手.md').exists()

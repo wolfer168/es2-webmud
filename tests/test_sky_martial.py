@@ -63,10 +63,10 @@ def test_advance_sky_sword():
 
 
 def test_help_files():
-    assert read('docs/help/scholar.sky.txt').startswith('○ 玄天派資料')
-    assert '\n◎ 玄天劍訣（advance-sky sword）' in read('docs/help/advance-sky_sword.txt')
-    assert '\n◎ 玄天心法（sky force）' in read('docs/help/sky_force.txt')
-    assert '招架加倍' in read('docs/help/advance-sky_sword.txt') and '招架加倍' in read('docs/help/scholar.sky.txt')
+    assert '玄天派' in read('docs/help/scholar.sky.txt').split('\n')[0]
+    assert '玄天劍訣（advance-sky sword）' in read('docs/help/advance-sky_sword.txt').split('\n')[0]
+    assert '玄天心法（sky force）' in read('docs/help/sky_force.txt').split('\n')[0]
+    assert '招架加倍' in read('docs/help/advance-sky_sword.txt')
     for f in ('scholar.sky.txt', 'advance-sky_sword.txt', 'sky_force.txt'):
         for line in read('docs/help/' + f).split('\n'):
             line = re.sub(r'\x1b\[[0-9;]*m', '', line)  # 任務背景裡的顏色碼不算寬度

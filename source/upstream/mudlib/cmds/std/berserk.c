@@ -136,18 +136,10 @@ do_berserk(object me)
     else me->start_busy(1);
 }
 
-int help()
+// help berserk 會先找到這個指令，所以直接顯示技能說明檔，內容只維護一份（使用者同意，2027-01-03）。
+int help(object me)
 {
-    write(@TEXT
-指令格式：berserk
-
-一種適合在兵荒馬亂的戰場或群毆之中使用的戰術，藉由暫時性的放棄守禦，以狂
-風暴雨般的攻勢殺退敵人。
-
-這種打法極其粗暴野蠻，而且消耗體力甚鉅，但是在面對武藝高強的敵人時往往容
-易奏效，因為這種戰術毫無章法可言，難以防禦。
-TEXT
-    );
+    me->start_more_if_needed(read_file("/docs/help/berserk.txt"));
     return 1;
 }
 

@@ -132,9 +132,9 @@ def test_mao_shan_steps():
     assert 'register_skill_daemon("mao-shan steps")' in s and '你終於練成了茅山步法。' in s
     assert 'usage == "dodge"' in s
     h = read(MUD / 'docs/help/mao-shan_steps.txt')
-    assert h.startswith('【任務背景】') and '茅山步法（mao-shan steps）' in h
+    assert h.startswith('\x1b[1;33m茅山步法（mao-shan steps）') and '\n【任務背景】' in h
     for f in ['mao-shan.cloud', 'mao-shan.fog', 'mao-shan.wind']:
-        assert '相關參考：help mao-shan steps' in read(MUD / f'docs/help/{f}.txt'), f
+        assert 'help mao-shan steps' in read(MUD / f'docs/help/{f}.txt'), f
     lib = read(MUD / 'd/lingyun/ly_library.c')
     assert 'add_action("do_organize", "organize")' in lib and '整理 (organize) 一番' in lib
 

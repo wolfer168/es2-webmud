@@ -124,11 +124,11 @@ NPC 搬了 71 個檔案（含鬼怪共用的基底 std_ghost），另複製 1 �
 | 安懶道人 `old_taoist` | `/custom/legacy_npc/old_taoist` |
 | 歐陽無極 `ou_yan_wu_ji_2` | `/custom/legacy_npc/ou_yan_wu_ji_2` |
 
-**/d/lee/npc/**
+**/d/longan/npc/**
 
 | NPC | 原位置 |
 |---|---|
-| 杜風凌 `du_feng_ling` | `/custom/legacy_npc/du_feng_ling` |
+| 杜風凌 `tu_feng_ling` | `/custom/legacy_npc/du_feng_ling`（2026-10-25 放李家村小旅店，2027-01-02 照舊站搬到龍安客棧） |
 
 **/d/lingyun/npc/**
 
