@@ -21,6 +21,12 @@ int do_jump(string arg)
     tell_object(me, "你探頭望了望黑黝黝的井口，深吸一口氣，縱身跳了下去。\n");
     message("vision", me->name() + "縱身跳進了古井。\n", this_object(), ({ me }));
     if( !me->move(__DIR__"j12") ) return 1;
+    // 初出江湖、身法又差的人（等級 1，或閃躲不到 30），落地時會先撞暈（使用者指示，2027-01-02，照舊站）。
+    if( me->query_level() <= 1 || me->query_skill("dodge", 1) < 30 ) {
+        message_vision("$N半空中沒能在井壁上借到力，一頭栽進爛泥裡，眼前一黑，昏了過去。\n", me);
+        me->unconcious();
+        return 1;
+    }
     message("vision", me->name() + "從上頭跳了下來，落在爛泥裡。\n", environment(me), ({ me }));
     return 1;
 }
