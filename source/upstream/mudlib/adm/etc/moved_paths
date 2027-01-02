@@ -137,7 +137,7 @@
 /custom/legacy_npc/chong_bai_hu /d/baobao/npc/chong_bai_hu
 /custom/legacy_npc/chu_xang_when /d/snowkeep/npc/chu_xang_when
 /custom/legacy_npc/dong_fang_gu_ming /d/fengcheng/npc/dong_fang_gu_ming
-/custom/legacy_npc/du_feng_ling /d/lee/npc/du_feng_ling
+/custom/legacy_npc/du_feng_ling /d/longan/npc/tu_feng_ling
 /custom/legacy_npc/gong_sun_wei /d/baobao/npc/gong_sun_wei
 /custom/legacy_npc/gong_sun_zhi /d/baihua/npc/gong_sun_zhi
 /custom/legacy_npc/han_wen_suei /d/qiaoyin/npc/han_wen_suei
@@ -378,7 +378,7 @@
 /d/lee/npc/bandit_fourth /d/lee/npc/si_ma_chiang
 /d/lee/npc/bandit_second /d/lee/npc/ou_yang_chien
 /d/lee/npc/bandit_third /d/lee/npc/gong_sun_gui
-/d/lee/npc/du_feng_ling /d/lee/npc/tu_feng_ling
+/d/lee/npc/du_feng_ling /d/longan/npc/tu_feng_ling
 /d/lee/npc/li_ban_xian /d/lee/npc/lee_teller
 /d/lee/npc/obj/heaven_dew /d/lee/npc/obj/poison_bottle
 /d/qiaoyin/npc/cao_xuanzhi /d/qiaoyin/npc/tsao_xuanzhi
@@ -581,3 +581,4 @@
 /custom/armor/finger/zhuoyu_ring /d/snow/npc/obj/zhuoyu_ring
 /custom/armor/head/hanba_hairpin /d/shuiyue/npc/obj/hanba_hairpin
 /custom/armor/waist/lunmay_jade /d/swaylan/lunmay/npc/obj/lunmay_jade
+/d/lee/npc/tu_feng_ling /d/longan/npc/tu_feng_ling
