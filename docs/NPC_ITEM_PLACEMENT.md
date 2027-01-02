@@ -130,12 +130,17 @@ NPC 搬了 71 個檔案（含鬼怪共用的基底 std_ghost），另複製 1 �
 |---|---|
 | 杜風凌 `du_feng_ling` | `/custom/legacy_npc/du_feng_ling` |
 
+**/d/lingyun/npc/**
+
+| NPC | 原位置 |
+|---|---|
+| 林正陽 `lin_zheng_yang` | `/custom/legacy_npc/lin_zheng_yang`（2027-01-02 從 `/d/mengjia/npc/` 搬到靈雲觀正殿） |
+
 **/d/mengjia/npc/**
 
 | NPC | 原位置 |
 |---|---|
 | 花興 `hua_xing` | `/custom/legacy_npc/hua_xing` |
-| 林正陽 `lin_zheng_yang` | `/custom/legacy_npc/lin_zheng_yang` |
 | 孟驚鴻 `meng_jiang_hong` | `/custom/legacy_npc/meng_jiang_hong` |
 | 田由 `tian_yu` | `/custom/legacy_npc/tian_yu` |
 

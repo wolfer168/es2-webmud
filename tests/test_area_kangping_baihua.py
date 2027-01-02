@@ -56,8 +56,8 @@ def test_exits_two_way_and_links():
     assert exits(B / 'trail.c')['northwest'] == 'hillside'
     assert 'add_action("do_climb", "climb")' in read(B / 'cliff.c') and '__DIR__"platform"' in read(B / 'cliff.c')
     assert exits(B / 'platform.c') == {'eastup': 'cliff'}
-    # 谷口不開往三煙谷的出口（使用者決定）
-    assert 'north' not in exits(K / 'valley_mouth.c')
+    # 谷口往北是三煙谷（2027-01-02 開放，docs/AREA_SANYAN.md）
+    assert exits(K / 'valley_mouth.c')['north'] == '/d/sanyan/valley_road1'
 
 
 def test_inns_and_vendors():

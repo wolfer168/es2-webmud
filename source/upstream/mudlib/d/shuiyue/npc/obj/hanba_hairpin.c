@@ -1,4 +1,5 @@
-/* 旱魃簪 — ES2 參考資料（es2tips 等）。所屬 NPC 另行設定。 */
+// /d/shuiyue/npc/obj/hanba_hairpin.c — 旱魃簪（ES2 參考資料）。
+// 把舊銀髮簪交給水月村的余天山（康偉的父親）換得（es2tips〈旱魃簪 濁魚珠〉）。
 #include <ansi.h>
 #include <armor.h>
 
@@ -6,7 +7,7 @@ inherit F_HEAD_EQ;
 
 void create()
 {
-    set_name("旱魃簪", ({ "hanba hairpin", "hairpin" }));
+    set_name("旱魃簪", ({ "hanba hairpin", "hanba", "hairpin" }));
     set_weight(100);
     setup_head_eq();
 

@@ -4,6 +4,7 @@
 
 #include <npc.h>
 inherit F_VILLAGER;
+#include "/d/sanyan/npc/star_quest.h"
 
 void create()
 {
@@ -26,4 +27,15 @@ void create()
     set_power("B");
     setup();
     carry_object("/d/longan/npc/obj/necklace_of_daughter")->wear();
+}
+
+// 星光指環（岩心）任務（/d/sanyan/npc/star_quest.h）：第八站，台詞照舊站原句。
+void relay_say(object who, string msg)
+{
+    if( is_fighting() ) return;
+    sq_try(who, msg, ({ "劉景華" }) + SQ_WORDS, 9, 10, ({
+        ({ "act", "一驚﹐忙道﹕你是怎麼知道她來過我這裡的呢﹖", 1 }),
+        ({ "act", "說道﹕她的情郎似乎受了甚麼傷﹐她此行是來尋藥的。", 1 }),
+        ({ "act", "接著說﹕我不記得她要找甚麼藥了﹐不過方子好像是聶大夫給開的呢。", 0 }),
+    }));
 }

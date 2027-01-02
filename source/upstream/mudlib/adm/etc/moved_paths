@@ -151,7 +151,7 @@
 /custom/legacy_npc/lay_ton /d/qiaoyin_east/npc/lay_ton
 /custom/legacy_npc/li_ru /d/fengcheng/npc/li_ru
 /custom/legacy_npc/lin_yu_lun /d/ziyan/npc/lin_yu_lun
-/custom/legacy_npc/lin_zheng_yang /d/mengjia/npc/lin_zheng_yang
+/custom/legacy_npc/lin_zheng_yang /d/lingyun/npc/lin_zheng_yang
 /custom/legacy_npc/liuh_chuen_fon /d/kangping/npc/liuh_chuen_fon
 /custom/legacy_npc/liuh_don_lu /d/qiaoyin/npc/liuh_don_lu
 /custom/legacy_npc/liuye_the_master_of_grimace /d/chin/npc/liuye_the_master_of_grimace
@@ -573,3 +573,10 @@
 /custom/armor/feet/embroidery_boots /d/rongfu/npc/obj/embroidery_boots
 /custom/armor/head/jade_hat /d/rongfu/npc/obj/jade_hat
 /custom/weapon/staff/dragon_head_cane /d/rongfu/npc/obj/dragon_head_cane
+/d/mengjia/npc/lin_zheng_yang /d/lingyun/npc/lin_zheng_yang
+/d/wuwei/npc/stake /d/npc/stake
+/custom/armor/finger/star_ring /d/sanyan/npc/obj/star_ring
+/custom/weapon/blade/butterfly_kris /d/sanyan/npc/obj/butterfly_kris
+/custom/armor/head/old_silver_hairpin /d/sanyan/npc/obj/old_silver_hairpin
+/custom/armor/finger/zhuoyu_ring /d/snow/npc/obj/zhuoyu_ring
+/custom/armor/head/hanba_hairpin /d/shuiyue/npc/obj/hanba_hairpin

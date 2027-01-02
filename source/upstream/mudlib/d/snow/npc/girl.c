@@ -3,6 +3,7 @@
 #include <npc.h>
 
 inherit F_FIGHTER;
+#include "/d/sanyan/npc/star_quest.h"
 
 object *dest = ({});
 
@@ -31,6 +32,7 @@ void create()
         "一個身穿白衣的女子﹐看起來年紀不會超過二十歲﹐容貌雖不甚美﹐卻\n"
         "別有一股靈秀之氣﹐令人凜然不敢輕侮。\n" );
     set_power("S");
+    set("no_slave", 1);   // 星光指環任務人物，茅山通靈之術附不上（CLAUDE.md）
     setup();
     carry_object("/d/npc/obj/white_dress")->wear();
     carry_object(__DIR__"obj/slasher_sword")->wield();
@@ -91,9 +93,27 @@ void drop_invitation()
     delete("pending_requester");
 }
 
+// 星光指環（岩心）任務第二站（/d/sanyan/npc/star_quest.h）：只認雪亭鎮破舊大宅正廳這位。
+// 聽黑衣老人說過的人提到「黑衣老人」「女娃」「女兒」，她就不趕人了，照舊站原句指點去雪山找朋友。
+int sq_girl(object ob, string msg)
+{
+    if( !environment() || base_name(environment()) != "/d/snow/ruin2" ) return 0;
+    if( !sq_try(ob, msg, ({ "黑衣老人" }) + SQ_WORDS, 1, 2, ({
+        ({ "act", "聽後一驚﹐說﹕我只是隨便說說而已呀﹐沒想到 ...", 1 }),
+        ({ "act", "猶豫了一下說﹕你可以去找我的朋友﹐她最近在附近的雪山裡幫她師娘找藥。", 1 }),
+        ({ "act", "繼續說﹕也許﹐她聽了我的話﹐去找我朋友要拜入冷梅莊。", 0 }),
+    })) ) return 0;
+    if( sq_step(ob) >= 2 ) {
+        dest -= ({ ob });
+        if( is_fighting(ob) ) { remove_killer(ob); ob->remove_killer(this_object()); }
+    }
+    return 1;
+}
+
 void relay_say(object ob, string msg)
 {
     if( ob==this_object() ) return;
+    if( sq_girl(ob, msg) ) return;
     if( ob != query("pending_requester") ) 
         do_chat((: command, "say 這裡沒有你說話的餘地﹐給我閉嘴﹗":));
     else {

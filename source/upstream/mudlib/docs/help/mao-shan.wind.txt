@@ -40,6 +40,12 @@
 　 　●conjure experience：心眼。
 　 相關參考：help taoism of dunja
 
+[1;33m◎ 茅山步法（mao-shan steps）[0m
+　 技能種類：閃躲
+　 學習條件：茅山法術 >=6（幻霧觀、隱風觀、靈雲觀共通）
+　 任務起始：靈雲觀書庫 張正弦
+　 相關參考：help mao-shan steps
+
 道士另可學習的技能（不經觀主傳授）：
   taiyie           太乙劍法          chivi_sutra      天師道法【紫薇心經】
   virtual_sword    幻劍術
