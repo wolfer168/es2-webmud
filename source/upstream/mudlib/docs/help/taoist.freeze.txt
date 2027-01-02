@@ -15,3 +15,8 @@
   太乙劍法                          help taiyie
   幻劍術                            help virtual sword
   天師道法【紫薇心經】              help chivi sutra
+
+四破雙修：
+  等級 >=30、青邪戰勳 >=3000，force、spells 與本門咒術都達天賦值後，
+  可到太乙觀前庭向太乙金身祈願（pray golden body），隨機領悟其他三破
+  之一，一人只有一次；之後以 enable spells with <咒術> 切換兩系。
