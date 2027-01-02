@@ -31,6 +31,7 @@ void init()
 int do_light(string s)
 {
 	string s1, s2, cmsg;
+	object me = this_player(), *wiz_ob;
 
 	switch (random(7))
 	{
@@ -50,7 +51,12 @@ int do_light(string s)
 		"色煙火在天空中迸射開來。\n" + NOR;
 	else cmsg = s1 + "砰！的一聲，許多枚美麗的"+ s2 +
 		"色煙火在空中迸射開來，緩緩幻化成一排字：\n"+s+"。\n" + NOR;
-	shout(cmsg);
+	// 像 rumor 一樣，巫師（wizard 以上）看得到煙火是誰放的（2027-01-02）。
+	wiz_ob = filter_array(users(), (: wiz_level($1) >= 3 :)) - ({ me });
+	message("shout", cmsg, users() - wiz_ob - ({ me }));
+	if( sizeof(wiz_ob) )
+		message("shout", s1 + sprintf("〔%s(%s)〕", me->name(1),
+			capitalize(me->query("id"))) + cmsg, wiz_ob);
 	write(cmsg);
 	destruct(this_object());
 	return 1;
