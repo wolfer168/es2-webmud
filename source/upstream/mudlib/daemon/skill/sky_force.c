@@ -178,14 +178,3 @@ varargs int exert_function(object me, string func, object target)
         return notify_fail("玄天心法沒有這種功能。\n");
     }
 }
-
-/* NPC 不經過一級一級的修練，由 /daemon/misc/npc_power.c 依內功等級一次算出
- * 玩家練到同一級應得的精、氣、神上限（隨機的部分取平均）。傳回 ({ 精, 氣, 神 })。 */
-int *npc_stat_bonus(int lv)
-{
-    int n = lv - 10, m;   // 每級：精 +2～3、氣 +2～3、神 +1～2；100 級起每 20 級三項各 +10
-
-    if( n < 1 ) return ({ 0, 0, 0 });
-    m = lv >= MILESTONE_FIRST ? ((lv - MILESTONE_FIRST) / MILESTONE_STEP + 1) * MILESTONE_STAT : 0;
-    return ({ n * 5 / 2 + m, n * 5 / 2 + m, n * 3 / 2 + m });
-}

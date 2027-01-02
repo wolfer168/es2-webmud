@@ -62,16 +62,3 @@ void skill_advanced(object me, string skill)
     me->set("berserk/growth_level", lv);
     for(done++; done <= lv; done++) level_reward(me, done);
 }
-
-/* NPC 不經過一級一級的修練，由 /daemon/misc/npc_power.c 依技能等級一次算出
- * 玩家練到同一級應得的精、氣、神上限（隨機的部分取平均）。傳回 ({ 精, 氣, 神 })。 */
-int *npc_stat_bonus(int lv)
-{
-    int stat;   // 90 級 +40、120 級 +80、160 級 +120；100 級起每 10 級 +10（精氣）
-
-    if( lv >= 90 ) stat += 40;
-    if( lv >= 120 ) stat += 80;
-    if( lv >= 160 ) stat += 120;
-    if( lv >= 100 ) stat += ((lv - 100) / 10 + 1) * 10;
-    return ({ stat, stat, 0 });
-}

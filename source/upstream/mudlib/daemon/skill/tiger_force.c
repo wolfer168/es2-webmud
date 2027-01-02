@@ -251,16 +251,3 @@ varargs int exert_function(object me, string func, object target)
         return notify_fail("瘋虎功沒有這種功能。\n");
     }
 }
-
-/* NPC 不經過一級一級的修練，由 /daemon/misc/npc_power.c 依內功等級一次算出
- * 玩家練到同一級應得的精、氣、神上限（隨機的部分取平均）。傳回 ({ 精, 氣, 神 })。 */
-int *npc_stat_bonus(int lv)
-{
-    int gin, kee, i;   // 每級：精氣 +2；141～160 級精 +3、氣 +4；161 級起精氣 +1
-
-    for( i = 1; i <= lv; i++ ) {
-        gin += i >= 161 ? 1 : (i >= 141 ? 3 : 2);
-        kee += i >= 161 ? 1 : (i >= 141 ? 4 : 2);
-    }
-    return ({ gin, kee, 0 });
-}
