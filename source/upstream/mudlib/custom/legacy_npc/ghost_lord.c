@@ -25,7 +25,7 @@ void create()
     set("attitude", "aggressive");   // 看到玩家就下殺手
     set_power("B");
     setup();
-    carry_object("/custom/weapon/axe/eight_ghost_axe")->wield();   // 八鬼牙斧
+    carry_object("/d/chin/npc/obj/eight_ghost_axe")->wield();   // 八鬼牙斧
     carry_object("/d/npc/obj/blood_stained_cloth")->wear();   // 征衣「血染」
     carry_object("/custom/armor/armor/soul_lapis_lazuli_plate")->wear();   // 靈中樞甲
 }

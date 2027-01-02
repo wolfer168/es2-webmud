@@ -70,7 +70,7 @@
 | 44 | 劉尚民 | Liu shang min | `d/chin/npc/liu_shang_min.c` | 未能判定／— | 人類 | 武者 | 10 | C | — | — |
 | 45 | 司馬成都 | Si-ma cheng du | `custom/legacy_npc/si_ma_cheng_du.c` | 未能判定／— | 人類 | 軍人 | 70 | A | — | — |
 | 46 | 吳長貴 | Wu changuei | `d/graveyard/npc/wu_changuei.c` | 亂葬崗／密林 | 人類 | 盜賊 | 15 | B | 瑯夷派（`thief.longye`） | 瑯夷派師父（2026-11-04） |
-| 47 | 地府鬼卒 | Hell soldier | `custom/legacy_npc/hell_soldier.c` | 未能判定／— | 人類 | 軍人 | 25 | B | — | — |
+| 47 | 地府鬼卒 | Hell soldier | `d/chin/npc/hell_soldier.c` | 青邪宮／青邪封鬼戰事 | 人類 | 軍人 | 25 | B | — | — |
 | 48 | 宇文嵐胥 | Yu wen | `d/chin/npc/yu_wen.c` | 未能判定／畫室內堂 | 人類 | 書生 | 20 | B | — | — |
 | 49 | 左國益 | Zuo guo yi | `custom/legacy_npc/zuo_guo_yi.c` | 未能判定／— | 人類 | 軍人 | 30 | B | — | — |
 | 50 | 李洪雲 | Lee hon-yun | `d/blackwind/npc/lee_hon_yun.c` | 黑風寨／東廂房 | 夜叉族 | 武者 | 30 | B | 封山派（`fighter.fonxan`） | 主動攻擊 |
@@ -88,7 +88,7 @@
 | 62 | 白無常 | White hell agent | `custom/legacy_npc/white_hell_agent.c` | 未能判定／— | 巫首族 | 道士 | 50 | A | 素衣派（`taoist.freeze`） | — |
 | 63 | 秦朝天 | Chin chao tian | `d/chin/npc/chin_chao_tian.c` | 未能判定／— | 人類 | 武者 | 20 | B | — | — |
 | 64 | 程槐 | Cheng huai | `d/ziyan/npc/cheng_huai.c` | 未能判定／— | 人類 | 武者 | 25 | B | — | — |
-| 65 | 紅衣女子 | Red lady | `custom/legacy_npc/red_lady.c` | 未能判定／— | 人類 | 武者 | 40 | A | — | — |
+| 65 | 紅衣女子 | Red lady | `d/chin/npc/red_lady.c` | 青邪宮後花園／紅衣女子 | 人類 | 武者 | 40 | A | — | — |
 | 66 | 肖麗穎 | Hsiao li ying | `d/xueshan/npc/hsiao_li_ying.c` | 雪嶺村／雪山客棧 | 人類 | 方士 | 25 | A | — | — |
 | 67 | 蘇瀟 | Su xiao | `custom/legacy_npc/su_xiao.c` | 未能判定／書房 | 人類 | 武者 | 15 | A | — | — |
 | 68 | 語小梅 | Yu shao me | `d/chin/npc/yu_shao_me.c` | 青邪宮／草原入口 | 人類 | 盜賊 | 40 | S | — | — |

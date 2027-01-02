@@ -60,7 +60,7 @@ UNAVAILABLE_SKILLS = {'alchemy-magic', 'alchemy-immortality',   # 仙異之術�
                       'au-chan sword'}                          # 傲劍訣：古劍派的師父還沒放進地圖
 # 有說明檔、但刻意不列的技能（解謎武功另由門派武功對照表的「解謎」判斷）
 UNLISTED_SKILLS = {'sky_pike', 'soonlight axe', 'uenfon', 'ice-fire axe',   # 任務才學得到的共通武功
-                   'call-god', 'pozhen-arms',                               # 只有 NPC 會
+                   'call-god', 'pozhen-arms', 'ghost general arts',                              # 只有 NPC 會
                    '二轉'}                                                  # 不是技能
 USAGE_ZH = {'force': '內功', 'dodge': '閃躲', 'parry': '招架', 'unarmed': '徒手', 'sword': '劍術', 'blade': '刀法',
             'staff': '杖法', 'axe': '斧術', 'dagger': '錐法', 'pike': '槍法', 'whip': '鞭法', 'blunt': '鎚法',

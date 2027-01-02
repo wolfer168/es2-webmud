@@ -35,6 +35,7 @@ void create()
         "亂, 狀如瘋癲。五十三歲那年, 殘蟻逝世, 劉乙忘玄瘋病竟然好轉, 自號「\n"
         "哭笑野人」, 成為青邪宮繼殘蟻師太之後的霸主, 之後潛心閉關五年, 創出\n"
         "「大邪心法」和「大邪七損刀」, 儼然成為武林中人皆敬佩的武學大宗師。\n");
+    set("no_slave", 1);               // 門派師父、開石門的任務人物：通靈之術附不上
     set("custom_faction", FACTION);   // 哭笑門（docs/martial_arts/門派武功對照表.md）
     // 武功見 docs/martial_arts/哭笑門_青邪杖法.md、哭笑門_大邪心法與其他武功.md。
     // 技能等級與杖法對應由門派表（daemon/misc/npc_skill.c）自動套用，這裡只補招架。
@@ -145,4 +146,66 @@ int acquire_skill(object me, string skill)
     me->improve_skill_exact(skill, me->skill_threshold(skill, 1) - me->query_learn(skill));
     tell_object(me, CYN + "劉乙忘玄將「" + to_chinese(skill) + "」的入門要訣傳授給你。\n" NOR);
     return 1;
+}
+
+// ------------------------------------------------------------------
+// 石門（使用者指示，2027-01-03；舊站原文）：把血衣交給劉乙忘玄，他看過之後揮袖打開廳後的石門，
+// 往北就是後花園（/d/chin/garden/path，石門開關記在那裡）。血衣看完還給對方，後面的事還用得著。
+// 血衣由清風刀任務做（/d/chin/npc/obj/bloodcloth.c，ID bloodcloth）。
+// ------------------------------------------------------------------
+
+#define GARDEN_PATH "/d/chin/garden/path"
+
+int accept_object(object who, object ob)
+{
+    if( !objectp(ob) || !ob->id("bloodcloth") ) return 0;
+    if( is_fighting() || is_busy() ) return 0;
+    call_out("bloodcloth_react", 1, who, ob, 0);
+    return 1;
+}
+
+void bloodcloth_react(object who, object ob, int step)
+{
+    if( !objectp(who) || environment(who) != environment() ) {
+        if( objectp(ob) && environment(ob) == this_object() ) ob->move(environment());
+        return;
+    }
+    switch( step ) {
+    case 0:
+        command("emote 接過血衣一看﹐登時眼中露出怪異的神情 ...");
+        break;
+    case 1:
+        message_vision("$N臉上表情卻陰晴不定﹐讓人覺得不寒而慄。\n", this_object());
+        break;
+    case 2:
+        message_vision("$N將袍袖一揮﹐廳後的石門發出沉悶的聲響﹐緩緩地打開了！\n", this_object());
+        GARDEN_PATH->open_gate(600);
+        break;
+    default:
+        command("emote 站了起來﹐做了個邀請的手勢。");
+        command("say 閣下不妨入內看看吧。");
+        if( objectp(ob) && environment(ob) == this_object() && !ob->move(who) ) ob->move(environment());
+        else if( objectp(ob) ) message_vision("$N把血衣還給了$n。\n", this_object(), who);
+        return;
+    }
+    call_out("bloodcloth_react", 2, who, ob, step + 1);
+}
+
+// 青邪封鬼戰事中鬼物走進鎮心：劉乙忘玄不出手，只是又哭又笑（大邪心經紀錄：封鬼盛會後他狀如瘋癲）。
+void init()
+{
+    object ob = this_player();
+
+    ::init();
+    if( objectp(ob) && ob->query("chin_war_ghost") && random(3) == 0 && find_call_out("grimace") == -1 )
+        call_out("grimace", 1, ob);
+}
+
+void grimace(object ghost)
+{
+    if( !objectp(ghost) || environment(ghost) != environment() || !living(this_object()) ) return;
+    message_vision(({
+        "$N看著$n﹐先是仰天狂笑﹐笑著笑著卻又嚎啕大哭起來。\n",
+        "$N盯著$n看了半晌﹐忽然拍手大笑﹐眼淚卻止不住地往下掉。\n",
+    })[random(2)], this_object(), ghost);
 }

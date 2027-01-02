@@ -24,6 +24,6 @@ void create()
     set_power("B");
     setup();
     carry_object("/d/npc/obj/blood_stained_cloth")->wear();   // 征衣「血染」
-    carry_object("/custom/armor/armor/iron_torso")->wear();   // 鑌鐵胸鎧
+    carry_object("/d/chin/npc/obj/iron_torso")->wear();   // 鑌鐵胸鎧
     carry_object("/custom/weapon/axe/grandaxe")->wield();   // 十石大斧
 }

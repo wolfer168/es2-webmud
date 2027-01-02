@@ -1,4 +1,4 @@
-// /daemon/misc/war_log_d.c — 戰事紀錄：玩家開啟的全服事件（平陽密函、李家村洗劫）由誰、何時開啟、何時終結。
+// /daemon/misc/war_log_d.c — 戰事紀錄：玩家開啟的全服事件（平陽密函、李家村洗劫、青邪封鬼）由誰、何時開啟、何時終結。
 // NEW（使用者指示，2026-12-30）；巫師用 warlog 指令（/cmds/wiz/warlog.c）查看。
 //
 // 事件程式在開戰時呼叫 war_start()，拿到一個編號；收尾時用這個編號呼叫 war_end()。
@@ -17,7 +17,7 @@ mixed *records = ({});
 int serial = 0;
 
 // 事件代號與戰線的中文名稱。
-#define EVENT_NAME ([ "pingyang": "平陽密函", "lee": "李家村洗劫" ])
+#define EVENT_NAME ([ "pingyang": "平陽密函", "lee": "李家村洗劫", "chin": "青邪封鬼" ])
 #define LINE_NAME ([ "jia": "甲線", "yi": "乙線", "bing": "丙線" ])
 
 void create()
