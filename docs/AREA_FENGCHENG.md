@@ -8,6 +8,7 @@
 - 城門口 D20 往 south 接水月村石板路 `/d/shuiyue/stone_road`（D22），D22 往 north 接回來。
 - 石板路 D14 往 north 接孟家莊十字路口（`/d/mengjia/crossroad`，2026-11-14 孟家莊做好後開通）。
 - 東城門 L12 往 `eastup` 接天山霧海 N10（`/d/tianshan/fog`，2026-11-14 天山做好後開通）；往 `northup` 上天山孤崖，孤崖用 `southdown` 下來。
+- 東街 L16 往 east 接榮府東郊官道（`/d/rongfu/east_road1`，2027-01-02 榮府做好後開通）。
 - 城門口 D20 往 up 上城樓 B20（圖層「城樓」），城樓用 down 下來。春風客棧 F18 往 up 上二樓（圖層「二樓」）。
 
 ## 房間（`map/area`：風城）
@@ -27,7 +28,7 @@
 | F16 | `street1.c` | 街道 | 新寫 | west D16、east H16 |
 | H16 | `street2.c` | 街道 | 新寫 | west F16、east J16、north H14 |
 | J16 | `east_street1.c` | 東街 | 新寫 | west H16、east L16 |
-| L16 | `east_street2.c` | 東街 | 新寫 | west J16、north L14、south L18 |
+| L16 | `east_street2.c` | 東街 | 新寫（2027-01-02 補城牆便門一句） | west J16、north L14、south L18、east 榮府東郊官道（`/d/rongfu/east_road1`，見 `AREA_RONGFU.md`） |
 | D18 | `south_street.c` | 南街 | 設計表原文 | north D16、south D20、east F18 |
 | F18 | `inn.c` | 春風客棧 | 舊資料全文（設計表） | west D18、up F18 二樓；**非戰區、可存檔（INN）** |
 | F18 二樓 | `inn2.c` | 春風客棧二樓 | 新寫；**戰區** | down F18 |
@@ -65,7 +66,7 @@
 | 冷梅莊一代弟子 張雁來 | J10 | `npc/chang_yan_lai.c`；人類武者 54 級、強度 A、36 歲（約楊子陵的 120%，2026-12-27）；門派冷梅莊；裝備落楓劍、血刃（左手）、生鐵護甲（新做，防禦 50）、真元戰袍（使用者指定，2026-12-27；前三件在 `npc/obj/`，真元戰袍在 `/d/npc/obj/`）；父親張雲梵為護東方孤冥戰死，常來青雲觀替亡父上香 |
 | 將軍府門衛×2 | H14 | `npc/gate_guard.c`；軍人 30 級、強度 B |
 | 李儒 | F14 | 現有 `d/fengcheng/npc/lee_ru.c`（不更動） |
-| 劍甲門傳人 陳學亮 | D16 | `npc/chen_xue_liang.c`；人類方士 60 級、強度 A、35 歲；**教強化之術**：`ask chen about 強化之術`，條件（法術 60、等級 10、兵刃精熟經驗 50000）夠了，他說三句話後傳授，條件不夠只說婉拒（不提數字）。設計見 `docs/martial_arts/劍甲門_強化之術.md` |
+| 劍甲門傳人 陳學亮 | D16 | `npc/chen_xue_liang.c`；人類方士 60 級、強度 A、35 歲；**教強化之術**：`ask chen about 強化之術`，條件（法術 60、等級 10、兵刃精熟經驗 50000）夠了，他說三句話後傳授，條件不夠只說婉拒（不提數字）；**販賣小木系列練習武器**八種（`/obj/weapon/small_wooden_*`，各 100 文，每種庫存上限 10），房間裡有玩家時每 10 次呼吸（tick）擲一次 random(101) > 80，中了才招呼一句（使用者指定，2027-01-02）。設計見 `docs/martial_arts/劍甲門_強化之術.md` |
 | 神算子 | D16 | `npc/fortune_teller.c`；方士 10 級、強度 C；流程同喬陰算命先生（`ask teller about 算命` → 給一兩黃金 → `inquire 技能`），差別是只告知這項技能是否已到個人上限 |
 | 小販 | D18 | `npc/seller.c`；賣供品×10、空白符紙×2000、太古塵包×5（取代龍麟袋，2026-11-20） |
 | 店小二 | F18 | `npc/waiter.c`；平民 21 歲、強度 C |

@@ -46,5 +46,5 @@ def test_cook_quest():
 
 def test_help_file():
     h = read('docs/help/sevencook.txt')
-    assert h.startswith('【任務背景】') and '\n◎ 廚燒七訣（sevencook）' in h
+    assert '廚燒七訣（sevencook）' in h.split('\n')[0] and '\n【任務背景】' in h
     assert '任務起始：青邪宮哭笑門大廚房 老莫' in h and 'enable unarmed with sevencook' in h

@@ -6639,6 +6639,442 @@
       "area": "水嵐縣",
       "x": -7,
       "y": -4
+    },
+    {
+      "id": "/d/xueshan/foot1",
+      "label": "山腳小路",
+      "area": "雪山",
+      "x": -1,
+      "y": 3
+    },
+    {
+      "id": "/d/xueshan/foot2",
+      "label": "山腳小路",
+      "area": "雪山",
+      "x": -2,
+      "y": 3
+    },
+    {
+      "id": "/d/xueshan/forest_edge",
+      "label": "林緣",
+      "area": "雪山",
+      "x": 0,
+      "y": 3
+    },
+    {
+      "id": "/d/xueshan/fur_stall",
+      "label": "皮貨攤",
+      "area": "雪嶺村",
+      "x": -5,
+      "y": 5
+    },
+    {
+      "id": "/d/xueshan/hunter_home",
+      "label": "獵戶人家",
+      "area": "雪嶺村",
+      "x": -6,
+      "y": 5
+    },
+    {
+      "id": "/d/xueshan/hut",
+      "label": "小屋",
+      "area": "雪嶺村",
+      "x": -7,
+      "y": 4
+    },
+    {
+      "id": "/d/xueshan/inn",
+      "label": "雪山客棧",
+      "area": "雪嶺村",
+      "x": -4,
+      "y": 4
+    },
+    {
+      "id": "/d/xueshan/inn_front",
+      "label": "雪山客棧前",
+      "area": "雪嶺村",
+      "x": -5,
+      "y": 4
+    },
+    {
+      "id": "/d/xueshan/mountainside",
+      "label": "雪山山腰",
+      "area": "雪山",
+      "x": -7,
+      "y": 3
+    },
+    {
+      "id": "/d/xueshan/old_pine",
+      "label": "山腰",
+      "area": "雪山",
+      "x": -4,
+      "y": 2
+    },
+    {
+      "id": "/d/xueshan/path1",
+      "label": "林間小徑",
+      "area": "雪山",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "/d/xueshan/path2",
+      "label": "林間小徑",
+      "area": "雪山",
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": "/d/xueshan/path3",
+      "label": "林間小徑",
+      "area": "雪山",
+      "x": 0,
+      "y": 2
+    },
+    {
+      "id": "/d/xueshan/pine_cave",
+      "label": "小山洞",
+      "area": "雪山",
+      "x": -4,
+      "y": 2,
+      "layer": "洞穴"
+    },
+    {
+      "id": "/d/xueshan/pine_wood",
+      "label": "松林",
+      "area": "雪嶺村",
+      "x": -8,
+      "y": 4
+    },
+    {
+      "id": "/d/xueshan/ridge",
+      "label": "雪嶺坡頂",
+      "area": "雪山",
+      "x": -4,
+      "y": 3
+    },
+    {
+      "id": "/d/xueshan/secret_cave",
+      "label": "神秘洞穴",
+      "area": "雪山",
+      "x": -8,
+      "y": 2,
+      "layer": "洞穴"
+    },
+    {
+      "id": "/d/xueshan/slope",
+      "label": "雪嶺坡道",
+      "area": "雪山",
+      "x": -3,
+      "y": 3
+    },
+    {
+      "id": "/d/xueshan/snow_road",
+      "label": "上山雪道",
+      "area": "雪山",
+      "x": -6,
+      "y": 3
+    },
+    {
+      "id": "/d/xueshan/summit",
+      "label": "雪山山頂",
+      "area": "雪山",
+      "x": -8,
+      "y": 2
+    },
+    {
+      "id": "/d/xueshan/trail",
+      "label": "獵徑",
+      "area": "雪山",
+      "x": -5,
+      "y": 2
+    },
+    {
+      "id": "/d/xueshan/village_gate",
+      "label": "雪嶺村口",
+      "area": "雪嶺村",
+      "x": -5,
+      "y": 3
+    },
+    {
+      "id": "/d/xueshan/village_w",
+      "label": "村西",
+      "area": "雪嶺村",
+      "x": -6,
+      "y": 4
+    },
+    {
+      "id": "/d/xueshan/wild_slope",
+      "label": "荒坡",
+      "area": "雪山",
+      "x": 0,
+      "y": 4
+    },
+    {
+      "id": "/d/rongfu/east_road1",
+      "label": "東郊官道",
+      "area": "榮府",
+      "x": 7,
+      "y": -10
+    },
+    {
+      "id": "/d/rongfu/east_road2",
+      "label": "天山南麓",
+      "area": "榮府",
+      "x": 8,
+      "y": -10
+    },
+    {
+      "id": "/d/rongfu/east_road3",
+      "label": "三孔石橋",
+      "area": "榮府",
+      "x": 9,
+      "y": -10
+    },
+    {
+      "id": "/d/rongfu/front_road",
+      "label": "榮府門前",
+      "area": "榮府",
+      "x": 10,
+      "y": -10
+    },
+    {
+      "id": "/d/rongfu/gate",
+      "label": "榮府大門",
+      "area": "榮府",
+      "x": 10,
+      "y": -11
+    },
+    {
+      "id": "/d/rongfu/front_yard",
+      "label": "前院",
+      "area": "榮府",
+      "x": 10,
+      "y": -12
+    },
+    {
+      "id": "/d/rongfu/hall",
+      "label": "大廳",
+      "area": "榮府",
+      "x": 10,
+      "y": -13
+    },
+    {
+      "id": "/d/rongfu/inner_gate",
+      "label": "內院門口",
+      "area": "榮府",
+      "x": 10,
+      "y": -14
+    },
+    {
+      "id": "/d/rongfu/inner_yard",
+      "label": "內院",
+      "area": "榮府",
+      "x": 10,
+      "y": -15
+    },
+    {
+      "id": "/d/rongfu/garden",
+      "label": "後花園",
+      "area": "榮府",
+      "x": 11,
+      "y": -15
+    },
+    {
+      "id": "/d/rongfu/east_corridor",
+      "label": "東廊",
+      "area": "榮府",
+      "x": 11,
+      "y": -12
+    },
+    {
+      "id": "/d/rongfu/alchemy_room",
+      "label": "丹房",
+      "area": "榮府",
+      "x": 12,
+      "y": -12
+    },
+    {
+      "id": "/d/rongfu/west_corridor",
+      "label": "西廊",
+      "area": "榮府",
+      "x": 9,
+      "y": -12
+    },
+    {
+      "id": "/d/rongfu/hero_tower",
+      "label": "英雄樓",
+      "area": "榮府",
+      "x": 8,
+      "y": -12
+    },
+    {
+      "id": "/d/sanyan/valley_road1",
+      "label": "谷底山道",
+      "area": "三煙谷",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "/d/sanyan/valley_road2",
+      "label": "谷底山道",
+      "area": "三煙谷",
+      "x": 0,
+      "y": -1
+    },
+    {
+      "id": "/d/sanyan/valley_road3",
+      "label": "谷底山道",
+      "area": "三煙谷",
+      "x": -1,
+      "y": -2
+    },
+    {
+      "id": "/d/sanyan/valley_road4",
+      "label": "谷底山道",
+      "area": "三煙谷",
+      "x": -1,
+      "y": -3
+    },
+    {
+      "id": "/d/sanyan/valley_bottom",
+      "label": "谷底",
+      "area": "三煙谷",
+      "x": -1,
+      "y": -4
+    },
+    {
+      "id": "/d/sanyan/sanyan",
+      "label": "三煙谷",
+      "area": "三煙谷",
+      "x": -2,
+      "y": -5
+    },
+    {
+      "id": "/d/sanyan/hill_trail1",
+      "label": "山徑",
+      "area": "三煙谷",
+      "x": 0,
+      "y": -5
+    },
+    {
+      "id": "/d/sanyan/mountain_road",
+      "label": "山道",
+      "area": "三煙谷",
+      "x": 0,
+      "y": -4
+    },
+    {
+      "id": "/d/sanyan/stone_steps",
+      "label": "石階",
+      "area": "三煙谷",
+      "x": -3,
+      "y": -6
+    },
+    {
+      "id": "/d/sanyan/smoke_vent",
+      "label": "煙口",
+      "area": "三煙谷",
+      "x": -1,
+      "y": -6
+    },
+    {
+      "id": "/d/sanyan/hill_trail2",
+      "label": "山徑",
+      "area": "三煙谷",
+      "x": 0,
+      "y": -6
+    },
+    {
+      "id": "/d/sanyan/gold_cave",
+      "label": "石穴",
+      "area": "三煙谷",
+      "x": -4,
+      "y": -7
+    },
+    {
+      "id": "/d/sanyan/post_front",
+      "label": "驛館前",
+      "area": "三煙谷",
+      "x": 1,
+      "y": -5
+    },
+    {
+      "id": "/d/sanyan/post_house",
+      "label": "廢棄驛館",
+      "area": "三煙谷",
+      "x": 1,
+      "y": -6
+    },
+    {
+      "id": "/d/sanyan/post_yard",
+      "label": "驛館後院",
+      "area": "三煙谷",
+      "x": 2,
+      "y": -6
+    },
+    {
+      "id": "/d/lingyun/ly_steps",
+      "label": "石徑",
+      "area": "靈雲觀",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "/d/lingyun/ly_gate",
+      "label": "靈雲觀山門",
+      "area": "靈雲觀",
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": "/d/lingyun/ly_yard",
+      "label": "練功場",
+      "area": "靈雲觀",
+      "x": 1,
+      "y": -1
+    },
+    {
+      "id": "/d/lingyun/ly_court",
+      "label": "中庭",
+      "area": "靈雲觀",
+      "x": 1,
+      "y": -2
+    },
+    {
+      "id": "/d/lingyun/ly_terrace",
+      "label": "正殿前",
+      "area": "靈雲觀",
+      "x": 1,
+      "y": -3
+    },
+    {
+      "id": "/d/lingyun/ly_corridor",
+      "label": "東廊",
+      "area": "靈雲觀",
+      "x": 2,
+      "y": -2
+    },
+    {
+      "id": "/d/lingyun/ly_library",
+      "label": "書庫",
+      "area": "靈雲觀",
+      "x": 2,
+      "y": -3
+    },
+    {
+      "id": "/d/lingyun/ly_hall",
+      "label": "正殿",
+      "area": "靈雲觀",
+      "x": 1,
+      "y": -4
+    },
+    {
+      "id": "/d/lingyun/ly_storeroom",
+      "label": "倉庫",
+      "area": "靈雲觀",
+      "x": 3,
+      "y": -2
     }
   ],
   "edges": [
@@ -18349,7 +18785,9 @@
       "from": "/d/longan/tower_front",
       "to": "/d/longan/tower/f1_bone_passage",
       "direction": "north",
-      "resolved": true
+      "resolved": true,
+      "hidden": true,
+      "cmd": "push 龍頭"
     },
     {
       "from": "/d/longan/villa_corridor",
@@ -18666,6 +19104,770 @@
       "resolved": true,
       "hidden": true,
       "cmd": "knock 牛皮大鼓"
+    },
+    {
+      "from": "/d/xueshan/foot1",
+      "to": "/d/xueshan/forest_edge",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/foot1",
+      "to": "/d/xueshan/foot2",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/foot2",
+      "to": "/d/xueshan/foot1",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/foot2",
+      "to": "/d/xueshan/slope",
+      "direction": "westup",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/forest_edge",
+      "to": "/d/xueshan/path3",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/forest_edge",
+      "to": "/d/xueshan/foot1",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/fur_stall",
+      "to": "/d/xueshan/inn_front",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/hunter_home",
+      "to": "/d/xueshan/village_w",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/hut",
+      "to": "/d/xueshan/village_w",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/hut",
+      "to": "/d/xueshan/pine_wood",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/inn",
+      "to": "/d/xueshan/inn_front",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/inn_front",
+      "to": "/d/xueshan/village_gate",
+      "direction": "northup",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/inn_front",
+      "to": "/d/xueshan/inn",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/inn_front",
+      "to": "/d/xueshan/village_w",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/inn_front",
+      "to": "/d/xueshan/fur_stall",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/mountainside",
+      "to": "/d/xueshan/snow_road",
+      "direction": "eastdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/old_pine",
+      "to": "/d/xueshan/trail",
+      "direction": "westdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/old_pine",
+      "to": "/d/xueshan/pine_cave",
+      "direction": "enter",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/path1",
+      "to": "/d/graveyard/forest_w",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/path1",
+      "to": "/d/xueshan/path2",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/path2",
+      "to": "/d/xueshan/path1",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/path2",
+      "to": "/d/xueshan/path3",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/path3",
+      "to": "/d/xueshan/path2",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/path3",
+      "to": "/d/xueshan/forest_edge",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/pine_cave",
+      "to": "/d/xueshan/old_pine",
+      "direction": "out",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/pine_wood",
+      "to": "/d/xueshan/hut",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/ridge",
+      "to": "/d/xueshan/slope",
+      "direction": "eastdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/ridge",
+      "to": "/d/xueshan/village_gate",
+      "direction": "westdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/secret_cave",
+      "to": "/d/xueshan/summit",
+      "direction": "out",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/slope",
+      "to": "/d/xueshan/foot2",
+      "direction": "eastdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/slope",
+      "to": "/d/xueshan/ridge",
+      "direction": "westup",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/snow_road",
+      "to": "/d/xueshan/village_w",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/snow_road",
+      "to": "/d/xueshan/mountainside",
+      "direction": "westup",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/summit",
+      "to": "/d/xueshan/mountainside",
+      "direction": "eastdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/trail",
+      "to": "/d/xueshan/village_gate",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/trail",
+      "to": "/d/xueshan/old_pine",
+      "direction": "eastup",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/village_gate",
+      "to": "/d/xueshan/ridge",
+      "direction": "eastup",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/village_gate",
+      "to": "/d/xueshan/inn_front",
+      "direction": "southdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/village_gate",
+      "to": "/d/xueshan/trail",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/village_w",
+      "to": "/d/xueshan/inn_front",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/village_w",
+      "to": "/d/xueshan/hut",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/village_w",
+      "to": "/d/xueshan/hunter_home",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/village_w",
+      "to": "/d/xueshan/snow_road",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/graveyard/forest_w",
+      "to": "/d/xueshan/path1",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/mountainside",
+      "to": "/d/xueshan/summit",
+      "direction": "search",
+      "resolved": true,
+      "hidden": true,
+      "cmd": "search 道路"
+    },
+    {
+      "from": "/d/xueshan/summit",
+      "to": "/d/xueshan/secret_cave",
+      "direction": "push",
+      "resolved": true,
+      "hidden": true,
+      "cmd": "push 石壁"
+    },
+    {
+      "from": "/d/xueshan/forest_edge",
+      "to": "/d/xueshan/wild_slope",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/xueshan/wild_slope",
+      "to": "/d/xueshan/forest_edge",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/wutang/field1",
+      "to": "/d/xueshan/wild_slope",
+      "direction": "enter",
+      "resolved": true,
+      "hidden": true,
+      "cmd": "enter 破洞"
+    },
+    {
+      "from": "/d/xueshan/wild_slope",
+      "to": "/d/wutang/field1",
+      "direction": "enter",
+      "resolved": true,
+      "hidden": true,
+      "cmd": "enter 破洞"
+    },
+    {
+      "from": "/d/rongfu/east_road1",
+      "to": "/d/fengcheng/east_street2",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/east_road1",
+      "to": "/d/rongfu/east_road2",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/east_road2",
+      "to": "/d/rongfu/east_road1",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/east_road2",
+      "to": "/d/rongfu/east_road3",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/east_road3",
+      "to": "/d/rongfu/east_road2",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/east_road3",
+      "to": "/d/rongfu/front_road",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/front_road",
+      "to": "/d/rongfu/east_road3",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/front_road",
+      "to": "/d/rongfu/gate",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/gate",
+      "to": "/d/rongfu/front_road",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/gate",
+      "to": "/d/rongfu/front_yard",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/front_yard",
+      "to": "/d/rongfu/gate",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/front_yard",
+      "to": "/d/rongfu/hall",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/front_yard",
+      "to": "/d/rongfu/east_corridor",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/front_yard",
+      "to": "/d/rongfu/west_corridor",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/hall",
+      "to": "/d/rongfu/front_yard",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/hall",
+      "to": "/d/rongfu/inner_gate",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/inner_gate",
+      "to": "/d/rongfu/hall",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/inner_gate",
+      "to": "/d/rongfu/inner_yard",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/inner_yard",
+      "to": "/d/rongfu/inner_gate",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/inner_yard",
+      "to": "/d/rongfu/garden",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/garden",
+      "to": "/d/rongfu/inner_yard",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/east_corridor",
+      "to": "/d/rongfu/front_yard",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/east_corridor",
+      "to": "/d/rongfu/alchemy_room",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/alchemy_room",
+      "to": "/d/rongfu/east_corridor",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/west_corridor",
+      "to": "/d/rongfu/front_yard",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/west_corridor",
+      "to": "/d/rongfu/hero_tower",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/rongfu/hero_tower",
+      "to": "/d/rongfu/west_corridor",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/fengcheng/east_street2",
+      "to": "/d/rongfu/east_road1",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_road1",
+      "to": "/d/kangping/valley_mouth",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_road1",
+      "to": "/d/sanyan/valley_road2",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_road2",
+      "to": "/d/sanyan/valley_road1",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_road2",
+      "to": "/d/sanyan/valley_road3",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_road3",
+      "to": "/d/sanyan/valley_road2",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_road3",
+      "to": "/d/sanyan/valley_road4",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_road4",
+      "to": "/d/sanyan/valley_road3",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_road4",
+      "to": "/d/sanyan/valley_bottom",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_bottom",
+      "to": "/d/sanyan/valley_road4",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_bottom",
+      "to": "/d/sanyan/sanyan",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_bottom",
+      "to": "/d/sanyan/hill_trail1",
+      "direction": "northeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/valley_bottom",
+      "to": "/d/sanyan/mountain_road",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/sanyan",
+      "to": "/d/sanyan/valley_bottom",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/sanyan",
+      "to": "/d/sanyan/stone_steps",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/sanyan",
+      "to": "/d/sanyan/smoke_vent",
+      "direction": "enter",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/hill_trail1",
+      "to": "/d/sanyan/valley_bottom",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/hill_trail1",
+      "to": "/d/sanyan/hill_trail2",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/mountain_road",
+      "to": "/d/sanyan/valley_bottom",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/mountain_road",
+      "to": "/d/lingyun/ly_steps",
+      "direction": "eastup",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/stone_steps",
+      "to": "/d/sanyan/sanyan",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/stone_steps",
+      "to": "/d/sanyan/gold_cave",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/smoke_vent",
+      "to": "/d/sanyan/sanyan",
+      "direction": "southwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/hill_trail2",
+      "to": "/d/sanyan/hill_trail1",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/hill_trail2",
+      "to": "/d/sanyan/post_front",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/gold_cave",
+      "to": "/d/sanyan/stone_steps",
+      "direction": "southeast",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/post_front",
+      "to": "/d/sanyan/hill_trail2",
+      "direction": "northwest",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/post_front",
+      "to": "/d/sanyan/post_house",
+      "direction": "enter",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/post_house",
+      "to": "/d/sanyan/post_front",
+      "direction": "out",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/post_house",
+      "to": "/d/sanyan/post_yard",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/sanyan/post_yard",
+      "to": "/d/sanyan/post_house",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_steps",
+      "to": "/d/sanyan/mountain_road",
+      "direction": "westdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_steps",
+      "to": "/d/lingyun/ly_gate",
+      "direction": "eastup",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_gate",
+      "to": "/d/lingyun/ly_steps",
+      "direction": "westdown",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_gate",
+      "to": "/d/lingyun/ly_yard",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_yard",
+      "to": "/d/lingyun/ly_gate",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_yard",
+      "to": "/d/lingyun/ly_court",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_court",
+      "to": "/d/lingyun/ly_yard",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_court",
+      "to": "/d/lingyun/ly_terrace",
+      "direction": "north",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_court",
+      "to": "/d/lingyun/ly_corridor",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_terrace",
+      "to": "/d/lingyun/ly_court",
+      "direction": "south",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_terrace",
+      "to": "/d/lingyun/ly_library",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_terrace",
+      "to": "/d/lingyun/ly_hall",
+      "direction": "enter",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_corridor",
+      "to": "/d/lingyun/ly_court",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_corridor",
+      "to": "/d/lingyun/ly_storeroom",
+      "direction": "east",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_library",
+      "to": "/d/lingyun/ly_terrace",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_hall",
+      "to": "/d/lingyun/ly_terrace",
+      "direction": "out",
+      "resolved": true
+    },
+    {
+      "from": "/d/lingyun/ly_storeroom",
+      "to": "/d/lingyun/ly_corridor",
+      "direction": "west",
+      "resolved": true
+    },
+    {
+      "from": "/d/kangping/valley_mouth",
+      "to": "/d/sanyan/valley_road1",
+      "direction": "north",
+      "resolved": true
     }
   ],
   "coordinate_policy": "precomputed at build time from LPC exits; browser must never recalculate or mutate coordinates"

@@ -453,6 +453,7 @@ static mapping ATTR_GROWTH = ([
     "mysticism":            "int",   // 五行陰陽之學（使用者指示，2026-11-14）
     "absorption":           "wis",
     "halieutics":           "cps",   // 捕魚技巧：100 級以上每 10 級擲一次（使用者指示，2026-11-20）
+    "butchery":             "str",   // 解牲技巧：120 級起每 10 級擲（定力/2）%，成功才加膂力／膽識較低的一項（使用者指示，2027-01-01）
 ]);
 
 private int attr_growth_base(int value)
@@ -478,7 +479,7 @@ private void roll_attr_growth(string skill, int old_level, int new_level)
     // 偷襲暗算（backstab，增加膽識）與潛行（sneak，增加機敏）：盜賊逢 5 擲一次，
     // 其他職業逢 10 擲一次（使用者定案，2026-10-30；潛行 2026-11-02）。
     step = ((skill == "backstab" || skill == "sneak") && this_object()->query_class() != "thief") ? 10 : 5;
-    if( skill == "halieutics" ) step = 10;   // 捕魚技巧：不分職業，每 10 級擲一次
+    if( skill == "halieutics" || skill == "butchery" ) step = 10;   // 捕魚、解牲技巧：不分職業，每 10 級擲一次
 
     last = this_object()->query("attr_growth/" + skill);
     if( last < old_level ) last = old_level;
@@ -489,6 +490,17 @@ private void roll_attr_growth(string skill, int old_level, int new_level)
         if( skill == "absorption" && lv == 100 ) continue;
         // 捕魚技巧：技能 100 級以上才開始，每 10 級擲一次定力（使用者指示，2026-11-20）。
         if( skill == "halieutics" && lv < 100 ) continue;
+        // 解牲技巧：生活技能，120 級起每 10 級擲一次，機率 =（定力 / 2）%；
+        // 先確定會增加，再加在膂力、膽識較低的一項（一樣高加膂力）（使用者指示，2027-01-01）。
+        if( skill == "butchery" ) {
+            if( lv < 120 ) continue;
+            if( random(200) >= query_attr("cps") ) continue;
+            attr = query_attr("cor", 1) < query_attr("str", 1) ? "cor" : "str";
+            value = query_attr(attr, 1);
+            if( !set_attr(attr, value + 1) ) continue;
+            tell_object(this_object(), HIY "你的" + (attr == "cor" ? "膽識" : "膂力") + "提高了！\n" NOR);
+            continue;
+        }
         value = query_attr(attr, 1);
         // 機率以萬分之一計：基礎% × (100 + lv) × 0.9 %，最高 100%
         chance = attr_growth_base(value) * (100 + lv) * 9 / 10;

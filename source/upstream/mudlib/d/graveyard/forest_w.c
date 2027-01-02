@@ -1,4 +1,5 @@
 // /d/graveyard/forest_w.c — 亂葬崗（B12）。房間敘述依設計表需求撰寫。
+// 往南接雪山（林間小徑），照舊站走法（使用者定案，2027-01-01；docs/AREA_XUESHAN.md）。
 
 #include <room.h>
 
@@ -14,6 +15,7 @@ LONG
     set("outdoors", "snow");
     set("exits", ([
         "east" : __DIR__"forest",
+        "south" : "/d/xueshan/path1",
     ]));
     set("objects", ([
         "/d/graveyard/npc/wu_changuei" : 1,

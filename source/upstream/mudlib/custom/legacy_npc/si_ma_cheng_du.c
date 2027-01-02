@@ -28,6 +28,6 @@ void create()
     carry_object("/d/baobao/npc/obj/tiger_plate")->wear();   // 虎嘯旭日鎧
     carry_object("/custom/zhenwu/obj/fire_gauntlets")->wear();   // 冶磺套
     carry_object("/d/npc/obj/black_iron_hammer")->wield();   // 黑鐵大槌
-    carry_object("/custom/armor/cloth/dragon_cloth")->wear();   // 蟠龍朝服
+    carry_object("/d/rongfu/npc/obj/dragon_cloth")->wear();   // 蟠龍朝服
     carry_object("/d/npc/obj/royal_helmet")->wear();   // 霸王銅冠
 }

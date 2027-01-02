@@ -53,6 +53,7 @@ void create()
     set("chat_msg_combat", ({ (: beast_special :) }));
     set_beast(10);
     set_attr("con", 70);    // 形體上限照根骨算，要在 setup() 之前設
+    set("hunt_msg", "$N一雙細目血紅欲滴﹐尖嘯一聲﹐伸爪向$n撲來！");   // 記仇敘述（combatd.c hunt_msg，使用者確認，2027-01-02）
     setup();
     foreach( string st, int v in ([ "gin": YH_GIN, "kee": YH_KEE, "sen": YH_SEN ]) ) {
         set_stat_maximum(st, v);

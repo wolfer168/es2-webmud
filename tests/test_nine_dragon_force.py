@@ -50,4 +50,4 @@ def test_hua_zi_yi_teaches_it():
     assert 'file_size' not in h and 'me->query_level() < 10' in h
     assert (MUD / 'daemon/skill/nine-dragon_force.c').exists()
     assert (MUD / 'docs/help/nine-dragon_force.txt').exists()
-    assert '（nine-dragon force）' in read(MUD / 'docs/help/taoist.thunder.txt')
+    assert 'help nine-dragon force' in read(MUD / 'docs/help/taoist.thunder.txt')

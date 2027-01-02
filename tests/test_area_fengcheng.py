@@ -50,7 +50,7 @@ def test_rooms_and_npcs():
 def test_exits_are_two_way():
     for r in GRID:
         for d, t in exits(r).items():
-            if t.startswith(('/d/shuiyue/', '/d/mengjia/', '/d/tianshan/', '/d/baobao/')) or d == 'northup':
+            if t.startswith(('/d/shuiyue/', '/d/mengjia/', '/d/tianshan/', '/d/baobao/', '/d/rongfu/')) or d == 'northup':
                 continue
             assert exits(t.rsplit('/', 1)[1]).get(OPP[d]) == '/d/fengcheng/' + r, (r, d, t)
 
@@ -157,3 +157,22 @@ def test_web_map():
     assert any(e['from'] == '/d/shuiyue/stone_road' and e['to'] == '/d/fengcheng/gate' for e in g['edges'])
     pos = [(n['x'], n['y'], n.get('layer')) for n in ids]
     assert len(pos) == len(set(pos))
+
+
+def test_chen_sells_small_wooden_weapons():
+    """陳學亮販賣小木系列：傷害 1-1、力量修正 1%、乘數等級 1、100 文；匕首與針沒有雙握。"""
+    chen = read(S / 'npc' / 'chen_xue_liang.c')
+    assert 'inherit F_VENDOR;' in chen and 'add_action("do_vendor_list", "list");' in chen
+    assert 'say 強化之術不好修習，貧道便賣些基礎武器讓你們練習。' in chen
+    assert '#define HAWK      (10 * TICK)' in chen and 'random(101) > 80' in chen
+    for kind in ('axe', 'blade', 'blunt', 'dagger', 'needle', 'pike', 'staff', 'sword'):
+        noun = 'hammer' if kind == 'blunt' else kind
+        assert f'"/obj/weapon/small_wooden_{noun}" : 10,' in chen
+        s = read(MUD / 'obj/weapon' / f'small_wooden_{noun}.c')
+        grips = [kind, 'secondhand ' + kind]
+        if (MUD / 'daemon/skill' / f'twohanded_{kind}.c').exists():
+            grips.append('twohanded ' + kind)
+        listed = ', '.join(f'"{g}"' for g in grips)
+        assert f'init_damage(1, 1, 1, 0, {listed});' in s and f'set("wield_as", ({{ {listed} }}));' in s
+        assert f'({{ "wooden {noun}", "{noun}" }})' in s
+        assert 'set("value", 100);' in s and 'roll_affix' not in s

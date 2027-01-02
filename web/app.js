@@ -834,6 +834,9 @@ function print(s,system=false){
   // 萬一沒收到恢復記號：等待輸入中又看到一般的指令提示「>」結尾，就當作已回到指令狀態。
   if(serverInputWait&&!system&&!String(s).includes('@@WEBHUD|INPUT')&&/(?:^|\n)[ \t]*>[ \t]*$/.test(cleanText(String(s))))serverInputWait=false;
   observer.consume(s);renderObserved();updateInputMode(s);observeRoomText(s);bootstrapExactRoomFromOutput(s);
+  // 回到登入畫面（quit、斷線重連）：換回「未登入」那一份設定，停掉上一隻角色的計時器；
+  // 登入畫面用的觸發（例如自動登入）都存在這一份，換哪隻角色登入都改同一份（使用者回報，2027-01-02）。
+  if(!system&&automation.profile&&/使用者代號\s*[:：]?\s*$/.test(tail)){loggedIn=false;automation.useProfile('');}
 
   let shown=String(s);
   let prefix='';
@@ -1332,8 +1335,10 @@ function renderLocalMap(){
   const boundarySet=new Set();
   for(const [id,p] of [...visible]){
     for(const e of adjacency.get(id)||[]){
-      if(!vec[e.direction]||!sameMapLayer(currentRoomId,e.to)||sameMapArea(currentRoomId,e.to))continue;
-      if(!visible.has(e.to)){const v=vec[e.direction];visible.set(e.to,[p[0]+v[0],p[1]+v[1]]);}
+      // eastup、westdown 這類上下坡出口跨區時，照平面方向放在隔壁一格（三煙谷山道 eastup 靈雲觀石徑，2027-01-02）。
+      const v=vec[e.direction]||(isSlopeExit(e.direction)&&vec[/^(.+?)(?:up|down)$/.exec(e.direction)[1]]);
+      if(!v||!sameMapLayer(currentRoomId,e.to)||sameMapArea(currentRoomId,e.to))continue;
+      if(!visible.has(e.to))visible.set(e.to,[p[0]+v[0],p[1]+v[1]]);
       // 跨區格只把「別區那一格」標成紫色，所在區域的那格照原本顏色（使用者指示，2026-12-31）。
       boundarySet.add(e.to);
     }

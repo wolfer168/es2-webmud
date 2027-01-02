@@ -66,7 +66,7 @@ def test_master_li_fong_hwa():
 def test_help_files():
     for f in ('thief.yin', 'lightswift', 'eagle_claw', 'shadow_shift'):
         assert (MUD / 'docs' / 'help' / (f + '.txt')).exists()
-    assert 'thief.yin        隱教' in read('docs/help/classes.txt')
+    assert 'help thief.yin' in read('docs/help/thief.txt')
 
 
 def test_goat_gate_and_links():

@@ -97,4 +97,4 @@ def test_storm_chaser_quest_weapons():
     s = read(C / 'weapon/sword/storm_chasers_sword.c')
     assert 'init_damage(3, 18, 100, 6, "sword");' in s and '"damage_vs_ice": 50' in s and '"attack": 50' in s
     s = read(C / 'weapon/whip/silk_fishing_stick.c')
-    assert 'init_damage(3, 12, 100, 7, "whip");' in s and '"halieutics": 10' in s
+    assert 'init_damage(3, 12, 100, 7, "whip");' in s and '"halieutics": 30' in s and '"cps": 2' in s

@@ -81,6 +81,6 @@ def test_elite_bonus():
     s = read('daemon/misc/npc_power.c')
     assert 'private string *elite_tier = ({ "A", "S" });' in s
     assert '#define ELITE_BONUS_FROM    20' in s
-    assert '#define ELITE_BONUS_PER     10' in s
-    assert 'return (lv - ELITE_BONUS_FROM) * ELITE_BONUS_PER;' in s
+    assert 'private mapping elite_bonus_per = ([ "A": 10, "S": 20 ]);' in s   # 2027-01-02：S 級改每級 +20
+    assert 'return (lv - ELITE_BONUS_FROM) * elite_bonus_per[tier];' in s
     assert '(gain[i] * pct + 50) / 100 + bonus);' in s

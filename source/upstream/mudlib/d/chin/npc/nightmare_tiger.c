@@ -46,6 +46,7 @@ void create()
     }));
     set("beast_can_wear", 1);   // 野獸種族的例外：讓牠披上破蠡虎皮（daemon/race/beast.c）
     set_beast(8);   // 野獸強度（1～10），數值見 daemon/race/beast.c
+    set("hunt_msg", "$N額上的王字紋一皺﹐虎嘯震得山石簌簌而落﹐朝$n猛撲過來！");   // 記仇敘述（combatd.c hunt_msg，使用者確認，2027-01-02）
     setup();
     carry_object("/d/chin/npc/obj/tiger_armor")->wear();   // 破蠡虎皮
     carry_object("/d/chin/npc/obj/tiger_heart");   // 虎心

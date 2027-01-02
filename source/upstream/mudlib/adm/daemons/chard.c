@@ -149,7 +149,7 @@ void setup_char (object ob) {
 
 varargs object make_corpse (object victim, object killer) {
     int i, k, negative_fame;
-    object corpse, inv, police1, police2;
+    object corpse, inv, police1, police2, hunter, prey;
     string corpse_ob;
     mapping bounty;
     string score;
@@ -195,9 +195,27 @@ varargs object make_corpse (object victim, object killer) {
     // 玩家的屍體做記號（腐蝕之手等不能用在玩家屍體上）。
     if (userp (victim))
         corpse->set ("player_corpse", 1);
+    // 解牲技巧（使用者定案，2027-01-01；docs/AREA_XUESHAN.md）：野獸的屍體記下強度與檔名，
+    // process corpse 靠它判斷能不能分解、分到哪一階的肉皮（特殊動物照檔名另定）。
+    else if (victim->query_race() == "beast") {
+        corpse->set ("beast_strength", victim->query("beast_strength") > 0
+            ? victim->query("beast_strength") : 1);
+        corpse->set ("beast_file", base_name (victim));
+    }
 
     // relate victim with hir corpse.
     victim->set_temp ("corpse", corpse);
+
+    // 雪嶺村獵戶的任務（解牲技巧）：玩家接了任務、還沒學會時，親手打死的野獸
+    // 有 5% 機會另外掉一具可以撿起來的「獵物的屍體」，直接掉在地上。
+    if (!userp (victim) && victim->query_race() == "beast") {
+        hunter = objectp (killer) ? killer : victim->last_damage_giver();
+        if (objectp (hunter) && userp (hunter) && hunter->query ("butchery_quest") == 1
+        &&  undefinedp (hunter->query_skills()["butchery"]) && random (100) < 5) {
+            prey = new ("/d/obj/prey_corpse");
+            if (prey) prey->move (environment (victim));
+        }
+    }
 
     // move the corpse to the environment of the victim, and start decaying.
     corpse->set_weight (victim->query_weight());

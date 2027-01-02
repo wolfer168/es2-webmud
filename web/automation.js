@@ -28,6 +28,8 @@
 //   %len %random %time %left %right %pos %eval %if   函數
 
 import {bgTimeout,bgInterval,clearBg} from './bg_timer.js';
+import {compilePattern,plainLine,diagnoseMismatch} from './trigger_match.js';
+export {compilePattern};
 import {splitStatements,readArgs,expandSpeedwalk,evaluate,expandText,formatValue,isNum} from './zscript.js';
 import {makeResizable,makeDraggable,bringToFront} from './float_window.js';
 
@@ -65,38 +67,6 @@ export function colorCode(name){
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-
-export function compilePattern(pattern,{regex=false,caseSensitive=false}={}){
-  const flags='u'+(caseSensitive?'':'i');
-  if(regex)return new RegExp(pattern,flags);
-  const p=String(pattern);
-  let out='';
-  for(let i=0;i<p.length;i++){
-    const c=p[i];
-    if(c==='~'&&i+1<p.length){out+=escapeRe(p[++i]);continue;}
-    if(c==='^'&&i===0){out+='^';continue;}
-    if(c==='$'&&i===p.length-1){out+='$';continue;}
-    if(c==='*'){out+='.*';continue;}
-    if(c==='?'){out+='.';continue;}
-    if(c==='('||c===')'){out+=c;continue;}
-    if(c==='{'){
-      const end=p.indexOf('}',i);
-      if(end>i){out+='(?:'+p.slice(i+1,end).split('|').map(escapeRe).join('|')+')';i=end;continue;}
-    }
-    if(c==='['){
-      const end=p.indexOf(']',i);
-      if(end>i){out+='['+p.slice(i+1,end).replace(/[\\\]]/g,'\\$&')+']';i=end;continue;}
-    }
-    if(c==='%'&&i+1<p.length){
-      const k=p[i+1];
-      const map={d:'\\d+',n:'[+-]?\\d+',w:'[\\p{L}\\p{N}_]+',a:'[\\p{L}\\p{N}_]+',s:'\\s+',x:'\\S+'};
-      if(map[k]){out+=map[k];i++;continue;}
-    }
-    out+=escapeRe(c);
-  }
-  return new RegExp(out,flags);
-}
-function escapeRe(c){return c.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&');}
 
 export function expandCommand(template,match){
   return String(template).replace(/%(\d)/g,(_,n)=>match[Number(n)]??'');
@@ -195,6 +165,36 @@ function defaultBeep(){
     o.frequency.value=880;g.gain.value=0.08;o.connect(g);g.connect(ac.destination);
     o.start();o.stop(ac.currentTime+0.15);
   }catch(_){}
+}
+
+// ---------- 匯出檔名（瀏覽器不能開「另存新檔」視窗時用） ----------
+const EXPORT_NAMES_KEY='es2-automation-export-names';
+const MAX_EXPORT_NAMES=50;
+export function loadExportNames(){
+  try{const v=JSON.parse(localStorage.getItem(EXPORT_NAMES_KEY)||'[]');return Array.isArray(v)?v.filter(x=>typeof x==='string'):[];}
+  catch{return [];}
+}
+export function rememberExportName(name){
+  const key=name.toLowerCase();
+  try{localStorage.setItem(EXPORT_NAMES_KEY,JSON.stringify([...loadExportNames().filter(x=>x!==key),key].slice(-MAX_EXPORT_NAMES)));}catch{/* 存不進去就不記 */}
+}
+// 問玩家檔名。用過的檔名會再問一次，預設改成帶日期時間的檔名；玩家堅持同一個檔名（例如舊檔已刪掉）就照他的。
+export function askExportName(base,{ask,used=[],secure=true,now=new Date()}){
+  const fix=v=>{const n=v.trim().replace(/[\\/:*?"<>|]/g,'')||base;return /\.json$/i.test(n)?n:n+'.json';};
+  const pad=n=>String(n).padStart(2,'0');
+  const stamp=`${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+  let answer=ask('設定檔的檔名：',base),warned='';
+  for(;;){
+    if(answer===null)return null;
+    const name=fix(answer),key=name.toLowerCase();
+    if(key===warned||!used.includes(key))return name;
+    warned=key;
+    answer=ask(`「${name}」之前匯出過。\n\n`
+      +`${secure?'這個瀏覽器':'用 http 網址開遊戲時，瀏覽器'}不讓網頁覆蓋舊檔，舊檔還在的話會另存成「${name.replace(/\.json$/i,'')} (1).json」。\n`
+      +`${secure?'要能直接覆蓋，請改用電腦版 Chrome 或 Edge。':'要能直接覆蓋，請用電腦版 Chrome 或 Edge 開 https 網址。'}\n\n`
+      +'下面已換成帶日期時間的檔名，按「確定」就用它；舊檔已經刪掉的話，可以改回原檔名。',
+      `${name.replace(/\.json$/i,'')}-${stamp}`);
+  }
 }
 
 export class Automation{
@@ -515,8 +515,7 @@ export class Automation{
   }
   matchLine(line,triggers,skip){
     const fired=[];
-    // 遊戲的「> 」提示字元常和下一則訊息黏在同一行，比對前先拿掉，^ 行首才會準。
-    const plain=line.replace(/^(?:[>＞]\s*)+/,'').replace(/\s+$/,'');
+    const plain=plainLine(line);
     if(!plain.trim())return fired;
     for(const t of triggers){
       if(skip.has(t.id))continue;
@@ -819,6 +818,15 @@ export class Automation{
 }
 
 // ---------- 管理視窗 ----------
+// 測試不符合時的畫面：句型與測試文字各一行，對不上的地方標紅，下面逐條說明。
+function mismatchHTML({pattern,sample,notes}){
+  const line=parts=>parts.map(p=>p.ok?esc(p.text):`<mark class="trg-bad${p.text?'':' is-gap'}">${esc(p.text)}</mark>`).join('');
+  return `<div class="trg-miss"><strong>不符合，紅底是對不上的地方：</strong>
+    <div class="trg-miss-row"><span>句型</span><code>${line(pattern)}</code></div>
+    <div class="trg-miss-row"><span>測試文字</span><code>${line(sample)}</code></div>
+    <ul>${notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`;
+}
+
 export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
   if(!dialog)return;
   let tab='triggers';
@@ -1095,14 +1103,16 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
     const item=e.target instanceof Element?e.target.closest('[data-trigger-id],[data-timer-id]'):null;
     if(item&&(e.key==='Enter'||e.key===' ')){e.preventDefault();item.click();}
   });
+  // 改了句型、選項或測試文字，舊的測試結果就不準了，先清掉。
+  const clearTest=t=>{if(['trgPattern','trgCommand','trgSample','trgCase','trgRegex','trgKindPattern'].includes(t.id))$('#trgTestResult').textContent='';};
   dialog.addEventListener('change',e=>{
-    const t=e.target;
+    const t=e.target;if(t.type==='radio'||t.type==='checkbox')clearTest(t);
     if(t.id==='autoTriggersEnabled')auto.setTriggersEnabled(t.checked);
     else if(t.closest?.('#autoTriggerPane')&&t.id!=='trgSample'){trgDirty=true;renderTriggerExtras();}
     else if(t.closest?.('#autoTimerPane')){tmrDirty=true;renderTimerExtras();}
   });
   dialog.addEventListener('input',e=>{
-    const t=e.target;
+    const t=e.target;clearTest(t);
     if(t.closest?.('#autoTriggerPane')&&['trgPattern','trgCommand','trgClass'].includes(t.id)){trgDirty=true;renderTriggerExtras();}
     if(t.closest?.('#autoTimerPane')&&t.id&&t.id.startsWith('tmr')){tmrDirty=true;renderTimerExtras();}
   });
@@ -1129,12 +1139,15 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
   $('#trgClassOn').addEventListener('click',()=>{const c=$('#trgClass').value.trim();if(c)auto.toggleClass(c,true);});
   $('#trgClassOff').addEventListener('click',()=>{const c=$('#trgClass').value.trim();if(c)auto.toggleClass(c,false);});
   $('#trgTest').addEventListener('click',()=>{
-    const x=readTriggerForm(),sample=$('#trgSample').value;
+    // 測試文字和遊戲實際比對時一樣，先拿掉行首的「> 」與行尾空白。
+    const x=readTriggerForm(),sample=plainLine($('#trgSample').value);
     try{
       const m=compilePattern(x.pattern,x).exec(sample);
-      $('#trgTestResult').textContent=m
-        ? `符合。會送出：${expandCommand(x.command,m)||'（沒有指令）'}${m.length>1?'　擷取：'+m.slice(1).map((v,i)=>`%${i+1}=${v}`).join('，'):''}`
-        : '不符合。';
+      if(!m){
+        $('#trgTestResult').innerHTML=sample?mismatchHTML(diagnoseMismatch(x.pattern,sample,x)):'不符合：還沒有貼上測試文字。';
+        return;
+      }
+      $('#trgTestResult').textContent=`符合。會送出：${expandCommand(x.command,m)||'（沒有指令）'}${m.length>1?'　擷取：'+m.slice(1).map((v,i)=>`%${i+1}=${v}`).join('，'):''}`;
     }catch(err){$('#trgTestResult').textContent='樣式有誤：'+err.message;}
   });
 
@@ -1167,7 +1180,8 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
   });
 
   // 匯出：預設檔名只用角色 ID（使用者指示，2026-12-31）。
-  // Chrome、Edge（電腦版）跳出「另存新檔」視窗，可選資料夾、改檔名；其他瀏覽器先讓玩家取檔名，
+  // Chrome、Edge（電腦版）跳出「另存新檔」視窗，可選資料夾、改檔名，選到已有的檔案時由系統詢問是否取代；
+  // 其他瀏覽器，以及用 http 網址開遊戲時（瀏覽器不開放這個功能），先讓玩家取檔名，
   // 再存到瀏覽器的下載資料夾（瀏覽器設定了「下載前詢問儲存位置」時一樣可以選位置）。
   $('#autoExport').addEventListener('click',async()=>{
     const base=auto.profile||'es2-automation';
@@ -1180,15 +1194,16 @@ export function setupAutomationUI(auto,{dialog,toggleButton,openButtons}){
       }catch(err){if(err?.name!=='AbortError')alert('匯出失敗：'+err.message);}
       return;
     }
-    let name=prompt('設定檔的檔名：',base);
+    // 這條路網頁看不到、也蓋不掉下載資料夾裡的舊檔，同名時瀏覽器會自己改成「檔名 (1)」。
+    // 所以記住匯出過的檔名，再用到同一個檔名時先問，不悄悄多存一份（使用者指示，2027-01-01）。
+    const name=askExportName(base,{ask:(msg,def)=>prompt(msg,def),used:loadExportNames(),secure:window.isSecureContext});
     if(name===null)return;
-    name=name.trim().replace(/[\\/:*?"<>|]/g,'')||base;
-    if(!/\.json$/i.test(name))name+='.json';
     const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));
     a.download=name;
     document.body.appendChild(a);a.click();
     setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href);},1000);
+    rememberExportName(name);
     auto.notify(`已匯出設定檔 ${name}（在瀏覽器的下載資料夾）。`);
   });
   const fileInput=$('#autoImportFile');

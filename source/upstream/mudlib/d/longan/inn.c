@@ -17,6 +17,7 @@ LONG
     ]));
     set("objects", ([
         __DIR__"npc/waiter" : 1,
+        "/d/longan/npc/tu_feng_ling" : 1,   // 幻霧觀觀主（舊站，2027-01-02 從李家村小旅店搬回）
     ]));
     set("no_fight", 1);
     set("valid_startroom", 1);

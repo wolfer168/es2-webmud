@@ -45,6 +45,7 @@ NPC 與道具檔案**照它出現的位置、和誰帶著它來擺放**，比照
 ## 不搬的
 
 - 原版共用物件庫 `/obj/`（`STOCK_WEAPON`、`STOCK_ARMOR` 的長劍布衣、書、錢、食物、丹藥）維持原位。
+- 小木系列練習武器放 `/obj/weapon/`（使用者指定，2027-01-02），目前由風城陳學亮販賣。
 - 系統程式（技能、法術等）也會用到的道具留在系統資料夾，例如 `custom/item/scroll/` 的符紙。
 - 自訂裝備庫 `custom/armor/`、`custom/weapon/` 裡**還沒被任何區域用到**的裝備留在裝備庫；一旦被區域用到，就照下一節搬出去。
 
@@ -123,18 +124,23 @@ NPC 搬了 71 個檔案（含鬼怪共用的基底 std_ghost），另複製 1 �
 | 安懶道人 `old_taoist` | `/custom/legacy_npc/old_taoist` |
 | 歐陽無極 `ou_yan_wu_ji_2` | `/custom/legacy_npc/ou_yan_wu_ji_2` |
 
-**/d/lee/npc/**
+**/d/longan/npc/**
 
 | NPC | 原位置 |
 |---|---|
-| 杜風凌 `du_feng_ling` | `/custom/legacy_npc/du_feng_ling` |
+| 杜風凌 `tu_feng_ling` | `/custom/legacy_npc/du_feng_ling`（2026-10-25 放李家村小旅店，2027-01-02 照舊站搬到龍安客棧） |
+
+**/d/lingyun/npc/**
+
+| NPC | 原位置 |
+|---|---|
+| 林正陽 `lin_zheng_yang` | `/custom/legacy_npc/lin_zheng_yang`（2027-01-02 從 `/d/mengjia/npc/` 搬到靈雲觀正殿） |
 
 **/d/mengjia/npc/**
 
 | NPC | 原位置 |
 |---|---|
 | 花興 `hua_xing` | `/custom/legacy_npc/hua_xing` |
-| 林正陽 `lin_zheng_yang` | `/custom/legacy_npc/lin_zheng_yang` |
 | 孟驚鴻 `meng_jiang_hong` | `/custom/legacy_npc/meng_jiang_hong` |
 | 田由 `tian_yu` | `/custom/legacy_npc/tian_yu` |
 
@@ -259,9 +265,9 @@ NPC 搬了 71 個檔案（含鬼怪共用的基底 std_ghost），另複製 1 �
 
 ### 道具
 
-**/d/baihua/npc/obj/**（9 件）
+**/d/baihua/npc/obj/**（8 件；龍骨槍 2027-01-01 因龍安斷魂槍法任務也用到，搬到 `/d/npc/obj/`）
 
-龍骨槍 `dragon_bone_pike`、神羊帽 `goat_hat`、血靈芝粉 `ling_tzi`、虹緞帶 `rainbow_ribbon`、鎖子甲 `ringmail`、神農匕 `shennong_dagger`、牧羊杖 `shepherd_cane`、辛木杖 `sinia_staff`、草鞋 `straw_boots`
+神羊帽 `goat_hat`、血靈芝粉 `ling_tzi`、虹緞帶 `rainbow_ribbon`、鎖子甲 `ringmail`、神農匕 `shennong_dagger`、牧羊杖 `shepherd_cane`、辛木杖 `sinia_staff`、草鞋 `straw_boots`
 
 **/d/baobao/npc/obj/**（12 件）
 
@@ -433,11 +439,11 @@ NPC 搬了 71 個檔案（含鬼怪共用的基底 std_ghost），另複製 1 �
 | 黑鐵護手 | `/custom/armor/hand/black_gauntlets` | `/d/npc/obj/black_gauntlets` |
 | 蠶絲手套 | `/custom/armor/hand/silk_gloves` | `/d/goat/npc/obj/silk_gloves` |
 | 翠玉髮簪 | `/custom/armor/head/jade_hairpin` | `/d/npc/obj/jade_hairpin` |
-| 戰帽 | `/custom/armor/head/war_hat` | `/d/lee/npc/obj/war_hat` |
+| 戰帽 | `/custom/armor/head/war_hat` | `/d/npc/obj/war_hat`（2027-01-02 榮府駱雲飛也戴，從李家村搬來） |
 | 牛皮綁腿 | `/custom/armor/leg/leather_leggings` | `/d/goat/npc/obj/leather_leggings` |
 | 闇之項鏈 | `/custom/armor/neck/dark_necklace` | `/d/goat/npc/obj/dark_necklace` |
 | 萬福寶玉 | `/custom/armor/waist/blessed_jade` | `/d/lee/npc/obj/blessed_jade` |
-| 束腰帶 | `/custom/armor/waist/girl_girth` | `/d/chin/npc/obj/girl_girth` |
+| 束腰帶 | `/custom/armor/waist/girl_girth` | `/d/npc/obj/girl_girth`（2027-01-02 榮府麗雪行也繫，從青邪宮搬來） |
 | 金絲翡翠帶 | `/custom/armor/waist/golden_jade_belt` | `/d/lee/npc/obj/golden_jade_belt` |
 | 黃玉佩 | `/custom/armor/waist/topaz_belt` | `/d/goat/npc/obj/topaz_belt` |
 | 斬龍斧 | `/custom/weapon/axe/dragon_killer_axe` | `/d/npc/obj/dragon_killer_axe` |

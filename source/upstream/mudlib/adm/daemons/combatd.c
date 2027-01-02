@@ -30,6 +30,27 @@ string *catch_hunt_msg = ({
     HIW "$N喝道﹕「納命來！」\n" NOR
 });
 
+/* 野獸的記仇敘述（使用者指示，2027-01-02）：野獸不說話，一般動物從三句通用裡隨機挑；
+ * 有名字的野獸在自己的檔案裡 set("hunt_msg", "...")（字串或字串陣列，$N 野獸、$n 對方），
+ * 不提毛髮、牙爪，沒毛的、鳥、蛇也能用。 */
+string *beast_hunt_msg = ({
+    HIW "$N一見到$n﹐立刻躁動起來﹐不顧一切地撲了過來！\n" NOR,
+    HIW "$N眼中凶光大盛﹐猛地朝$n衝了過去！\n" NOR,
+    HIW "$N盯著$n看了片刻﹐忽然發狂似的撲了上來！\n" NOR,
+});
+
+string hunt_msg(object me)
+{
+    mixed own;
+
+    if( me->query_race() != "beast" )
+        return catch_hunt_msg[random(sizeof(catch_hunt_msg))];
+    own = me->query("hunt_msg");
+    if( arrayp(own) && sizeof(own) ) own = own[random(sizeof(own))];
+    if( stringp(own) ) return HIW + own + "\n" NOR;
+    return beast_hunt_msg[random(sizeof(beast_hunt_msg))];
+}
+
 /* 練武用的假人、木樁（set("training_dummy", 1)）被命中時的敘述：死物，不提部位、不提傷勢。 */
 string *dummy_hit_msg = ({
     "結果扎扎實實的命中$n。\n",
@@ -492,14 +513,17 @@ string stat_loss_text(object ob, mapping before)
     return sizeof(parts) ? implode(parts, "、") : 0;
 }
 
-// 看得到這筆傷害的巫師：出手的人與挨打的人之中，是巫師玩家的。
+// 看得到這筆傷害的巫師：出手的人與挨打的人之中，是巫師玩家的；
+// 自己用 damage off 關掉的不算（/cmds/wiz/damage.c，使用者指示，2026-12-31）。
 object *damage_viewers(object attacker, object victim)
 {
     object *v = ({});
 
-    if( objectp(attacker) && attacker != victim && userp(attacker) && wizardp(attacker) )
+    if( objectp(attacker) && attacker != victim && userp(attacker) && wizardp(attacker)
+    &&  !attacker->query("option/HIDE_DAMAGE") )
         v += ({ attacker });
-    if( objectp(victim) && userp(victim) && wizardp(victim) )
+    if( objectp(victim) && userp(victim) && wizardp(victim)
+    &&  !victim->query("option/HIDE_DAMAGE") )
         v += ({ victim });
     return v;
 }
@@ -936,7 +960,7 @@ start_hatred (object me, object obj)
     )   return;
 
     // We found our hatred! Charge!
-    message_vision( catch_hunt_msg[random(sizeof(catch_hunt_msg))], me, obj);
+    message_vision( hunt_msg(me), me, obj);
     me->kill_ob(obj);
     if( userp(obj) ) obj->fight_ob(me);
     else obj->kill_ob(me);
@@ -956,7 +980,7 @@ start_vendetta (object me, object obj)
     )   return;
 
     // We found our vendetta opponent! Charge!
-    message_vision( catch_hunt_msg[random(sizeof(catch_hunt_msg))], me, obj);
+    message_vision( hunt_msg(me), me, obj);
     me->kill_ob(obj);
     if( userp(obj) ) obj->fight_ob(me);
     else obj->kill_ob(me);
@@ -1040,7 +1064,7 @@ start_ashura (object me, object obj)
     if( chance < 30 ) chance = 30;
     if( random(100) >= chance ) return;
 
-    message_vision( catch_hunt_msg[random(sizeof(catch_hunt_msg))], me, obj);
+    message_vision( hunt_msg(me), me, obj);
     me->fight_ob(obj);
     obj->fight_ob(me);
     me->attack(obj);

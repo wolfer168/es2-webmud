@@ -18,7 +18,7 @@ custom/armor/finger/symbol_of_mao_shan.c
 custom/armor/finger/topaz_symbol.c
 custom/weapon/axe/grandaxe.c
 custom/weapon/axe/hell_twibil.c
-custom/weapon/blade/butterfly_kris.c
+d/sanyan/npc/obj/butterfly_kris.c
 custom/weapon/blade/ceremonial_moon.c
 custom/weapon/blade/fire_gods_wings.c
 custom/weapon/blade/flame_weapon.c
@@ -32,7 +32,7 @@ custom/weapon/pike/iron_fork.c
 d/longan/npc/obj/spear_of_slaying.c
 d/longan/npc/obj/steel_short_spear.c
 custom/weapon/pike/wraith_of_warlord.c
-custom/weapon/staff/serpent_cane.c
+d/rongfu/npc/obj/serpent_cane.c
 custom/weapon/sword/black_shortsword.c
 custom/weapon/sword/broadsword.c
 custom/weapon/sword/storm_lords_feather.c

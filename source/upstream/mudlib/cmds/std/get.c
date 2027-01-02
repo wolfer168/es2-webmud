@@ -1,4 +1,5 @@
 #include "/daemon/misc/heat_b.h"
+#include "/custom/item/bag_name.h"
 
 
 #pragma save_binary
@@ -177,12 +178,12 @@ int do_get(object me, object obj)
     if( obj->is_character() )
 	message_vision( "$N將$n扶了起來揹在背上。\n", me, obj );
     else
-	message_vision( sprintf("$N%s一%s$n。\n", 
+	message_vision( sprintf("$N%s一%s%s。\n", 
 	    from_ob==environment(me)? "撿起":
 		(from_ob->is_character() ?
 		"從" + from_ob->name() + "身上" + (equipped? "除下" : "搜出"):
-		"從" + from_ob->name() + "中拿出"),
-		obj->query("unit")), me, obj );
+		"從" + bag_name(from_ob) + "中拿出"),
+		obj->query("unit"), bag_name(obj)), me );
     return 1;
 }
 

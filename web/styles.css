@@ -334,6 +334,13 @@ label{display:block;margin:12px 0 5px;color:#b6c9bb}.form input,.form textarea{w
 .auto-result{grid-column:1/-1;color:#9fe6c4;font-size:13px;min-height:0}
 .auto-error{grid-column:1/-1;color:#ff9a9a;font-size:13px}
 .auto-result:empty,.auto-error:empty{display:none}
+.trg-miss{color:#dfe8e3;display:grid;gap:6px}
+.trg-miss strong{color:#ff9a9a;font-weight:600}
+.trg-miss-row{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:10px;color:#9fb3a7}
+.trg-miss-row code{color:#dfe8e3;font-family:var(--term-font,monospace);font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.trg-bad{background:#a12a2a;color:#fff;border-radius:2px}
+.trg-bad.is-gap{display:inline-block;width:.45em;height:1.15em;margin:0 2px;vertical-align:text-bottom;background:none;border:1px dashed #ff9a9a}
+.trg-miss ul{margin:0;padding-left:1.4em;line-height:1.6}
 .auto-help{font-size:12px;color:#9fb3a7}
 .auto-help summary{cursor:pointer;color:#c9b27a}
 .auto-help p{margin:6px 0}
@@ -643,21 +650,28 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .aov .aov-here{fill:#f4c642;font-size:11px}
 .local-map[hidden]{display:none!important}
 
-/* 一頁多開的角色分頁（pane_tabs.js）：放在訊息欄上方原本顯示所在位置的地方，作用中的分頁比較大。 */
-.console-heading>.pane-tabs{display:flex;align-items:flex-end;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:thin}
-.pane-tab{position:relative;display:flex;align-items:center;gap:6px;flex:none;height:28px;min-width:76px;padding:0 10px;border:1px solid #31564a;border-radius:7px;background:#0d1a15;color:#a9c7b1;font-size:13px;cursor:pointer;user-select:none;white-space:nowrap}
-.pane-tab:hover{border-color:#5d8a72;color:#d7e4da}
-.pane-tab.active{height:38px;min-width:112px;padding:0 14px;border:2px solid #c9a24a;background:linear-gradient(180deg,rgba(71,54,20,.45),rgba(13,26,21,.9));color:#e2c46f;font-family:"Noto Serif TC","PMingLiU",serif;font-size:17px;font-weight:700;letter-spacing:.05em;cursor:default}
+/* 一頁多開的角色分頁（pane_tabs.js）：放在訊息欄上方原本顯示所在位置的地方，作用中的分頁比較大。
+   樣子比照瀏覽器的分頁列：分頁彼此相連、上方圓角，作用中的分頁和下方訊息欄接在一起；字體和指令輸入欄相同；
+   名字前的燈號是連線狀態（綠燈連線中、灰燈未連線），沒在看的分頁有新訊息時名字變金色（使用者指示，2027-01-02）。 */
+.console-heading{align-items:flex-end;padding-bottom:0}
+.console-heading>span{align-self:center;padding-bottom:6px}
+.console-heading>.pane-tabs{display:flex;align-items:flex-end;gap:0;min-width:0;margin-bottom:-1px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.pane-tab{position:relative;display:flex;align-items:center;gap:7px;flex:none;height:30px;min-width:84px;padding:0 12px;border:1px solid #2b4a3e;border-bottom-color:#21392f;border-left-width:0;border-radius:0;background:#0b1511;color:#93b39f;font-family:inherit;font-size:14px;cursor:pointer;user-select:none;white-space:nowrap}
+.pane-tab:first-child{border-left-width:1px;border-top-left-radius:8px}
+.pane-tab:last-of-type{border-top-right-radius:8px}
+.pane-tab:hover{background:#10201a;color:#d7e4da}
+.pane-tab.active{height:38px;min-width:116px;padding:0 16px;border:1px solid #c9a24a;border-bottom-color:#070b09;border-radius:8px 8px 0 0;background:#070b09;color:#e2c46f;font-size:17px;font-weight:700;cursor:default;z-index:1}
+.pane-tab.active+.pane-tab{border-left-width:0}
+.pane-tab:has(+.pane-tab.active){border-top-right-radius:0}
 .pane-tab.new>span{font-style:italic;opacity:.85}
-.pane-tab.offline:not(.new)>span{opacity:.6}
-.pane-dot{display:none;width:7px;height:7px;border-radius:50%;background:#e0524f;flex:none}
-.pane-tab.unread .pane-dot{display:inline-block}
-.pane-tab.unread{color:#efd89b;border-color:#8a7236}
+.pane-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none;background:#56625b}
+.pane-tab.online .pane-dot{background:#3ddc84;box-shadow:0 0 5px rgba(61,220,132,.55)}
+.pane-tab.unread:not(.active){color:#efd89b;font-weight:700}
 .pane-close{display:none;margin-left:2px;padding:0 2px;font-size:13px;font-weight:400;color:#7c9a88;cursor:pointer}
 .pane-tab:hover .pane-close,.pane-tab.active .pane-close{display:inline}
 .pane-close:hover{color:#e0524f}
-.pane-add{flex:none;width:34px;height:28px;padding:0;border:1px dashed #5d8a72;border-radius:7px;background:transparent;color:#e0524f;font-size:20px;font-weight:700;line-height:1;cursor:pointer}
-.pane-add:hover{border-color:#e0524f;background:rgba(224,82,79,.08)}
+.pane-add{flex:none;align-self:center;width:30px;height:26px;margin:0 0 3px 8px;padding:0;border:1px solid #c9a24a;border-radius:7px;background:transparent;color:#e2c46f;font-family:inherit;font-size:19px;font-weight:700;line-height:1;cursor:pointer}
+.pane-add:hover{background:rgba(201,162,74,.14)}
 
 /* 說明書（web/help_book.js；使用者指示，2026-12-31）：視窗透明沒有底色，只看得到書。
    書整本畫在 hb-canvas 上；hb-hit 與 hb-tab 是看不見的點擊範圍，形狀（clip-path）由程式照書的外框設定。 */

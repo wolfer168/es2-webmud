@@ -38,6 +38,7 @@ void create()
     set_beast(10);
     set_attr("con", 80);    // 形體上限照根骨算，要在 setup() 之前設
     set_attr("str", 50);
+    set("hunt_msg", "$N龍吟震耳﹐鱗甲翻湧間挾著腥風朝$n直撲過來！");   // 記仇敘述（combatd.c hunt_msg，使用者確認，2027-01-02）
     setup();
     foreach( string st, int v in ([ "gin": DRAGON_GIN, "kee": DRAGON_KEE, "sen": DRAGON_SEN ]) ) {
         set_stat_maximum(st, v);

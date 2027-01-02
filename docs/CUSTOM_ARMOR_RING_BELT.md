@@ -14,7 +14,7 @@
   - 腰帶：比照衣服分級（普通 ≤50、中等 100～300、珍品依重量越重越貴：300 → 300～500、800 → 500～750、1000 → 750～1000 兩）。
 - **唯一性**（`F_UNIQUE`）：虎紋戒指、白玉腰帶、紫雲玉珮。世上已經有一件時，NPC 重生不會拿到，也沒有替代品。
 - **穿戴限制**（職業縮寫 sr=soldier、fr=fighter、tf=thief、tt=taoist、at=alchemist、bn=monk）：
-  霸王指環、霸王腰帶（原註 sr only）限軍人；巨龍指環限武者；七幻寶戒限道士；形天之怒限形天族。
+  霸王指環、霸王腰帶（原註 sr only）限軍人；巨龍指環限武者；七幻寶戒限道士；刑天之怒限刑天族。
 - **改名與新名稱**：兩件同名的「珍珠指環」都做；靈性 1、悟性 2 的那件改名「青金指環」（藍色，`lapis ring`）。
   「太乙七絕　戒」照原資料保留中間的全形空白。
 - **封印冰環 clutch**（`daemon/condition/rain_blessing.c`）：身上帶著封印冰環時 `clutch ring` 或 `clutch freeze ring`。
@@ -25,7 +25,7 @@
 - **沿用既有物品**：水晶戒指改寫李家村 `d/lee/npc/obj/crystal_ring.c`（聶晟身上那枚），敘述、顏色與特性依原資料
   （防禦力 1、靈性 1、根骨 1），價值與重量維持原值。
 - **只做物品**：星光指環（四神印記重塑天賦）先不做功能；星光指環、鑲玉指環、龍戒、冥思指環、藍水晶戒指、
-  封龍鎖、龍吟指環、相思環、寒梅玉珮、形天之怒等的取得劇情另行製作。
+  封龍鎖、龍吟指環、相思環、寒梅玉珮、刑天之怒等的取得劇情另行製作。
 
 ## 戒指
 
@@ -81,12 +81,12 @@
 | 獒尾帶 | `waist/dog_tail_belt.c` | dog tail belt | 1000 | 100 | 中等 |  |
 | 靈惑之尾 | `waist/dragon_tail.c` | dragon tail | 1000 | 1000 | 珍品 |  |
 | 百鬼腰束 | `waist/ghosts_girdle.c` | ghosts girdle | 300 | 200 | 中等 |  |
-| 形天之怒 | `waist/girdle_of_headless.c` | girdle of headless | 800 | 700 | 珍品 | 限形天族 |
+| 刑天之怒 | `waist/girdle_of_headless.c` | girdle of headless | 800 | 700 | 珍品 | 限刑天族 |
 | 霸王腰帶 | `waist/girdle_of_mighty_lord.c` | girdle of mighty lord | 300 | 250 | 中等 | 限軍人 |
 | 束腰帶 | `waist/girl_girth.c` | girl girth | 300 | 5 | 原資料 |  |
 | 精鐵環扣 | `waist/iron_girth.c` | iron girth | 800 | 6 | 原資料 |  |
 | 獅蠻帶 | `waist/lion_belt.c` | lion belt | 300 | 150 | 中等 |  |
-| 寒梅玉珮 | `waist/lunmay_jade.c` | lunmay jade | 800 | 650 | 珍品 |  |
+| 寒梅玉珮 | `/d/swaylan/lunmay/npc/obj/lunmay_jade.c`（已搬出，梅夫人給） | lunmay jade | 800 | 650 | 珍品 |  |
 | 鑲珠束腰 | `waist/perl_girth.c` | pearl girth | 800 | 900 | 原資料 |  |
 | 赤煌靈索 | `waist/red_belt.c` | red belt | 300 | 100 | 中等 |  |
 | 火鱗腰帶 | `waist/red_scale_girth.c` | red-scale girth | 800 | 100 | 原資料 |  |

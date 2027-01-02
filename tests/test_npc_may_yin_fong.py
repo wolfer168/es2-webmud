@@ -41,7 +41,8 @@ def test_equipment():
 def test_stays_in_hall():
     # 搬回冷梅莊後不走動（使用者指示，2026-10-30）。
     s = read('d/swaylan/lunmay/npc/may_yin_fong.c')
-    assert 'wander' not in s and 'call_out' not in s
+    # 劍士進階的對話會用 call_out，所以改查不會走動的寫法（2027-01-02）。
+    assert 'wander' not in s and 'random_move' not in s and 'move_around' not in s
 
 
 def test_apprentice_rules():

@@ -1,55 +1,17 @@
-○ 龍圖丹派資料
+[1;33m龍圖丹派[0m
+龍圖丹派的弟子不擅戰鬥，但精通煉丹修仙之道。江湖中人難免都有尋丹問藥的時候，
+所以大都對他們十分客氣。入門之後，得先從燒火採藥做起。
 
 職業：方士（需為平民才能拜師）
-
 條件：不限
-
 師傅：牙山居士 陳維俠(Chen weisha)
 
 技能：
+  丹道【黃白之術】                  help alchemy-wealth
+  竹上經心法                        help zushang
+  龍圖心經                          help dragon force
 
-[1;33m◎ 丹道【神農之術】（alchemy-medication）[0m
-　 技能種類：法術
-　 學習條件：龍圖丹派弟子；付柴火錢後向大師兄江述仁學習
-　 任務起始：江述仁
-　 特殊能力：
-　 　●七色印：conjure <印> on reactor
-　 　●辨藥
-　 相關參考：help alchemy-medication、help alchemist.pill
-
-[1;33m◎ 丹道【黃白之術】（alchemy-wealth）[0m
-　 技能種類：法術
-　 學習條件：龍圖丹派弟子；付柴火錢後向大師兄江述仁學習
-　 任務起始：江述仁
-　 特殊能力：
-　 　●銀咒：conjure silver seal on <目標>
-　 　●金咒：conjure gold seal on <目標>
-　 　●丹藥
-　 相關參考：help alchemy-wealth
-
-[1;33m◎ 竹上經心法（zushang）[0m
-　 技能種類：內功
-　 學習條件：龍圖丹派弟子、讀書識字 60、神農之術 30、黃白之術 20；
-　 　　　　　付柴火錢後向大師兄江述仁學習
-　 任務起始：江述仁
-　 特殊能力：
-　 　●exert zushang：打坐修練。
-　 　●exert regenerate：回復神與神的上限。
-　 相關參考：help zushang
-
-[1;33m◎ 龍圖心經（dragon force）[0m
-　 技能種類：內功
-　 學習條件：基本內功 120、竹上經心法 120、讀書識字 120、悟性 30
-　 任務起始：陳維俠
-　 特殊能力：
-　 　●exert dragon force：打坐修練。
-　 　●exert lavage／exert relax／exert refresh／
-　 　　exert mana：以錢莊存款轉化清腹丹、養心丹、金鎖固精丸、醒神丹。
-　 　●exert heal／exert minor heal：以錢莊存款轉化小還丹。
-　 　●exert major heal：以錢莊存款轉化大還丹。
-　 　●exert order：以錢莊存款號令師兄弟送來一千根松柴。
-　 相關參考：help dragon force
-
-○ 丹藥煉製
-
-可參考 help alchemist.pill
+方士共通技能：
+  丹道【神農之術】（需入門派）      help alchemy-medication
+  龍圖丹藥煉製                      help alchemist.pill
+  天師道法【紫薇心經】              help chivi sutra

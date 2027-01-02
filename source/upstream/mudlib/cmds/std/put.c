@@ -1,4 +1,5 @@
 #include "/daemon/misc/heat_b.h"
+#include "/custom/item/bag_name.h"
 // put.c
 #include <login.h>
 
@@ -85,16 +86,16 @@ int do_put(object me, object obj, object dest)
 			inv->set_amount((int)inv->query_amount() 
 			+ (int)obj->query_amount());
 			message_vision( sprintf("$N將一%s%s放進%s。\n",
-			obj->query("unit"), obj->name(), dest->name()), me);
+			obj->query("unit"), bag_name(obj), bag_name(dest)), me);
 			destruct(obj); }
 		else {
 			obj->move(dest);
 			message_vision( sprintf("$N將一%s%s放進%s。\n",
-			obj->query("unit"), obj->name(), dest->name()), me); }
+			obj->query("unit"), bag_name(obj), bag_name(dest)), me); }
 	} else { 
 		obj->move(dest);
 		message_vision( sprintf("$N將一%s%s放進%s。\n",
-		obj->query("unit"), obj->name(), dest->name()),	me );
+		obj->query("unit"), bag_name(obj), bag_name(dest)),	me );
 	}
 #ifdef SAVE_USER
         me->save();

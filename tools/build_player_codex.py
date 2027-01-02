@@ -53,7 +53,7 @@ BASIC_ORDER = (['force', 'dodge', 'parry', 'unarmed']
                + ['throwing', 'spells', 'magic', 'strategy', 'backstab', 'sneak', 'kee anatomy', 'literate',
                   'archaic attainment', 'mysticism'])
 # 沒有師父傳授、靠自己動手就練得起來的技能（例如釣魚），也列進圖鑑
-PRACTICE_SKILLS = {'halieutics', 'peek'}
+PRACTICE_SKILLS = {'halieutics', 'peek', 'butchery'}   # 解牲技巧：獵戶傳授的生活技能（2027-01-01）
 # 未實裝的技能：玩家還學不到，列在「其他」並標「尚未開放」，不歸進門派（使用者指示，2026-12-27）。
 # 說明檔的學習條件或任務起始寫「尚未開放」的會自動算進來；其他的寫在這裡，開放後拿掉就會照門派歸類。
 UNAVAILABLE_SKILLS = {'alchemy-magic', 'alchemy-immortality',   # 仙異之術、長生之術：陳維俠不肯教，還沒製作
@@ -209,8 +209,9 @@ def load_help():
     for f in files:
         cur = None
         last = None
-        for line in re.sub(r'\x1b\[[0-9;]*m', '', bc.read(f)).splitlines():  # 標題列的 HIY 色碼不算內容
-            m = re.match(r'^◎\s*(.+?)（([^）]+)）\s*$', line)
+        for no, line in enumerate(re.sub(r'\x1b\[[0-9;]*m', '', bc.read(f)).splitlines()):  # 標題列的 HIY 色碼不算內容
+            # 技能自己的說明檔，首行就是「名稱（id）」，不加 ◎（2027-01-03 起）；其他地方的技能段落仍以 ◎ 開頭。
+            m = re.match(r'^◎\s*(.+?)（([^）]+)）\s*$' if no else r'^(?:◎\s*)?(.+?)（([a-z][a-z _-]*)）\s*$', line)
             if m:
                 code = m.group(2).strip()
                 cur = None if code in out else {'kind': '', 'cond': '', 'start': '', 'abilities': [], 'level': '', 'gain': '', 'score': ''}
@@ -220,7 +221,7 @@ def load_help():
                 continue
             if cur is None:
                 continue
-            if not line.strip() or line.startswith(('○', '◎')):
+            if not line.strip() or line.startswith(('○', '◎')) or re.match(r'\S+(?:技能|修習)：$', line):
                 if not line.strip():
                     continue
                 cur = None
@@ -247,17 +248,23 @@ def load_help():
 
 
 def help_faction_skills(help_doc, hidden):
-    """門派說明檔（職業.門派.txt）列出的技能：門派名稱（首行「○ 某某資料」）-> [技能代碼]。
+    """門派說明檔（職業.門派.txt）列出的技能：門派名稱（首行）-> [技能代碼]。
 
     入伍就會、走動任務才學得到等沒有師父傳授清單的技能，靠這裡補進圖鑑；
     解謎武功與未實裝的不列（未實裝的另外列在「其他」）。"""
+    by_file = {}   # help 後面打的名稱 -> 技能代碼
+    for f in HELP_DIR.glob('*.txt'):
+        m = re.match(r'.+?（([a-z][a-z _-]*)）\s*$', re.sub(r'\x1b\[[0-9;]*m', '', bc.read(f)).split('\n', 1)[0])
+        if m:
+            by_file[f.stem.replace('_', ' ')] = m.group(1).strip()
     out = {}
     for f in sorted(HELP_DIR.glob('*.*.txt')):
         body = re.sub(r'\x1b\[[0-9;]*m', '', bc.read(f))
-        title = re.match(r'○\s*(.+?)(?:資料)?\s*$', body.split('\n', 1)[0])
-        codes = re.findall(r'^◎\s*.+?（([^）]+)）\s*$', body, re.M)
-        codes = [c.strip() for c in codes]
-        out[title.group(1) if title else f.stem] = [c for c in codes if c not in hidden | unavailable_skills(help_doc)]
+        title = re.match(r'(?:○\s*)?(.+?)(?:資料)?\s*$', body.split('\n', 1)[0])
+        # 技能清單每行「名稱　help <技能>」（2027-01-03 起）；代碼以該技能說明檔的標題為準。
+        codes = [by_file[c] for c in re.findall(r'^  \S.*?\s{2,}help (\S.*?)\s*$', body, re.M) if c in by_file]
+        codes += [c.strip() for c in re.findall(r'^◎\s*.+?（([^）]+)）\s*$', body, re.M)]
+        out[title.group(1) if title else f.stem] = [c for c in codes if c not in hidden | UNLISTED_SKILLS | unavailable_skills(help_doc)]
     return out
 
 
@@ -878,7 +885,7 @@ def main(out):
         'overview': json.loads((ROOT / 'web' / 'world_area_map.json').read_text(encoding='utf-8')),
         'attrCalc': attr_calc_data(skill_by_code), 'levelCalc': level_calc_data(), 'weaponKinds': bc.WEAPON_KIND, 'slots': bc.SLOT, 'affixes': load_affixes(), 'story': load_story(),
         'counts': {'rooms': len(out_rooms), 'areas': len(areas), 'npcs': len(out_npcs), 'factions': len(out_factions),
-                   'skills': len(out_skills), 'weapons': len([w for w in out_items['weapons'] if not w.get('affix')]), 'armors': len(out_items['armors']),
+                   'skills': len(out_skills), 'weapons': len(out_items['weapons']), 'armors': len(out_items['armors']),
                    'items': len(out_items['items'])},
     }
     blob = json.dumps(pdata, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')

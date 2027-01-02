@@ -68,7 +68,7 @@ def test_old_ox_whistle_rules():
 def test_help_files():
     for f in ('rightdagger', 'leftdagger'):
         h = read('docs/help/%s.txt' % f)
-        assert h.startswith('【任務背景】') and '◎ 女兒村匕法' in h
+        assert '女兒村匕法' in h.split('\n')[0] and '\n【任務背景】' in h
     for f in ('thief.longye', 'thief.yin'):
         h = read('docs/help/%s.txt' % f)
         assert 'help rightdagger' in h and 'help leftdagger' in h

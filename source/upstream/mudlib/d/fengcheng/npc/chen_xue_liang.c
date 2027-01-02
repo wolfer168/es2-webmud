@@ -4,14 +4,17 @@
 //   ask chen about 強化之術 → 條件夠了，他說三句話（遇到同好開心、樂意分享所學、教給玩家）後傳授。
 //   條件（程式內部）：法術（magic）60、等級 10、兵刃精熟（weapon mastery）經驗 50000。
 //   條件不夠時只說江湖口吻的婉拒，不提數字。
+// 另外販賣小木系列練習武器（/obj/weapon/），房間裡有玩家時每 10 次呼吸（1 次呼吸＝1 tick）擲一次 random(101) > 80，中了才招呼一句（使用者指定，2027-01-02）。
 
 #include <ansi.h>
 #include <npc.h>
 
 inherit F_VILLAGER;
+inherit F_VENDOR;
 
 #define SKILL_ID  "enhance"
 #define TICK      2   // 1 tick 約 2 秒
+#define HAWK      (10 * TICK)  // 每 10 次呼吸（tick）擲一次
 
 void create()
 {
@@ -23,12 +26,46 @@ void create()
     set_level(60);
     set("gender", "male");
     set("age", 35);
-    set("long", "劍甲門的傳人，身形精瘦，雙手布滿了打鐵留下的老繭。劍甲門無門戶之見，但凡對鑄兵鍛甲有天份的人，他都肯傾囊相授。\n");
+    set("long", "劍甲門的傳人，身形精瘦，雙手布滿了打鐵留下的老繭。劍甲門無門戶之見，但凡對鑄兵鍛甲有天份的人，他都肯傾囊相授。\n"
+        "他身旁擺著一排小木兵器，可以看看 (list) 有哪些貨色，再向他購買 (buy)。\n");
+    set("merchandise", ([
+        "/obj/weapon/small_wooden_axe" : 10,
+        "/obj/weapon/small_wooden_blade" : 10,
+        "/obj/weapon/small_wooden_hammer" : 10,
+        "/obj/weapon/small_wooden_dagger" : 10,
+        "/obj/weapon/small_wooden_needle" : 10,
+        "/obj/weapon/small_wooden_pike" : 10,
+        "/obj/weapon/small_wooden_staff" : 10,
+        "/obj/weapon/small_wooden_sword" : 10,
+    ]));
     set_skill("unarmed", 60);
     set_skill("dodge", 60);
     set_skill("parry", 60);
     set_power("A");
     setup();
+}
+
+void init()
+{
+    ::init();
+    add_action("do_vendor_list", "list");
+    if( userp(this_player()) && find_call_out("hawk") == -1 )
+        call_out("hawk", HAWK);
+}
+
+// 每 10 次呼吸擲一次，random(101) > 80 才招呼一句；房間裡沒有玩家就停，等下一位玩家進來再開始。
+void hawk()
+{
+    object *who;
+
+    if( !environment() ) return;
+    who = filter_array(all_inventory(environment()), (: userp :));
+    if( !sizeof(who) ) return;
+    // 打鬥、昏迷，或正在傳授強化之術時不插話。
+    if( random(101) > 80 && living(this_object()) && !is_fighting()
+    &&  !sizeof(filter_array(who, (: $1->query_temp("fengcheng/chen_teaching") :))) )
+        command("say 強化之術不好修習，貧道便賣些基礎武器讓你們練習。");
+    call_out("hawk", HAWK);
 }
 
 void say_to(object who, string msg)

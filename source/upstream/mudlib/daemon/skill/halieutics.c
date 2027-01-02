@@ -11,8 +11,9 @@ private void create()
     setup();
 }
 
-/* 升級所需點數打一折（釣魚一次拿到的點數不多）。 */
-int query_threshold_percent() { return 10; }
+/* 升級所需點數打五折：練滿 200 級共要累積 500 萬點（使用者指示，2027-01-01；原本一折、100 萬點）。
+ * 捕魚技巧與解牲技巧一致。 */
+int query_threshold_percent() { return 50; }
 
 void skill_improved(object me, string skill)
 {

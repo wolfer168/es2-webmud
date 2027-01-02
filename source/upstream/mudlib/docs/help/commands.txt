@@ -3,7 +3,7 @@
 探索：look、go、enter、search、open、close
 角色：score、hp、inventory、skills、who、finger
 物品：get、drop、give、put、eat、drink、wear、wield、unwield
-交流：say、tell、reply、whisper、shout、emote
+交流：say、tell、reply、whisper、emote
 戰鬥：fight、kill、guard、wimpy
 師門：apprentice、acquire、skills <師父>
 其他：help

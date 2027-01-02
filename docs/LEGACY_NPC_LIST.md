@@ -1,6 +1,6 @@
 # 舊站 NPC 清單
 
-> 依使用者提供的「舊有 NPC 待製作清單」（2026-10-15）製作，共 127 位。其中 49 位已放進地圖，檔案搬到所在區域的 npc 資料夾（「檔案」欄是現在的位置，2026-11-23，見 `NPC_ITEM_PLACEMENT.md`）；
+> 依使用者提供的「舊有 NPC 待製作清單」（2026-10-15）製作，共 127 位。其中 50 位已放進地圖，檔案搬到所在區域的 npc 資料夾（「檔案」欄是現在的位置，2026-11-23，見 `NPC_ITEM_PLACEMENT.md`）；
 > 其餘還沒放進地圖的留在 `custom/legacy_npc/`。
 > 名稱、英文 ID、敘述、年紀、性別、種族、裝備取自舊站畫面紀錄（`docs/LEGACY_ROOM_NPC_COMPENDIUM.md`，DOCUMENTED）；
 > 中文名稱與英文 ID 已依 Google 試算表 ES2-new「ID」分頁更新（2026-12-01）；舊站原始 ID 見 `docs/LEGACY_ROOM_NPC_COMPENDIUM.md`。
@@ -80,7 +80,7 @@
 | 54 | 柳新雨 | Liuh xin yu | `custom/legacy_npc/liuh_xin_yu.c` | 未能判定／— | 人類 | 武者 | 30 | A | 封山派（`fighter.fonxan`） | — |
 | 55 | 柳東蘆 | Liuh don-lu | `d/qiaoyin/npc/liuh_don_lu.c` | 未能判定／— | 人類 | 武者 | 70 | S | 封山派（`fighter.fonxan`） | — |
 | 56 | 柳繪心 | Liuh hui xin | `custom/legacy_npc/liuh_hui_xin.c` | 未能判定／— | 人類 | 武者 | 20 | B | 封山派（`fighter.fonxan`） | — |
-| 57 | 榮世國 | Rong shi guo | `custom/legacy_npc/rong_shi_guo.c` | 未能判定／— | 人類 | 武者 | 40 | B | — | — |
+| 57 | 榮世國 | Rong shi guo | `d/rongfu/npc/rong_shi_guo.c` | 榮府／大廳 | 人類 | 武者 | 60 | A | — | — |
 | 58 | 淩筠語 | Ling yun-yu | `custom/legacy_npc/ling_yun_yu.c` | 未能判定／— | 人類 | 平民 | 20 | B | — | — |
 | 59 | 滅心 | Mie xin | `custom/legacy_npc/mie_xin.c` | 未能判定／— | 人類族 | 軍人 | 40 | A | — | 主動攻擊 |
 | 60 | 滅慾 | Mie yu | `custom/legacy_npc/mie_yu.c` | 未能判定／— | 人類族 | 軍人 | 40 | A | — | 主動攻擊 |
@@ -89,7 +89,7 @@
 | 63 | 秦朝天 | Chin chao tian | `d/chin/npc/chin_chao_tian.c` | 未能判定／— | 人類 | 武者 | 20 | B | — | — |
 | 64 | 程槐 | Cheng huai | `d/ziyan/npc/cheng_huai.c` | 未能判定／— | 人類 | 武者 | 25 | B | — | — |
 | 65 | 紅衣女子 | Red lady | `custom/legacy_npc/red_lady.c` | 未能判定／— | 人類 | 武者 | 40 | A | — | — |
-| 66 | 肖麗穎 | Hsiao li ying | `custom/legacy_npc/hsiao_li_ying.c` | 未能判定／— | 人類 | 方士 | 25 | A | — | — |
+| 66 | 肖麗穎 | Hsiao li ying | `d/xueshan/npc/hsiao_li_ying.c` | 雪嶺村／雪山客棧 | 人類 | 方士 | 25 | A | — | — |
 | 67 | 蘇瀟 | Su xiao | `custom/legacy_npc/su_xiao.c` | 未能判定／書房 | 人類 | 武者 | 15 | A | — | — |
 | 68 | 語小梅 | Yu shao me | `d/chin/npc/yu_shao_me.c` | 青邪宮／草原入口 | 人類 | 盜賊 | 40 | S | — | — |
 | 69 | 賈秋雨 | Jia qiu yu | `d/chin/npc/jia_qiu_yu.c` | 未能判定／— | 人類 | 武者 | 10 | C | — | — |
@@ -118,7 +118,7 @@
 | 92 | 晏訌 | Yen hong | `d/chin/npc/yen_hong.c` | 老劍山／客房 | 人類 | 武者 | 20 | B | — | — |
 | 93 | 公孫志 | Gong-sun zhi | `d/baihua/npc/gong_sun_zhi.c` | 茅山、丱天樹／紅燈客棧 | 人類 | 道士 | 20 | B | — | — |
 | 94 | 土伯 | Guard of hell | `custom/legacy_npc/guard_of_hell.c` | 茅山／茅山石陣 | 形天族 | 武者 | 30 | B | — | — |
-| 95 | 杜風凌 | Tu feng ling | `d/lee/npc/tu_feng_ling.c` | 茅山、李家村／小旅店 | 巫首族 | 道士 | 40 | A | — | — |
+| 95 | 杜風凌 | Tu feng ling | `d/longan/npc/tu_feng_ling.c` | 茅山、龍安／客棧 | 巫首族 | 道士 | 40 | A | — | — |
 | 96 | 查思古禮 | Chaxigol | `d/qiaoyin/npc/chaxigol.c` | 茅山／大街 | 人類 | 武者 | 25 | B | — | — |
 | 97 | 歐陽無寂 | Ou-yang wu ji | `custom/legacy_npc/ou_yang_wu_ji.c` | 茅山／客房內 | 人類 | 道士 | 30 | B | — | — |
 | 98 | 歐陽無極 | Ou-yang wu ji | `d/kangping/npc/ou_yan_wu_ji_2.c` | 茅山、康平村／小客店 | 人類 | 道士 | 40 | A | — | — |
@@ -150,7 +150,7 @@
 | 124 | 張霸 | Chang ba | `d/blackwind/npc/chang_ba.c` | 黑風寨／山谷中 | 人類 | 武者 | 67 | S | 虎刀門（`fighter.tiger`） | 主動攻擊 |
 | 125 | 蕭秋山 | Hsiao chu-san | `d/blackwind/npc/hsiao_chu_san.c` | 黑風寨／武器室 | 夜叉族 | 武者 | 30 | B | — | — |
 | 126 | 閻狂風 | Yen kuang phon | `d/blackwind/npc/yen_kuang_phon.c` | 黑風寨／黑風寨大廳 | 夜叉族 | 武者 | 60 | A | 封山派（`fighter.fonxan`） | 主動攻擊 |
-| 127 | 林正陽 | Lin zheng yang | `d/mengjia/npc/lin_zheng_yang.c` | 茅山、孟家莊／小客棧 | 人類 | 道士 | 40 | A | 靈雲觀（`mao-shan.cloud`） | — |
+| 127 | 林正陽 | Lin zheng yang | `d/lingyun/npc/lin_zheng_yang.c` | 茅山、靈雲觀／正殿 | 人類 | 道士 | 40 | A | 靈雲觀（`mao-shan.cloud`） | — |
 
 ## 尚未製作的裝備（NPC 身上先空著）
 

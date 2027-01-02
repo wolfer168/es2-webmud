@@ -535,15 +535,18 @@ html.embed .tools { padding-top: 10px; }
     return `<div class="tools"><input class="search" id="q" type="search" placeholder="搜尋詞綴或效果" value="${esc(state.q)}" aria-label="搜尋">${tools || ''}</div>` +
       intro + `<div class="affix-grid">${tbl(A.prefix, '前綴')}${tbl(A.suffix, '後綴')}</div>`;
   }
+  // 「唯一」分類：有唯一屬性的武器／防具另外集中列一份，原本的分類照樣列（使用者指示，2027-01-02）
+  const isUnique = it => (it.flags || []).includes('唯一');
   function renderWeapons() {
-    // 會出詞綴的一般武器不列進武器列表，只在「詞綴」分類寫名稱（使用者指示，2026-12-27）
-    const list = D.weapons.filter(w => !w.affix);
+    // 會出詞綴的一般武器也列進武器列表（2026-12-27 曾拿掉，使用者 2027-01-02 指示加回）
+    const list = D.weapons;
     const kinds = Object.keys(D.weaponKinds).filter(k => list.some(w => w.kind === k));
     const groups = [['all', '全部', list.length]].concat(kinds.map(k => [k, D.weaponKinds[k], list.filter(w => w.kind === k).length]));
+    if (list.some(isUnique)) groups.push(['unique', '唯一', list.filter(isUnique).length]);
     if (D.affixes) groups.push(['affix', '詞綴', D.affixes.prefix.length + D.affixes.suffix.length]);
     const cur = state.sub.weapons || 'all';
     if (cur === 'affix') return renderAffixes(subChips('weapons', groups));
-    const rows = list.filter(w => (cur === 'all' || w.kind === cur) && matches(names(w) + ' ' + Object.values(w.traits).flat().map(t => t[0]).join(' ')))
+    const rows = list.filter(w => (cur === 'all' || (cur === 'unique' ? isUnique(w) : w.kind === cur)) && matches(names(w) + ' ' + Object.values(w.traits).flat().map(t => t[0]).join(' ')))
       .map(w => row(w.id,
         `<span class="nm">${nameHtml(w)}${flagsHtml(w.flags)}</span><span class="sum">${esc(w.usages.map(u => `${u.skill} ${u.dmg || ''}`).join('・'))}</span><span class="num">${esc(w.value || '')}</span>`,
         () => (w.long ? `<p class="long">${ansi(w.long)}</p>` : '') +
@@ -555,8 +558,9 @@ html.embed .tools { padding-top: 10px; }
   function renderArmors() {
     const slots = Object.keys(D.slots).filter(k => D.armors.some(a => a.slot === k));
     const groups = [['all', '全部', D.armors.length]].concat(slots.map(k => [k, D.slots[k], D.armors.filter(a => a.slot === k).length]));
+    if (D.armors.some(isUnique)) groups.push(['unique', '唯一', D.armors.filter(isUnique).length]);
     const cur = state.sub.armors || 'all';
-    const rows = D.armors.filter(a => (cur === 'all' || a.slot === cur) && matches(names(a) + ' ' + Object.values(a.traits).flat().map(t => t[0]).join(' ')))
+    const rows = D.armors.filter(a => (cur === 'all' || (cur === 'unique' ? isUnique(a) : a.slot === cur)) && matches(names(a) + ' ' + Object.values(a.traits).flat().map(t => t[0]).join(' ')))
       .map(a => row(a.id,
         `<span class="nm">${nameHtml(a)}${flagsHtml(a.flags)}</span><span class="sum">${esc(D.slots[a.slot] || '')}・${esc(traitText(Object.values(a.traits)[0]) || '沒有特性')}</span><span class="num">${esc(a.value || '')}</span>`,
         () => (a.long ? `<p class="long">${ansi(a.long)}</p>` : '') + traitTables(a.traits, '護具特性') + commonKv(a)));
@@ -1082,7 +1086,7 @@ html.embed .tools { padding-top: 10px; }
     if (item && itemById[item.dataset.item]) {
       closeNpc();
       const x = itemById[item.dataset.item];
-      go(x.tab, { open: x.it.id, sub: Object.assign(state.sub, { [x.tab]: x.it.affix ? 'affix' : 'all' }) });
+      go(x.tab, { open: x.it.id, sub: Object.assign(state.sub, { [x.tab]: 'all' }) });
       return;
     }
     const sk = t.closest('[data-skill]');

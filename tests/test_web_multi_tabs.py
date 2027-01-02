@@ -40,3 +40,9 @@ def test_colon_prefix_sends_to_all_panes():
     assert "/^[:：]/.test(raw)" in app
     assert 'paneTabs?.broadcast(all)' in app
     assert 'broadcast(line)' in (WEB / 'multi_host.js').read_text(encoding='utf-8')
+
+
+def test_login_screen_switches_back_to_logged_out_profile():
+    app = (WEB / 'app.js').read_text(encoding='utf-8')
+    assert "automation.profile&&/使用者代號" in app
+    assert "automation.useProfile('')" in app

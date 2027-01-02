@@ -8,7 +8,7 @@ def test_wizard_drop_same_as_player():
     src = DROP.read_text(encoding="utf-8")
     assert "wizardp" not in src
     assert "一隻綠色的小鬼" not in src
-    assert "$N丟下一%s$n。" in src
+    assert "$N丟下一%s%s。" in src
 
 
 def test_wizard_quit_drops_like_player():
