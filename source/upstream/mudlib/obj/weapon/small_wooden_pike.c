@@ -6,7 +6,7 @@ inherit F_PIKE;
 
 void create()
 {
-    set_name("小木槍", ({ "small wooden pike", "pike" }));
+    set_name("小木槍", ({ "wooden pike", "pike" }));
     set_weight(2000);
     init_damage(1, 1, 1, 0, "pike", "secondhand pike", "twohanded pike");
 

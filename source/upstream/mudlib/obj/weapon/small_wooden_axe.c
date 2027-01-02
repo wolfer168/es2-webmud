@@ -6,7 +6,7 @@ inherit F_AXE;
 
 void create()
 {
-    set_name("小木斧", ({ "small wooden axe", "axe" }));
+    set_name("小木斧", ({ "wooden axe", "axe" }));
     set_weight(2000);
     init_damage(1, 1, 1, 0, "axe", "secondhand axe", "twohanded axe");
 

@@ -164,6 +164,7 @@ def test_chen_sells_small_wooden_weapons():
     chen = read(S / 'npc' / 'chen_xue_liang.c')
     assert 'inherit F_VENDOR;' in chen and 'add_action("do_vendor_list", "list");' in chen
     assert 'say 強化之術不好修習，貧道便賣些基礎武器讓你們練習。' in chen
+    assert '#define HAWK      (10 * TICK)' in chen and 'random(101) > 80' in chen
     for kind in ('axe', 'blade', 'blunt', 'dagger', 'needle', 'pike', 'staff', 'sword'):
         noun = 'hammer' if kind == 'blunt' else kind
         assert f'"/obj/weapon/small_wooden_{noun}" : 10,' in chen
@@ -173,4 +174,5 @@ def test_chen_sells_small_wooden_weapons():
             grips.append('twohanded ' + kind)
         listed = ', '.join(f'"{g}"' for g in grips)
         assert f'init_damage(1, 1, 1, 0, {listed});' in s and f'set("wield_as", ({{ {listed} }}));' in s
+        assert f'({{ "wooden {noun}", "{noun}" }})' in s
         assert 'set("value", 100);' in s and 'roll_affix' not in s
