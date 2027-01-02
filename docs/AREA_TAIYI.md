@@ -57,6 +57,7 @@
 - 太乙金身（`d/taiyi/obj/golden_body.c`）：比照七彩石做成搬不動的擺設，名字亮黃色（HIY）；
   敘述寫明是太乙觀開山祖師留下的金身，在前庭接受來往信眾的膜拜，看它時帶「膜拜 (kneel)」指令提示；
   `kneel golden body`（或 `kneel 金身`）會跪拜三拜，只有敘述，沒有其他效果。
+  天師派道士可以 `pray golden body` 祈願，隨機領悟本門以外三破之一（2027-01-02，見 `docs/martial_arts/天師道法_四破雙修.md`）。
 - 小道童 x2（觀門，`d/taiyi/npc/young_taoist.c`，ID `young taoist`、`taoist`）：強度比照百花村小學童（3 級、強度 C），
   身穿青衣道袍（`d/npc/obj/green_robe.c`）；可以反覆 fight：每次接招前把精氣神回滿，只在正和別人比試時拒絕（使用者定案，2026-12-10）。
 - 網頁地圖：`web/world_static_map.json` 太乙觀改為 21 間，座標照新設計表格位（地下層 4 間），並加上 grave8、青邪宮 N56 的連線。
