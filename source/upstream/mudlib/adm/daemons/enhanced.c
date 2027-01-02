@@ -233,7 +233,7 @@ string enhance_weapon(object ob, int bonus, string weapon_type)
  * =====================================================================
  */
 private mapping AFFIX_PREFIX = ([
-    "形天": ([ "str": 2, "con": 1 ]),
+    "刑天": ([ "str": 2, "con": 1 ]),
     "雕花": ([ "str": 1, "cor": 1 ]),
     "彤雲": ([ "str": 1, "spells": 15 ]),
     "修羅": ([ "cor": 2, "intimidate": 15 ]),
@@ -286,7 +286,7 @@ private mapping AFFIX_SUFFIX = ([
 // AFFIX_COLOR 設為 0 則不上色。
 #define AFFIX_COLOR 1
 private mapping AFFIX_COLOR_CODE = ([
-    "形天": HIY,
+    "刑天": HIY,
     "雕花": HIM,
     "彤雲": HIR,
     "修羅": HIR,
@@ -345,6 +345,12 @@ private mapping AFFIX_BASE_SHORT = ([
     "whip": "鞭",
 ]);
 
+// 舊存檔裡的前綴寫「形天」，2027-01-03 起正名為「刑天」（使用者指示）；讀到舊字一律當成新字。
+private mixed fix_prefix(mixed prefix)
+{
+    return prefix == "形天" ? "刑天" : prefix;
+}
+
 private string affix_short_name(object ob, string name)
 {
     mixed wield_as = ob->query("wield_as");
@@ -386,7 +392,7 @@ void apply_affix(object ob, mapping affix)
         ob->set("affix_base_value", base_value);
     }
 
-    prefix = affix["prefix"];
+    prefix = fix_prefix(affix["prefix"]);
     suffix = affix["suffix"];
     if( !stringp(prefix) || undefinedp(AFFIX_PREFIX[prefix]) ) prefix = 0;
     if( !prefix || !stringp(suffix) || undefinedp(AFFIX_SUFFIX[suffix]) ) suffix = 0;
@@ -490,7 +496,7 @@ void apply_cloth_affix(object ob, mapping affix)
     if( !stringp(ob->query("cloth_base_name")) ) ob->set("cloth_base_name", ob->query("name"));
     if( !ob->query("cloth_base_value") ) ob->set("cloth_base_value", ob->query("value"));
 
-    prefix = affix["prefix"];
+    prefix = fix_prefix(affix["prefix"]);
     suffix = affix["suffix"];
     if( !stringp(prefix) || undefinedp(cloth_prefix_tab[prefix]) ) prefix = 0;
     if( !prefix || !stringp(suffix) || undefinedp(AFFIX_SUFFIX[suffix]) ) suffix = 0;

@@ -1,0 +1,6 @@
+[1;33m書生[0m
+升級：根骨／３　機敏／５　靈性／３
+
+門派：
+  步玄派                            help scholar.myst
+  玄天派                            help scholar.sky

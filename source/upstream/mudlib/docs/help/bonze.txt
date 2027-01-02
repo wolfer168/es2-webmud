@@ -1,0 +1,11 @@
+[1;33m和尚[0m
+升級：根骨／６　機敏／６　靈性／６
+
+門派：
+  白象寺                            help bonze.wele
+  寶蓮寺                            help bonze.kind
+  天月庵                            help bonze.moon
+  進階法門（限寶蓮寺、天月庵）      help bonze.adv
+
+和尚共通技能：
+  善想禪要                          help absorption
